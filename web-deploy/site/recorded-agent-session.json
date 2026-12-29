@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "status": "recorded-real-agent-run",
+  "date": "2026-12-27",
+  "timezone": "Asia/Beirut",
+  "agent": "OpenAI Codex CLI",
+  "model": "gpt-6-luna",
+  "tool": "CLI",
+  "repairAttemptCap": 2,
+  "repairAttempts": 1,
+  "mcpToolCalls": 0,
+  "gateDecisions": [
+    "COUNTEREXAMPLE_FOUND",
+    "VERIFIED_WITHIN_BOUNDS"
+  ],
+  "transcript": "recorded-agent-run.txt",
+  "limits": [
+    "One recorded task and one run; not a benchmark.",
+    "CLI only; no MCP calls.",
+    "The agent removed the requested change rather than finding a compromise.",
+    "No customer use or safety guarantee is established."
+  ]
+}

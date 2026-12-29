@@ -1,0 +1,69 @@
+{
+  "scope": "Automated headless Chromium, local synthetic form and result. No human usability evaluation.",
+  "images": [
+    {
+      "name": "local-dbt-initial-1440.png",
+      "width": 1440,
+      "height": 900,
+      "sha256": "76156a2200aed9bb83d9d3eb9a1febc3734ae60b7530770ce494799a5fc5cdc9"
+    },
+    {
+      "name": "local-dbt-result-1440.png",
+      "width": 1440,
+      "height": 900,
+      "sha256": "b1913f93ea5794ea286284b029aa78183cf34836cb5288be0a252533e7316b69"
+    },
+    {
+      "name": "local-dbt-initial-390.png",
+      "width": 390,
+      "height": 900,
+      "sha256": "bf972ff7f48a0197a786cbd6430a77545b6e894a8e7f1ffed63f0ffe08ad4ab1"
+    },
+    {
+      "name": "local-dbt-result-390.png",
+      "width": 390,
+      "height": 900,
+      "sha256": "daf17604833157c7284d70be0afe83fa9cda1c9f03d385e4657695f78b8e8684"
+    }
+  ],
+  "checks": [
+    {
+      "width": 1440,
+      "state": "initial",
+      "overflow": false,
+      "title": "Investigate a dbt run",
+      "decision": false,
+      "inputCollapsed": true
+    },
+    {
+      "width": 1440,
+      "state": "result",
+      "overflow": false,
+      "title": "Investigate a dbt run",
+      "decision": true,
+      "inputCollapsed": false
+    },
+    {
+      "width": 390,
+      "state": "initial",
+      "overflow": false,
+      "title": "Investigate a dbt run",
+      "decision": false,
+      "inputCollapsed": true
+    },
+    {
+      "width": 390,
+      "state": "result",
+      "overflow": false,
+      "title": "Investigate a dbt run",
+      "decision": true,
+      "inputCollapsed": false
+    }
+  ],
+  "sourceHashes": {
+    "local-dbt-review.mjs": "6a4b7f257c98ff6f8b65876a1599218d0aeab680d845d67b55042357f6e54c8b",
+    "local-review-server.mjs": "cd25cf3a802521fb4c4d5329c9763aa039640947b80e177c0382e2a21f30ed53",
+    "dbt-feedback.mjs": "763d00843deeee6df56cf72c998679d74b503e41f8763027938d62e0169afe4a",
+    "capture-local-dbt.mjs": "02abc35f7e37c7c30f02677f87c90282b00dc5a80cc27e0a1e5aaab90d2e101b"
+  }
+}

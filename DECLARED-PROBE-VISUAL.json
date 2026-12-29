@@ -1,0 +1,37 @@
+{
+  "scope": "Local headless form rendering only. No human usability assessment.",
+  "images": [
+    {
+      "name": "declared-probes-1440.png",
+      "width": 1440,
+      "height": 900,
+      "sha256": "7c0c1c3d84766a312e0cf75c55bf877352d56af86b990b5f8cd18e4cffb08e56"
+    },
+    {
+      "name": "declared-probes-390.png",
+      "width": 390,
+      "height": 900,
+      "sha256": "8bb3b5959c1e64af567b71f58d69d78d4240274249f344f3813f2671155b197f"
+    }
+  ],
+  "checks": [
+    {
+      "width": 1440,
+      "overflow": false,
+      "result": true,
+      "form": true
+    },
+    {
+      "width": 390,
+      "overflow": false,
+      "result": true,
+      "form": true
+    }
+  ],
+  "sourceHashes": {
+    "declared-probe-server.mjs": "ded2225443d5087567e9349ee8ddff0ba51bba0b7f7f739908bce277748b5288",
+    "declared-probe-planner.mjs": "9ed9b108b5205a6deb03e67467bf8553131e8284706e1030836f231ae087d54f",
+    "example-declared-probes.json": "b103080094e73e47d7e7e749b398ee9360525b170037eaa35f2ea9625dba1b85",
+    "capture-declared-probes.mjs": "ffbf4fe6d9758281dfd8541013ce6c23e9d92c08a1dbda52c99d714d0cc71406"
+  }
+}

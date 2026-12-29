@@ -1,0 +1,610 @@
+{
+  "scope": "Generated-row differential search over minimal authored reconstructions of public fixes.",
+  "freezeSha256": "7898a3427476f3d3c129365c5b7f5081351195b5b0082a90acdbdd2b705d5cf9",
+  "limitations": "Schemas and contracts are authored behavioral reductions. Search does not infer upstream SQL or prove production impact. PRs 87 and 152 overlap in null handling. Both generators use declared domain assumptions.",
+  "rows": [
+    {
+      "id": "shopify-172",
+      "source": "https://github.com/fivetran/dbt_shopify/pull/172",
+      "description": "Line total multiplied by quantity again",
+      "methods": {
+        "uniform": {
+          "hits": 50,
+          "trials": 50,
+          "attempts": 51,
+          "example": {
+            "data": {
+              "t": [
+                {
+                  "id": 2,
+                  "src": 2,
+                  "a": 73,
+                  "b": 6,
+                  "c": 64,
+                  "kind": "shipping"
+                }
+              ],
+              "u": []
+            },
+            "values": {
+              "old": 438,
+              "fixed": 73,
+              "expected": 73
+            }
+          }
+        },
+        "edge-biased": {
+          "hits": 50,
+          "trials": 50,
+          "attempts": 56,
+          "example": {
+            "data": {
+              "t": [
+                {
+                  "id": 2,
+                  "src": 1,
+                  "a": 101,
+                  "b": null,
+                  "c": 54,
+                  "kind": "shipping"
+                }
+              ],
+              "u": []
+            },
+            "values": {
+              "old": 0,
+              "fixed": 101,
+              "expected": 101
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "shopify-119",
+      "source": "https://github.com/fivetran/dbt_shopify/pull/119",
+      "description": "Missing media removes inventory rows",
+      "methods": {
+        "uniform": {
+          "hits": 50,
+          "trials": 50,
+          "attempts": 68,
+          "example": {
+            "data": {
+              "t": [
+                {
+                  "id": 2,
+                  "src": 2,
+                  "a": 73,
+                  "b": 6,
+                  "c": 64,
+                  "kind": "shipping"
+                }
+              ],
+              "u": []
+            },
+            "values": {
+              "old": 0,
+              "fixed": 1,
+              "expected": 1
+            }
+          }
+        },
+        "edge-biased": {
+          "hits": 50,
+          "trials": 50,
+          "attempts": 74,
+          "example": {
+            "data": {
+              "t": [
+                {
+                  "id": 2,
+                  "src": 2,
+                  "a": 5,
+                  "b": 1,
+                  "c": null,
+                  "kind": "shipping"
+                }
+              ],
+              "u": []
+            },
+            "values": {
+              "old": 0,
+              "fixed": 1,
+              "expected": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "shopify-152",
+      "source": "https://github.com/fivetran/dbt_shopify/pull/152",
+      "description": "Null cohort month propagates through addition",
+      "methods": {
+        "uniform": {
+          "hits": 50,
+          "trials": 50,
+          "attempts": 135,
+          "example": {
+            "data": {
+              "t": [
+                {
+                  "id": 0,
+                  "src": 1,
+                  "a": null,
+                  "b": 51,
+                  "c": 45,
+                  "kind": "shipping"
+                }
+              ],
+              "u": []
+            },
+            "values": {
+              "old": 0,
+              "fixed": 51,
+              "expected": 51
+            }
+          }
+        },
+        "edge-biased": {
+          "hits": 50,
+          "trials": 50,
+          "attempts": 66,
+          "example": {
+            "data": {
+              "t": [
+                {
+                  "id": 1,
+                  "src": 0,
+                  "a": null,
+                  "b": 2,
+                  "c": 1,
+                  "kind": "shipping"
+                }
+              ],
+              "u": []
+            },
+            "values": {
+              "old": 0,
+              "fixed": 2,
+              "expected": 2
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "shopify-87",
+      "source": "https://github.com/fivetran/dbt_shopify/pull/87",
+      "description": "Related lifetime aggregate null propagation",
+      "methods": {
+        "uniform": {
+          "hits": 50,
+          "trials": 50,
+          "attempts": 135,
+          "example": {
+            "data": {
+              "t": [
+                {
+                  "id": 0,
+                  "src": 1,
+                  "a": null,
+                  "b": 51,
+                  "c": 45,
+                  "kind": "shipping"
+                }
+              ],
+              "u": []
+            },
+            "values": {
+              "old": 0,
+              "fixed": 51,
+              "expected": 51
+            }
+          }
+        },
+        "edge-biased": {
+          "hits": 50,
+          "trials": 50,
+          "attempts": 66,
+          "example": {
+            "data": {
+              "t": [
+                {
+                  "id": 1,
+                  "src": 0,
+                  "a": null,
+                  "b": 2,
+                  "c": 1,
+                  "kind": "shipping"
+                }
+              ],
+              "u": []
+            },
+            "values": {
+              "old": 0,
+              "fixed": 2,
+              "expected": 2
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "shopify-78",
+      "source": "https://github.com/fivetran/dbt_shopify/pull/78",
+      "description": "Wrong discount type in conditional sum",
+      "methods": {
+        "uniform": {
+          "hits": 50,
+          "trials": 50,
+          "attempts": 55,
+          "example": {
+            "data": {
+              "t": [
+                {
+                  "id": 2,
+                  "src": 2,
+                  "a": 73,
+                  "b": 6,
+                  "c": 64,
+                  "kind": "shipping"
+                }
+              ],
+              "u": []
+            },
+            "values": {
+              "old": 73,
+              "fixed": 0,
+              "expected": 0
+            }
+          }
+        },
+        "edge-biased": {
+          "hits": 50,
+          "trials": 50,
+          "attempts": 66,
+          "example": {
+            "data": {
+              "t": [
+                {
+                  "id": 2,
+                  "src": 2,
+                  "a": 5,
+                  "b": 1,
+                  "c": null,
+                  "kind": "shipping"
+                }
+              ],
+              "u": []
+            },
+            "values": {
+              "old": 5,
+              "fixed": 0,
+              "expected": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "stripe-163",
+      "source": "https://github.com/fivetran/dbt_stripe/pull/163",
+      "description": "Integer division truncates unit price",
+      "methods": {
+        "uniform": {
+          "hits": 50,
+          "trials": 50,
+          "attempts": 54,
+          "example": {
+            "data": {
+              "t": [
+                {
+                  "id": 2,
+                  "src": 2,
+                  "a": 73,
+                  "b": 6,
+                  "c": 64,
+                  "kind": "shipping"
+                }
+              ],
+              "u": []
+            },
+            "values": {
+              "old": 12,
+              "fixed": 12.166666666666666,
+              "expected": 12.166666666666666
+            }
+          }
+        },
+        "edge-biased": {
+          "hits": 50,
+          "trials": 50,
+          "attempts": 102,
+          "example": {
+            "data": {
+              "t": [
+                {
+                  "id": 3,
+                  "src": 2,
+                  "a": 99,
+                  "b": 25,
+                  "c": 94,
+                  "kind": "percentage"
+                }
+              ],
+              "u": []
+            },
+            "values": {
+              "old": 3,
+              "fixed": 3.96,
+              "expected": 3.96
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "stripe-171",
+      "source": "https://github.com/fivetran/dbt_stripe/pull/171",
+      "description": "Invoice join omits source relation",
+      "methods": {
+        "uniform": {
+          "hits": 50,
+          "trials": 50,
+          "attempts": 75,
+          "example": {
+            "data": {
+              "t": [
+                {
+                  "id": 0,
+                  "src": 0,
+                  "a": 241,
+                  "b": 78,
+                  "c": 66,
+                  "kind": "percentage"
+                }
+              ],
+              "u": [
+                {
+                  "id": 0,
+                  "src": 1,
+                  "a": 57,
+                  "b": 58,
+                  "c": 31,
+                  "kind": "shipping"
+                }
+              ]
+            },
+            "values": {
+              "old": 241,
+              "fixed": 0,
+              "expected": 0
+            }
+          }
+        },
+        "edge-biased": {
+          "hits": 50,
+          "trials": 50,
+          "attempts": 86,
+          "example": {
+            "data": {
+              "t": [
+                {
+                  "id": 3,
+                  "src": 2,
+                  "a": 99,
+                  "b": 25,
+                  "c": 94,
+                  "kind": "percentage"
+                }
+              ],
+              "u": [
+                {
+                  "id": 3,
+                  "src": 1,
+                  "a": 19,
+                  "b": 100,
+                  "c": 39,
+                  "kind": "percentage"
+                }
+              ]
+            },
+            "values": {
+              "old": 99,
+              "fixed": 0,
+              "expected": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "stripe-88",
+      "source": "https://github.com/fivetran/dbt_stripe/pull/88",
+      "description": "Multiple disputes fan out charge rows",
+      "methods": {
+        "uniform": {
+          "hits": 26,
+          "trials": 50,
+          "attempts": 303,
+          "example": {
+            "data": {
+              "t": [
+                {
+                  "id": 1,
+                  "src": 1,
+                  "a": 165,
+                  "b": 58,
+                  "c": 87,
+                  "kind": "shipping"
+                }
+              ],
+              "u": [
+                {
+                  "id": 1,
+                  "src": 1,
+                  "a": 65,
+                  "b": 41,
+                  "c": 76,
+                  "kind": "percentage"
+                },
+                {
+                  "id": 1,
+                  "src": 1,
+                  "a": 129,
+                  "b": 40,
+                  "c": 90,
+                  "kind": "percentage"
+                }
+              ]
+            },
+            "values": {
+              "old": 330,
+              "fixed": 165,
+              "expected": 165
+            }
+          }
+        },
+        "edge-biased": {
+          "hits": 21,
+          "trials": 50,
+          "attempts": 323,
+          "example": {
+            "data": {
+              "t": [
+                {
+                  "id": 0,
+                  "src": 0,
+                  "a": 99,
+                  "b": null,
+                  "c": 42,
+                  "kind": "shipping"
+                }
+              ],
+              "u": [
+                {
+                  "id": 0,
+                  "src": 0,
+                  "a": 99,
+                  "b": 50,
+                  "c": 78,
+                  "kind": "fixed_amount"
+                },
+                {
+                  "id": 0,
+                  "src": 0,
+                  "a": 19,
+                  "b": 25,
+                  "c": 69,
+                  "kind": "shipping"
+                }
+              ]
+            },
+            "values": {
+              "old": 198,
+              "fixed": 99,
+              "expected": 99
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "stripe-162",
+      "source": "https://github.com/fivetran/dbt_stripe/pull/162",
+      "description": "Prior zero without positive history is new",
+      "methods": {
+        "uniform": {
+          "hits": 0,
+          "trials": 50,
+          "attempts": 400,
+          "example": null
+        },
+        "edge-biased": {
+          "hits": 26,
+          "trials": 50,
+          "attempts": 324,
+          "example": {
+            "data": {
+              "t": [
+                {
+                  "id": 0,
+                  "src": 2,
+                  "a": null,
+                  "b": 0,
+                  "c": null,
+                  "kind": "shipping"
+                }
+              ],
+              "u": []
+            },
+            "values": {
+              "old": 1,
+              "fixed": 0,
+              "expected": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "salesforce-92",
+      "source": "https://github.com/fivetran/dbt_salesforce/pull/92",
+      "description": "Probability percentage missing division by 100",
+      "methods": {
+        "uniform": {
+          "hits": 50,
+          "trials": 50,
+          "attempts": 53,
+          "example": {
+            "data": {
+              "t": [
+                {
+                  "id": 2,
+                  "src": 2,
+                  "a": 73,
+                  "b": 6,
+                  "c": 64,
+                  "kind": "shipping"
+                }
+              ],
+              "u": []
+            },
+            "values": {
+              "old": 438,
+              "fixed": 4,
+              "expected": 4
+            }
+          }
+        },
+        "edge-biased": {
+          "hits": 50,
+          "trials": 50,
+          "attempts": 79,
+          "example": {
+            "data": {
+              "t": [
+                {
+                  "id": 2,
+                  "src": 2,
+                  "a": 5,
+                  "b": 1,
+                  "c": null,
+                  "kind": "shipping"
+                }
+              ],
+              "u": []
+            },
+            "values": {
+              "old": 5,
+              "fixed": 0,
+              "expected": 0
+            }
+          }
+        }
+      }
+    }
+  ]
+}

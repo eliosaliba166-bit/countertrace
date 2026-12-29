@@ -1,0 +1,3071 @@
+{
+  "format": 1,
+  "pages": [
+    "index.html",
+    "source-cases.html",
+    "contracts.html",
+    "dbt.html",
+    "public-search.html",
+    "real-bug-review.html",
+    "try-sql.html",
+    "docs.html",
+    "known-limits.html",
+    "patterns.html",
+    "business-case.html",
+    "enterprise-readiness.html"
+  ],
+  "sizes": [
+    320,
+    375,
+    768,
+    1366,
+    1920
+  ],
+  "contrast": [
+    {
+      "page": "index.html",
+      "scheme": "dark",
+      "sampled": 534,
+      "failures": []
+    },
+    {
+      "page": "index.html",
+      "scheme": "light",
+      "sampled": 534,
+      "failures": []
+    },
+    {
+      "page": "source-cases.html",
+      "scheme": "dark",
+      "sampled": 43,
+      "failures": []
+    },
+    {
+      "page": "source-cases.html",
+      "scheme": "light",
+      "sampled": 43,
+      "failures": []
+    },
+    {
+      "page": "contracts.html",
+      "scheme": "dark",
+      "sampled": 74,
+      "failures": []
+    },
+    {
+      "page": "contracts.html",
+      "scheme": "light",
+      "sampled": 74,
+      "failures": []
+    },
+    {
+      "page": "dbt.html",
+      "scheme": "dark",
+      "sampled": 26,
+      "failures": []
+    },
+    {
+      "page": "dbt.html",
+      "scheme": "light",
+      "sampled": 26,
+      "failures": []
+    },
+    {
+      "page": "public-search.html",
+      "scheme": "dark",
+      "sampled": 41,
+      "failures": []
+    },
+    {
+      "page": "public-search.html",
+      "scheme": "light",
+      "sampled": 41,
+      "failures": []
+    },
+    {
+      "page": "real-bug-review.html",
+      "scheme": "dark",
+      "sampled": 97,
+      "failures": []
+    },
+    {
+      "page": "real-bug-review.html",
+      "scheme": "light",
+      "sampled": 97,
+      "failures": []
+    },
+    {
+      "page": "try-sql.html",
+      "scheme": "dark",
+      "sampled": 49,
+      "failures": []
+    },
+    {
+      "page": "try-sql.html",
+      "scheme": "light",
+      "sampled": 49,
+      "failures": []
+    },
+    {
+      "page": "docs.html",
+      "scheme": "dark",
+      "sampled": 105,
+      "failures": []
+    },
+    {
+      "page": "docs.html",
+      "scheme": "light",
+      "sampled": 105,
+      "failures": []
+    },
+    {
+      "page": "known-limits.html",
+      "scheme": "dark",
+      "sampled": 43,
+      "failures": []
+    },
+    {
+      "page": "known-limits.html",
+      "scheme": "light",
+      "sampled": 43,
+      "failures": []
+    },
+    {
+      "page": "patterns.html",
+      "scheme": "dark",
+      "sampled": 12,
+      "failures": []
+    },
+    {
+      "page": "patterns.html",
+      "scheme": "light",
+      "sampled": 12,
+      "failures": []
+    },
+    {
+      "page": "business-case.html",
+      "scheme": "dark",
+      "sampled": 12,
+      "failures": []
+    },
+    {
+      "page": "business-case.html",
+      "scheme": "light",
+      "sampled": 12,
+      "failures": []
+    },
+    {
+      "page": "enterprise-readiness.html",
+      "scheme": "dark",
+      "sampled": 13,
+      "failures": []
+    },
+    {
+      "page": "enterprise-readiness.html",
+      "scheme": "light",
+      "sampled": 13,
+      "failures": []
+    }
+  ],
+  "structure": [
+    {
+      "page": "index.html",
+      "main": 1,
+      "header": 1,
+      "nav": 1,
+      "footer": 1,
+      "h1": 1,
+      "heads": [
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "controls": [
+        {
+          "tag": "BUTTON",
+          "id": "theme-toggle",
+          "label": true,
+          "name": "Toggle color theme"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "check-ai-change",
+          "label": true,
+          "name": "Run the check"
+        }
+      ],
+      "failures": []
+    },
+    {
+      "page": "source-cases.html",
+      "main": 1,
+      "header": 1,
+      "nav": 1,
+      "footer": 1,
+      "h1": 1,
+      "heads": [
+        1,
+        2,
+        2,
+        2
+      ],
+      "controls": [
+        {
+          "tag": "SELECT",
+          "id": "case",
+          "label": true,
+          "name": "Source case"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "run",
+          "label": true,
+          "name": "Run fixture"
+        }
+      ],
+      "failures": []
+    },
+    {
+      "page": "contracts.html",
+      "main": 1,
+      "header": 1,
+      "nav": 1,
+      "footer": 1,
+      "h1": 1,
+      "heads": [
+        1,
+        2,
+        2,
+        2,
+        3,
+        2
+      ],
+      "controls": [
+        {
+          "tag": "SELECT",
+          "id": "preset",
+          "label": true,
+          "name": "Example"
+        },
+        {
+          "tag": "INPUT",
+          "id": "columns",
+          "label": true,
+          "name": "Column names"
+        },
+        {
+          "tag": "INPUT",
+          "id": "min",
+          "label": true,
+          "name": "Min"
+        },
+        {
+          "tag": "INPUT",
+          "id": "max",
+          "label": true,
+          "name": "Max"
+        },
+        {
+          "tag": "TEXTAREA",
+          "id": "actual",
+          "label": true,
+          "name": "Implementation expression"
+        },
+        {
+          "tag": "TEXTAREA",
+          "id": "expected",
+          "label": true,
+          "name": "Expected expression"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "sample",
+          "label": true,
+          "name": "Sample 8 inputs"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "full",
+          "label": true,
+          "name": "Scan entire one-column domain"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": true,
+          "name": "NULL logic"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": true,
+          "name": "Join fan-out"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "label": true,
+          "name": "Distinct count"
+        },
+        {
+          "tag": "TEXTAREA",
+          "id": "relational-fixtures",
+          "label": true,
+          "name": "Fixture tables (JSON)"
+        },
+        {
+          "tag": "TEXTAREA",
+          "id": "relational-sql",
+          "label": true,
+          "name": "Implementation SQL"
+        },
+        {
+          "tag": "TEXTAREA",
+          "id": "relational-expected",
+          "label": true,
+          "name": "Reference SQL"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "relational-run",
+          "label": true,
+          "name": "Run relational contract"
+        },
+        {
+          "tag": "SELECT",
+          "id": "template-choice",
+          "label": true,
+          "name": "1. Choose a template"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "template-apply",
+          "label": true,
+          "name": "2. Load template"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "template-run",
+          "label": true,
+          "name": "3. Run template"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "template-export",
+          "label": true,
+          "name": "Export full template catalog"
+        },
+        {
+          "tag": "INPUT",
+          "id": "template-import",
+          "label": true,
+          "name": "Validate external template catalog JSON"
+        }
+      ],
+      "failures": []
+    },
+    {
+      "page": "dbt.html",
+      "main": 1,
+      "header": 1,
+      "nav": 1,
+      "footer": 1,
+      "h1": 1,
+      "heads": [
+        1,
+        2,
+        2
+      ],
+      "controls": [
+        {
+          "tag": "INPUT",
+          "id": "manifest",
+          "label": true,
+          "name": "manifest.json"
+        },
+        {
+          "tag": "INPUT",
+          "id": "results",
+          "label": true,
+          "name": "run_results.json"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "review",
+          "label": true,
+          "name": "Review files"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "example",
+          "label": true,
+          "name": "Run bundled example"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "export",
+          "label": true,
+          "name": "Download report"
+        }
+      ],
+      "failures": []
+    },
+    {
+      "page": "public-search.html",
+      "main": 1,
+      "header": 1,
+      "nav": 1,
+      "footer": 1,
+      "h1": 1,
+      "heads": [
+        1,
+        2,
+        2
+      ],
+      "controls": [
+        {
+          "tag": "SELECT",
+          "id": "case",
+          "label": true,
+          "name": "Reconstruction"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "run",
+          "label": true,
+          "name": "Search generated rows"
+        }
+      ],
+      "failures": []
+    },
+    {
+      "page": "real-bug-review.html",
+      "main": 1,
+      "header": 1,
+      "nav": 1,
+      "footer": 1,
+      "h1": 1,
+      "heads": [
+        1
+      ],
+      "controls": [],
+      "failures": []
+    },
+    {
+      "page": "try-sql.html",
+      "main": 1,
+      "header": 1,
+      "nav": 1,
+      "footer": 1,
+      "h1": 1,
+      "heads": [
+        1,
+        2,
+        2,
+        2,
+        2
+      ],
+      "controls": [
+        {
+          "tag": "BUTTON",
+          "id": "starter-expression",
+          "label": true,
+          "name": "Expression example"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "starter-ref",
+          "label": true,
+          "name": "dbt ref example"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "starter-source",
+          "label": true,
+          "name": "dbt source example"
+        },
+        {
+          "tag": "TEXTAREA",
+          "id": "sql-input",
+          "label": true,
+          "name": "SQL expression or dbt model"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "infer",
+          "label": true,
+          "name": "Render and infer contract"
+        },
+        {
+          "tag": "INPUT",
+          "id": "contract-min",
+          "label": true,
+          "name": "Minimum input value"
+        },
+        {
+          "tag": "INPUT",
+          "id": "contract-max",
+          "label": true,
+          "name": "Maximum input value"
+        },
+        {
+          "tag": "TEXTAREA",
+          "id": "contract-expected",
+          "label": true,
+          "name": "Expected expression"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "run",
+          "label": true,
+          "name": "Run bounded check"
+        },
+        {
+          "tag": "BUTTON",
+          "id": "share",
+          "label": true,
+          "name": "Copy shareable URL"
+        }
+      ],
+      "failures": []
+    },
+    {
+      "page": "docs.html",
+      "main": 1,
+      "header": 1,
+      "nav": 1,
+      "footer": 1,
+      "h1": 1,
+      "heads": [
+        1,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3,
+        2,
+        2,
+        2,
+        2
+      ],
+      "controls": [],
+      "failures": []
+    },
+    {
+      "page": "known-limits.html",
+      "main": 1,
+      "header": 1,
+      "nav": 1,
+      "footer": 1,
+      "h1": 1,
+      "heads": [
+        1,
+        2,
+        2,
+        2
+      ],
+      "controls": [],
+      "failures": []
+    },
+    {
+      "page": "patterns.html",
+      "main": 1,
+      "header": 1,
+      "nav": 1,
+      "footer": 1,
+      "h1": 1,
+      "heads": [
+        1
+      ],
+      "controls": [],
+      "failures": []
+    },
+    {
+      "page": "business-case.html",
+      "main": 1,
+      "header": 1,
+      "nav": 1,
+      "footer": 1,
+      "h1": 1,
+      "heads": [
+        1
+      ],
+      "controls": [],
+      "failures": []
+    },
+    {
+      "page": "enterprise-readiness.html",
+      "main": 1,
+      "header": 1,
+      "nav": 1,
+      "footer": 1,
+      "h1": 1,
+      "heads": [
+        1
+      ],
+      "controls": [],
+      "failures": []
+    }
+  ],
+  "keyboard": [
+    {
+      "page": "index.html",
+      "steps": 37,
+      "focus": [
+        {
+          "tag": "A",
+          "id": "",
+          "index": 0,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 1,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "BUTTON",
+          "id": "theme-toggle",
+          "index": 2,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 3,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 4,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 5,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 6,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 7,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 8,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 9,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 10,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 11,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "BUTTON",
+          "id": "check-ai-change",
+          "index": 12,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "BUTTON",
+          "id": "show-hero-cause",
+          "index": 13,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "BUTTON",
+          "id": "repair-hero",
+          "index": 14,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 15,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 16,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 17,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 18,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 19,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 20,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 21,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 22,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 23,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "SUMMARY",
+          "id": "",
+          "index": 24,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "SUMMARY",
+          "id": "",
+          "index": 36,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "SUMMARY",
+          "id": "",
+          "index": 60,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "SUMMARY",
+          "id": "",
+          "index": 130,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 135,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 136,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 137,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 138,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 139,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 140,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 141,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 142,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 143,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        }
+      ],
+      "failures": []
+    },
+    {
+      "page": "source-cases.html",
+      "steps": 17,
+      "focus": [
+        {
+          "tag": "A",
+          "id": "",
+          "index": 0,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 1,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 2,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 3,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 4,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 5,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 6,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 7,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 8,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 9,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 10,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 11,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 12,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 13,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "SELECT",
+          "id": "case",
+          "index": 14,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "BUTTON",
+          "id": "run",
+          "index": 15,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 16,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        }
+      ],
+      "failures": []
+    },
+    {
+      "page": "contracts.html",
+      "steps": 24,
+      "focus": [
+        {
+          "tag": "A",
+          "id": "",
+          "index": 0,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 1,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 2,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "SELECT",
+          "id": "preset",
+          "index": 3,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "INPUT",
+          "id": "columns",
+          "index": 4,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "INPUT",
+          "id": "min",
+          "index": 5,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "INPUT",
+          "id": "max",
+          "index": 6,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "TEXTAREA",
+          "id": "actual",
+          "index": 7,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "TEXTAREA",
+          "id": "expected",
+          "index": 8,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "BUTTON",
+          "id": "sample",
+          "index": 9,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "BUTTON",
+          "id": "full",
+          "index": 10,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "index": 11,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "index": 12,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "BUTTON",
+          "id": "",
+          "index": 13,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "TEXTAREA",
+          "id": "relational-fixtures",
+          "index": 14,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "TEXTAREA",
+          "id": "relational-sql",
+          "index": 15,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "TEXTAREA",
+          "id": "relational-expected",
+          "index": 16,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "BUTTON",
+          "id": "relational-run",
+          "index": 17,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "SELECT",
+          "id": "template-choice",
+          "index": 18,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "BUTTON",
+          "id": "template-apply",
+          "index": 19,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "BUTTON",
+          "id": "template-run",
+          "index": 20,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "BUTTON",
+          "id": "template-export",
+          "index": 21,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "INPUT",
+          "id": "template-import",
+          "index": 22,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 23,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        }
+      ],
+      "failures": []
+    },
+    {
+      "page": "dbt.html",
+      "steps": 8,
+      "focus": [
+        {
+          "tag": "A",
+          "id": "",
+          "index": 0,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 1,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 2,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "INPUT",
+          "id": "manifest",
+          "index": 3,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "INPUT",
+          "id": "results",
+          "index": 4,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "BUTTON",
+          "id": "review",
+          "index": 5,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "BUTTON",
+          "id": "example",
+          "index": 6,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 8,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        }
+      ],
+      "failures": []
+    },
+    {
+      "page": "public-search.html",
+      "steps": 18,
+      "focus": [
+        {
+          "tag": "A",
+          "id": "",
+          "index": 0,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 1,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 2,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "SELECT",
+          "id": "case",
+          "index": 3,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 4,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "BUTTON",
+          "id": "run",
+          "index": 5,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 6,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 7,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 8,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 9,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 10,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 11,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 12,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 13,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 14,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 15,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 16,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 17,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        }
+      ],
+      "failures": []
+    },
+    {
+      "page": "real-bug-review.html",
+      "steps": 25,
+      "focus": [
+        {
+          "tag": "A",
+          "id": "",
+          "index": 0,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 1,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 2,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 3,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 4,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 5,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 6,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 7,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 8,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 9,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 10,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 11,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 12,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 13,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 14,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 15,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 16,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 17,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 18,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 19,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 20,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 21,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 22,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 23,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 24,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        }
+      ],
+      "failures": []
+    },
+    {
+      "page": "try-sql.html",
+      "steps": 16,
+      "focus": [
+        {
+          "tag": "A",
+          "id": "",
+          "index": 0,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 1,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 2,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 3,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 4,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 5,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "BUTTON",
+          "id": "starter-expression",
+          "index": 6,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "BUTTON",
+          "id": "starter-ref",
+          "index": 7,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "BUTTON",
+          "id": "starter-source",
+          "index": 8,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "TEXTAREA",
+          "id": "sql-input",
+          "index": 9,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "BUTTON",
+          "id": "infer",
+          "index": 10,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "INPUT",
+          "id": "contract-min",
+          "index": 11,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "INPUT",
+          "id": "contract-max",
+          "index": 12,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "TEXTAREA",
+          "id": "contract-expected",
+          "index": 13,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "BUTTON",
+          "id": "share",
+          "index": 15,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 16,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        }
+      ],
+      "failures": []
+    },
+    {
+      "page": "docs.html",
+      "steps": 31,
+      "focus": [
+        {
+          "tag": "A",
+          "id": "",
+          "index": 0,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 1,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 2,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 3,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 4,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 5,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 6,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 7,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 8,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 9,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 10,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 11,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 12,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 13,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 14,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 15,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 16,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "SUMMARY",
+          "id": "",
+          "index": 17,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "SUMMARY",
+          "id": "",
+          "index": 18,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "SUMMARY",
+          "id": "",
+          "index": 19,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "SUMMARY",
+          "id": "",
+          "index": 20,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "SUMMARY",
+          "id": "",
+          "index": 21,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "SUMMARY",
+          "id": "",
+          "index": 22,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "SUMMARY",
+          "id": "",
+          "index": 23,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "SUMMARY",
+          "id": "",
+          "index": 24,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "SUMMARY",
+          "id": "",
+          "index": 25,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "SUMMARY",
+          "id": "",
+          "index": 26,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "SUMMARY",
+          "id": "",
+          "index": 27,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "SUMMARY",
+          "id": "",
+          "index": 28,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 29,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 30,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        }
+      ],
+      "failures": []
+    },
+    {
+      "page": "known-limits.html",
+      "steps": 4,
+      "focus": [
+        {
+          "tag": "A",
+          "id": "",
+          "index": 0,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 1,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 2,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 3,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        }
+      ],
+      "failures": []
+    },
+    {
+      "page": "patterns.html",
+      "steps": 3,
+      "focus": [
+        {
+          "tag": "A",
+          "id": "",
+          "index": 0,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 1,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 2,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        }
+      ],
+      "failures": []
+    },
+    {
+      "page": "business-case.html",
+      "steps": 5,
+      "focus": [
+        {
+          "tag": "A",
+          "id": "",
+          "index": 0,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 1,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 2,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 3,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 4,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        }
+      ],
+      "failures": []
+    },
+    {
+      "page": "enterprise-readiness.html",
+      "steps": 5,
+      "focus": [
+        {
+          "tag": "A",
+          "id": "",
+          "index": 0,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 1,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 2,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 3,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        },
+        {
+          "tag": "A",
+          "id": "",
+          "index": 4,
+          "outline": "solid:2px",
+          "shadow": "none",
+          "visible": true
+        }
+      ],
+      "failures": []
+    }
+  ],
+  "reducedMotion": [
+    {
+      "page": "index.html",
+      "scroll": "auto",
+      "transitions": true,
+      "animations": true,
+      "pass": true
+    },
+    {
+      "page": "source-cases.html",
+      "scroll": "auto",
+      "transitions": true,
+      "animations": true,
+      "pass": true
+    },
+    {
+      "page": "contracts.html",
+      "scroll": "auto",
+      "transitions": true,
+      "animations": true,
+      "pass": true
+    },
+    {
+      "page": "dbt.html",
+      "scroll": "auto",
+      "transitions": true,
+      "animations": true,
+      "pass": true
+    },
+    {
+      "page": "public-search.html",
+      "scroll": "auto",
+      "transitions": true,
+      "animations": true,
+      "pass": true
+    },
+    {
+      "page": "real-bug-review.html",
+      "scroll": "auto",
+      "transitions": true,
+      "animations": true,
+      "pass": true
+    },
+    {
+      "page": "try-sql.html",
+      "scroll": "auto",
+      "transitions": true,
+      "animations": true,
+      "pass": true
+    },
+    {
+      "page": "docs.html",
+      "scroll": "auto",
+      "transitions": true,
+      "animations": true,
+      "pass": true
+    },
+    {
+      "page": "known-limits.html",
+      "scroll": "auto",
+      "transitions": true,
+      "animations": true,
+      "pass": true
+    },
+    {
+      "page": "patterns.html",
+      "scroll": "auto",
+      "transitions": true,
+      "animations": true,
+      "pass": true
+    },
+    {
+      "page": "business-case.html",
+      "scroll": "auto",
+      "transitions": true,
+      "animations": true,
+      "pass": true
+    },
+    {
+      "page": "enterprise-readiness.html",
+      "scroll": "auto",
+      "transitions": true,
+      "animations": true,
+      "pass": true
+    }
+  ],
+  "overflow": [
+    {
+      "page": "index.html",
+      "width": 320,
+      "scroll": 320,
+      "wide": [
+        {
+          "tag": "CAPTION",
+          "id": "",
+          "cls": "",
+          "left": 42,
+          "right": 352.5
+        },
+        {
+          "tag": "THEAD",
+          "id": "",
+          "cls": "",
+          "left": 42,
+          "right": 352.5
+        },
+        {
+          "tag": "TR",
+          "id": "",
+          "cls": "",
+          "left": 42,
+          "right": 352.5
+        },
+        {
+          "tag": "TH",
+          "id": "",
+          "cls": "",
+          "left": 231.5,
+          "right": 352.5
+        },
+        {
+          "tag": "TBODY",
+          "id": "",
+          "cls": "",
+          "left": 42,
+          "right": 352.5
+        },
+        {
+          "tag": "TR",
+          "id": "",
+          "cls": "",
+          "left": 42,
+          "right": 352.5
+        },
+        {
+          "tag": "TD",
+          "id": "",
+          "cls": "",
+          "left": 231.5,
+          "right": 352.5
+        },
+        {
+          "tag": "TR",
+          "id": "",
+          "cls": "",
+          "left": 42,
+          "right": 352.5
+        },
+        {
+          "tag": "TD",
+          "id": "",
+          "cls": "",
+          "left": 231.5,
+          "right": 352.5
+        },
+        {
+          "tag": "TR",
+          "id": "",
+          "cls": "",
+          "left": 42,
+          "right": 352.5
+        },
+        {
+          "tag": "TD",
+          "id": "",
+          "cls": "",
+          "left": 231.5,
+          "right": 352.5
+        },
+        {
+          "tag": "TR",
+          "id": "",
+          "cls": "",
+          "left": 42,
+          "right": 352.5
+        }
+      ],
+      "pass": true
+    },
+    {
+      "page": "index.html",
+      "width": 375,
+      "scroll": 375,
+      "wide": [],
+      "pass": true
+    },
+    {
+      "page": "index.html",
+      "width": 753,
+      "scroll": 753,
+      "wide": [],
+      "pass": true
+    },
+    {
+      "page": "index.html",
+      "width": 1351,
+      "scroll": 1351,
+      "wide": [],
+      "pass": true
+    },
+    {
+      "page": "index.html",
+      "width": 1905,
+      "scroll": 1905,
+      "wide": [],
+      "pass": true
+    },
+    {
+      "page": "source-cases.html",
+      "width": 320,
+      "scroll": 320,
+      "wide": [],
+      "pass": true
+    },
+    {
+      "page": "source-cases.html",
+      "width": 375,
+      "scroll": 375,
+      "wide": [],
+      "pass": true
+    },
+    {
+      "page": "source-cases.html",
+      "width": 753,
+      "scroll": 753,
+      "wide": [],
+      "pass": true
+    },
+    {
+      "page": "source-cases.html",
+      "width": 1351,
+      "scroll": 1351,
+      "wide": [],
+      "pass": true
+    },
+    {
+      "page": "source-cases.html",
+      "width": 1905,
+      "scroll": 1905,
+      "wide": [],
+      "pass": true
+    },
+    {
+      "page": "contracts.html",
+      "width": 320,
+      "scroll": 320,
+      "wide": [],
+      "pass": true
+    },
+    {
+      "page": "contracts.html",
+      "width": 375,
+      "scroll": 375,
+      "wide": [],
+      "pass": true
+    },
+    {
+      "page": "contracts.html",
+      "width": 753,
+      "scroll": 753,
+      "wide": [],
+      "pass": true
+    },
+    {
+      "page": "contracts.html",
+      "width": 1351,
+      "scroll": 1351,
+      "wide": [],
+      "pass": true
+    },
+    {
+      "page": "contracts.html",
+      "width": 1905,
+      "scroll": 1905,
+      "wide": [],
+      "pass": true
+    },
+    {
+      "page": "dbt.html",
+      "width": 320,
+      "scroll": 320,
+      "wide": [],
+      "pass": true
+    },
+    {
+      "page": "dbt.html",
+      "width": 375,
+      "scroll": 375,
+      "wide": [],
+      "pass": true
+    },
+    {
+      "page": "dbt.html",
+      "width": 753,
+      "scroll": 753,
+      "wide": [],
+      "pass": true
+    },
+    {
+      "page": "dbt.html",
+      "width": 1351,
+      "scroll": 1351,
+      "wide": [],
+      "pass": true
+    },
+    {
+      "page": "dbt.html",
+      "width": 1905,
+      "scroll": 1905,
+      "wide": [],
+      "pass": true
+    },
+    {
+      "page": "public-search.html",
+      "width": 320,
+      "scroll": 320,
+      "wide": [],
+      "pass": true
+    },
+    {
+      "page": "public-search.html",
+      "width": 375,
+      "scroll": 375,
+      "wide": [],
+      "pass": true
+    },
+    {
+      "page": "public-search.html",
+      "width": 753,
+      "scroll": 753,
+      "wide": [],
+      "pass": true
+    },
+    {
+      "page": "public-search.html",
+      "width": 1351,
+      "scroll": 1351,
+      "wide": [],
+      "pass": true
+    },
+    {
+      "page": "public-search.html",
+      "width": 1905,
+      "scroll": 1905,
+      "wide": [],
+      "pass": true
+    },
+    {
+      "page": "real-bug-review.html",
+      "width": 320,
+      "scroll": 320,
+      "wide": [
+        {
+          "tag": "THEAD",
+          "id": "",
+          "cls": "",
+          "left": 45,
+          "right": 529
+        },
+        {
+          "tag": "TR",
+          "id": "",
+          "cls": "",
+          "left": 45,
+          "right": 529
+        },
+        {
+          "tag": "TH",
+          "id": "",
+          "cls": "",
+          "left": 317,
+          "right": 393
+        },
+        {
+          "tag": "TH",
+          "id": "",
+          "cls": "",
+          "left": 393,
+          "right": 529
+        },
+        {
+          "tag": "TBODY",
+          "id": "cases",
+          "cls": "",
+          "left": 45,
+          "right": 529
+        },
+        {
+          "tag": "TR",
+          "id": "",
+          "cls": "",
+          "left": 45,
+          "right": 529
+        },
+        {
+          "tag": "TD",
+          "id": "",
+          "cls": "",
+          "left": 317,
+          "right": 393
+        },
+        {
+          "tag": "TD",
+          "id": "",
+          "cls": "",
+          "left": 393,
+          "right": 529
+        },
+        {
+          "tag": "TR",
+          "id": "",
+          "cls": "",
+          "left": 45,
+          "right": 529
+        },
+        {
+          "tag": "TD",
+          "id": "",
+          "cls": "",
+          "left": 317,
+          "right": 393
+        },
+        {
+          "tag": "TD",
+          "id": "",
+          "cls": "",
+          "left": 393,
+          "right": 529
+        },
+        {
+          "tag": "TR",
+          "id": "",
+          "cls": "",
+          "left": 45,
+          "right": 529
+        }
+      ],
+      "pass": true
+    },
+    {
+      "page": "real-bug-review.html",
+      "width": 375,
+      "scroll": 375,
+      "wide": [
+        {
+          "tag": "THEAD",
+          "id": "",
+          "cls": "",
+          "left": 45,
+          "right": 529
+        },
+        {
+          "tag": "TR",
+          "id": "",
+          "cls": "",
+          "left": 45,
+          "right": 529
+        },
+        {
+          "tag": "TH",
+          "id": "",
+          "cls": "",
+          "left": 317,
+          "right": 393
+        },
+        {
+          "tag": "TH",
+          "id": "",
+          "cls": "",
+          "left": 393,
+          "right": 529
+        },
+        {
+          "tag": "TBODY",
+          "id": "cases",
+          "cls": "",
+          "left": 45,
+          "right": 529
+        },
+        {
+          "tag": "TR",
+          "id": "",
+          "cls": "",
+          "left": 45,
+          "right": 529
+        },
+        {
+          "tag": "TD",
+          "id": "",
+          "cls": "",
+          "left": 317,
+          "right": 393
+        },
+        {
+          "tag": "TD",
+          "id": "",
+          "cls": "",
+          "left": 393,
+          "right": 529
+        },
+        {
+          "tag": "TR",
+          "id": "",
+          "cls": "",
+          "left": 45,
+          "right": 529
+        },
+        {
+          "tag": "TD",
+          "id": "",
+          "cls": "",
+          "left": 317,
+          "right": 393
+        },
+        {
+          "tag": "TD",
+          "id": "",
+          "cls": "",
+          "left": 393,
+          "right": 529
+        },
+        {
+          "tag": "TR",
+          "id": "",
+          "cls": "",
+          "left": 45,
+          "right": 529
+        }
+      ],
+      "pass": true
+    },
+    {
+      "page": "real-bug-review.html",
+      "width": 753,
+      "scroll": 753,
+      "wide": [],
+      "pass": true
+    },
+    {
+      "page": "real-bug-review.html",
+      "width": 1351,
+      "scroll": 1351,
+      "wide": [],
+      "pass": true
+    },
+    {
+      "page": "real-bug-review.html",
+      "width": 1905,
+      "scroll": 1905,
+      "wide": [],
+      "pass": true
+    },
+    {
+      "page": "try-sql.html",
+      "width": 320,
+      "scroll": 320,
+      "wide": [],
+      "pass": true
+    },
+    {
+      "page": "try-sql.html",
+      "width": 375,
+      "scroll": 375,
+      "wide": [],
+      "pass": true
+    },
+    {
+      "page": "try-sql.html",
+      "width": 753,
+      "scroll": 753,
+      "wide": [],
+      "pass": true
+    },
+    {
+      "page": "try-sql.html",
+      "width": 1351,
+      "scroll": 1351,
+      "wide": [],
+      "pass": true
+    },
+    {
+      "page": "try-sql.html",
+      "width": 1905,
+      "scroll": 1905,
+      "wide": [],
+      "pass": true
+    },
+    {
+      "page": "docs.html",
+      "width": 320,
+      "scroll": 320,
+      "wide": [],
+      "pass": true
+    },
+    {
+      "page": "docs.html",
+      "width": 375,
+      "scroll": 375,
+      "wide": [],
+      "pass": true
+    },
+    {
+      "page": "docs.html",
+      "width": 753,
+      "scroll": 753,
+      "wide": [],
+      "pass": true
+    },
+    {
+      "page": "docs.html",
+      "width": 1351,
+      "scroll": 1351,
+      "wide": [],
+      "pass": true
+    },
+    {
+      "page": "docs.html",
+      "width": 1905,
+      "scroll": 1905,
+      "wide": [],
+      "pass": true
+    },
+    {
+      "page": "known-limits.html",
+      "width": 320,
+      "scroll": 320,
+      "wide": [],
+      "pass": true
+    },
+    {
+      "page": "known-limits.html",
+      "width": 375,
+      "scroll": 375,
+      "wide": [],
+      "pass": true
+    },
+    {
+      "page": "known-limits.html",
+      "width": 753,
+      "scroll": 753,
+      "wide": [],
+      "pass": true
+    },
+    {
+      "page": "known-limits.html",
+      "width": 1351,
+      "scroll": 1351,
+      "wide": [],
+      "pass": true
+    },
+    {
+      "page": "known-limits.html",
+      "width": 1905,
+      "scroll": 1905,
+      "wide": [],
+      "pass": true
+    },
+    {
+      "page": "patterns.html",
+      "width": 320,
+      "scroll": 320,
+      "wide": [],
+      "pass": true
+    },
+    {
+      "page": "patterns.html",
+      "width": 375,
+      "scroll": 375,
+      "wide": [],
+      "pass": true
+    },
+    {
+      "page": "patterns.html",
+      "width": 768,
+      "scroll": 768,
+      "wide": [],
+      "pass": true
+    },
+    {
+      "page": "patterns.html",
+      "width": 1366,
+      "scroll": 1366,
+      "wide": [],
+      "pass": true
+    },
+    {
+      "page": "patterns.html",
+      "width": 1920,
+      "scroll": 1920,
+      "wide": [],
+      "pass": true
+    },
+    {
+      "page": "business-case.html",
+      "width": 320,
+      "scroll": 320,
+      "wide": [],
+      "pass": true
+    },
+    {
+      "page": "business-case.html",
+      "width": 375,
+      "scroll": 375,
+      "wide": [],
+      "pass": true
+    },
+    {
+      "page": "business-case.html",
+      "width": 768,
+      "scroll": 768,
+      "wide": [],
+      "pass": true
+    },
+    {
+      "page": "business-case.html",
+      "width": 1366,
+      "scroll": 1366,
+      "wide": [],
+      "pass": true
+    },
+    {
+      "page": "business-case.html",
+      "width": 1920,
+      "scroll": 1920,
+      "wide": [],
+      "pass": true
+    },
+    {
+      "page": "enterprise-readiness.html",
+      "width": 320,
+      "scroll": 320,
+      "wide": [],
+      "pass": true
+    },
+    {
+      "page": "enterprise-readiness.html",
+      "width": 375,
+      "scroll": 375,
+      "wide": [],
+      "pass": true
+    },
+    {
+      "page": "enterprise-readiness.html",
+      "width": 768,
+      "scroll": 768,
+      "wide": [],
+      "pass": true
+    },
+    {
+      "page": "enterprise-readiness.html",
+      "width": 1366,
+      "scroll": 1366,
+      "wide": [],
+      "pass": true
+    },
+    {
+      "page": "enterprise-readiness.html",
+      "width": 1920,
+      "scroll": 1920,
+      "wide": [],
+      "pass": true
+    }
+  ],
+  "tapTargets": [
+    {
+      "page": "index.html",
+      "checked": 126,
+      "failures": []
+    },
+    {
+      "page": "source-cases.html",
+      "checked": 16,
+      "failures": []
+    },
+    {
+      "page": "contracts.html",
+      "checked": 23,
+      "failures": []
+    },
+    {
+      "page": "dbt.html",
+      "checked": 8,
+      "failures": []
+    },
+    {
+      "page": "public-search.html",
+      "checked": 17,
+      "failures": []
+    },
+    {
+      "page": "real-bug-review.html",
+      "checked": 24,
+      "failures": []
+    },
+    {
+      "page": "try-sql.html",
+      "checked": 13,
+      "failures": []
+    },
+    {
+      "page": "docs.html",
+      "checked": 13,
+      "failures": []
+    },
+    {
+      "page": "known-limits.html",
+      "checked": 2,
+      "failures": []
+    },
+    {
+      "page": "patterns.html",
+      "checked": 3,
+      "failures": []
+    },
+    {
+      "page": "business-case.html",
+      "checked": 5,
+      "failures": []
+    },
+    {
+      "page": "enterprise-readiness.html",
+      "checked": 5,
+      "failures": []
+    }
+  ],
+  "failures": []
+}

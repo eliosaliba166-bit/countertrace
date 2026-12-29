@@ -1,0 +1,18 @@
+name: Countertrace contract
+on:
+  pull_request:
+    paths: ['models/**/*.sql', 'countertrace.contracts.json']
+permissions:
+  contents: read
+jobs:
+  countertrace:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check changed dbt models
+        uses: OWNER/Countertrace@main
+        with:
+          project-directory: .
+          base: origin/main

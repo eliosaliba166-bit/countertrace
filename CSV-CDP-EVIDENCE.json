@@ -1,0 +1,6 @@
+{
+  "scope": "Local headless Chromium file selection and HTTP audit.",
+  "files": 3,
+  "violations": 2,
+  "passed": true
+}

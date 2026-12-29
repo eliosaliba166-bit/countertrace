@@ -1,0 +1,6 @@
+{
+  "columns": 1,
+  "a": [[null], [null], ["x"]],
+  "b": [[null], [null], ["x"]],
+  "observedFailures": 4
+}

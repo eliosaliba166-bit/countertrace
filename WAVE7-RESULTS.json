@@ -1,0 +1,96 @@
+{
+  "freezeSha256": "d3a67b8fbceba4516096fb9d92d4fa33d5db56cf14b29a45d0866a4596b5156e",
+  "fixtureCount": 1,
+  "mechanisms": {
+    "O1": {
+      "permittedChangeFixture": "WITHIN_INTENT_BOUNDS",
+      "unauthorizedChangeFixture": "PRESERVATION_VIOLATED"
+    },
+    "O2": {
+      "regions": 3,
+      "exhausted": 0,
+      "partlyProbed": 1,
+      "untouched": 2,
+      "coveragePercent": 33
+    },
+    "O3": {
+      "duplicateKeyFragilityDetected": true,
+      "counterexample": {
+        "key": 1,
+        "occurrences": 2,
+        "rawSum": 80,
+        "uniqueSum": 40
+      }
+    },
+    "O4": {
+      "insufficiencyVariantFound": true,
+      "witness": {
+        "inputs": {
+          "a": 1
+        },
+        "actual": 2,
+        "expected": 1
+      }
+    }
+  },
+  "records": [
+    {
+      "fixture": "authored-single-branch",
+      "budget": 3,
+      "results": {
+        "currentPlanner": {
+          "probesToFirstWitness": null,
+          "falsePass": true,
+          "probes": [
+            0,
+            10,
+            5
+          ]
+        },
+        "boundary": {
+          "probesToFirstWitness": null,
+          "falsePass": true,
+          "probes": [
+            0,
+            10,
+            1
+          ]
+        },
+        "constantSeeding": {
+          "probesToFirstWitness": 1,
+          "falsePass": false,
+          "probes": [
+            3
+          ]
+        },
+        "random": {
+          "probesToFirstWitness": null,
+          "falsePass": true,
+          "probes": [
+            6,
+            2,
+            8
+          ]
+        },
+        "riskGuided": {
+          "probesToFirstWitness": 2,
+          "falsePass": false,
+          "probes": [
+            0,
+            3
+          ]
+        }
+      },
+      "comparison": {
+        "currentPlanner": "win",
+        "boundary": "win",
+        "constantSeeding": "tie",
+        "random": "win"
+      }
+    }
+  ],
+  "corpus": {
+    "status": "not applicable",
+    "reason": "The frozen real-bug corpus requires relational SQL and does not provide this numeric declared-region input interface."
+  }
+}

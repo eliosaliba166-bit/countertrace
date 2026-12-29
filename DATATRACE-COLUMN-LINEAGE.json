@@ -1,0 +1,1216 @@
+{
+  "parser": "sqlglot 26.33.0",
+  "gitBlobs": {
+    "project_ecom.py": "097f8feb301933cceea0fd222b2eb7f5e9f8b03d",
+    "project_retails.py": "6eae64f31c1fc69d0355e70dd0bee4a2fc0e967e",
+    "project_warehouse.py": "a8d6f523931c2d62a65e336b9fb4b38bdeec881e",
+    "tasks.jsonl": "96394afcb3539daff0b5163bd28810ebfb87af82"
+  },
+  "scope": "Static SQL lineage. Jinja source/ref and cents macro normalized. No SQL or upstream Python executed.",
+  "projects": {
+    "ecom": {
+      "outputs": {
+        "stg_customers": {
+          "customer_id": [
+            "raw_customers.customer_id"
+          ],
+          "name": [
+            "raw_customers.name"
+          ],
+          "country": [
+            "raw_customers.country"
+          ],
+          "signup_date": [
+            "raw_customers.signup_date"
+          ]
+        },
+        "stg_orders": {
+          "order_id": [
+            "raw_orders.order_id"
+          ],
+          "customer_id": [
+            "raw_orders.customer_id"
+          ],
+          "order_date": [
+            "raw_orders.order_date"
+          ],
+          "amount": [
+            "raw_orders.amount"
+          ]
+        },
+        "stg_payments": {
+          "payment_id": [
+            "raw_payments.payment_id"
+          ],
+          "order_id": [
+            "raw_payments.order_id"
+          ],
+          "method": [
+            "raw_payments.method"
+          ],
+          "amount": [
+            "raw_payments.amount_cents"
+          ]
+        },
+        "fct_orders": {
+          "order_id": [
+            "raw_orders.order_id"
+          ],
+          "customer_id": [
+            "raw_orders.customer_id"
+          ],
+          "country": [
+            "raw_customers.country"
+          ],
+          "order_date": [
+            "raw_orders.order_date"
+          ],
+          "order_amount": [
+            "raw_orders.amount"
+          ],
+          "paid_amount": [
+            "raw_payments.amount_cents"
+          ]
+        },
+        "dim_customers": {
+          "customer_id": [
+            "raw_customers.customer_id"
+          ],
+          "country": [
+            "raw_customers.country"
+          ],
+          "n_orders": [
+            "raw_orders.order_id"
+          ]
+        }
+      },
+      "paths": {
+        "stg_customers": {
+          "customer_id": {
+            "models": [
+              "stg_customers"
+            ],
+            "sources": [
+              "raw_customers"
+            ]
+          },
+          "name": {
+            "models": [
+              "stg_customers"
+            ],
+            "sources": [
+              "raw_customers"
+            ]
+          },
+          "country": {
+            "models": [
+              "stg_customers"
+            ],
+            "sources": [
+              "raw_customers"
+            ]
+          },
+          "signup_date": {
+            "models": [
+              "stg_customers"
+            ],
+            "sources": [
+              "raw_customers"
+            ]
+          }
+        },
+        "stg_orders": {
+          "order_id": {
+            "models": [
+              "stg_orders"
+            ],
+            "sources": [
+              "raw_orders"
+            ]
+          },
+          "customer_id": {
+            "models": [
+              "stg_orders"
+            ],
+            "sources": [
+              "raw_orders"
+            ]
+          },
+          "order_date": {
+            "models": [
+              "stg_orders"
+            ],
+            "sources": [
+              "raw_orders"
+            ]
+          },
+          "amount": {
+            "models": [
+              "stg_orders"
+            ],
+            "sources": [
+              "raw_orders"
+            ]
+          }
+        },
+        "stg_payments": {
+          "payment_id": {
+            "models": [
+              "stg_payments"
+            ],
+            "sources": [
+              "raw_payments"
+            ]
+          },
+          "order_id": {
+            "models": [
+              "stg_payments"
+            ],
+            "sources": [
+              "raw_payments"
+            ]
+          },
+          "method": {
+            "models": [
+              "stg_payments"
+            ],
+            "sources": [
+              "raw_payments"
+            ]
+          },
+          "amount": {
+            "models": [
+              "stg_payments"
+            ],
+            "sources": [
+              "raw_payments"
+            ]
+          }
+        },
+        "fct_orders": {
+          "order_id": {
+            "models": [
+              "fct_orders",
+              "stg_orders"
+            ],
+            "sources": [
+              "raw_orders"
+            ]
+          },
+          "customer_id": {
+            "models": [
+              "fct_orders",
+              "stg_orders"
+            ],
+            "sources": [
+              "raw_orders"
+            ]
+          },
+          "country": {
+            "models": [
+              "fct_orders",
+              "stg_customers"
+            ],
+            "sources": [
+              "raw_customers"
+            ]
+          },
+          "order_date": {
+            "models": [
+              "fct_orders",
+              "stg_orders"
+            ],
+            "sources": [
+              "raw_orders"
+            ]
+          },
+          "order_amount": {
+            "models": [
+              "fct_orders",
+              "stg_orders"
+            ],
+            "sources": [
+              "raw_orders"
+            ]
+          },
+          "paid_amount": {
+            "models": [
+              "fct_orders",
+              "stg_payments"
+            ],
+            "sources": [
+              "raw_payments"
+            ]
+          }
+        },
+        "dim_customers": {
+          "customer_id": {
+            "models": [
+              "dim_customers",
+              "stg_customers"
+            ],
+            "sources": [
+              "raw_customers"
+            ]
+          },
+          "country": {
+            "models": [
+              "dim_customers",
+              "stg_customers"
+            ],
+            "sources": [
+              "raw_customers"
+            ]
+          },
+          "n_orders": {
+            "models": [
+              "dim_customers",
+              "stg_orders"
+            ],
+            "sources": [
+              "raw_orders"
+            ]
+          }
+        }
+      },
+      "predicates": {
+        "stg_customers": [],
+        "stg_orders": [
+          {
+            "kind": "filter",
+            "column": "status",
+            "nodes": [
+              "raw_orders"
+            ]
+          },
+          {
+            "kind": "filter",
+            "column": "order_date",
+            "nodes": [
+              "raw_orders"
+            ]
+          }
+        ],
+        "stg_payments": [],
+        "fct_orders": [
+          {
+            "kind": "join",
+            "column": "customer_id",
+            "nodes": [
+              "raw_orders",
+              "stg_orders"
+            ]
+          },
+          {
+            "kind": "join",
+            "column": "customer_id",
+            "nodes": [
+              "raw_customers",
+              "stg_customers"
+            ]
+          },
+          {
+            "kind": "join",
+            "column": "order_id",
+            "nodes": [
+              "raw_orders",
+              "stg_orders"
+            ]
+          },
+          {
+            "kind": "join",
+            "column": "order_id",
+            "nodes": [
+              "raw_payments",
+              "stg_payments"
+            ]
+          }
+        ],
+        "dim_customers": [
+          {
+            "kind": "join",
+            "column": "customer_id",
+            "nodes": [
+              "raw_orders",
+              "stg_orders"
+            ]
+          },
+          {
+            "kind": "join",
+            "column": "customer_id",
+            "nodes": [
+              "raw_customers",
+              "stg_customers"
+            ]
+          }
+        ]
+      },
+      "testColumns": {
+        "fct_orders__paid_amount_non_negative": [
+          "paid_amount"
+        ],
+        "fct_orders__no_null_customer": [
+          "customer_id"
+        ],
+        "fct_orders__unique_order_id": [
+          "order_id"
+        ],
+        "fct_orders__paid_amount_not_null": [
+          "paid_amount"
+        ],
+        "fct_orders__paid_matches_order": [
+          "order_amount",
+          "paid_amount"
+        ],
+        "dim_customers__row_count": []
+      },
+      "testKinds": {
+        "fct_orders__paid_amount_non_negative": "comparison",
+        "fct_orders__no_null_customer": "null",
+        "fct_orders__unique_order_id": "cardinality",
+        "fct_orders__paid_amount_not_null": "null",
+        "fct_orders__paid_matches_order": "comparison",
+        "dim_customers__row_count": "cardinality"
+      },
+      "unsupported": []
+    },
+    "retails": {
+      "outputs": {
+        "stg_customer": {
+          "c_custkey": [
+            "customer.c_custkey"
+          ],
+          "c_name": [
+            "customer.c_name"
+          ],
+          "c_nationkey": [
+            "customer.c_nationkey"
+          ],
+          "c_acctbal": [
+            "customer.c_acctbal"
+          ]
+        },
+        "stg_orders": {
+          "o_orderkey": [
+            "orders.o_orderkey"
+          ],
+          "o_custkey": [
+            "orders.o_custkey"
+          ],
+          "o_orderdate": [
+            "orders.o_orderdate"
+          ],
+          "o_totalprice": [
+            "orders.o_totalprice"
+          ]
+        },
+        "stg_nation": {
+          "n_nationkey": [
+            "nation.n_nationkey"
+          ],
+          "n_name": [
+            "nation.n_name"
+          ],
+          "n_regionkey": [
+            "nation.n_regionkey"
+          ]
+        },
+        "stg_supplier": {
+          "s_suppkey": [
+            "supplier.s_suppkey"
+          ],
+          "s_nationkey": [
+            "supplier.s_nationkey"
+          ],
+          "s_acctbal": [
+            "supplier.s_acctbal"
+          ]
+        },
+        "fct_customer": {
+          "c_custkey": [
+            "customer.c_custkey"
+          ],
+          "c_name": [
+            "customer.c_name"
+          ],
+          "nation": [
+            "nation.n_name"
+          ],
+          "num_orders": [
+            "orders.o_orderkey"
+          ],
+          "total_spend": [
+            "orders.o_totalprice"
+          ]
+        },
+        "dim_nation": {
+          "n_nationkey": [
+            "nation.n_nationkey"
+          ],
+          "n_name": [
+            "nation.n_name"
+          ],
+          "region": [
+            "r.r_name"
+          ],
+          "n_customers": [],
+          "n_suppliers": []
+        }
+      },
+      "paths": {
+        "stg_customer": {
+          "c_custkey": {
+            "models": [
+              "stg_customer"
+            ],
+            "sources": [
+              "customer"
+            ]
+          },
+          "c_name": {
+            "models": [
+              "stg_customer"
+            ],
+            "sources": [
+              "customer"
+            ]
+          },
+          "c_nationkey": {
+            "models": [
+              "stg_customer"
+            ],
+            "sources": [
+              "customer"
+            ]
+          },
+          "c_acctbal": {
+            "models": [
+              "stg_customer"
+            ],
+            "sources": [
+              "customer"
+            ]
+          }
+        },
+        "stg_orders": {
+          "o_orderkey": {
+            "models": [
+              "stg_orders"
+            ],
+            "sources": [
+              "orders"
+            ]
+          },
+          "o_custkey": {
+            "models": [
+              "stg_orders"
+            ],
+            "sources": [
+              "orders"
+            ]
+          },
+          "o_orderdate": {
+            "models": [
+              "stg_orders"
+            ],
+            "sources": [
+              "orders"
+            ]
+          },
+          "o_totalprice": {
+            "models": [
+              "stg_orders"
+            ],
+            "sources": [
+              "orders"
+            ]
+          }
+        },
+        "stg_nation": {
+          "n_nationkey": {
+            "models": [
+              "stg_nation"
+            ],
+            "sources": [
+              "nation"
+            ]
+          },
+          "n_name": {
+            "models": [
+              "stg_nation"
+            ],
+            "sources": [
+              "nation"
+            ]
+          },
+          "n_regionkey": {
+            "models": [
+              "stg_nation"
+            ],
+            "sources": [
+              "nation"
+            ]
+          }
+        },
+        "stg_supplier": {
+          "s_suppkey": {
+            "models": [
+              "stg_supplier"
+            ],
+            "sources": [
+              "supplier"
+            ]
+          },
+          "s_nationkey": {
+            "models": [
+              "stg_supplier"
+            ],
+            "sources": [
+              "supplier"
+            ]
+          },
+          "s_acctbal": {
+            "models": [
+              "stg_supplier"
+            ],
+            "sources": [
+              "supplier"
+            ]
+          }
+        },
+        "fct_customer": {
+          "c_custkey": {
+            "models": [
+              "fct_customer",
+              "stg_customer"
+            ],
+            "sources": [
+              "customer"
+            ]
+          },
+          "c_name": {
+            "models": [
+              "fct_customer",
+              "stg_customer"
+            ],
+            "sources": [
+              "customer"
+            ]
+          },
+          "nation": {
+            "models": [
+              "fct_customer",
+              "stg_nation"
+            ],
+            "sources": [
+              "nation"
+            ]
+          },
+          "num_orders": {
+            "models": [
+              "fct_customer",
+              "stg_orders"
+            ],
+            "sources": [
+              "orders"
+            ]
+          },
+          "total_spend": {
+            "models": [
+              "fct_customer",
+              "stg_orders"
+            ],
+            "sources": [
+              "orders"
+            ]
+          }
+        },
+        "dim_nation": {
+          "n_nationkey": {
+            "models": [
+              "dim_nation",
+              "stg_nation"
+            ],
+            "sources": [
+              "nation"
+            ]
+          },
+          "n_name": {
+            "models": [
+              "dim_nation",
+              "stg_nation"
+            ],
+            "sources": [
+              "nation"
+            ]
+          },
+          "region": {
+            "models": [
+              "dim_nation"
+            ],
+            "sources": [
+              "r"
+            ]
+          },
+          "n_customers": {
+            "models": [
+              "dim_nation"
+            ],
+            "sources": []
+          },
+          "n_suppliers": {
+            "models": [
+              "dim_nation"
+            ],
+            "sources": []
+          }
+        }
+      },
+      "predicates": {
+        "stg_customer": [],
+        "stg_orders": [
+          {
+            "kind": "filter",
+            "column": "o_orderstatus",
+            "nodes": [
+              "orders"
+            ]
+          },
+          {
+            "kind": "filter",
+            "column": "o_orderdate",
+            "nodes": [
+              "orders"
+            ]
+          }
+        ],
+        "stg_nation": [],
+        "stg_supplier": [],
+        "fct_customer": [
+          {
+            "kind": "join",
+            "column": "c_nationkey",
+            "nodes": [
+              "customer",
+              "stg_customer"
+            ]
+          },
+          {
+            "kind": "join",
+            "column": "n_nationkey",
+            "nodes": [
+              "nation",
+              "stg_nation"
+            ]
+          },
+          {
+            "kind": "join",
+            "column": "o_custkey",
+            "nodes": [
+              "orders",
+              "stg_orders"
+            ]
+          },
+          {
+            "kind": "join",
+            "column": "c_custkey",
+            "nodes": [
+              "customer",
+              "stg_customer"
+            ]
+          }
+        ],
+        "dim_nation": [
+          {
+            "kind": "join",
+            "column": "n_regionkey",
+            "nodes": [
+              "nation",
+              "stg_nation"
+            ]
+          },
+          {
+            "kind": "join",
+            "column": "r_regionkey",
+            "nodes": [
+              "region"
+            ]
+          }
+        ]
+      },
+      "testColumns": {
+        "fct_customer__no_null_name": [
+          "c_name"
+        ],
+        "fct_customer__unique_custkey": [
+          "c_custkey"
+        ],
+        "fct_customer__spend_non_negative": [
+          "total_spend"
+        ],
+        "fct_customer__row_count": [],
+        "dim_nation__row_count": []
+      },
+      "testKinds": {
+        "fct_customer__no_null_name": "null",
+        "fct_customer__unique_custkey": "cardinality",
+        "fct_customer__spend_non_negative": "comparison",
+        "fct_customer__row_count": "cardinality",
+        "dim_nation__row_count": "cardinality"
+      },
+      "unsupported": []
+    },
+    "warehouse": {
+      "outputs": {
+        "stg_customers": {
+          "customer_id": [
+            "raw_customers.customer_id"
+          ],
+          "full_name": [
+            "raw_customers.full_name"
+          ],
+          "country": [
+            "raw_customers.country_code"
+          ],
+          "signup_date": [
+            "raw_customers.signup_ts"
+          ]
+        },
+        "stg_invoices": {
+          "invoice_id": [
+            "raw_invoices.invoice_id"
+          ],
+          "customer_id": [
+            "raw_invoices.customer_id"
+          ],
+          "issued_date": [
+            "raw_invoices.issued_at"
+          ],
+          "invoice_amount": [
+            "raw_invoices.amount_cents"
+          ]
+        },
+        "stg_payments": {
+          "payment_id": [
+            "raw_payments.payment_id"
+          ],
+          "invoice_id": [
+            "raw_payments.invoice_id"
+          ],
+          "payment_amount": [
+            "raw_payments.amount_cents"
+          ],
+          "method": [
+            "raw_payments.method"
+          ]
+        },
+        "int_invoice_payments": {
+          "invoice_id": [
+            "raw_invoices.invoice_id"
+          ],
+          "customer_id": [
+            "raw_invoices.customer_id"
+          ],
+          "issued_date": [
+            "raw_invoices.issued_at"
+          ],
+          "invoice_amount": [
+            "raw_invoices.amount_cents"
+          ],
+          "paid_amount": [
+            "raw_payments.amount_cents"
+          ]
+        },
+        "fct_invoices": {
+          "invoice_id": [
+            "raw_invoices.invoice_id"
+          ],
+          "customer_id": [
+            "raw_invoices.customer_id"
+          ],
+          "country": [
+            "raw_customers.country_code"
+          ],
+          "issued_date": [
+            "raw_invoices.issued_at"
+          ],
+          "invoice_amount": [
+            "raw_invoices.amount_cents"
+          ],
+          "paid_amount": [
+            "raw_payments.amount_cents"
+          ]
+        },
+        "dim_customers": {
+          "customer_id": [
+            "raw_customers.customer_id"
+          ],
+          "country": [
+            "raw_customers.country_code"
+          ],
+          "n_invoices": [
+            "raw_invoices.invoice_id"
+          ],
+          "lifetime_paid": [
+            "raw_payments.amount_cents"
+          ]
+        }
+      },
+      "paths": {
+        "stg_customers": {
+          "customer_id": {
+            "models": [
+              "stg_customers"
+            ],
+            "sources": [
+              "raw_customers"
+            ]
+          },
+          "full_name": {
+            "models": [
+              "stg_customers"
+            ],
+            "sources": [
+              "raw_customers"
+            ]
+          },
+          "country": {
+            "models": [
+              "stg_customers"
+            ],
+            "sources": [
+              "raw_customers"
+            ]
+          },
+          "signup_date": {
+            "models": [
+              "stg_customers"
+            ],
+            "sources": [
+              "raw_customers"
+            ]
+          }
+        },
+        "stg_invoices": {
+          "invoice_id": {
+            "models": [
+              "stg_invoices"
+            ],
+            "sources": [
+              "raw_invoices"
+            ]
+          },
+          "customer_id": {
+            "models": [
+              "stg_invoices"
+            ],
+            "sources": [
+              "raw_invoices"
+            ]
+          },
+          "issued_date": {
+            "models": [
+              "stg_invoices"
+            ],
+            "sources": [
+              "raw_invoices"
+            ]
+          },
+          "invoice_amount": {
+            "models": [
+              "stg_invoices"
+            ],
+            "sources": [
+              "raw_invoices"
+            ]
+          }
+        },
+        "stg_payments": {
+          "payment_id": {
+            "models": [
+              "stg_payments"
+            ],
+            "sources": [
+              "raw_payments"
+            ]
+          },
+          "invoice_id": {
+            "models": [
+              "stg_payments"
+            ],
+            "sources": [
+              "raw_payments"
+            ]
+          },
+          "payment_amount": {
+            "models": [
+              "stg_payments"
+            ],
+            "sources": [
+              "raw_payments"
+            ]
+          },
+          "method": {
+            "models": [
+              "stg_payments"
+            ],
+            "sources": [
+              "raw_payments"
+            ]
+          }
+        },
+        "int_invoice_payments": {
+          "invoice_id": {
+            "models": [
+              "int_invoice_payments",
+              "stg_invoices"
+            ],
+            "sources": [
+              "raw_invoices"
+            ]
+          },
+          "customer_id": {
+            "models": [
+              "int_invoice_payments",
+              "stg_invoices"
+            ],
+            "sources": [
+              "raw_invoices"
+            ]
+          },
+          "issued_date": {
+            "models": [
+              "int_invoice_payments",
+              "stg_invoices"
+            ],
+            "sources": [
+              "raw_invoices"
+            ]
+          },
+          "invoice_amount": {
+            "models": [
+              "int_invoice_payments",
+              "stg_invoices"
+            ],
+            "sources": [
+              "raw_invoices"
+            ]
+          },
+          "paid_amount": {
+            "models": [
+              "int_invoice_payments",
+              "stg_payments"
+            ],
+            "sources": [
+              "raw_payments"
+            ]
+          }
+        },
+        "fct_invoices": {
+          "invoice_id": {
+            "models": [
+              "fct_invoices",
+              "int_invoice_payments",
+              "stg_invoices"
+            ],
+            "sources": [
+              "raw_invoices"
+            ]
+          },
+          "customer_id": {
+            "models": [
+              "fct_invoices",
+              "int_invoice_payments",
+              "stg_invoices"
+            ],
+            "sources": [
+              "raw_invoices"
+            ]
+          },
+          "country": {
+            "models": [
+              "fct_invoices",
+              "stg_customers"
+            ],
+            "sources": [
+              "raw_customers"
+            ]
+          },
+          "issued_date": {
+            "models": [
+              "fct_invoices",
+              "int_invoice_payments",
+              "stg_invoices"
+            ],
+            "sources": [
+              "raw_invoices"
+            ]
+          },
+          "invoice_amount": {
+            "models": [
+              "fct_invoices",
+              "int_invoice_payments",
+              "stg_invoices"
+            ],
+            "sources": [
+              "raw_invoices"
+            ]
+          },
+          "paid_amount": {
+            "models": [
+              "fct_invoices",
+              "int_invoice_payments",
+              "stg_payments"
+            ],
+            "sources": [
+              "raw_payments"
+            ]
+          }
+        },
+        "dim_customers": {
+          "customer_id": {
+            "models": [
+              "dim_customers",
+              "stg_customers"
+            ],
+            "sources": [
+              "raw_customers"
+            ]
+          },
+          "country": {
+            "models": [
+              "dim_customers",
+              "stg_customers"
+            ],
+            "sources": [
+              "raw_customers"
+            ]
+          },
+          "n_invoices": {
+            "models": [
+              "dim_customers",
+              "fct_invoices",
+              "int_invoice_payments",
+              "stg_invoices"
+            ],
+            "sources": [
+              "raw_invoices"
+            ]
+          },
+          "lifetime_paid": {
+            "models": [
+              "dim_customers",
+              "fct_invoices",
+              "int_invoice_payments",
+              "stg_payments"
+            ],
+            "sources": [
+              "raw_payments"
+            ]
+          }
+        }
+      },
+      "predicates": {
+        "stg_customers": [],
+        "stg_invoices": [
+          {
+            "kind": "filter",
+            "column": "status",
+            "nodes": [
+              "raw_invoices"
+            ]
+          },
+          {
+            "kind": "filter",
+            "column": "issued_at",
+            "nodes": [
+              "raw_invoices"
+            ]
+          }
+        ],
+        "stg_payments": [],
+        "int_invoice_payments": [
+          {
+            "kind": "join",
+            "column": "invoice_id",
+            "nodes": [
+              "raw_invoices",
+              "stg_invoices"
+            ]
+          },
+          {
+            "kind": "join",
+            "column": "invoice_id",
+            "nodes": [
+              "raw_payments",
+              "stg_payments"
+            ]
+          }
+        ],
+        "fct_invoices": [
+          {
+            "kind": "join",
+            "column": "customer_id",
+            "nodes": [
+              "int_invoice_payments",
+              "raw_invoices",
+              "stg_invoices"
+            ]
+          },
+          {
+            "kind": "join",
+            "column": "customer_id",
+            "nodes": [
+              "raw_customers",
+              "stg_customers"
+            ]
+          }
+        ],
+        "dim_customers": [
+          {
+            "kind": "join",
+            "column": "customer_id",
+            "nodes": [
+              "fct_invoices",
+              "int_invoice_payments",
+              "raw_invoices",
+              "stg_invoices"
+            ]
+          },
+          {
+            "kind": "join",
+            "column": "customer_id",
+            "nodes": [
+              "raw_customers",
+              "stg_customers"
+            ]
+          }
+        ]
+      },
+      "testColumns": {
+        "fct_invoices__country_not_null": [
+          "country"
+        ],
+        "fct_invoices__unique_invoice": [
+          "invoice_id"
+        ],
+        "fct_invoices__paid_not_null": [
+          "paid_amount"
+        ],
+        "fct_invoices__paid_le_invoiced": [
+          "invoice_amount",
+          "paid_amount"
+        ],
+        "dim_customers__row_count": []
+      },
+      "testKinds": {
+        "fct_invoices__country_not_null": "null",
+        "fct_invoices__unique_invoice": "cardinality",
+        "fct_invoices__paid_not_null": "null",
+        "fct_invoices__paid_le_invoiced": "comparison",
+        "dim_customers__row_count": "cardinality"
+      },
+      "unsupported": []
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "generatedUtc": "2026-12-27",
+  "scope": "Local implementation and automated tests only. No external users, publishing, push, or deployment.",
+  "features": {
+    "F1-agent-gate": {"scriptedAgent": true, "modelCalls": 0, "testRounds": 2, "repairs": 1, "finalVerdict": "VERIFIED_WITHIN_BOUNDS"},
+    "F2-shrink-localize": {"guidedWitnessesTested": 1, "localization": "CASE condition neutralized at minimized witness", "minimality": "Greedy coordinate reduction; no global minimality guarantee"},
+    "F3-differential": {"differentExpressions": "BEHAVIOUR_CHANGED", "identicalExpressions": "NO_DIFFERENCE_FOUND_WITHIN_BUDGET", "probes": "bounded, sampled"},
+    "F4-certificate": {"independentChecker": "verify-certificate.mjs; built-in node:sqlite only", "validReplayTests": 1, "tamperRejectionTests": 2},
+    "F5-detection-power": {"contract": "floor(a*(10000-d)/10000), integer a,d in [0,10000]", "budget": 8, "killed": 2, "mutants": 3, "wilson95": [0.2076549551, 0.9385096847], "survivor": "Injected a=0 branch", "mutantListSha256": "1146f0b20b89d7f3f9e036fc80d2279173c3495c60ef1d3036f2831a70ad8090"},
+    "F6-pitfall-gallery": {"examples": 10, "publicBugAttributions": 0, "syntheticLabels": 10},
+    "F7-outputs": {"cliFormats": ["SARIF 2.1.0", "Markdown", "JUnit XML", "JSON"], "shareLink": "contract and expressions encoded in URL hash", "csv": "local-only simple numeric CSV inference, one or two columns, 2 MiB limit"}
+  },
+  "verification": {"repositoryTestFiles": 125, "repositoryFailures": 0, "browserTests": "11/11", "workerIntegration": "3/3", "voiceLint": "pass", "visualQa": "pass at 1366, 1920, and 375 px; guided incident, gate, diff, pitfall, power, and certificate check passed", "staticAssets": 37},
+  "limits": ["Mutation result is one contract and three hand-built mutants.", "The shrinking method is greedy and does not prove global minimality.", "Real-bug SQL cases were not run through the numeric expression shrinker; F2 tests cover the guided numeric fault.", "Pitfall gallery examples are synthetic.", "Browser CSV inference supports simple comma-separated integer data and does not parse quoted commas; share-link and CSV interactions were not separately automated.", "Browser visual QA checks visible element bounds; documentElement.scrollWidth still reports 409 px at 375 px because of contained nested scroll areas.", "No independent user study or production behavior was measured."]
+}

@@ -1,0 +1,110 @@
+{
+  "scope": "Restricted SQLite semantics comparison on generated unique-key batches. Public issue reconstruction uses reported output and inferred incoming count. No dbt or Redshift execution.",
+  "source": "https://github.com/dbt-labs/dbt-core/issues/5691",
+  "docs": "https://docs.getdbt.com/docs/build/incremental-models",
+  "checked": 1000,
+  "mismatches": 0,
+  "review": {
+    "state": "propose",
+    "compatible": [
+      "append",
+      "sql-equals-replace",
+      "sql-equals-add"
+    ],
+    "history": [
+      {
+        "sha256": "c7616f10b5de13e18e9eef560a645fa7ec375be9d6df6d6c2eb4b5a7728f78e5",
+        "before": [
+          "append",
+          "sql-equals-replace",
+          "null-safe-replace",
+          "sql-equals-add",
+          "null-safe-add"
+        ],
+        "after": [
+          "append",
+          "sql-equals-replace",
+          "sql-equals-add"
+        ],
+        "unsupported": []
+      }
+    ],
+    "scope": "Finite models of a two-column key and integer count. Observations must share the same configuration. Adapter behavior, intended update semantics and source completeness require verification. Fingerprints identify supplied rows only.",
+    "reason": "A local canary separates listed behaviors.",
+    "canary": {
+      "initial": [
+        {
+          "kind": "fruit",
+          "name": "apple",
+          "count": 5
+        }
+      ],
+      "incoming": [
+        {
+          "kind": "fruit",
+          "name": "apple",
+          "count": 7
+        }
+      ],
+      "index": 1,
+      "outputs": {
+        "append": [
+          {
+            "kind": "fruit",
+            "name": "apple",
+            "count": 5
+          },
+          {
+            "kind": "fruit",
+            "name": "apple",
+            "count": 7
+          }
+        ],
+        "sql-equals-replace": [
+          {
+            "kind": "fruit",
+            "name": "apple",
+            "count": 7
+          }
+        ],
+        "sql-equals-add": [
+          {
+            "kind": "fruit",
+            "name": "apple",
+            "count": 12
+          }
+        ]
+      },
+      "separated": 3,
+      "totalPairs": 3
+    }
+  },
+  "canary": {
+    "append": [
+      {
+        "kind": "fruit",
+        "name": "apple",
+        "count": 5
+      },
+      {
+        "kind": "fruit",
+        "name": "apple",
+        "count": 7
+      }
+    ],
+    "sql-equals-replace": [
+      {
+        "kind": "fruit",
+        "name": "apple",
+        "count": 7
+      }
+    ],
+    "sql-equals-add": [
+      {
+        "kind": "fruit",
+        "name": "apple",
+        "count": 12
+      }
+    ]
+  }
+}

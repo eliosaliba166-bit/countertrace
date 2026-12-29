@@ -1,0 +1,60 @@
+{
+  "scope": "Synthetic discrete and off-lattice fault challenge plus vendored Jaffle SQL with simulated downstream stages. Review is conditional on the declared lattice and tolerance. Off-lattice faults remain invisible.",
+  "seed": 81721,
+  "counts": {
+    "clean": {
+      "cases": 250,
+      "randomReview": 250,
+      "domainReview": 250,
+      "randomCalls": 6750,
+      "domainCalls": 11724
+    },
+    "hidden integer": {
+      "cases": 250,
+      "randomReview": 250,
+      "domainReview": 0,
+      "randomCalls": 6750,
+      "domainCalls": 6324
+    },
+    "hidden fractional": {
+      "cases": 250,
+      "randomReview": 250,
+      "domainReview": 250,
+      "randomCalls": 6750,
+      "domainCalls": 12002
+    }
+  },
+  "jaffle": {
+    "calls": 6010,
+    "decisions": [
+      {
+        "stage": "Upstream staging SQL",
+        "state": "review",
+        "checked": 3001,
+        "domain": {
+          "firstTick": 0,
+          "lastTick": 3000,
+          "ticksPerUnit": 1,
+          "size": 3001
+        }
+      },
+      {
+        "stage": "Local adjustment",
+        "state": "review",
+        "checked": 3001,
+        "domain": {
+          "firstTick": 50,
+          "lastTick": 3050,
+          "ticksPerUnit": 100,
+          "size": 3001
+        }
+      },
+      {
+        "stage": "Local export",
+        "state": "not needed",
+        "checked": 0,
+        "domain": null
+      }
+    ]
+  }
+}

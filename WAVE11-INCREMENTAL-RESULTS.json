@@ -1,0 +1,85 @@
+{
+  "generatedUtc": "2026-12-27T19:31:29.637Z",
+  "environment": {
+    "platform": "win32 x64",
+    "node": "v24.16.0",
+    "machineCaveat": "One laptop; ordinary background load, not isolated."
+  },
+  "method": {
+    "models": 100,
+    "trials": 20,
+    "fixtureRows": 100,
+    "engine": "node:sqlite",
+    "baseline": "Re-run every model after one model SQL text changes.",
+    "incremental": "Reuse unchanged content-bound model results and re-run changed model plus dependency descendants."
+  },
+  "baseline": {
+    "checks": 100,
+    "samplesMs": [
+      79.1627,
+      78.8512,
+      71.05790000000002,
+      78.34479999999996,
+      75.81389999999999,
+      76.74900000000002,
+      90.51009999999997,
+      78.71850000000006,
+      75.10149999999999,
+      78.69560000000001,
+      73.28710000000001,
+      72.94300000000021,
+      74.38689999999997,
+      74.64449999999988,
+      75.2820999999999,
+      87.29660000000013,
+      74.3786,
+      73.74099999999999,
+      84.58370000000014,
+      75.49189999999999
+    ],
+    "p50Ms": 75.492,
+    "p95Ms": 87.297
+  },
+  "incremental": {
+    "checks": 1,
+    "reused": 99,
+    "invalidated": [
+      "model-50"
+    ],
+    "samplesMs": [
+      9.86379999999997,
+      6.768200000000036,
+      5.9862999999999715,
+      5.881399999999985,
+      6.574499999999944,
+      6.99210000000005,
+      10.322900000000004,
+      5.879899999999907,
+      6.49879999999996,
+      5.829400000000078,
+      6.732400000000098,
+      11.639499999999998,
+      6.7767999999998665,
+      5.882399999999961,
+      8.60940000000005,
+      6.596900000000005,
+      5.622499999999945,
+      5.881700000000137,
+      5.740299999999934,
+      6.358500000000049
+    ],
+    "p50Ms": 6.499,
+    "p95Ms": 10.323,
+    "verdict": "COUNTEREXAMPLE_FOUND"
+  },
+  "speedup": {
+    "median": 11.62,
+    "checksAvoided": 99,
+    "checkReductionPercent": 99
+  },
+  "limitations": [
+    "Authored local fixture with independent model checks; dependent descendants are invalidated by the implementation but were not included in this speedup fixture.",
+    "No production project, filesystem cache contention, or multi-process workload was measured.",
+    "The changed query intentionally produces a counterexample against its frozen reference."
+  ]
+}

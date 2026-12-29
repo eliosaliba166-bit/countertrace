@@ -1,0 +1,100 @@
+[
+    {
+        "file":  "blocked-change.png",
+        "shotNumber":  1,
+        "startSecond":  0,
+        "duration":  18,
+        "captionText":  "Duplicate-customer join blocked; $1.00 expected and $2.00 reported."
+    },
+    {
+        "file":  "evidence-cards-recorded-session.png",
+        "shotNumber":  5,
+        "startSecond":  80,
+        "duration":  22,
+        "captionText":  "Evidence cards show models and mutations, governance, and recorded trace."
+    },
+    {
+        "file":  "overfit-repair-rejected.png",
+        "shotNumber":  3,
+        "startSecond":  36,
+        "duration":  22,
+        "captionText":  "Scripted gate rejects the overfit repair."
+    },
+    {
+        "file":  "approval-revoked-bad-data.png",
+        "shotNumber":  4,
+        "startSecond":  58,
+        "duration":  22,
+        "captionText":  "Local conditional-approval simulation revokes after duplicate data."
+    },
+    {
+        "file":  "evidence-details.png",
+        "shotNumber":  8,
+        "startSecond":  124,
+        "duration":  26,
+        "captionText":  "SQLite identity-query scope and limits."
+    },
+    {
+        "file":  "tie-stated-plainly.png",
+        "shotNumber":  7,
+        "startSecond":  113,
+        "duration":  11,
+        "captionText":  "The frozen real-bug result is stated as a tie."
+    },
+    {
+        "file":  "guided-incident.png",
+        "shotNumber":  9,
+        "startSecond":  10,
+        "duration":  1,
+        "captionText":  "Guided authored revenue fixture counterexample cutaway."
+    },
+    {
+        "file":  "agent-gate.png",
+        "shotNumber":  10,
+        "startSecond":  20,
+        "duration":  1,
+        "captionText":  "Scripted local agent gate cutaway."
+    },
+    {
+        "file":  "change-intent-block.png",
+        "shotNumber":  11,
+        "startSecond":  40,
+        "duration":  1,
+        "captionText":  "Declared change intent check cutaway."
+    },
+    {
+        "file":  "risk-map.png",
+        "shotNumber":  12,
+        "startSecond":  41,
+        "duration":  1,
+        "captionText":  "Authored residual-risk map fixture cutaway."
+    },
+    {
+        "file":  "certificate-check.png",
+        "shotNumber":  13,
+        "startSecond":  60,
+        "duration":  1,
+        "captionText":  "Independent local receipt check cutaway."
+    },
+    {
+        "file":  "certificate-tamper.png",
+        "shotNumber":  14,
+        "startSecond":  61,
+        "duration":  1,
+        "captionText":  "Tampered receipt rejection cutaway."
+    },
+    {
+        "file":  "abstention.png",
+        "shotNumber":  15,
+        "startSecond":  124,
+        "duration":  1,
+        "captionText":  "Unsupported expression abstains cutaway."
+    },
+    {
+        "file":  "tie-table.png",
+        "shotNumber":  16,
+        "startSecond":  114,
+        "duration":  1,
+        "captionText":  "Five real models, 24 of 24 authored mutations, baseline misses, and 5/25 versus 0/25 false approvals."
+    }
+]

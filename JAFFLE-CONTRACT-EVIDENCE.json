@@ -1,0 +1,157 @@
+{
+  "scope": "Actual local dbt run on adapted Jaffle Shop models with a locally injected compensating fault. Latest invocation only. Artifact hashes are unauthenticated receipts.",
+  "receipt": {
+    "manifestSha256": "4b03c9e7a3e8307856d4a73edab6c1273c53e8510ce1015637b3de4bcd7c4dc8",
+    "resultsSha256": "f8c779f73623dab40058011de9702583f9d22b2b731cfe6ef75146ff3e41eeea",
+    "dbtVersion": "1.10.0"
+  },
+  "manifest": {
+    "metadata": {
+      "invocation_id": "bea3564e-9013-42f5-90d4-4300815339e0"
+    },
+    "nodes": {
+      "model.shop.orders": {
+        "resource_type": "model",
+        "depends_on": {
+          "nodes": [
+            "model.shop.stg_orders",
+            "model.shop.stg_payments"
+          ]
+        }
+      },
+      "model.shop.stg_orders": {
+        "resource_type": "model",
+        "depends_on": {
+          "nodes": [
+            "seed.shop.raw_orders"
+          ]
+        }
+      },
+      "model.shop.stg_payments": {
+        "resource_type": "model",
+        "depends_on": {
+          "nodes": [
+            "seed.shop.raw_payments"
+          ]
+        }
+      },
+      "test.shop.orders_match_raw": {
+        "resource_type": "test",
+        "depends_on": {
+          "nodes": [
+            "seed.shop.raw_payments",
+            "seed.shop.raw_orders",
+            "model.shop.orders"
+          ]
+        }
+      },
+      "test.shop.orders_match_stage": {
+        "resource_type": "test",
+        "depends_on": {
+          "nodes": [
+            "model.shop.stg_payments",
+            "model.shop.stg_orders",
+            "model.shop.orders"
+          ]
+        }
+      },
+      "test.shop.raw_valid": {
+        "resource_type": "test",
+        "depends_on": {
+          "nodes": [
+            "seed.shop.raw_payments"
+          ]
+        }
+      },
+      "test.shop.staging_matches_raw": {
+        "resource_type": "test",
+        "depends_on": {
+          "nodes": [
+            "seed.shop.raw_payments",
+            "model.shop.stg_payments"
+          ]
+        }
+      },
+      "seed.shop.raw_orders": {
+        "resource_type": "seed",
+        "depends_on": {
+          "nodes": []
+        }
+      },
+      "seed.shop.raw_payments": {
+        "resource_type": "seed",
+        "depends_on": {
+          "nodes": []
+        }
+      }
+    },
+    "sources": {}
+  },
+  "results": {
+    "metadata": {
+      "invocation_id": "bea3564e-9013-42f5-90d4-4300815339e0"
+    },
+    "results": [
+      {
+        "unique_id": "test.shop.orders_match_raw",
+        "status": "pass"
+      },
+      {
+        "unique_id": "test.shop.raw_valid",
+        "status": "pass"
+      }
+    ]
+  },
+  "contract": {
+    "version": 1,
+    "boundaries": [
+      {
+        "test": "test.shop.staging_matches_raw",
+        "upstream": "seed.shop.raw_payments",
+        "downstream": "model.shop.stg_payments",
+        "priority": 5,
+        "cost": 2
+      },
+      {
+        "test": "test.shop.orders_match_stage",
+        "upstream": "model.shop.stg_payments",
+        "downstream": "model.shop.orders",
+        "priority": 4,
+        "cost": 2
+      }
+    ]
+  },
+  "plan": {
+    "state": "proposed",
+    "fingerprints": {
+      "manifest": "210bf95e207d7da9ead6cbb54ad8f8d75859460de6255aab6fb2e5108e2a57cc",
+      "results": "783710ce27fdcb2066a17b6adedf2046005670a9e45940b33869ab96a212f345"
+    },
+    "boundaries": [
+      {
+        "test": "test.shop.staging_matches_raw",
+        "upstream": "seed.shop.raw_payments",
+        "downstream": "model.shop.stg_payments",
+        "priority": 5,
+        "cost": 2,
+        "status": "unobserved"
+      },
+      {
+        "test": "test.shop.orders_match_stage",
+        "upstream": "model.shop.stg_payments",
+        "downstream": "model.shop.orders",
+        "priority": 4,
+        "cost": 2,
+        "status": "unobserved"
+      }
+    ],
+    "proposed": [
+      "test.shop.staging_matches_raw",
+      "test.shop.orders_match_stage"
+    ],
+    "deferred": [],
+    "plannedCost": 4,
+    "plannedPriority": 9,
+    "scope": "Declared test references and lineage checked. Test semantics, costs and priorities are operator supplied. No SQL is executed."
+  }
+}

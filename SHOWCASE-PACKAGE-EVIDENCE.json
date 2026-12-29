@@ -1,0 +1,9 @@
+{
+  "scope": "Curated package inventory and loopback HTTP only. No image built or published.",
+  "files": 120,
+  "incident": true,
+  "abstention": true,
+  "contributions": true,
+  "stripe": true,
+  "dbt": true
+}

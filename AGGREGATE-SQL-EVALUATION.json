@@ -1,0 +1,52 @@
+{
+  "scope": "Seeded synthetic records and independently specified grouped SQLite checks. No independent operator or production data. Duplicate and unsafe input rejection is tested separately.",
+  "seed": 907123,
+  "cases": 1350,
+  "counts": {
+    "clean": {
+      "cases": 150,
+      "review": 0,
+      "agreements": 150
+    },
+    "offset orders": {
+      "cases": 150,
+      "review": 150,
+      "agreements": 150
+    },
+    "shift methods": {
+      "cases": 150,
+      "review": 150,
+      "agreements": 150
+    },
+    "missing order": {
+      "cases": 150,
+      "review": 150,
+      "agreements": 150
+    },
+    "unexpected order": {
+      "cases": 150,
+      "review": 150,
+      "agreements": 150
+    },
+    "orphan payment": {
+      "cases": 150,
+      "review": 150,
+      "agreements": 150
+    },
+    "unknown method": {
+      "cases": 150,
+      "review": 150,
+      "agreements": 150
+    },
+    "null total": {
+      "cases": 150,
+      "review": 150,
+      "agreements": 150
+    },
+    "fractional total": {
+      "cases": 150,
+      "review": 150,
+      "agreements": 150
+    }
+  }
+}

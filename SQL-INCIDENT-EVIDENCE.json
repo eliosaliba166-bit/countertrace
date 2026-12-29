@@ -1,0 +1,64 @@
+{
+  "scenario": "scale",
+  "state": "review",
+  "scope": "Local SQLite incident with pinned upstream SQL and fictional Jaffle seeds. Faults are injected locally. No production change is applied.",
+  "source": "https://github.com/dbt-labs/jaffle_shop_duckdb",
+  "stage": "stg_payments",
+  "witness": {
+    "id": 1,
+    "observed": 100,
+    "expected": 10
+  },
+  "diagnosis": {
+    "candidateFactor": 0.1,
+    "trainingRows": 76,
+    "holdoutRows": 37,
+    "holdoutMatches": 37,
+    "candidates": [
+      {
+        "divisor": 1,
+        "trainingRows": 76,
+        "matching": 2,
+        "valid": true
+      },
+      {
+        "divisor": 100,
+        "trainingRows": 76,
+        "matching": 76,
+        "valid": true
+      },
+      {
+        "divisor": 1000,
+        "trainingRows": 76,
+        "matching": 2,
+        "valid": true
+      }
+    ],
+    "model": {
+      "state": "advisory",
+      "label": "scale",
+      "confidence": 0.8628498312151495,
+      "probabilities": {
+        "offset": 0.0000624129056562427,
+        "scale": 0.8628498312151495,
+        "affine": 0.01539474234209798,
+        "nonlinear": 0.12169301353709648
+      },
+      "note": "Synthetic-trained model advice only. Confidence is uncalibrated."
+    }
+  },
+  "before": {
+    "orders": 99,
+    "totalViolations": 98
+  },
+  "candidate": {
+    "sourceChange": "amount / 10 → amount / 100",
+    "totalViolations": 0,
+    "methodViolations": 0,
+    "requiresHumanApproval": true
+  },
+  "rollback": {
+    "totalViolations": 98,
+    "restored": true
+  }
+}

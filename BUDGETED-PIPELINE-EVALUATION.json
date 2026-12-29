@@ -1,0 +1,61 @@
+{
+  "scope": "Synthetic declared-stage probes on deterministic callbacks. Full and budgeted methods inspect the same three possible inputs. The budgeted method screens both endpoints and investigates observed failures at the midpoint. Midpoint-only faults can be missed. The cap-eight run reports partial coverage.",
+  "seed": 81273,
+  "counts": {
+    "clean": {
+      "cases": 100,
+      "fullCalls": 2412,
+      "budgetedCalls": 1608,
+      "fullFlagged": 0,
+      "budgetedFlagged": 0,
+      "fullOnly": 0,
+      "budgetOnly": 0,
+      "partialAtCap": 0,
+      "cappedUntested": 112
+    },
+    "affine sparse": {
+      "cases": 100,
+      "fullCalls": 2439,
+      "budgetedCalls": 1826,
+      "fullFlagged": 200,
+      "budgetedFlagged": 200,
+      "fullOnly": 0,
+      "budgetOnly": 0,
+      "partialAtCap": 98,
+      "cappedUntested": 128
+    },
+    "edge sparse": {
+      "cases": 100,
+      "fullCalls": 2295,
+      "budgetedCalls": 1730,
+      "fullFlagged": 200,
+      "budgetedFlagged": 200,
+      "fullOnly": 0,
+      "budgetOnly": 0,
+      "partialAtCap": 32,
+      "cappedUntested": 88
+    },
+    "midpoint sparse": {
+      "cases": 100,
+      "fullCalls": 2394,
+      "budgetedCalls": 1596,
+      "fullFlagged": 200,
+      "budgetedFlagged": 0,
+      "fullOnly": 200,
+      "budgetOnly": 0,
+      "partialAtCap": 0,
+      "cappedUntested": 121
+    },
+    "dense": {
+      "cases": 100,
+      "fullCalls": 2295,
+      "budgetedCalls": 2295,
+      "fullFlagged": 765,
+      "budgetedFlagged": 765,
+      "fullOnly": 0,
+      "budgetOnly": 0,
+      "partialAtCap": 100,
+      "cappedUntested": 93
+    }
+  }
+}

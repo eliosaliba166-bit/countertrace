@@ -1,0 +1,171 @@
+{
+  "scope": "Local in-process conversion timings on synthetic mixed numeric batches. Includes Python result conversion, excludes startup and validation. No production throughput or general precision guarantee.",
+  "seed": 398417,
+  "pandas": "3.0.1",
+  "numpy": "2.3.5",
+  "repetitions": 7,
+  "results": [
+    {
+      "rows": 100,
+      "methods": {
+        "native": {
+          "medianMs": 0.2079,
+          "p95NearestRankMs": 0.2258,
+          "samplesMs": [
+            0.1976,
+            0.205,
+            0.2079,
+            0.2047,
+            0.2187,
+            0.2193,
+            0.2258
+          ],
+          "violationsAcrossRepeats": 7,
+          "maxAbsoluteErrorSeconds": 119.99999988,
+          "correctOnSample": false
+        },
+        "scalar": {
+          "medianMs": 0.6424,
+          "p95NearestRankMs": 0.6991,
+          "samplesMs": [
+            0.61,
+            0.5917,
+            0.6341,
+            0.6424,
+            0.6661,
+            0.6928,
+            0.6991
+          ],
+          "violationsAcrossRepeats": 0,
+          "maxAbsoluteErrorSeconds": 0,
+          "correctOnSample": true
+        },
+        "vector": {
+          "medianMs": 0.1588,
+          "p95NearestRankMs": 0.172,
+          "samplesMs": [
+            0.1573,
+            0.1664,
+            0.1451,
+            0.1678,
+            0.1588,
+            0.1587,
+            0.172
+          ],
+          "violationsAcrossRepeats": 0,
+          "maxAbsoluteErrorSeconds": 0,
+          "correctOnSample": true
+        }
+      },
+      "fastestCorrectOnSample": "vector"
+    },
+    {
+      "rows": 1000,
+      "methods": {
+        "native": {
+          "medianMs": 1.3551,
+          "p95NearestRankMs": 1.7637,
+          "samplesMs": [
+            1.558,
+            1.5639,
+            1.3551,
+            1.3152,
+            1.3141,
+            1.7637,
+            1.3393
+          ],
+          "violationsAcrossRepeats": 7,
+          "maxAbsoluteErrorSeconds": 119.99999988,
+          "correctOnSample": false
+        },
+        "scalar": {
+          "medianMs": 5.6828,
+          "p95NearestRankMs": 6.2535,
+          "samplesMs": [
+            6.2535,
+            5.7476,
+            5.6828,
+            6.0021,
+            5.5907,
+            5.648,
+            5.5205
+          ],
+          "violationsAcrossRepeats": 0,
+          "maxAbsoluteErrorSeconds": 0,
+          "correctOnSample": true
+        },
+        "vector": {
+          "medianMs": 0.7302,
+          "p95NearestRankMs": 1.1473,
+          "samplesMs": [
+            0.7301,
+            1.1473,
+            0.7302,
+            0.7531,
+            0.7128,
+            0.7064,
+            0.8908
+          ],
+          "violationsAcrossRepeats": 0,
+          "maxAbsoluteErrorSeconds": 0,
+          "correctOnSample": true
+        }
+      },
+      "fastestCorrectOnSample": "vector"
+    },
+    {
+      "rows": 10000,
+      "methods": {
+        "native": {
+          "medianMs": 13.0461,
+          "p95NearestRankMs": 14.5237,
+          "samplesMs": [
+            13.5934,
+            12.3079,
+            12.2912,
+            12.851,
+            13.0461,
+            13.2397,
+            14.5237
+          ],
+          "violationsAcrossRepeats": 7,
+          "maxAbsoluteErrorSeconds": 119.99999988,
+          "correctOnSample": false
+        },
+        "scalar": {
+          "medianMs": 58.1866,
+          "p95NearestRankMs": 60.5773,
+          "samplesMs": [
+            57.6448,
+            58.1622,
+            58.1866,
+            58.4167,
+            58.0027,
+            60.3617,
+            60.5773
+          ],
+          "violationsAcrossRepeats": 0,
+          "maxAbsoluteErrorSeconds": 0,
+          "correctOnSample": true
+        },
+        "vector": {
+          "medianMs": 6.6194,
+          "p95NearestRankMs": 6.9862,
+          "samplesMs": [
+            6.2313,
+            6.4682,
+            6.1373,
+            6.7322,
+            6.6474,
+            6.6194,
+            6.9862
+          ],
+          "violationsAcrossRepeats": 0,
+          "maxAbsoluteErrorSeconds": 0,
+          "correctOnSample": true
+        }
+      },
+      "fastestCorrectOnSample": "vector"
+    }
+  ]
+}

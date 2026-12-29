@@ -1,0 +1,13 @@
+{
+  "scope": "Seeded synthetic study. Square failures informed v5; same author and grammar.",
+  "sources": {
+    "evaluate-square-probes.mjs": "4778cb8775a67a78c1b49a0bb452ae5ffd046236f63cdc171f67cedd0ee4ebc0",
+    "square-probe-corpus.mjs": "7f99377d8242cc7c8dc09a76a2d48e64e10848bceb1c1924c021efcd0e48f30f",
+    "whitebox-v2-corpus.mjs": "e546a9d648c54f6e0319ba1f7276d81dd18e9b2d131195317ec25ee51ffd17ad",
+    "sql-boundary-candidates-v4.py": "03be855d03a5f2393891dfe780961b3669917ed9d26f1b42a19ef516fce6a23f",
+    "sql-boundary-candidates-v5.py": "4b52f953c627f017933ff76af86d720e5a1673584bf5a36aa96099afe6875596",
+    "generated-probe-sql.mjs": "914473fb8f3d3a160f67bf3c1fb519b80b2d0de4e7cbab85d6c7ee367a603bd7",
+    "two-column-investigator.mjs": "9c3351034396d4c013ee2b16758924dc52d72f9963a20f44602c60590bbad32a"
+  },
+  "casesSha256": "faee6f0ec77dba03c45a401862964f9fd44596a927e3adeb092ae42442615b10"
+}

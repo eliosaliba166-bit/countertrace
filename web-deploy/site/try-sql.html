@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%2385dec9' d='M4 4h32v32H4z'/%3E%3C/svg%3E"><meta name="description" content="Try your SQL · Countertrace. Local SQL checks, evidence and documented limits."><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Try your SQL · Countertrace</title><link rel="stylesheet" href="./style.css"><script type="module" src="./try-sql.mjs"></script></head><body>
+<header><a class="brand" href="./index.html">Countertrace</a><a href="./index.html">SQL workspace</a></header>
+<nav class="workspace-nav" aria-label="Page"><a href="#input">Try SQL</a><a href="#contract">Contract</a><a href="#result">Result</a><a href="#supported-forms">Supported forms</a></nav>
+<main id="main"><section class="hero"><div class="eyebrow">Local SQL playground</div><h1>Try your own SQL.</h1><p class="lead">Paste a scalar SQL expression or a dbt model with one <code>ref()</code> or <code>source()</code>. The local renderer extracts a bounded numeric expression. Review the inferred contract before running it.</p></section>
+<section class="panel" id="input"><h2>SQL input</h2><p>Starter examples load with one click.</p><div class="buttons"><button type="button" id="starter-expression">Expression example</button><button type="button" id="starter-ref">dbt ref example</button><button type="button" id="starter-source">dbt source example</button></div>
+<label for="sql-input">SQL expression or dbt model</label><textarea id="sql-input" rows="9" spellcheck="false" aria-describedby="sql-help"></textarea><p id="sql-help" class="hint">Only local bounded scalar checks run. A ref/source name is rendered as a local relation name; no warehouse connection is made.</p>
+<button type="button" id="infer">Render and infer contract</button><pre id="rendered" aria-live="polite">Choose a starter or paste SQL, then infer the contract.</pre></section>
+<section class="panel" id="contract"><h2>Contract <span class="hint">Inferred, review</span></h2><p>The inferred contract is editable. Change the expected expression to test a candidate against the reference.</p>
+<label for="contract-min">Minimum input value</label><input id="contract-min" type="number" min="0" max="10000" value="0">
+<label for="contract-max">Maximum input value</label><input id="contract-max" type="number" min="0" max="10000" value="100">
+<label for="contract-expected">Expected expression</label><textarea id="contract-expected" rows="4" spellcheck="false"></textarea>
+<button type="button" id="run" disabled>Run bounded check</button><button type="button" id="share">Copy shareable URL</button><p id="share-status" aria-live="polite"></p></section>
+<section class="panel" id="result" aria-live="polite"><h2>Result</h2><p id="status">No check run yet.</p><pre id="details"></pre></section>
+<section class="panel" id="supported-forms"><h2>Supported forms</h2><p>Integer arithmetic, FLOOR, CASE, comparisons, AND, OR, NOT, and BETWEEN, over one or two bounded integer inputs.</p><p>Window functions, joins, aggregates, dates, arbitrary Jinja, and general dbt execution are not supported.</p></section></main>
+<footer>Runs locally in SQLite WebAssembly · <a href="./index.html">Back to SQL workspace</a></footer></body></html>

@@ -1,0 +1,141 @@
+{
+  "scope": "Loopback mixed workload, 80 requests per round, 8 concurrent clients, 3 fresh service lifecycles. Latency includes response JSON parsing. No production capacity claim.",
+  "node": "v24.16.0",
+  "rounds": [
+    {
+      "elapsedMs": 324.14,
+      "metrics": {
+        "health": {
+          "requests": 20,
+          "statuses": {
+            "200": 20
+          },
+          "invalid": 0,
+          "shared": 0,
+          "p50Ms": 5.55,
+          "p95Ms": 23.07
+        },
+        "diagnosis": {
+          "requests": 20,
+          "statuses": {
+            "200": 20
+          },
+          "invalid": 0,
+          "shared": 0,
+          "p50Ms": 5.96,
+          "p95Ms": 27.76
+        },
+        "lineage": {
+          "requests": 20,
+          "statuses": {
+            "200": 20
+          },
+          "invalid": 0,
+          "shared": 0,
+          "p50Ms": 6.47,
+          "p95Ms": 28.44
+        },
+        "grid": {
+          "requests": 20,
+          "statuses": {
+            "200": 20
+          },
+          "invalid": 0,
+          "shared": 17,
+          "p50Ms": 75.32,
+          "p95Ms": 120.55
+        }
+      }
+    },
+    {
+      "elapsedMs": 273.6,
+      "metrics": {
+        "health": {
+          "requests": 20,
+          "statuses": {
+            "200": 20
+          },
+          "invalid": 0,
+          "shared": 0,
+          "p50Ms": 4.04,
+          "p95Ms": 10.74
+        },
+        "diagnosis": {
+          "requests": 20,
+          "statuses": {
+            "200": 20
+          },
+          "invalid": 0,
+          "shared": 0,
+          "p50Ms": 4.45,
+          "p95Ms": 19.11
+        },
+        "lineage": {
+          "requests": 20,
+          "statuses": {
+            "200": 20
+          },
+          "invalid": 0,
+          "shared": 0,
+          "p50Ms": 5.43,
+          "p95Ms": 20.13
+        },
+        "grid": {
+          "requests": 20,
+          "statuses": {
+            "200": 20
+          },
+          "invalid": 0,
+          "shared": 17,
+          "p50Ms": 71.79,
+          "p95Ms": 104.39
+        }
+      }
+    },
+    {
+      "elapsedMs": 268.81,
+      "metrics": {
+        "health": {
+          "requests": 20,
+          "statuses": {
+            "200": 20
+          },
+          "invalid": 0,
+          "shared": 0,
+          "p50Ms": 4.09,
+          "p95Ms": 10.56
+        },
+        "diagnosis": {
+          "requests": 20,
+          "statuses": {
+            "200": 20
+          },
+          "invalid": 0,
+          "shared": 0,
+          "p50Ms": 4.42,
+          "p95Ms": 19.25
+        },
+        "lineage": {
+          "requests": 20,
+          "statuses": {
+            "200": 20
+          },
+          "invalid": 0,
+          "shared": 0,
+          "p50Ms": 5.05,
+          "p95Ms": 21.41
+        },
+        "grid": {
+          "requests": 20,
+          "statuses": {
+            "200": 20
+          },
+          "invalid": 0,
+          "shared": 17,
+          "p50Ms": 69.57,
+          "p95Ms": 106.59
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,1113 @@
+{
+  "scope": "Generated SQLite trees with injected multiplicative defects. Fixed seeds and declared costs. This measures supported localization under a tight budget, not real operator benefit.",
+  "design": {
+    "seeds": "27001–27060 inclusive",
+    "maxChecks": 3,
+    "costBudget": 5,
+    "stopAfterFirst": true,
+    "baseline": "topological fixed order, same budgets and stopping rule"
+  },
+  "metrics": {
+    "cases": 60,
+    "faultyCases": 50,
+    "cleanCases": 10,
+    "adaptiveHits": 26,
+    "fixedHits": 24,
+    "invalidLocalizations": 0,
+    "budgetViolations": 0,
+    "adaptiveChecks": 121,
+    "fixedChecks": 117,
+    "adaptiveCost": 233,
+    "fixedCost": 246,
+    "adaptiveOnly": 5,
+    "fixedOnly": 3
+  },
+  "rows": [
+    {
+      "seed": 27001,
+      "n": 8,
+      "oracle": [
+        7
+      ],
+      "localized": [],
+      "invalid": [],
+      "spent": 5,
+      "checks": 3,
+      "termination": "check budget",
+      "baseline": {
+        "found": false,
+        "spent": 4,
+        "checks": 2
+      }
+    },
+    {
+      "seed": 27002,
+      "n": 8,
+      "oracle": [
+        5
+      ],
+      "localized": [],
+      "invalid": [],
+      "spent": 3,
+      "checks": 2,
+      "termination": "cost budget",
+      "baseline": {
+        "found": false,
+        "spent": 5,
+        "checks": 3
+      }
+    },
+    {
+      "seed": 27003,
+      "n": 8,
+      "oracle": [
+        1
+      ],
+      "localized": [
+        1
+      ],
+      "invalid": [],
+      "spent": 4,
+      "checks": 2,
+      "termination": "first supported discrepancy",
+      "baseline": {
+        "found": true,
+        "spent": 4,
+        "checks": 2
+      }
+    },
+    {
+      "seed": 27004,
+      "n": 8,
+      "oracle": [
+        5,
+        7
+      ],
+      "localized": [],
+      "invalid": [],
+      "spent": 5,
+      "checks": 2,
+      "termination": "cost budget",
+      "baseline": {
+        "found": false,
+        "spent": 4,
+        "checks": 2
+      }
+    },
+    {
+      "seed": 27005,
+      "n": 8,
+      "oracle": [],
+      "localized": [],
+      "invalid": [],
+      "spent": 4,
+      "checks": 2,
+      "termination": "cost budget",
+      "baseline": {
+        "found": false,
+        "spent": 5,
+        "checks": 3
+      }
+    },
+    {
+      "seed": 27006,
+      "n": 8,
+      "oracle": [
+        2
+      ],
+      "localized": [],
+      "invalid": [],
+      "spent": 4,
+      "checks": 1,
+      "termination": "cost budget",
+      "baseline": {
+        "found": false,
+        "spent": 4,
+        "checks": 2
+      }
+    },
+    {
+      "seed": 27007,
+      "n": 8,
+      "oracle": [
+        1,
+        2
+      ],
+      "localized": [
+        1
+      ],
+      "invalid": [],
+      "spent": 5,
+      "checks": 3,
+      "termination": "first supported discrepancy",
+      "baseline": {
+        "found": true,
+        "spent": 3,
+        "checks": 2
+      }
+    },
+    {
+      "seed": 27008,
+      "n": 8,
+      "oracle": [
+        0,
+        2
+      ],
+      "localized": [
+        0
+      ],
+      "invalid": [],
+      "spent": 3,
+      "checks": 2,
+      "termination": "first supported discrepancy",
+      "baseline": {
+        "found": true,
+        "spent": 2,
+        "checks": 1
+      }
+    },
+    {
+      "seed": 27009,
+      "n": 8,
+      "oracle": [
+        0,
+        7
+      ],
+      "localized": [
+        7
+      ],
+      "invalid": [],
+      "spent": 4,
+      "checks": 2,
+      "termination": "first supported discrepancy",
+      "baseline": {
+        "found": true,
+        "spent": 2,
+        "checks": 1
+      }
+    },
+    {
+      "seed": 27010,
+      "n": 8,
+      "oracle": [
+        0
+      ],
+      "localized": [
+        0
+      ],
+      "invalid": [],
+      "spent": 2,
+      "checks": 1,
+      "termination": "first supported discrepancy",
+      "baseline": {
+        "found": true,
+        "spent": 2,
+        "checks": 1
+      }
+    },
+    {
+      "seed": 27011,
+      "n": 8,
+      "oracle": [
+        1,
+        6
+      ],
+      "localized": [
+        6
+      ],
+      "invalid": [],
+      "spent": 1,
+      "checks": 1,
+      "termination": "first supported discrepancy",
+      "baseline": {
+        "found": true,
+        "spent": 5,
+        "checks": 3
+      }
+    },
+    {
+      "seed": 27012,
+      "n": 8,
+      "oracle": [],
+      "localized": [],
+      "invalid": [],
+      "spent": 5,
+      "checks": 2,
+      "termination": "cost budget",
+      "baseline": {
+        "found": false,
+        "spent": 5,
+        "checks": 2
+      }
+    },
+    {
+      "seed": 27013,
+      "n": 8,
+      "oracle": [],
+      "localized": [],
+      "invalid": [],
+      "spent": 5,
+      "checks": 2,
+      "termination": "cost budget",
+      "baseline": {
+        "found": false,
+        "spent": 5,
+        "checks": 2
+      }
+    },
+    {
+      "seed": 27014,
+      "n": 8,
+      "oracle": [],
+      "localized": [],
+      "invalid": [],
+      "spent": 4,
+      "checks": 2,
+      "termination": "cost budget",
+      "baseline": {
+        "found": false,
+        "spent": 4,
+        "checks": 2
+      }
+    },
+    {
+      "seed": 27015,
+      "n": 8,
+      "oracle": [
+        1
+      ],
+      "localized": [],
+      "invalid": [],
+      "spent": 4,
+      "checks": 2,
+      "termination": "cost budget",
+      "baseline": {
+        "found": false,
+        "spent": 4,
+        "checks": 2
+      }
+    },
+    {
+      "seed": 27016,
+      "n": 8,
+      "oracle": [
+        3
+      ],
+      "localized": [],
+      "invalid": [],
+      "spent": 5,
+      "checks": 2,
+      "termination": "cost budget",
+      "baseline": {
+        "found": false,
+        "spent": 5,
+        "checks": 2
+      }
+    },
+    {
+      "seed": 27017,
+      "n": 8,
+      "oracle": [
+        3,
+        7
+      ],
+      "localized": [],
+      "invalid": [],
+      "spent": 5,
+      "checks": 2,
+      "termination": "cost budget",
+      "baseline": {
+        "found": false,
+        "spent": 5,
+        "checks": 2
+      }
+    },
+    {
+      "seed": 27018,
+      "n": 8,
+      "oracle": [
+        3,
+        5
+      ],
+      "localized": [],
+      "invalid": [],
+      "spent": 5,
+      "checks": 2,
+      "termination": "cost budget",
+      "baseline": {
+        "found": false,
+        "spent": 5,
+        "checks": 2
+      }
+    },
+    {
+      "seed": 27019,
+      "n": 8,
+      "oracle": [
+        0
+      ],
+      "localized": [
+        0
+      ],
+      "invalid": [],
+      "spent": 4,
+      "checks": 1,
+      "termination": "first supported discrepancy",
+      "baseline": {
+        "found": true,
+        "spent": 4,
+        "checks": 1
+      }
+    },
+    {
+      "seed": 27020,
+      "n": 8,
+      "oracle": [
+        0,
+        6
+      ],
+      "localized": [],
+      "invalid": [],
+      "spent": 3,
+      "checks": 2,
+      "termination": "cost budget",
+      "baseline": {
+        "found": true,
+        "spent": 4,
+        "checks": 1
+      }
+    },
+    {
+      "seed": 27021,
+      "n": 8,
+      "oracle": [
+        0,
+        4
+      ],
+      "localized": [
+        4
+      ],
+      "invalid": [],
+      "spent": 2,
+      "checks": 1,
+      "termination": "first supported discrepancy",
+      "baseline": {
+        "found": true,
+        "spent": 4,
+        "checks": 1
+      }
+    },
+    {
+      "seed": 27022,
+      "n": 8,
+      "oracle": [
+        4,
+        7
+      ],
+      "localized": [],
+      "invalid": [],
+      "spent": 4,
+      "checks": 1,
+      "termination": "cost budget",
+      "baseline": {
+        "found": true,
+        "spent": 5,
+        "checks": 2
+      }
+    },
+    {
+      "seed": 27023,
+      "n": 8,
+      "oracle": [
+        1,
+        2,
+        4
+      ],
+      "localized": [
+        4
+      ],
+      "invalid": [],
+      "spent": 5,
+      "checks": 2,
+      "termination": "first supported discrepancy",
+      "baseline": {
+        "found": true,
+        "spent": 5,
+        "checks": 2
+      }
+    },
+    {
+      "seed": 27024,
+      "n": 8,
+      "oracle": [
+        2,
+        4
+      ],
+      "localized": [
+        2
+      ],
+      "invalid": [],
+      "spent": 1,
+      "checks": 1,
+      "termination": "first supported discrepancy",
+      "baseline": {
+        "found": true,
+        "spent": 5,
+        "checks": 2
+      }
+    },
+    {
+      "seed": 27025,
+      "n": 8,
+      "oracle": [
+        2
+      ],
+      "localized": [],
+      "invalid": [],
+      "spent": 5,
+      "checks": 3,
+      "termination": "check budget",
+      "baseline": {
+        "found": false,
+        "spent": 5,
+        "checks": 3
+      }
+    },
+    {
+      "seed": 27026,
+      "n": 8,
+      "oracle": [
+        2,
+        4
+      ],
+      "localized": [],
+      "invalid": [],
+      "spent": 4,
+      "checks": 3,
+      "termination": "check budget",
+      "baseline": {
+        "found": false,
+        "spent": 5,
+        "checks": 3
+      }
+    },
+    {
+      "seed": 27027,
+      "n": 8,
+      "oracle": [
+        1,
+        4,
+        5
+      ],
+      "localized": [
+        5
+      ],
+      "invalid": [],
+      "spent": 4,
+      "checks": 3,
+      "termination": "first supported discrepancy",
+      "baseline": {
+        "found": true,
+        "spent": 4,
+        "checks": 2
+      }
+    },
+    {
+      "seed": 27028,
+      "n": 8,
+      "oracle": [
+        4
+      ],
+      "localized": [
+        4
+      ],
+      "invalid": [],
+      "spent": 5,
+      "checks": 3,
+      "termination": "first supported discrepancy",
+      "baseline": {
+        "found": false,
+        "spent": 4,
+        "checks": 3
+      }
+    },
+    {
+      "seed": 27029,
+      "n": 8,
+      "oracle": [
+        4
+      ],
+      "localized": [
+        4
+      ],
+      "invalid": [],
+      "spent": 5,
+      "checks": 3,
+      "termination": "first supported discrepancy",
+      "baseline": {
+        "found": true,
+        "spent": 5,
+        "checks": 3
+      }
+    },
+    {
+      "seed": 27030,
+      "n": 8,
+      "oracle": [
+        0,
+        7
+      ],
+      "localized": [
+        0
+      ],
+      "invalid": [],
+      "spent": 2,
+      "checks": 2,
+      "termination": "first supported discrepancy",
+      "baseline": {
+        "found": true,
+        "spent": 1,
+        "checks": 1
+      }
+    },
+    {
+      "seed": 27031,
+      "n": 8,
+      "oracle": [
+        0
+      ],
+      "localized": [],
+      "invalid": [],
+      "spent": 4,
+      "checks": 2,
+      "termination": "cost budget",
+      "baseline": {
+        "found": true,
+        "spent": 2,
+        "checks": 1
+      }
+    },
+    {
+      "seed": 27032,
+      "n": 8,
+      "oracle": [
+        0
+      ],
+      "localized": [
+        0
+      ],
+      "invalid": [],
+      "spent": 2,
+      "checks": 1,
+      "termination": "first supported discrepancy",
+      "baseline": {
+        "found": true,
+        "spent": 2,
+        "checks": 1
+      }
+    },
+    {
+      "seed": 27033,
+      "n": 8,
+      "oracle": [],
+      "localized": [],
+      "invalid": [],
+      "spent": 5,
+      "checks": 3,
+      "termination": "check budget",
+      "baseline": {
+        "found": false,
+        "spent": 5,
+        "checks": 3
+      }
+    },
+    {
+      "seed": 27034,
+      "n": 8,
+      "oracle": [
+        5,
+        6
+      ],
+      "localized": [],
+      "invalid": [],
+      "spent": 5,
+      "checks": 2,
+      "termination": "cost budget",
+      "baseline": {
+        "found": false,
+        "spent": 5,
+        "checks": 2
+      }
+    },
+    {
+      "seed": 27035,
+      "n": 8,
+      "oracle": [
+        7
+      ],
+      "localized": [],
+      "invalid": [],
+      "spent": 4,
+      "checks": 2,
+      "termination": "cost budget",
+      "baseline": {
+        "found": false,
+        "spent": 5,
+        "checks": 2
+      }
+    },
+    {
+      "seed": 27036,
+      "n": 8,
+      "oracle": [
+        5
+      ],
+      "localized": [],
+      "invalid": [],
+      "spent": 4,
+      "checks": 2,
+      "termination": "cost budget",
+      "baseline": {
+        "found": false,
+        "spent": 4,
+        "checks": 2
+      }
+    },
+    {
+      "seed": 27037,
+      "n": 9,
+      "oracle": [
+        3
+      ],
+      "localized": [
+        3
+      ],
+      "invalid": [],
+      "spent": 5,
+      "checks": 3,
+      "termination": "first supported discrepancy",
+      "baseline": {
+        "found": false,
+        "spent": 5,
+        "checks": 2
+      }
+    },
+    {
+      "seed": 27038,
+      "n": 9,
+      "oracle": [
+        3,
+        7,
+        8
+      ],
+      "localized": [],
+      "invalid": [],
+      "spent": 4,
+      "checks": 2,
+      "termination": "cost budget",
+      "baseline": {
+        "found": false,
+        "spent": 4,
+        "checks": 2
+      }
+    },
+    {
+      "seed": 27039,
+      "n": 9,
+      "oracle": [
+        3
+      ],
+      "localized": [],
+      "invalid": [],
+      "spent": 5,
+      "checks": 2,
+      "termination": "cost budget",
+      "baseline": {
+        "found": false,
+        "spent": 5,
+        "checks": 2
+      }
+    },
+    {
+      "seed": 27040,
+      "n": 9,
+      "oracle": [
+        3
+      ],
+      "localized": [],
+      "invalid": [],
+      "spent": 5,
+      "checks": 3,
+      "termination": "check budget",
+      "baseline": {
+        "found": false,
+        "spent": 5,
+        "checks": 2
+      }
+    },
+    {
+      "seed": 27041,
+      "n": 9,
+      "oracle": [
+        2
+      ],
+      "localized": [],
+      "invalid": [],
+      "spent": 4,
+      "checks": 2,
+      "termination": "cost budget",
+      "baseline": {
+        "found": false,
+        "spent": 5,
+        "checks": 2
+      }
+    },
+    {
+      "seed": 27042,
+      "n": 9,
+      "oracle": [
+        0,
+        2
+      ],
+      "localized": [
+        2
+      ],
+      "invalid": [],
+      "spent": 2,
+      "checks": 1,
+      "termination": "first supported discrepancy",
+      "baseline": {
+        "found": true,
+        "spent": 3,
+        "checks": 1
+      }
+    },
+    {
+      "seed": 27043,
+      "n": 9,
+      "oracle": [
+        0
+      ],
+      "localized": [
+        0
+      ],
+      "invalid": [],
+      "spent": 3,
+      "checks": 1,
+      "termination": "first supported discrepancy",
+      "baseline": {
+        "found": true,
+        "spent": 3,
+        "checks": 1
+      }
+    },
+    {
+      "seed": 27044,
+      "n": 9,
+      "oracle": [],
+      "localized": [],
+      "invalid": [],
+      "spent": 5,
+      "checks": 3,
+      "termination": "check budget",
+      "baseline": {
+        "found": false,
+        "spent": 5,
+        "checks": 3
+      }
+    },
+    {
+      "seed": 27045,
+      "n": 9,
+      "oracle": [
+        6
+      ],
+      "localized": [
+        6
+      ],
+      "invalid": [],
+      "spent": 1,
+      "checks": 1,
+      "termination": "first supported discrepancy",
+      "baseline": {
+        "found": true,
+        "spent": 5,
+        "checks": 2
+      }
+    },
+    {
+      "seed": 27046,
+      "n": 9,
+      "oracle": [],
+      "localized": [],
+      "invalid": [],
+      "spent": 4,
+      "checks": 2,
+      "termination": "cost budget",
+      "baseline": {
+        "found": false,
+        "spent": 5,
+        "checks": 2
+      }
+    },
+    {
+      "seed": 27047,
+      "n": 9,
+      "oracle": [],
+      "localized": [],
+      "invalid": [],
+      "spent": 5,
+      "checks": 2,
+      "termination": "cost budget",
+      "baseline": {
+        "found": false,
+        "spent": 5,
+        "checks": 2
+      }
+    },
+    {
+      "seed": 27048,
+      "n": 9,
+      "oracle": [
+        7,
+        8
+      ],
+      "localized": [
+        8
+      ],
+      "invalid": [],
+      "spent": 5,
+      "checks": 2,
+      "termination": "first supported discrepancy",
+      "baseline": {
+        "found": true,
+        "spent": 5,
+        "checks": 2
+      }
+    },
+    {
+      "seed": 27049,
+      "n": 9,
+      "oracle": [],
+      "localized": [],
+      "invalid": [],
+      "spent": 5,
+      "checks": 2,
+      "termination": "cost budget",
+      "baseline": {
+        "found": false,
+        "spent": 5,
+        "checks": 2
+      }
+    },
+    {
+      "seed": 27050,
+      "n": 9,
+      "oracle": [
+        5
+      ],
+      "localized": [],
+      "invalid": [],
+      "spent": 5,
+      "checks": 2,
+      "termination": "cost budget",
+      "baseline": {
+        "found": false,
+        "spent": 4,
+        "checks": 1
+      }
+    },
+    {
+      "seed": 27051,
+      "n": 9,
+      "oracle": [
+        7
+      ],
+      "localized": [
+        7
+      ],
+      "invalid": [],
+      "spent": 2,
+      "checks": 2,
+      "termination": "first supported discrepancy",
+      "baseline": {
+        "found": false,
+        "spent": 5,
+        "checks": 2
+      }
+    },
+    {
+      "seed": 27052,
+      "n": 9,
+      "oracle": [
+        5,
+        6
+      ],
+      "localized": [],
+      "invalid": [],
+      "spent": 5,
+      "checks": 3,
+      "termination": "check budget",
+      "baseline": {
+        "found": false,
+        "spent": 5,
+        "checks": 3
+      }
+    },
+    {
+      "seed": 27053,
+      "n": 9,
+      "oracle": [
+        0,
+        8
+      ],
+      "localized": [
+        0
+      ],
+      "invalid": [],
+      "spent": 1,
+      "checks": 1,
+      "termination": "first supported discrepancy",
+      "baseline": {
+        "found": true,
+        "spent": 1,
+        "checks": 1
+      }
+    },
+    {
+      "seed": 27054,
+      "n": 9,
+      "oracle": [
+        0,
+        6
+      ],
+      "localized": [
+        0
+      ],
+      "invalid": [],
+      "spent": 1,
+      "checks": 1,
+      "termination": "first supported discrepancy",
+      "baseline": {
+        "found": true,
+        "spent": 1,
+        "checks": 1
+      }
+    },
+    {
+      "seed": 27055,
+      "n": 9,
+      "oracle": [],
+      "localized": [],
+      "invalid": [],
+      "spent": 5,
+      "checks": 3,
+      "termination": "check budget",
+      "baseline": {
+        "found": false,
+        "spent": 4,
+        "checks": 3
+      }
+    },
+    {
+      "seed": 27056,
+      "n": 9,
+      "oracle": [
+        7
+      ],
+      "localized": [],
+      "invalid": [],
+      "spent": 3,
+      "checks": 3,
+      "termination": "check budget",
+      "baseline": {
+        "found": false,
+        "spent": 3,
+        "checks": 3
+      }
+    },
+    {
+      "seed": 27057,
+      "n": 9,
+      "oracle": [
+        5
+      ],
+      "localized": [
+        5
+      ],
+      "invalid": [],
+      "spent": 3,
+      "checks": 2,
+      "termination": "first supported discrepancy",
+      "baseline": {
+        "found": false,
+        "spent": 5,
+        "checks": 2
+      }
+    },
+    {
+      "seed": 27058,
+      "n": 9,
+      "oracle": [
+        1,
+        2
+      ],
+      "localized": [
+        2
+      ],
+      "invalid": [],
+      "spent": 4,
+      "checks": 2,
+      "termination": "first supported discrepancy",
+      "baseline": {
+        "found": true,
+        "spent": 4,
+        "checks": 2
+      }
+    },
+    {
+      "seed": 27059,
+      "n": 9,
+      "oracle": [
+        2,
+        3
+      ],
+      "localized": [
+        2
+      ],
+      "invalid": [],
+      "spent": 5,
+      "checks": 2,
+      "termination": "first supported discrepancy",
+      "baseline": {
+        "found": false,
+        "spent": 2,
+        "checks": 1
+      }
+    },
+    {
+      "seed": 27060,
+      "n": 9,
+      "oracle": [
+        2,
+        3
+      ],
+      "localized": [],
+      "invalid": [],
+      "spent": 5,
+      "checks": 2,
+      "termination": "cost budget",
+      "baseline": {
+        "found": false,
+        "spent": 5,
+        "checks": 2
+      }
+    }
+  ],
+  "sourceSha256": "4db412b7680f5d76ce3867b89f3d6c3d04b704a9856641d93ca831c08863c4f8",
+  "dependencies": {
+    "boundary-investigator.mjs": "20235a7b14a54f744d4146cfd8a2fa524914e7e646fc1fc0b523dbb5f710e2c2",
+    "contract-coverage-planner.mjs": "86545040194517945bdc8000519f920ee797a27322521271883c07a060fa2b09",
+    "dbt-feedback.mjs": "763d00843deeee6df56cf72c998679d74b503e41f8763027938d62e0169afe4a"
+  }
+}

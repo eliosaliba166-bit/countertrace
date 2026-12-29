@@ -1,0 +1,44 @@
+{
+  "scope": "Held-out generated examples from the same generator. Confidence is uncalibrated. No out-of-distribution guarantee.",
+  "testExamples": 800,
+  "threshold": 0.8,
+  "columns": [
+    "offset",
+    "scale",
+    "affine",
+    "nonlinear",
+    "abstain"
+  ],
+  "confusion": [
+    [
+      200,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      200,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      174,
+      0,
+      26
+    ],
+    [
+      0,
+      0,
+      0,
+      137,
+      63
+    ]
+  ],
+  "correct": 711,
+  "abstained": 89
+}

@@ -1,0 +1,265 @@
+{
+  "scope": "Synthetic integer-tick Series. Missing propagation precedes overflow in the guard contract. Overflow raises.",
+  "pandas": "3.0.1",
+  "numpy": "2.3.5",
+  "seed": 20261225,
+  "cases": 2004,
+  "native_matches": 891,
+  "guard_matches": 2004,
+  "native_mismatches": 1113,
+  "guard_mismatches": 0,
+  "native_warnings": 1,
+  "native_difference_types": {
+    "ticks_vs_ticks": 561,
+    "overflow_vs_missing": 2,
+    "missing_vs_exception": 550
+  },
+  "native_exceptions": {
+    "ValueError overflow in timedelta operation": 550
+  },
+  "category_examples": {
+    "ticks_vs_ticks": {
+      "values": [
+        "9007199254740993",
+        0
+      ],
+      "unit": "ns",
+      "skipna": true,
+      "min_count": 0,
+      "reference": [
+        "ticks",
+        "9007199254740993"
+      ],
+      "native": [
+        "ticks",
+        "9007199254740992"
+      ],
+      "guard": [
+        "ticks",
+        "9007199254740993"
+      ]
+    },
+    "overflow_vs_missing": {
+      "values": [
+        "4611686018427387904",
+        "4611686018427387904"
+      ],
+      "unit": "ns",
+      "skipna": true,
+      "min_count": 0,
+      "reference": [
+        "overflow"
+      ],
+      "native": [
+        "missing"
+      ],
+      "guard": [
+        "overflow"
+      ]
+    },
+    "missing_vs_exception": {
+      "values": [
+        "-23086219092743266",
+        "-11448433912010860",
+        "14297744605663153",
+        "-35918813090770928",
+        "-9223372036854775808",
+        -6883644551905874
+      ],
+      "unit": "ns",
+      "skipna": false,
+      "min_count": 3,
+      "reference": [
+        "missing"
+      ],
+      "native": [
+        "exception",
+        "ValueError",
+        "overflow in timedelta operation"
+      ],
+      "guard": [
+        "missing"
+      ]
+    }
+  },
+  "examples": [
+    {
+      "values": [
+        "9007199254740993",
+        0
+      ],
+      "unit": "ns",
+      "skipna": true,
+      "min_count": 0,
+      "reference": [
+        "ticks",
+        "9007199254740993"
+      ],
+      "native": [
+        "ticks",
+        "9007199254740992"
+      ],
+      "guard": [
+        "ticks",
+        "9007199254740993"
+      ]
+    },
+    {
+      "values": [
+        "9007199254740993",
+        1
+      ],
+      "unit": "ns",
+      "skipna": true,
+      "min_count": 0,
+      "reference": [
+        "ticks",
+        "9007199254740994"
+      ],
+      "native": [
+        "ticks",
+        "9007199254740992"
+      ],
+      "guard": [
+        "ticks",
+        "9007199254740994"
+      ]
+    },
+    {
+      "values": [
+        "4611686018427387904",
+        "4611686018427387904"
+      ],
+      "unit": "ns",
+      "skipna": true,
+      "min_count": 0,
+      "reference": [
+        "overflow"
+      ],
+      "native": [
+        "missing"
+      ],
+      "guard": [
+        "overflow"
+      ]
+    },
+    {
+      "values": [
+        "-9223372036854775807",
+        -1
+      ],
+      "unit": "ns",
+      "skipna": true,
+      "min_count": 0,
+      "reference": [
+        "overflow"
+      ],
+      "native": [
+        "missing"
+      ],
+      "guard": [
+        "overflow"
+      ]
+    },
+    {
+      "values": [
+        "-23086219092743266",
+        "-11448433912010860",
+        "14297744605663153",
+        "-35918813090770928",
+        "-9223372036854775808",
+        -6883644551905874
+      ],
+      "unit": "ns",
+      "skipna": false,
+      "min_count": 3,
+      "reference": [
+        "missing"
+      ],
+      "native": [
+        "exception",
+        "ValueError",
+        "overflow in timedelta operation"
+      ],
+      "guard": [
+        "missing"
+      ]
+    },
+    {
+      "values": [
+        "-30271204804367734",
+        "24518255524989540",
+        "-9223372036854775808",
+        "-32604584040750755"
+      ],
+      "unit": "us",
+      "skipna": true,
+      "min_count": 1,
+      "reference": [
+        "ticks",
+        "-38357533320128949"
+      ],
+      "native": [
+        "ticks",
+        "-38357533320128952"
+      ],
+      "guard": [
+        "ticks",
+        "-38357533320128949"
+      ]
+    },
+    {
+      "values": [
+        "18697288593161227",
+        "-9223372036854775808",
+        "-9223372036854775808",
+        -2084035976909242,
+        "-27780296984412311",
+        "11305416211135975",
+        "-9223372036854775808",
+        "-9223372036854775808"
+      ],
+      "unit": "ns",
+      "skipna": false,
+      "min_count": 2,
+      "reference": [
+        "missing"
+      ],
+      "native": [
+        "exception",
+        "ValueError",
+        "overflow in timedelta operation"
+      ],
+      "guard": [
+        "missing"
+      ]
+    },
+    {
+      "values": [
+        "18966602299426869",
+        "31461614124858760",
+        "-9223372036854775808",
+        "-15988452233434005",
+        "-9223372036854775808",
+        "20388639397027013",
+        "-9223372036854775808",
+        "-9223372036854775808"
+      ],
+      "unit": "ms",
+      "skipna": true,
+      "min_count": 0,
+      "reference": [
+        "ticks",
+        "54828403587878637"
+      ],
+      "native": [
+        "ticks",
+        "54828403587878640"
+      ],
+      "guard": [
+        "ticks",
+        "54828403587878637"
+      ]
+    }
+  ]
+}

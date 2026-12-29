@@ -1,0 +1,66 @@
+{
+  "scope": "Synthetic deterministic interval faults, uniformly positioned within the declared range. Fixed extra probes use equal strata. Counts include abstention as detection. The baseline and fresh agent differ in preflight and repair routing. No production outcomes are measured.",
+  "seed": 125732,
+  "groups": [
+    {
+      "width": 0.002,
+      "cases": 600,
+      "baselineDetected": 3,
+      "freshDetected": 9,
+      "fixedExtraDetected": 7,
+      "freshNewDetections": 6,
+      "fixedExtraNewDetections": 4,
+      "freshCalls": 8366,
+      "fixedExtraCalls": 8382
+    },
+    {
+      "width": 0.01,
+      "cases": 600,
+      "baselineDetected": 24,
+      "freshDetected": 59,
+      "fixedExtraDetected": 56,
+      "freshNewDetections": 35,
+      "fixedExtraNewDetections": 32,
+      "freshCalls": 8176,
+      "fixedExtraCalls": 8256
+    },
+    {
+      "width": 0.03,
+      "cases": 600,
+      "baselineDetected": 72,
+      "freshDetected": 151,
+      "fixedExtraDetected": 181,
+      "freshNewDetections": 79,
+      "fixedExtraNewDetections": 109,
+      "freshCalls": 7784,
+      "fixedExtraCalls": 7968
+    },
+    {
+      "width": 0.1,
+      "cases": 600,
+      "baselineDetected": 176,
+      "freshDetected": 442,
+      "fixedExtraDetected": 466,
+      "freshNewDetections": 266,
+      "fixedExtraNewDetections": 290,
+      "freshCalls": 6730,
+      "fixedExtraCalls": 7344
+    },
+    {
+      "width": 0.25,
+      "cases": 600,
+      "baselineDetected": 338,
+      "freshDetected": 600,
+      "fixedExtraDetected": 600,
+      "freshNewDetections": 262,
+      "fixedExtraNewDetections": 262,
+      "freshCalls": 5676,
+      "fixedExtraCalls": 6372
+    }
+  ],
+  "cleanStates": [
+    "complete",
+    "complete",
+    "complete"
+  ]
+}

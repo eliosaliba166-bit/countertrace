@@ -1,0 +1,49 @@
+{
+  "repository": "fivetran/dbt_stripe",
+  "license": "Apache-2.0",
+  "licenseGitBlob": "f9554a99ba596f46d24f7f71fcce9cf8283b40d3",
+  "licenseUrl": "https://github.com/fivetran/dbt_stripe/blob/c8873e2e8fb4bcf332eb08a6c3b08c25573c7f9c/LICENSE",
+  "scope": "Merged public fixes. Local fixtures are behavioral reconstructions, not original incident data.",
+  "entries": [
+    {
+      "pr": 171,
+      "url": "https://github.com/fivetran/dbt_stripe/pull/171",
+      "title": "bugfix/source-relation-joins",
+      "base": "c8873e2e8fb4bcf332eb08a6c3b08c25573c7f9c",
+      "head": "c3ca6bca4bf306e374dc920ed74f7fc641b9af39",
+      "merge": "09cde016f772b6cb10c2c5a90b0b928453d453f9",
+      "path": "models/stripe__subscription_details.sql",
+      "patch": "@@ -45,6 +45,7 @@ with invoice as (\n   from invoice_line_item\n   join invoice \n     on invoice.invoice_id = invoice_line_item.invoice_id\n+    and invoice.source_relation = invoice_line_item.source_relation\n   group by 1, 2, 3, 4, 5, 6\n \n ), grouped_by_subscription as ("
+    },
+    {
+      "pr": 171,
+      "url": "https://github.com/fivetran/dbt_stripe/pull/171",
+      "title": "bugfix/source-relation-joins",
+      "base": "c8873e2e8fb4bcf332eb08a6c3b08c25573c7f9c",
+      "head": "c3ca6bca4bf306e374dc920ed74f7fc641b9af39",
+      "merge": "09cde016f772b6cb10c2c5a90b0b928453d453f9",
+      "path": "models/stripe__balance_transactions.sql",
+      "patch": "@@ -311,7 +311,7 @@ left join payment_method\n     and charge.source_relation = payment_method.source_relation\n left join payment_method_card \n     on payment_method_card.payment_method_id = payment_method.payment_method_id\n-    and charge.source_relation = balance_transaction.source_relation\n+    and payment_method.source_relation = payment_method_card.source_relation\n {% endif %}\n \n {% if var('stripe__using_invoices', True) %}"
+    },
+    {
+      "pr": 164,
+      "url": "https://github.com/fivetran/dbt_stripe/pull/164",
+      "title": "Preserve fractional unit_amount",
+      "base": "42687a212832b7a2f735e0d4cf0ddf0aa00b6211",
+      "head": "dda3387fe7013178f841d9073cabb494728d9bce",
+      "merge": "588f2485d9c8c09a355bb727de371a0d4836bc3d",
+      "path": "models/standardized_models/stripe__line_item_enhanced.sql",
+      "patch": "@@ -138,7 +138,7 @@ with invoice_line_item as (\n \n         cast(case \n                 when invoice_line_item.quantity = 0 then 0\n-                else (invoice_line_item.amount / invoice_line_item.quantity) \n+                else (cast(invoice_line_item.amount as {{ dbt.type_numeric() }}) / invoice_line_item.quantity)\n             end as {{ dbt.type_numeric() }}) as unit_amount,\n \n         cast(discount.total_discount_amount as {{ dbt.type_numeric() }}) as discount_amount,\n@@ -328,4 +328,4 @@ with invoice_line_item as (\n )\n \n select *\n-from final\n\\ No newline at end of file\n+from final"
+    },
+    {
+      "pr": 174,
+      "url": "https://github.com/fivetran/dbt_stripe/pull/174",
+      "title": "Roll up transactions without a customer into one row in stripe__customer_overview",
+      "base": "c8873e2e8fb4bcf332eb08a6c3b08c25573c7f9c",
+      "head": "12e6f8381e80054d0d5c7bb81278e19febd22c4e",
+      "merge": "fc06874a09350dac40a92ccb4437251af1db61fe",
+      "path": "models/stripe__customer_overview.sql",
+      "patch": "@@ -140,6 +140,37 @@ with balance_transaction_joined as (\n     from incomplete_charges\n     group by 1,2\n \n+), unassociated_transactions_grouped as (\n+\n+    -- Adds up every transaction with no matching customer record into one row per source_relation.\n+    -- customer_id is set to null so the join in transactions_not_associated_with_customer never matches.\n+    select\n+      cast(null as {{ dbt.type_string() }}) as customer_id,\n+      transactions_grouped.source_relation,\n+      sum(transactions_grouped.total_sales) as total_sales,\n+      sum(transactions_grouped.total_refunds) as total_refunds,\n+      sum(transactions_grouped.total_gross_transaction_amount) as total_gross_transaction_amount,\n+      sum(transactions_grouped.total_fees) as total_fees,\n+      sum(transactions_grouped.total_net_transaction_amount) as total_net_transaction_amount,\n+      sum(transactions_grouped.total_sales_count) as total_sales_count,\n+      sum(transactions_grouped.total_refund_count) as total_refund_count,\n+      sum(transactions_grouped.sales_this_month) as sales_this_month,\n+      sum(transactions_grouped.refunds_this_month) as refunds_this_month,\n+      sum(transactions_grouped.gross_transaction_amount_this_month) as gross_transaction_amount_this_month,\n+      sum(transactions_grouped.fees_this_month) as fees_this_month,\n+      sum(transactions_grouped.net_transaction_amount_this_month) as net_transaction_amount_this_month,\n+      sum(transactions_grouped.sales_count_this_month) as sales_count_this_month,\n+      sum(transactions_grouped.refund_count_this_month) as refund_count_this_month,\n+      min(transactions_grouped.first_sale_date) as first_sale_date,\n+      max(transactions_grouped.most_recent_sale_date) as most_recent_sale_date\n+\n+    from transactions_grouped\n+    left join customer \n+        on transactions_grouped.customer_id = customer.customer_id\n+        and transactions_grouped.source_relation = customer.source_relation\n+    where customer.customer_id is null and customer.description is null\n+    group by transactions_grouped.source_relation\n+\n ), transactions_not_associated_with_customer as (\n \n     select\n@@ -148,33 +179,33 @@ with balance_transaction_joined as (\n       customer.created_at as customer_created_at,\n       customer.currency as customer_currency,\n       {{ dbt_utils.star(from=ref('stg_stripe__customer'), relation_alias='customer', except=['customer_id','description','created_at','currency','metadata','source_relation']) }},\n-      coalesce(transactions_grouped.total_sales, 0) as total_sales,\n-      coalesce(transactions_grouped.total_refunds, 0) as total_refunds,\n-      coalesce(transactions_grouped.total_gross_transaction_amount, 0) as total_gross_transaction_amount,\n-      coalesce(transactions_grouped.total_fees, 0) as total_fees,\n-      coalesce(transactions_grouped.total_net_transaction_amount, 0) as total_net_transaction_amount,\n-      coalesce(transactions_grouped.total_sales_count, 0) as total_sales_count,\n-      coalesce(transactions_grouped.total_refund_count, 0) as total_refund_count,    \n-      coalesce(transactions_grouped.sales_this_month, 0) as sales_this_month,\n-      coalesce(transactions_grouped.refunds_this_month, 0) as refunds_this_month,\n-      coalesce(transactions_grouped.gross_transaction_amount_this_month, 0) as gross_transaction_amount_this_month,\n-      coalesce(transactions_grouped.fees_this_month, 0) as fees_this_month,\n-      coalesce(transactions_grouped.net_transaction_amount_this_month, 0) as net_transaction_amount_this_month,\n-      coalesce(transactions_grouped.sales_count_this_month, 0) as sales_count_this_month,\n-      coalesce(transactions_grouped.refund_count_this_month, 0) as refund_count_this_month,\n-      transactions_grouped.first_sale_date,\n-      transactions_grouped.most_recent_sale_date,\n+      coalesce(unassociated_transactions_grouped.total_sales, 0) as total_sales,\n+      coalesce(unassociated_transactions_grouped.total_refunds, 0) as total_refunds,\n+      coalesce(unassociated_transactions_grouped.total_gross_transaction_amount, 0) as total_gross_transaction_amount,\n+      coalesce(unassociated_transactions_grouped.total_fees, 0) as total_fees,\n+      coalesce(unassociated_transactions_grouped.total_net_transaction_amount, 0) as total_net_transaction_amount,\n+      coalesce(unassociated_transactions_grouped.total_sales_count, 0) as total_sales_count,\n+      coalesce(unassociated_transactions_grouped.total_refund_count, 0) as total_refund_count,    \n+      coalesce(unassociated_transactions_grouped.sales_this_month, 0) as sales_this_month,\n+      coalesce(unassociated_transactions_grouped.refunds_this_month, 0) as refunds_this_month,\n+      coalesce(unassociated_transactions_grouped.gross_transaction_amount_this_month, 0) as gross_transaction_amount_this_month,\n+      coalesce(unassociated_transactions_grouped.fees_this_month, 0) as fees_this_month,\n+      coalesce(unassociated_transactions_grouped.net_transaction_amount_this_month, 0) as net_transaction_amount_this_month,\n+      coalesce(unassociated_transactions_grouped.sales_count_this_month, 0) as sales_count_this_month,\n+      coalesce(unassociated_transactions_grouped.refund_count_this_month, 0) as refund_count_this_month,\n+      unassociated_transactions_grouped.first_sale_date,\n+      unassociated_transactions_grouped.most_recent_sale_date,\n       0 as total_failed_charge_count,\n       0 as total_failed_charge_amount,\n       0 as failed_charge_count_this_month,\n       0 as failed_charge_amount_this_month,\n-      transactions_grouped.source_relation\n+      unassociated_transactions_grouped.source_relation\n \n-    from transactions_grouped\n+    -- Never matches (customer_id is null); only supplies the customer columns as nulls for the union below\n+    from unassociated_transactions_grouped\n     left join customer \n-        on transactions_grouped.customer_id = customer.customer_id\n-        and transactions_grouped.source_relation = customer.source_relation\n-    where customer.customer_id is null and customer.description is null\n+        on unassociated_transactions_grouped.customer_id = customer.customer_id\n+        and unassociated_transactions_grouped.source_relation = customer.source_relation\n \n \n ), customer_transactions_overview as ("
+    }
+  ]
+}

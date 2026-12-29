@@ -1,0 +1,994 @@
+{
+  "schemaVersion": 1,
+  "templates": [
+    {
+      "id": "square-fault",
+      "name": "Preserve floor after percentage multiplication",
+      "invariant": "Preserve floor after percentage multiplication",
+      "category": "pitfall-gallery",
+      "kind": "numeric",
+      "parameters": [
+        {
+          "name": "sql",
+          "type": "SQL",
+          "required": true
+        },
+        {
+          "name": "expectedSql",
+          "type": "SQL",
+          "required": true
+        }
+      ],
+      "contract": {
+        "sql": "{{sql}}",
+        "expectedSql": "{{expectedSql}}"
+      },
+      "example": {
+        "columns": [
+          "a"
+        ],
+        "min": 0,
+        "max": 10000,
+        "sql": "case when a=6000 and d=2500 then 0 else floor(a*(10000-d)/10000) end",
+        "expectedSql": "floor(a*(10000-d)/10000)"
+      },
+      "source": {
+        "type": "pitfall-gallery",
+        "id": "square-fault"
+      }
+    },
+    {
+      "id": "refund-sign",
+      "name": "Keep refund amounts negative",
+      "invariant": "Keep refund amounts negative",
+      "category": "pitfall-gallery",
+      "kind": "numeric",
+      "parameters": [
+        {
+          "name": "sql",
+          "type": "SQL",
+          "required": true
+        },
+        {
+          "name": "expectedSql",
+          "type": "SQL",
+          "required": true
+        }
+      ],
+      "contract": {
+        "sql": "{{sql}}",
+        "expectedSql": "{{expectedSql}}"
+      },
+      "example": {
+        "columns": [
+          "a"
+        ],
+        "min": 0,
+        "max": 10000,
+        "sql": "case when a<0 then -a else a end",
+        "expectedSql": "a"
+      },
+      "source": {
+        "type": "pitfall-gallery",
+        "id": "refund-sign"
+      }
+    },
+    {
+      "id": "currency-truncation",
+      "name": "Preserve cents through currency conversion",
+      "invariant": "Preserve cents through currency conversion",
+      "category": "pitfall-gallery",
+      "kind": "numeric",
+      "parameters": [
+        {
+          "name": "sql",
+          "type": "SQL",
+          "required": true
+        },
+        {
+          "name": "expectedSql",
+          "type": "SQL",
+          "required": true
+        }
+      ],
+      "contract": {
+        "sql": "{{sql}}",
+        "expectedSql": "{{expectedSql}}"
+      },
+      "example": {
+        "columns": [
+          "a"
+        ],
+        "min": 0,
+        "max": 10000,
+        "sql": "floor(a*99/100)",
+        "expectedSql": "a"
+      },
+      "source": {
+        "type": "pitfall-gallery",
+        "id": "currency-truncation"
+      }
+    },
+    {
+      "id": "count-distinct",
+      "name": "Count unique entities once",
+      "invariant": "Count unique entities once",
+      "category": "pitfall-gallery",
+      "kind": "numeric",
+      "parameters": [
+        {
+          "name": "sql",
+          "type": "SQL",
+          "required": true
+        },
+        {
+          "name": "expectedSql",
+          "type": "SQL",
+          "required": true
+        }
+      ],
+      "contract": {
+        "sql": "{{sql}}",
+        "expectedSql": "{{expectedSql}}"
+      },
+      "example": {
+        "columns": [
+          "a"
+        ],
+        "min": 0,
+        "max": 10000,
+        "sql": "a+1",
+        "expectedSql": "a"
+      },
+      "source": {
+        "type": "pitfall-gallery",
+        "id": "count-distinct"
+      }
+    },
+    {
+      "id": "inclusive-range",
+      "name": "Include the contract boundary",
+      "invariant": "Include the contract boundary",
+      "category": "pitfall-gallery",
+      "kind": "numeric",
+      "parameters": [
+        {
+          "name": "sql",
+          "type": "SQL",
+          "required": true
+        },
+        {
+          "name": "expectedSql",
+          "type": "SQL",
+          "required": true
+        }
+      ],
+      "contract": {
+        "sql": "{{sql}}",
+        "expectedSql": "{{expectedSql}}"
+      },
+      "example": {
+        "columns": [
+          "a"
+        ],
+        "min": 0,
+        "max": 10000,
+        "sql": "case when a between 10 and 20 then 0 else a end",
+        "expectedSql": "a"
+      },
+      "source": {
+        "type": "pitfall-gallery",
+        "id": "inclusive-range"
+      }
+    },
+    {
+      "id": "injected-boundary",
+      "name": "Do not add a witness-only branch",
+      "invariant": "Do not add a witness-only branch",
+      "category": "pitfall-gallery",
+      "kind": "numeric",
+      "parameters": [
+        {
+          "name": "sql",
+          "type": "SQL",
+          "required": true
+        },
+        {
+          "name": "expectedSql",
+          "type": "SQL",
+          "required": true
+        }
+      ],
+      "contract": {
+        "sql": "{{sql}}",
+        "expectedSql": "{{expectedSql}}"
+      },
+      "example": {
+        "columns": [
+          "a"
+        ],
+        "min": 0,
+        "max": 10000,
+        "sql": "case when a=2500 then 0 else a end",
+        "expectedSql": "a"
+      },
+      "source": {
+        "type": "pitfall-gallery",
+        "id": "injected-boundary"
+      }
+    },
+    {
+      "id": "null-filter",
+      "name": "Retain NULL rows in the declared failing set",
+      "invariant": "Retain NULL rows in the declared failing set",
+      "category": "pitfall-gallery",
+      "kind": "relational",
+      "parameters": [
+        {
+          "name": "sql",
+          "type": "SQL",
+          "required": true
+        },
+        {
+          "name": "expectedSql",
+          "type": "SQL",
+          "required": true
+        }
+      ],
+      "contract": {
+        "sql": "{{sql}}",
+        "expectedSql": "{{expectedSql}}"
+      },
+      "example": {
+        "sql": "select id from orders where customer_id <> 'missing'",
+        "expectedSql": "select id from orders where customer_id <> 'missing' or customer_id is null"
+      },
+      "source": {
+        "type": "pitfall-gallery",
+        "id": "null-filter"
+      }
+    },
+    {
+      "id": "join-fanout",
+      "name": "No double counting after join on key K",
+      "invariant": "No double counting after join on key K",
+      "category": "pitfall-gallery",
+      "kind": "relational",
+      "parameters": [
+        {
+          "name": "sql",
+          "type": "SQL",
+          "required": true
+        },
+        {
+          "name": "expectedSql",
+          "type": "SQL",
+          "required": true
+        }
+      ],
+      "contract": {
+        "sql": "{{sql}}",
+        "expectedSql": "{{expectedSql}}"
+      },
+      "example": {
+        "sql": "select o.customer_id, sum(o.amount) as revenue from orders o left join customers c on o.customer_id=c.id group by o.customer_id",
+        "expectedSql": "select o.customer_id, sum(o.amount) as revenue from orders o left join (select distinct id from customers) c on o.customer_id=c.id group by o.customer_id"
+      },
+      "source": {
+        "type": "pitfall-gallery",
+        "id": "join-fanout"
+      }
+    },
+    {
+      "id": "distinct-count",
+      "name": "Count distinct source records after a fan-out join",
+      "invariant": "Count distinct source records after a fan-out join",
+      "category": "pitfall-gallery",
+      "kind": "relational",
+      "parameters": [
+        {
+          "name": "sql",
+          "type": "SQL",
+          "required": true
+        },
+        {
+          "name": "expectedSql",
+          "type": "SQL",
+          "required": true
+        }
+      ],
+      "contract": {
+        "sql": "{{sql}}",
+        "expectedSql": "{{expectedSql}}"
+      },
+      "example": {
+        "sql": "select count(o.id) as orders from orders o left join customers c on o.customer_id=c.id",
+        "expectedSql": "select count(distinct o.id) as orders from orders o left join customers c on o.customer_id=c.id"
+      },
+      "source": {
+        "type": "pitfall-gallery",
+        "id": "distinct-count"
+      }
+    },
+    {
+      "id": "fivetran-sage-intacct-48",
+      "name": "Restrict the liability fallback",
+      "invariant": "Restrict the liability fallback",
+      "category": "incident-replay",
+      "kind": "relational",
+      "parameters": [
+        {
+          "name": "sql",
+          "type": "SQL",
+          "required": true
+        },
+        {
+          "name": "expectedSql",
+          "type": "SQL",
+          "required": true
+        }
+      ],
+      "contract": {
+        "sql": "{{sql}}",
+        "expectedSql": "{{expectedSql}}"
+      },
+      "example": {
+        "sql": "when (normal_balance = 'credit' and account_type = 'balancesheet' and category not in {{ var('sage_intacct_category_liability') }} or category not in ('Partners Equity','Retained Earnings','Dividend Paid')) then 'Liability'",
+        "expectedSql": "when (normal_balance = 'credit' and account_type = 'balancesheet' and category not in {{ var('sage_intacct_category_liability') }} and category not in ('Partners Equity','Retained Earnings','Dividend Paid')) then 'Liability'"
+      },
+      "source": {
+        "type": "incident-replay",
+        "id": "fivetran-sage-intacct-48",
+        "status": "not-runnable",
+        "reason": "Jinja variable list requires dbt configuration; minimal stub could change the three-valued predicate semantics.",
+        "contract": null
+      }
+    },
+    {
+      "id": "fivetran-dbt-recharge-58",
+      "name": "Add Recharge order attribute columns",
+      "invariant": "Add Recharge order attribute columns",
+      "category": "incident-replay",
+      "kind": "relational",
+      "parameters": [
+        {
+          "name": "sql",
+          "type": "SQL",
+          "required": true
+        },
+        {
+          "name": "expectedSql",
+          "type": "SQL",
+          "required": true
+        }
+      ],
+      "contract": {
+        "sql": "{{sql}}",
+        "expectedSql": "{{expectedSql}}"
+      },
+      "example": {
+        "sql": "",
+        "expectedSql": ""
+      },
+      "source": {
+        "type": "incident-replay",
+        "id": "fivetran-dbt-recharge-58",
+        "status": "excluded",
+        "reason": "1,326,273-byte multi-file schema and model diff exceeds practical small-case extraction; not a single isolated logic fix.",
+        "contract": null
+      }
+    },
+    {
+      "id": "fivetran-dbt-mixpanel-78",
+      "name": "Correct user activity periods",
+      "invariant": "Correct user activity periods",
+      "category": "incident-replay",
+      "kind": "relational",
+      "parameters": [
+        {
+          "name": "sql",
+          "type": "SQL",
+          "required": true
+        },
+        {
+          "name": "expectedSql",
+          "type": "SQL",
+          "required": true
+        }
+      ],
+      "contract": {
+        "sql": "{{sql}}",
+        "expectedSql": "{{expectedSql}}"
+      },
+      "example": {
+        "sql": "",
+        "expectedSql": ""
+      },
+      "source": {
+        "type": "incident-replay",
+        "id": "fivetran-dbt-mixpanel-78",
+        "status": "excluded",
+        "reason": "1,029,488-byte multi-model graph diff; faithful behavior needs incremental warehouse models and history.",
+        "contract": null
+      }
+    },
+    {
+      "id": "fivetran-dbt-twilio-30",
+      "name": "Correct account overview history",
+      "invariant": "Correct account overview history",
+      "category": "incident-replay",
+      "kind": "relational",
+      "parameters": [
+        {
+          "name": "sql",
+          "type": "SQL",
+          "required": true
+        },
+        {
+          "name": "expectedSql",
+          "type": "SQL",
+          "required": true
+        }
+      ],
+      "contract": {
+        "sql": "{{sql}}",
+        "expectedSql": "{{expectedSql}}"
+      },
+      "example": {
+        "sql": "",
+        "expectedSql": ""
+      },
+      "source": {
+        "type": "incident-replay",
+        "id": "fivetran-dbt-twilio-30",
+        "status": "excluded",
+        "reason": "1,121,264-byte multi-model graph diff; no isolated SQLite contract can preserve the model history semantics.",
+        "contract": null
+      }
+    },
+    {
+      "id": "fivetran-salesforce-92",
+      "name": "Scale forecast probability",
+      "invariant": "Scale forecast probability",
+      "category": "incident-replay",
+      "kind": "relational",
+      "parameters": [
+        {
+          "name": "sql",
+          "type": "SQL",
+          "required": true
+        },
+        {
+          "name": "expectedSql",
+          "type": "SQL",
+          "required": true
+        }
+      ],
+      "contract": {
+        "sql": "{{sql}}",
+        "expectedSql": "{{expectedSql}}"
+      },
+      "example": {
+        "sql": "round(sum(amount * probability)) as total_pipeline_forecast_amount",
+        "expectedSql": "round(sum(amount * probability / 100.0)) as total_pipeline_forecast_amount"
+      },
+      "source": {
+        "type": "incident-replay",
+        "id": "fivetran-salesforce-92",
+        "status": "not-runnable",
+        "reason": "The fragment is SQLite-compatible, but the supplied fix changes a derived multi-model output and is outside the browser's input/output grammar.",
+        "contract": null
+      }
+    },
+    {
+      "id": "fivetran-stripe-162",
+      "name": "Aggregate refund transactions before joining",
+      "invariant": "Aggregate refund transactions before joining",
+      "category": "incident-replay",
+      "kind": "relational",
+      "parameters": [
+        {
+          "name": "sql",
+          "type": "SQL",
+          "required": true
+        },
+        {
+          "name": "expectedSql",
+          "type": "SQL",
+          "required": true
+        }
+      ],
+      "contract": {
+        "sql": "{{sql}}",
+        "expectedSql": "{{expectedSql}}"
+      },
+      "example": {
+        "sql": "select * from {{ ref('stg_stripe__refund') }}",
+        "expectedSql": "select refund.charge_id, refund.source_relation, sum(refund.amount) as amount, sum(balance_transaction.fee) as fee from {{ ref('stg_stripe__refund') }} as refund left join balance_transaction on refund.balance_transaction_id = balance_transaction.balance_transaction_id and refund.source_relation = balance_transaction.source_relation group by 1, 2"
+      },
+      "source": {
+        "type": "incident-replay",
+        "id": "fivetran-stripe-162",
+        "status": "not-runnable",
+        "reason": "Jinja refs and multi-model join graph; reduction to local SQL would omit source relation and upstream balance transaction model.",
+        "contract": null
+      }
+    },
+    {
+      "id": "fivetran-zendesk-304",
+      "name": "Make first reply ordering deterministic",
+      "invariant": "Make first reply ordering deterministic",
+      "category": "incident-replay",
+      "kind": "relational",
+      "parameters": [
+        {
+          "name": "sql",
+          "type": "SQL",
+          "required": true
+        },
+        {
+          "name": "expectedSql",
+          "type": "SQL",
+          "required": true
+        }
+      ],
+      "contract": {
+        "sql": "{{sql}}",
+        "expectedSql": "{{expectedSql}}"
+      },
+      "example": {
+        "sql": "",
+        "expectedSql": ""
+      },
+      "source": {
+        "type": "incident-replay",
+        "id": "fivetran-zendesk-304",
+        "status": "excluded",
+        "reason": "1,343,555-byte multi-model history diff; faithful case needs warehouse models and source event history.",
+        "contract": null
+      }
+    },
+    {
+      "id": "fivetran-hubspot-236",
+      "name": "Prevent email event join fan-out",
+      "invariant": "Prevent email event join fan-out",
+      "category": "incident-replay",
+      "kind": "relational",
+      "parameters": [
+        {
+          "name": "sql",
+          "type": "SQL",
+          "required": true
+        },
+        {
+          "name": "expectedSql",
+          "type": "SQL",
+          "required": true
+        }
+      ],
+      "contract": {
+        "sql": "{{sql}}",
+        "expectedSql": "{{expectedSql}}"
+      },
+      "example": {
+        "sql": "left join contacts on events_joined.recipient_email_address = contacts.email and events_joined.source_relation = contacts.source_relation",
+        "expectedSql": "left join contacts_ranked as contacts on events_joined.recipient_email_address = contacts.email and events_joined.source_relation = contacts.source_relation and contacts.email_rank = 1"
+      },
+      "source": {
+        "type": "incident-replay",
+        "id": "fivetran-hubspot-236",
+        "status": "not-runnable",
+        "reason": "Jinja ref plus multi-model event/contact graph; ranking CTE depends on upstream contact fields and source relation.",
+        "contract": null
+      }
+    },
+    {
+      "id": "fivetran-sage-intacct-54",
+      "name": "Correct account classification fallback rules",
+      "invariant": "Correct account classification fallback rules",
+      "category": "incident-replay",
+      "kind": "relational",
+      "parameters": [
+        {
+          "name": "sql",
+          "type": "SQL",
+          "required": true
+        },
+        {
+          "name": "expectedSql",
+          "type": "SQL",
+          "required": true
+        }
+      ],
+      "contract": {
+        "sql": "{{sql}}",
+        "expectedSql": "{{expectedSql}}"
+      },
+      "example": {
+        "sql": "",
+        "expectedSql": ""
+      },
+      "source": {
+        "type": "incident-replay",
+        "id": "fivetran-sage-intacct-54",
+        "status": "excluded",
+        "reason": "2,416,782-byte multi-model graph diff; three downstream models and Jinja variables prevent a faithful isolated extraction.",
+        "contract": null
+      }
+    },
+    {
+      "id": "fivetran-salesforce-103",
+      "name": "Treat missing win/loss amounts as zero",
+      "invariant": "Treat missing win/loss amounts as zero",
+      "category": "incident-replay",
+      "kind": "relational",
+      "parameters": [
+        {
+          "name": "sql",
+          "type": "SQL",
+          "required": true
+        },
+        {
+          "name": "expectedSql",
+          "type": "SQL",
+          "required": true
+        }
+      ],
+      "contract": {
+        "sql": "{{sql}}",
+        "expectedSql": "{{expectedSql}}"
+      },
+      "example": {
+        "sql": "when (bookings_amount_closed_this_month + lost_amount_this_month) > 0 then bookings_amount_closed_this_month / (bookings_amount_closed_this_month + lost_amount_this_month) * 100",
+        "expectedSql": "when (coalesce(bookings_amount_closed_this_month, 0) + coalesce(lost_amount_this_month, 0)) > 0 then coalesce(bookings_amount_closed_this_month, 0) / (coalesce(bookings_amount_closed_this_month, 0) + coalesce(lost_amount_this_month, 0)) * 100"
+      },
+      "source": {
+        "type": "incident-replay",
+        "id": "fivetran-salesforce-103",
+        "status": "not-runnable",
+        "reason": "SQLite-compatible expression but the actual PR spans several aggregation models; preserving complete NULL grouping inputs needs the upstream graph.",
+        "contract": null
+      }
+    },
+    {
+      "id": "dbt-utils-1065",
+      "name": "Fail recency checks on NULL timestamps",
+      "invariant": "Fail recency checks on NULL timestamps",
+      "category": "incident-replay",
+      "kind": "relational",
+      "parameters": [
+        {
+          "name": "sql",
+          "type": "SQL",
+          "required": true
+        },
+        {
+          "name": "expectedSql",
+          "type": "SQL",
+          "required": true
+        }
+      ],
+      "contract": {
+        "sql": "{{sql}}",
+        "expectedSql": "{{expectedSql}}"
+      },
+      "example": {
+        "sql": "select most_recent from recency where most_recent < threshold",
+        "expectedSql": "select most_recent from recency where most_recent < threshold or most_recent is null"
+      },
+      "source": {
+        "type": "incident-replay",
+        "id": "dbt-utils-1065",
+        "status": "runnable",
+        "reason": "SQLite scalar filter; threshold is a documented literal stub for the dbt Jinja expression.",
+        "contract": "NULL timestamp is returned as a failing row by fixed SQL; buggy SQL returns no row."
+      }
+    },
+    {
+      "id": "dbt-utils-1152",
+      "name": "Match NULL group keys in fewer-row comparisons",
+      "invariant": "Match NULL group keys in fewer-row comparisons",
+      "category": "incident-replay",
+      "kind": "relational",
+      "parameters": [
+        {
+          "name": "sql",
+          "type": "SQL",
+          "required": true
+        },
+        {
+          "name": "expectedSql",
+          "type": "SQL",
+          "required": true
+        }
+      ],
+      "contract": {
+        "sql": "{{sql}}",
+        "expectedSql": "{{expectedSql}}"
+      },
+      "example": {
+        "sql": "and a.group_col = b.group_col",
+        "expectedSql": "and (a.group_col = b.group_col or (a.group_col is null and b.group_col is null))"
+      },
+      "source": {
+        "type": "incident-replay",
+        "id": "dbt-utils-1152",
+        "status": "runnable",
+        "reason": "SQLite join predicate with documented relation stubs.",
+        "contract": "Fixed join matches the NULL group and reports one count delta; buggy join leaves two unmatched rows."
+      }
+    },
+    {
+      "id": "dbt-utils-1146",
+      "name": "Coalesce absent grouped counts",
+      "invariant": "Coalesce absent grouped counts",
+      "category": "incident-replay",
+      "kind": "relational",
+      "parameters": [
+        {
+          "name": "sql",
+          "type": "SQL",
+          "required": true
+        },
+        {
+          "name": "expectedSql",
+          "type": "SQL",
+          "required": true
+        }
+      ],
+      "contract": {
+        "sql": "{{sql}}",
+        "expectedSql": "{{expectedSql}}"
+      },
+      "example": {
+        "sql": "count_our_model, count_comparison_model",
+        "expectedSql": "coalesce(count_our_model, 0) as count_our_model, coalesce(count_comparison_model, 0) as count_comparison_model"
+      },
+      "source": {
+        "type": "incident-replay",
+        "id": "dbt-utils-1146",
+        "status": "runnable",
+        "reason": "SQLite projection over a full outer join with table stubs.",
+        "contract": "Fixed output uses zero for the missing side; buggy output contains NULL."
+      }
+    },
+    {
+      "id": "dbt-utils-1151",
+      "name": "Match NULL group keys in equal-rowcount",
+      "invariant": "Match NULL group keys in equal-rowcount",
+      "category": "incident-replay",
+      "kind": "relational",
+      "parameters": [
+        {
+          "name": "sql",
+          "type": "SQL",
+          "required": true
+        },
+        {
+          "name": "expectedSql",
+          "type": "SQL",
+          "required": true
+        }
+      ],
+      "contract": {
+        "sql": "{{sql}}",
+        "expectedSql": "{{expectedSql}}"
+      },
+      "example": {
+        "sql": "and a.group_col = b.group_col",
+        "expectedSql": "and (a.group_col = b.group_col or (a.group_col is null and b.group_col is null))"
+      },
+      "source": {
+        "type": "incident-replay",
+        "id": "dbt-utils-1151",
+        "status": "runnable",
+        "reason": "SQLite join predicate with documented relation stubs.",
+        "contract": "Fixed join yields one matched group; buggy join yields unmatched NULL rows."
+      }
+    },
+    {
+      "id": "dbt-utils-1144",
+      "name": "Fail fewer-row comparison when both inputs are empty",
+      "invariant": "Fail fewer-row comparison when both inputs are empty",
+      "category": "incident-replay",
+      "kind": "relational",
+      "parameters": [
+        {
+          "name": "sql",
+          "type": "SQL",
+          "required": true
+        },
+        {
+          "name": "expectedSql",
+          "type": "SQL",
+          "required": true
+        }
+      ],
+      "contract": {
+        "sql": "{{sql}}",
+        "expectedSql": "{{expectedSql}}"
+      },
+      "example": {
+        "sql": "sum(coalesce(row_count_delta, 0))",
+        "expectedSql": "coalesce(sum(row_count_delta), 1)"
+      },
+      "source": {
+        "type": "incident-replay",
+        "id": "dbt-utils-1144",
+        "status": "runnable",
+        "reason": "SQLite aggregate expression; empty input directly reproduces the reported NULL sum.",
+        "contract": "Fixed fail calculation is 1 and buggy calculation is NULL on empty input."
+      }
+    },
+    {
+      "id": "dbt-utils-1090",
+      "name": "Coalesce missing equal-rowcount counts",
+      "invariant": "Coalesce missing equal-rowcount counts",
+      "category": "incident-replay",
+      "kind": "relational",
+      "parameters": [
+        {
+          "name": "sql",
+          "type": "SQL",
+          "required": true
+        },
+        {
+          "name": "expectedSql",
+          "type": "SQL",
+          "required": true
+        }
+      ],
+      "contract": {
+        "sql": "{{sql}}",
+        "expectedSql": "{{expectedSql}}"
+      },
+      "example": {
+        "sql": "count_a, count_b, abs(coalesce(count_a, 0) - coalesce(count_b, 0)) as diff_count",
+        "expectedSql": "coalesce(count_a, 0) as count_a, coalesce(count_b, 0) as count_b, abs(coalesce(count_a, 0) - coalesce(count_b, 0)) as diff_count"
+      },
+      "source": {
+        "type": "incident-replay",
+        "id": "dbt-utils-1090",
+        "status": "not-runnable",
+        "reason": "The diff contains a dbt test macro and config-driven failure calculation; the query fragment alone does not preserve the macro contract.",
+        "contract": null
+      }
+    },
+    {
+      "id": "dbt-utils-987",
+      "name": "Coalesce counts before computing grouped row differences",
+      "invariant": "Coalesce counts before computing grouped row differences",
+      "category": "incident-replay",
+      "kind": "relational",
+      "parameters": [
+        {
+          "name": "sql",
+          "type": "SQL",
+          "required": true
+        },
+        {
+          "name": "expectedSql",
+          "type": "SQL",
+          "required": true
+        }
+      ],
+      "contract": {
+        "sql": "{{sql}}",
+        "expectedSql": "{{expectedSql}}"
+      },
+      "example": {
+        "sql": "abs(count_a - count_b) as diff_count",
+        "expectedSql": "abs(coalesce(count_a, 0) - coalesce(count_b, 0)) as diff_count"
+      },
+      "source": {
+        "type": "incident-replay",
+        "id": "dbt-utils-987",
+        "status": "runnable",
+        "reason": "SQLite arithmetic over the grouped counts produced by the documented full-join relation stub.",
+        "contract": "A group present on only one side yields a numeric difference after the fix; buggy arithmetic returns NULL."
+      }
+    },
+    {
+      "id": "dbt-utils-974",
+      "name": "Handle empty equal-rowcount tables",
+      "invariant": "Handle empty equal-rowcount tables",
+      "category": "incident-replay",
+      "kind": "relational",
+      "parameters": [
+        {
+          "name": "sql",
+          "type": "SQL",
+          "required": true
+        },
+        {
+          "name": "expectedSql",
+          "type": "SQL",
+          "required": true
+        }
+      ],
+      "contract": {
+        "sql": "{{sql}}",
+        "expectedSql": "{{expectedSql}}"
+      },
+      "example": {
+        "sql": "sum(diff_count)",
+        "expectedSql": "coalesce(sum(diff_count), 0)"
+      },
+      "source": {
+        "type": "incident-replay",
+        "id": "dbt-utils-974",
+        "status": "runnable",
+        "reason": "SQLite aggregate expressions over empty relations.",
+        "contract": "Fixed result is zero while buggy result is NULL."
+      }
+    },
+    {
+      "id": "dbt-utils-786",
+      "name": "Use QUALIFY for Databricks deduplication",
+      "invariant": "Use QUALIFY for Databricks deduplication",
+      "category": "incident-replay",
+      "kind": "relational",
+      "parameters": [
+        {
+          "name": "sql",
+          "type": "SQL",
+          "required": true
+        },
+        {
+          "name": "expectedSql",
+          "type": "SQL",
+          "required": true
+        }
+      ],
+      "contract": {
+        "sql": "{{sql}}",
+        "expectedSql": "{{expectedSql}}"
+      },
+      "example": {
+        "sql": "",
+        "expectedSql": "select * from relation qualify row_number() over (partition by partition_by order by order_by) = 1"
+      },
+      "source": {
+        "type": "incident-replay",
+        "id": "dbt-utils-786",
+        "status": "not-runnable",
+        "reason": "QUALIFY is warehouse-specific and the source PR's bug depends on adapter dispatch and a multi-column deduplication model.",
+        "contract": null
+      }
+    },
+    {
+      "id": "dbt-utils-416",
+      "name": "Fix adapter dispatch namespace",
+      "invariant": "Fix adapter dispatch namespace",
+      "category": "incident-replay",
+      "kind": "relational",
+      "parameters": [
+        {
+          "name": "sql",
+          "type": "SQL",
+          "required": true
+        },
+        {
+          "name": "expectedSql",
+          "type": "SQL",
+          "required": true
+        }
+      ],
+      "contract": {
+        "sql": "{{sql}}",
+        "expectedSql": "{{expectedSql}}"
+      },
+      "example": {
+        "sql": "select count(*) from validation_errors",
+        "expectedSql": "select * from validation_errors"
+      },
+      "source": {
+        "type": "incident-replay",
+        "id": "dbt-utils-416",
+        "status": "not-runnable",
+        "reason": "dbt adapter.dispatch and kwargs macros are required; the diff does not specify a standalone SQLite contract.",
+        "contract": null
+      }
+    }
+  ]
+}

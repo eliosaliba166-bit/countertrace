@@ -1,0 +1,6 @@
+{
+  "headers": ["payment_id", "amount"],
+  "rows": [[1, 40], [1, 40]],
+  "key": "payment_id",
+  "value": "amount"
+}

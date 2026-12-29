@@ -1,0 +1,11 @@
+{
+  "scope": "Local Node permission-model check. Not a container or hostile-code sandbox.",
+  "permissions": {
+    "read": true,
+    "write": false,
+    "child": false
+  },
+  "incident": true,
+  "abstention": true,
+  "contributions": true
+}

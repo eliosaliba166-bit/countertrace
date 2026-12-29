@@ -1,0 +1,9 @@
+{
+  "rows": [
+    ["a-b", "c"],
+    ["a", "b-c"],
+    [null, "x"],
+    ["_dbt_utils_surrogate_key_null_", "x"],
+    ["fruit", "apple"]
+  ]
+}

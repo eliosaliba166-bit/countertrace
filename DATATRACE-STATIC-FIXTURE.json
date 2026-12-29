@@ -1,0 +1,340 @@
+{
+  "source": "https://github.com/HKUSTDial/datatrace",
+  "gitBlobs": {
+    "project_ecom.py": "097f8feb301933cceea0fd222b2eb7f5e9f8b03d",
+    "project_retails.py": "6eae64f31c1fc69d0355e70dd0bee4a2fc0e967e",
+    "project_warehouse.py": "a8d6f523931c2d62a65e336b9fb4b38bdeec881e",
+    "tasks.jsonl": "96394afcb3539daff0b5163bd28810ebfb87af82"
+  },
+  "scope": "Static SQL FROM/JOIN projection. No upstream code executed. Gold is evaluation-only.",
+  "projects": {
+    "ecom": {
+      "models": {
+        "stg_customers": [
+          "raw_customers"
+        ],
+        "stg_orders": [
+          "raw_orders"
+        ],
+        "stg_payments": [
+          "raw_payments"
+        ],
+        "fct_orders": [
+          "stg_orders",
+          "stg_customers",
+          "stg_payments"
+        ],
+        "dim_customers": [
+          "stg_customers",
+          "stg_orders"
+        ]
+      },
+      "tests": {
+        "fct_orders__paid_amount_non_negative": "fct_orders",
+        "fct_orders__no_null_customer": "fct_orders",
+        "fct_orders__unique_order_id": "fct_orders",
+        "fct_orders__paid_amount_not_null": "fct_orders",
+        "fct_orders__paid_matches_order": "fct_orders",
+        "dim_customers__row_count": "dim_customers"
+      },
+      "issues": []
+    },
+    "retails": {
+      "models": {
+        "stg_customer": [
+          "customer"
+        ],
+        "stg_orders": [
+          "orders"
+        ],
+        "stg_nation": [
+          "nation"
+        ],
+        "stg_supplier": [
+          "supplier"
+        ],
+        "fct_customer": [
+          "stg_customer",
+          "stg_nation",
+          "stg_orders"
+        ],
+        "dim_nation": [
+          "stg_customer",
+          "stg_supplier",
+          "stg_nation",
+          "region"
+        ]
+      },
+      "tests": {
+        "fct_customer__no_null_name": "fct_customer",
+        "fct_customer__unique_custkey": "fct_customer",
+        "fct_customer__spend_non_negative": "fct_customer",
+        "fct_customer__row_count": "fct_customer",
+        "dim_nation__row_count": "dim_nation"
+      },
+      "issues": []
+    },
+    "warehouse": {
+      "models": {
+        "stg_customers": [
+          "raw_customers"
+        ],
+        "stg_invoices": [
+          "raw_invoices"
+        ],
+        "stg_payments": [
+          "raw_payments"
+        ],
+        "int_invoice_payments": [
+          "stg_invoices",
+          "stg_payments"
+        ],
+        "fct_invoices": [
+          "int_invoice_payments",
+          "stg_customers"
+        ],
+        "dim_customers": [
+          "stg_customers",
+          "fct_invoices"
+        ]
+      },
+      "tests": {
+        "fct_invoices__country_not_null": "fct_invoices",
+        "fct_invoices__unique_invoice": "fct_invoices",
+        "fct_invoices__paid_not_null": "fct_invoices",
+        "fct_invoices__paid_le_invoiced": "fct_invoices",
+        "dim_customers__row_count": "dim_customers"
+      },
+      "issues": [
+        {
+          "id": "DATA-388",
+          "status": "open",
+          "title": "Missing country on some customers after CRM connector upgrade",
+          "body": "Since we swapped the CRM source connector last week, a chunk of customers show a blank region on the exec dashboard. Looks like the country field isn't coming through from the raw customer feed for some rows. Started right after the connector change.",
+          "mentions": [
+            "table:raw_customers",
+            "model:stg_customers"
+          ]
+        },
+        {
+          "id": "DATA-417",
+          "status": "open",
+          "title": "EU paid revenue looks ~2x since billing migration",
+          "body": "Finance flagged that paid totals are roughly double the invoiced amounts for many accounts since the billing/payments migration. Smells like duplicated payment rows or a bad join in the invoice/payments rollup. Reconciliation (paid vs invoiced) is off.",
+          "mentions": [
+            "model:int_invoice_payments",
+            "table:raw_payments"
+          ]
+        },
+        {
+          "id": "DATA-431",
+          "status": "closed",
+          "title": "January revenue dip in early-2024 monthly report",
+          "body": "Monthly revenue dropped for Jan 2024 after someone tightened a staging date filter on invoices. January invoices may be getting excluded upstream.",
+          "mentions": [
+            "model:stg_invoices"
+          ]
+        },
+        {
+          "id": "DATA-405",
+          "status": "closed",
+          "title": "Dashboard color theme inconsistent on mobile",
+          "body": "Unrelated front-end ticket; the revenue tiles use the old palette.",
+          "mentions": []
+        },
+        {
+          "id": "DATA-452",
+          "status": "open",
+          "title": "Some customers show inflated invoice counts and lifetime paid",
+          "body": "A handful of customers show far more invoices and higher lifetime paid than they actually have since the latest CRM load. The per-customer rollups look like they are double-counting for those accounts, and the usual safeguards did not flag anything.",
+          "mentions": [
+            "model:stg_customers"
+          ]
+        }
+      ]
+    }
+  },
+  "tasks": [
+    {
+      "id": "ecom::null_injection",
+      "project": "ecom",
+      "observed": [
+        {
+          "type": "test",
+          "name": "fct_orders__paid_amount_not_null"
+        }
+      ],
+      "goldNode": "table:raw_payments"
+    },
+    {
+      "id": "ecom::duplicate_pk",
+      "project": "ecom",
+      "observed": [
+        {
+          "type": "test",
+          "name": "fct_orders__unique_order_id"
+        }
+      ],
+      "goldNode": "table:raw_orders"
+    },
+    {
+      "id": "ecom::incorrect_join_key",
+      "project": "ecom",
+      "observed": [
+        {
+          "type": "test",
+          "name": "fct_orders__paid_matches_order"
+        }
+      ],
+      "goldNode": "model:fct_orders"
+    },
+    {
+      "id": "ecom::off_by_one_temporal",
+      "project": "ecom",
+      "observed": [
+        {
+          "type": "drift",
+          "name": "dim_customers"
+        },
+        {
+          "type": "drift",
+          "name": "fct_orders"
+        }
+      ],
+      "goldNode": "model:stg_orders"
+    },
+    {
+      "id": "ecom::column_rename",
+      "project": "ecom",
+      "observed": [
+        {
+          "type": "model",
+          "name": "fct_orders"
+        }
+      ],
+      "goldNode": "model:stg_customers"
+    },
+    {
+      "id": "retails::null_injection",
+      "project": "retails",
+      "observed": [
+        {
+          "type": "test",
+          "name": "fct_customer__no_null_name"
+        }
+      ],
+      "goldNode": "table:customer"
+    },
+    {
+      "id": "retails::duplicate_pk",
+      "project": "retails",
+      "observed": [
+        {
+          "type": "drift",
+          "name": "dim_nation"
+        },
+        {
+          "type": "drift",
+          "name": "fct_customer"
+        }
+      ],
+      "goldNode": "table:customer"
+    },
+    {
+      "id": "retails::incorrect_join_key",
+      "project": "retails",
+      "observed": [
+        {
+          "type": "test",
+          "name": "fct_customer__unique_custkey"
+        },
+        {
+          "type": "test",
+          "name": "fct_customer__row_count"
+        }
+      ],
+      "goldNode": "model:fct_customer"
+    },
+    {
+      "id": "retails::off_by_one_temporal",
+      "project": "retails",
+      "observed": [
+        {
+          "type": "drift",
+          "name": "fct_customer"
+        }
+      ],
+      "goldNode": "model:stg_orders"
+    },
+    {
+      "id": "retails::column_rename",
+      "project": "retails",
+      "observed": [
+        {
+          "type": "model",
+          "name": "fct_customer"
+        }
+      ],
+      "goldNode": "model:stg_nation"
+    },
+    {
+      "id": "warehouse::null_injection",
+      "project": "warehouse",
+      "observed": [
+        {
+          "type": "test",
+          "name": "fct_invoices__country_not_null"
+        }
+      ],
+      "goldNode": "column:raw_customers.country_code"
+    },
+    {
+      "id": "warehouse::duplicate_pk",
+      "project": "warehouse",
+      "observed": [
+        {
+          "type": "test",
+          "name": "fct_invoices__paid_le_invoiced"
+        }
+      ],
+      "goldNode": "table:raw_payments"
+    },
+    {
+      "id": "warehouse::incorrect_join_key",
+      "project": "warehouse",
+      "observed": [
+        {
+          "type": "test",
+          "name": "fct_invoices__paid_le_invoiced"
+        }
+      ],
+      "goldNode": "model:int_invoice_payments"
+    },
+    {
+      "id": "warehouse::off_by_one_temporal",
+      "project": "warehouse",
+      "observed": [
+        {
+          "type": "drift",
+          "name": "dim_customers"
+        },
+        {
+          "type": "drift",
+          "name": "fct_invoices"
+        }
+      ],
+      "goldNode": "model:stg_invoices"
+    },
+    {
+      "id": "warehouse::column_rename",
+      "project": "warehouse",
+      "observed": [
+        {
+          "type": "model",
+          "name": "fct_invoices"
+        }
+      ],
+      "goldNode": "model:stg_customers"
+    }
+  ]
+}

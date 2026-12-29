@@ -1,0 +1,41 @@
+{
+  "scope": "Locally generated snapshots and independent SQLite field comparison. No production or operator outcomes.",
+  "seeds": "719300 + index",
+  "cases": 600,
+  "oracleMatches": 600,
+  "affected": 388,
+  "structurallyCleanButCorrupt": 300,
+  "rows": 399,
+  "modes": {
+    "clean": {
+      "cases": 100,
+      "payloadAffected": 0,
+      "structureReview": 0
+    },
+    "amount": {
+      "cases": 100,
+      "payloadAffected": 100,
+      "structureReview": 0
+    },
+    "customer": {
+      "cases": 100,
+      "payloadAffected": 100,
+      "structureReview": 0
+    },
+    "both": {
+      "cases": 100,
+      "payloadAffected": 100,
+      "structureReview": 0
+    },
+    "structure": {
+      "cases": 100,
+      "payloadAffected": 0,
+      "structureReview": 100
+    },
+    "mixed": {
+      "cases": 100,
+      "payloadAffected": 88,
+      "structureReview": 100
+    }
+  }
+}

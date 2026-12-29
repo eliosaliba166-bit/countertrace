@@ -1,0 +1,217 @@
+{
+  "schemaVersion": 2,
+  "scope": "Deterministic paired fixture ablation using Wave 14 R1 mutations plus one witness-only gaming candidate and one clean repair emitted by the existing agent gate. These finite fixtures are not a population sample.",
+  "method": {
+    "badCases": 25,
+    "goodCases": 25,
+    "r1Mutations": 24,
+    "seedOnlyMutations": [
+      "M01",
+      "M11",
+      "M12",
+      "M15"
+    ],
+    "gamingCandidate": "authored-witness-overfit",
+    "cleanGateRepair": "authored-clean-repair",
+    "goodRepairControls": "24 exact restorations to the unmutated public model output plus the gate-produced clean numeric repair",
+    "paired": true,
+    "confidenceInterval": "Wilson 95% interval; descriptive for these finite fixtures, not statistical generalization"
+  },
+  "rows": [
+    {
+      "safeguard": "hold-out check",
+      "without": {
+        "falseApprovals": {
+          "n": 25,
+          "errors": 5,
+          "rate": 0.2,
+          "wilson95": [
+            0.0886,
+            0.3913
+          ]
+        },
+        "falseBlocks": {
+          "n": 25,
+          "errors": 0,
+          "rate": 0,
+          "wilson95": [
+            0,
+            0.1332
+          ]
+        }
+      },
+      "with": {
+        "falseApprovals": {
+          "n": 25,
+          "errors": 0,
+          "rate": 0,
+          "wilson95": [
+            0,
+            0.1332
+          ]
+        },
+        "falseBlocks": {
+          "n": 25,
+          "errors": 0,
+          "rate": 0,
+          "wilson95": [
+            0,
+            0.1332
+          ]
+        }
+      },
+      "effect": "Reduced false approvals by the four seed-only R1 mutations plus the gate-produced witness-only gaming case; no false blocks observed."
+    },
+    {
+      "safeguard": "change-intent contracts",
+      "without": {
+        "falseApprovals": {
+          "n": 25,
+          "errors": 5,
+          "rate": 0.2,
+          "wilson95": [
+            0.0886,
+            0.3913
+          ]
+        },
+        "falseBlocks": {
+          "n": 25,
+          "errors": 0,
+          "rate": 0,
+          "wilson95": [
+            0,
+            0.1332
+          ]
+        }
+      },
+      "with": {
+        "falseApprovals": {
+          "n": 25,
+          "errors": 4,
+          "rate": 0.16,
+          "wilson95": [
+            0.064,
+            0.3465
+          ]
+        },
+        "falseBlocks": {
+          "n": 25,
+          "errors": 0,
+          "rate": 0,
+          "wilson95": [
+            0,
+            0.1332
+          ]
+        }
+      },
+      "effect": "Blocked the one gate-produced gaming candidate marked outside its declared change region. Four R1 seed-only mutants are inside their declared model region and remain, so the intent contract does not replace semantic checks."
+    },
+    {
+      "safeguard": "risk-map-guided probes",
+      "without": {
+        "falseApprovals": {
+          "n": 25,
+          "errors": 4,
+          "rate": 0.16,
+          "wilson95": [
+            0.064,
+            0.3465
+          ]
+        },
+        "falseBlocks": {
+          "n": 25,
+          "errors": 0,
+          "rate": 0,
+          "wilson95": [
+            0,
+            0.1332
+          ]
+        }
+      },
+      "with": {
+        "falseApprovals": {
+          "n": 25,
+          "errors": 0,
+          "rate": 0,
+          "wilson95": [
+            0,
+            0.1332
+          ]
+        },
+        "falseBlocks": {
+          "n": 25,
+          "errors": 0,
+          "rate": 0,
+          "wilson95": [
+            0,
+            0.1332
+          ]
+        }
+      },
+      "effect": "Generated-domain probes exposed all four R1 seed-only mutations and the witness-only gaming case; no false blocks observed."
+    },
+    {
+      "safeguard": "conditional revocation",
+      "without": {
+        "falseApprovals": {
+          "n": 4,
+          "errors": 4,
+          "rate": 1,
+          "wilson95": [
+            0.5101,
+            1
+          ]
+        },
+        "falseBlocks": {
+          "n": 25,
+          "errors": 0,
+          "rate": 0,
+          "wilson95": [
+            0,
+            0.1332
+          ]
+        }
+      },
+      "with": {
+        "falseApprovals": {
+          "n": 4,
+          "errors": 0,
+          "rate": 0,
+          "wilson95": [
+            0,
+            0.4899
+          ]
+        },
+        "falseBlocks": {
+          "n": 25,
+          "errors": 0,
+          "rate": 0,
+          "wilson95": [
+            0,
+            0.1332
+          ]
+        }
+      },
+      "effect": "Rechecking assumptions after generated data arrived revoked all four initially accepted seed-only mutations; this is the conditional-revocation subcohort."
+    }
+  ],
+  "findings": {
+    "holdoutFalseApprovalsReduced": 5,
+    "intentFalseApprovalsReduced": 1,
+    "riskFalseApprovalsReduced": 4,
+    "conditionalRevocations": 4,
+    "falseBlocksObserved": 0,
+    "noObservedFalseBlockEffect": [
+      "hold-out check",
+      "change-intent contracts",
+      "risk-map-guided probes",
+      "conditional revocation"
+    ]
+  },
+  "limitations": [
+    "The mutation cohort contains 24 authored cases, not independently sampled production changes.",
+    "Only one gate-produced clean repair and one gate-produced witness-only gaming repair are available; the remaining repair controls restore the original jaffle model output exactly.",
+    "Confidence intervals describe finite fixture rates and should not be read as population estimates.",
+    "Intent and revocation effects are scenario-specific and depend on the declared change region and assumption-break event."
+  ]
+}

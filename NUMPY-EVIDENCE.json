@@ -1,0 +1,59 @@
+{
+  "numpy": "2.3.5",
+  "seed": 49271,
+  "source": "https://github.com/numpy/numpy/issues/32522",
+  "scope": "Local NumPy execution. Python integer floor division is the reference. The guard supports explicit units and positive 32-bit integer divisors only.",
+  "example": {
+    "inputTicks": -7,
+    "unit": "us",
+    "divisor": 2,
+    "nativeTicks": -3,
+    "guardedTicks": -4,
+    "expectedTicks": -4
+  },
+  "units": {
+    "us": {
+      "cases": 9585,
+      "nativeMismatches": 3312,
+      "guardedMismatches": 0,
+      "negativeNonintegralMismatches": 3312,
+      "otherMismatches": 0,
+      "largeMagnitudeMismatches": 14
+    },
+    "ms": {
+      "cases": 9585,
+      "nativeMismatches": 3312,
+      "guardedMismatches": 0,
+      "negativeNonintegralMismatches": 3312,
+      "otherMismatches": 0,
+      "largeMagnitudeMismatches": 14
+    },
+    "ns": {
+      "cases": 9585,
+      "nativeMismatches": 3312,
+      "guardedMismatches": 0,
+      "negativeNonintegralMismatches": 3312,
+      "otherMismatches": 0,
+      "largeMagnitudeMismatches": 14
+    },
+    "D": {
+      "cases": 9585,
+      "nativeMismatches": 3312,
+      "guardedMismatches": 0,
+      "negativeNonintegralMismatches": 3312,
+      "otherMismatches": 0,
+      "largeMagnitudeMismatches": 14
+    },
+    "2us": {
+      "cases": 9585,
+      "nativeMismatches": 3312,
+      "guardedMismatches": 0,
+      "negativeNonintegralMismatches": 3312,
+      "otherMismatches": 0,
+      "largeMagnitudeMismatches": 14
+    }
+  },
+  "totalCases": 47925,
+  "nativeMismatches": 16560,
+  "guardedMismatches": 0
+}

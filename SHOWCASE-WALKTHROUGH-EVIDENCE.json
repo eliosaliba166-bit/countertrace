@@ -1,0 +1,49 @@
+{
+  "scope": "Captioned, focused browser renders replay captured local HTTP responses through the current UI. Silent walkthrough. No public deployment or continuous live recording.",
+  "sourceSha256": "f97a27135d62c07745e309683c26bb2c8ffd8b0769113ee852c59f82aabd2589",
+  "responseSha256": "b67ff92aba01533c7852851a01fedfdecef46b39dd1804189f1755e67c947eaf",
+  "captureSha256": "8e76c8911f9c71f5d1751a384c2aa3b9186b43720346fa658145dde82b0d8092",
+  "video": {
+    "file": "showcase-current-walkthrough.mp4",
+    "sha256": "504440ba1de37ef8fc22a50200addce3fccc0c9dc18ecddb5f78d496250989a0",
+    "bytes": 588122,
+    "seconds": 35
+  },
+  "frames": [
+    {
+      "file": "showcase-frames/frame-01.png",
+      "sha256": "5f8f0eaef8ba51b1d1136a8e1fb0bb47433f8f1c2d078ae0ff7b3de8dcf8353d",
+      "caption": "Countertrace · Local SQL incident review"
+    },
+    {
+      "file": "showcase-frames/frame-02.png",
+      "sha256": "1563c2b2d139507a00736e4f494d58234134f3ed7fe1d3793a3660b408a71e94",
+      "caption": "Detect · 98 of 99 orders violate the monetary contract."
+    },
+    {
+      "file": "showcase-frames/frame-03.png",
+      "sha256": "bf9215503b01ba5618887664a5027641fb492ebdff3a582844651236f574ec65",
+      "caption": "Inspect · Compare candidate divisors and held-out evidence."
+    },
+    {
+      "file": "showcase-frames/frame-04.png",
+      "sha256": "bcd49e917b098e9c5bacdd10f9d7639cb4bbe5e4a36ddbf3f5e39c2b23c6a278",
+      "caption": "Replay · The isolated correction passes and the original state is restored."
+    },
+    {
+      "file": "showcase-frames/frame-05.png",
+      "sha256": "5339b55a9f965afeb3f2fd8407f8dfc6ae24c8dec395cb817b9b589e9d35275b",
+      "caption": "Guardrail · Unsupported conditional SQL triggers abstention."
+    },
+    {
+      "file": "showcase-frames/frame-06.png",
+      "sha256": "6a6ca652e92189b6181b80461b0a59bac62889faa4cd6a4e43114d3bdd158f40",
+      "caption": "Boundary · A downstream error requires manual review."
+    },
+    {
+      "file": "showcase-frames/frame-07.png",
+      "sha256": "0c997485ce8adb79db7a6a306ca628f4ddabe839647b741263f6d3735e90371b",
+      "caption": "Control · Matching sampled contracts require no correction."
+    }
+  ]
+}

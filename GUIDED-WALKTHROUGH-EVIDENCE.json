@@ -1,0 +1,65 @@
+{
+  "scope": "Silent captioned holds of local browser states. Captions are recording-only. No hosted deployment.",
+  "sourceHashes": {
+    "countertrace-workspace.mjs": "be30f901c3a0cf641c8daf6fd0d98769fb2bc20bf4402aa9a6dc2840f1e09b97",
+    "workspace-hero.html": "6d58f7f16578af69b8d768b989ec126171cfc7d75f0b0fdc09af907ec9abc5dc",
+    "workspace-csv-audit.mjs": "0c6f6e10ea423c1cbc460e44dbb914c7b62df65b045f8f39f586e569b4b1f70d",
+    "jaffle-declared-workflow.mjs": "5c872e2f92829beda481476c477842a569e9f24c159cda3a4292a1f097698990",
+    "jaffle-active-sql.mjs": "e1cc153ae40252c36782ef9e68abf4096a023dc3a3a4248a00c970d26e188092",
+    "declared-probe-planner.mjs": "9ed9b108b5205a6deb03e67467bf8553131e8284706e1030836f231ae087d54f",
+    "capture-guided-walkthrough.mjs": "1609f57c387cd02e3be87a7f08a13f752447bf9fa1b561bf4ed0809f2c23835a",
+    "vendor/jaffle-shop/models-staging-stg_payments.sql": "eb899938258d1fba27fca716a7c334119912a2f9601282026097a7b6ce8cfcd2",
+    "two-column-export-audit.mjs": "0a2cbaefb16ea748a9895adf9a4a7a5121ddf1a103b3f59811a6302c089e7394",
+    "two-column-export-page.mjs": "b86c83a86cbdfd221ef77517859a9afef8acd066ef171888d665273b6e2ea4c2",
+    "auditable-probe-agent.mjs": "9c69822cfe35df049c6f8dfcd0721c1bc9944afdc80946e86cc7fae42400fca8",
+    "two-column-page.mjs": "c0e57026e2456be97d2aafd2046b61122335174a5de0748accb88683d4fb1e74",
+    "two-column-sql.mjs": "f7f456aaf4a6ec446644c7506f441c28ab3fcb3eecccb810d97494a3556e88d1",
+    "two-column-investigator.mjs": "9c3351034396d4c013ee2b16758924dc52d72f9963a20f44602c60590bbad32a",
+    "dbt-evidence-replay.mjs": "ec7710503c6b1907373b8d8fa6ec5294436dd6a4ae1a9acbc4785a1a46810a6e",
+    "DBT-BRANCH-INVESTIGATION-EVIDENCE.json": "4c236a061e08f53256d883e7e83f4a4f88b44635aeecc5168146b57d2b443a33"
+  },
+  "images": [
+    {
+      "name": "frame-01.png",
+      "path": "/",
+      "caption": "Start the guided local incident.",
+      "sha256": "f80fde6143fcb0fad3de02c1ee6e7d0c9bfd27eaf3fc7d15a5c4e3b11a618fb8"
+    },
+    {
+      "name": "frame-02.png",
+      "path": "/two-column-export",
+      "caption": "Paste recorded amount, discount and net cents.",
+      "sha256": "b62e6d33da44fb44d83be35db471e8a8e19a0309f1f3a5a543c98b1af7734eba"
+    },
+    {
+      "name": "frame-03.png",
+      "path": "/two-column-export",
+      "caption": "Run a full scan to check every supplied row.",
+      "sha256": "6227eed49b9b6befe69d692d2468c6937a9459dae1c5af31daf41901bf6c69f7"
+    },
+    {
+      "name": "frame-04.png",
+      "path": "/two-column?case=only-large&budget=8",
+      "caption": "A controlled SQL case exposes a pricing violation.",
+      "sha256": "ae788b9a143dbfbac537afd03749d88121a0f98fea2206d6179712398415fd35"
+    },
+    {
+      "name": "frame-05.png",
+      "path": "/two-column?case=rare-pair&budget=8",
+      "caption": "A bounded sample can miss a rare input pair.",
+      "sha256": "76578550f928ad58c11f45c1d64a18fa8f90a1b0b34def95aa398266c5a20afb"
+    },
+    {
+      "name": "frame-06.png",
+      "path": "/dbt-replay?case=compensating&step=1",
+      "caption": "Review recorded dbt decisions and run receipts.",
+      "sha256": "10b80fe42f8f1d6761d499fae9dfb2b225a40ba355cde1abf5cb6a3176308df3"
+    }
+  ],
+  "video": {
+    "file": "guided-walkthrough.mp4",
+    "sha256": "b64625a42f263431fd300de3c42a53fe867d0613632fcf8aff28c9bdf6a8a04e",
+    "bytes": 560595,
+    "seconds": 30
+  }
+}

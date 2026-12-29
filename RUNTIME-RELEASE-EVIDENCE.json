@@ -1,0 +1,26 @@
+{
+  "scope": "Local loopback runtime only. No public deployment or authentication.",
+  "node": "v24.16.0",
+  "runtimeFiles": 60,
+  "checks": {
+    "runtimeManifest": true,
+    "httpSmoke": true,
+    "headlessPageScript": true,
+    "serviceLifecycles": 2,
+    "chromiumDesktopAndMobile": true,
+    "extractedManifest": true,
+    "extractedHttpSmoke": true,
+    "extractedServiceLifecycles": 2,
+    "fixedGridDemo": true,
+    "studyBrowserOrders": 3,
+    "causalTraceDesktopAndMobile": true,
+    "freshContractVerification": true,
+    "gapAwareVerification": true,
+    "localCsvImport": true,
+    "csvCliReviewExit": true,
+    "manyToOneSql": true,
+    "customAggregateAudit": true,
+    "heroGuidedReview": true
+  },
+  "visualRegression": "Guided review checks final passes, stage failures and the causal trace. Fresh contract checks are bounded and may abstain."
+}

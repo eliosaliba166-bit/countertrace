@@ -1,0 +1,7 @@
+{
+  "scope": "Exhaustive comparison of declared predictions to fixed Jaffle SQL mutations for integer inputs 0 through 3000. The SQL wrapper rounds output to cents. This does not cover unlisted transformations.",
+  "hypotheses": 27,
+  "checked": 81027,
+  "mismatchCount": 0,
+  "examples": []
+}

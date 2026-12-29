@@ -1,0 +1,102 @@
+{
+  "scope": "Synthetic affine faults with a localized nonlinear perturbation. Review means a candidate survived sampled checks. Both strategies use at most six fresh probes. Model classification is disabled to isolate placement. Largest-gap placement is a targeted stress test.",
+  "seed": 729213,
+  "groups": [
+    {
+      "placement": "uniform",
+      "width": 0.002,
+      "cases": 500,
+      "baselineProposals": 496,
+      "coverageReviews": 488,
+      "stratifiedReviews": 490,
+      "coverageQueries": 6458,
+      "stratifiedQueries": 6456,
+      "coverageVetoes": 8,
+      "stratifiedVetoes": 6
+    },
+    {
+      "placement": "uniform",
+      "width": 0.01,
+      "cases": 500,
+      "baselineProposals": 475,
+      "coverageReviews": 439,
+      "stratifiedReviews": 446,
+      "coverageQueries": 6258,
+      "stratifiedQueries": 6275,
+      "coverageVetoes": 36,
+      "stratifiedVetoes": 29
+    },
+    {
+      "placement": "uniform",
+      "width": 0.05,
+      "cases": 500,
+      "baselineProposals": 411,
+      "coverageReviews": 252,
+      "stratifiedReviews": 279,
+      "coverageQueries": 5580,
+      "stratifiedQueries": 5643,
+      "coverageVetoes": 159,
+      "stratifiedVetoes": 132
+    },
+    {
+      "placement": "uniform",
+      "width": 0.2,
+      "cases": 500,
+      "baselineProposals": 140,
+      "coverageReviews": 0,
+      "stratifiedReviews": 8,
+      "coverageQueries": 4017,
+      "stratifiedQueries": 4118,
+      "coverageVetoes": 140,
+      "stratifiedVetoes": 132
+    },
+    {
+      "placement": "largest initial gap",
+      "width": 0.002,
+      "cases": 500,
+      "baselineProposals": 500,
+      "coverageReviews": 497,
+      "stratifiedReviews": 493,
+      "coverageQueries": 6495,
+      "stratifiedQueries": 6488,
+      "coverageVetoes": 3,
+      "stratifiedVetoes": 7
+    },
+    {
+      "placement": "largest initial gap",
+      "width": 0.01,
+      "cases": 500,
+      "baselineProposals": 500,
+      "coverageReviews": 455,
+      "stratifiedReviews": 483,
+      "coverageQueries": 6404,
+      "stratifiedQueries": 6467,
+      "coverageVetoes": 45,
+      "stratifiedVetoes": 17
+    },
+    {
+      "placement": "largest initial gap",
+      "width": 0.05,
+      "cases": 500,
+      "baselineProposals": 500,
+      "coverageReviews": 325,
+      "stratifiedReviews": 364,
+      "coverageQueries": 6146,
+      "stratifiedQueries": 6289,
+      "coverageVetoes": 175,
+      "stratifiedVetoes": 136
+    },
+    {
+      "placement": "largest initial gap",
+      "width": 0.2,
+      "cases": 500,
+      "baselineProposals": 500,
+      "coverageReviews": 0,
+      "stratifiedReviews": 12,
+      "coverageQueries": 5316,
+      "stratifiedQueries": 5678,
+      "coverageVetoes": 500,
+      "stratifiedVetoes": 488
+    }
+  ]
+}

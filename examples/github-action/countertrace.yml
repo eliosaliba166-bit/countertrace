@@ -1,0 +1,20 @@
+name: Countertrace SQL contract
+on:
+  pull_request:
+    paths:
+      - '**/*.sql'
+      - '.countertrace-contract.json'
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Compare base-branch SQL with pull request SQL
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git show "$BASE_SHA:examples/github-action/model.sql" > "$RUNNER_TEMP/base-model.sql"
+          node countertrace-cli.mjs diff --old "$RUNNER_TEMP/base-model.sql" --new examples/github-action/model.sql --contract .countertrace-contract.json --budget 8

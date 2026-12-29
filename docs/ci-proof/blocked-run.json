@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "ranLocally": true,
+  "githubRun": false,
+  "timestampUtc": "2026-12-29T17:07:00.023Z",
+  "baseCommit": "b236264d096c86a58315fe1f769755af9af72b8b",
+  "badCommit": "4c451312ee9fe337f8eadaee654a11e3e41a0d11",
+  "fixedCommit": "6061cb453eb4061f66d9867f0bf6dbaf7cf2f32d",
+  "command": "node \"$GITHUB_ACTION_PATH/countertrace-cli.mjs\" scan \"$CT_PROJECT\" --base \"$CT_BASE\" (local values: this CLI path, temporary repository, main)",
+  "phase": "bad-change",
+  "exitCode": 1,
+  "stdout": "{\n  \"schemaVersion\": 1,\n  \"project\": \"C:\\\\Users\\\\Admin\\\\AppData\\\\Local\\\\Temp\\\\countertrace-ci-proof-j0ja0C\",\n  \"base\": \"main\",\n  \"filesScanned\": 1,\n  \"counts\": {\n    \"COUNTEREXAMPLE_FOUND\": 1,\n    \"VERIFIED_WITHIN_BOUNDS\": 0,\n    \"ABSTAINED\": 0,\n    \"UNSUPPORTED\": 0\n  },\n  \"results\": [\n    {\n      \"model\": \"models/approved.sql\",\n      \"verdict\": \"COUNTEREXAMPLE_FOUND\",\n      \"reason\": \"Observed result rows differ from the declared reference query.\",\n      \"receiptHash\": \"e96e34accbda2d6c2c0b5fb50c0a8ccf2c2da4e04998f789f916c4061d8f65d2\",\n      \"actualRows\": [\n        {\n          \"amount\": 0\n        },\n        {\n          \"amount\": 14\n        },\n        {\n          \"amount\": 200\n        }\n      ],\n      \"expectedRows\": [\n        {\n          \"amount\": 0\n        },\n        {\n          \"amount\": 100\n        },\n        {\n          \"amount\": 7\n        }\n      ]\n    }\n  ]\n}\n",
+  "stderr": "",
+  "sarif": {
+    "version": "2.1.0",
+    "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+    "runs": [
+      {
+        "tool": {
+          "driver": {
+            "name": "Countertrace",
+            "informationUri": "https://example.invalid/countertrace",
+            "rules": [
+              {
+                "id": "CT001",
+                "name": "SQLContractCounterexample"
+              },
+              {
+                "id": "CT002",
+                "name": "SQLContractAbstention"
+              },
+              {
+                "id": "CT003",
+                "name": "UnsupportedSQL"
+              }
+            ]
+          }
+        },
+        "results": [
+          {
+            "ruleId": "CT001",
+            "level": "error",
+            "message": {
+              "text": "COUNTEREXAMPLE_FOUND: Observed result rows differ from the declared reference query."
+            },
+            "locations": [
+              {
+                "physicalLocation": {
+                  "artifactLocation": {
+                    "uri": "models/approved.sql"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "markdown": "# Countertrace scan\n\nFiles scanned: 1. Explicit contracts only; inferred behavior is marked for review.\n\n| Model | Verdict | Reason |\n|---|---|---|\n| models/approved.sql | COUNTEREXAMPLE_FOUND | Observed result rows differ from the declared reference query. |\n"
+}

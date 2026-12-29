@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Countertrace · Public fix sources</title><link rel="stylesheet" href="./style.css"><script type="module" src="./source-cases.mjs"></script></head>
+<body><header><div class="brand"><span class="mark">C</span> Countertrace</div><a href="./index.html">Workspace</a></header>
+<main><div class="eyebrow">Public fix sources / local reconstruction</div><h1>Inspect a real fix.</h1>
+<p class="lead">Explore the behavior described by merged dbt-stripe fixes using small, original SQLite fixtures.</p>
+<section class="panel"><label for="case">Source case</label><select id="case"></select>
+<button id="run">Run fixture</button><p id="source"></p><p id="status" aria-live="polite">Select a case to run.</p></section>
+<div class="grid"><article class="result"><h2>Before</h2><pre id="before">No result</pre></article>
+<article class="result"><h2>After</h2><pre id="after">No result</pre></article></div>
+<p>These fixtures reproduce the described behavior with synthetic rows. They do not reproduce production data or execute the full upstream dbt models.</p>
+</main><footer>Local SQLite WebAssembly · Source links open only when selected</footer></body></html>

@@ -1,0 +1,30 @@
+{
+  "scope": "Local synthetic incident patterns. Snapshot checksum detects accidental corruption and is not authentication.",
+  "occurrences": [
+    1,
+    2,
+    3
+  ],
+  "memory": {
+    "hit": true,
+    "seenBefore": "prior counterexample at -22.25",
+    "withoutMemoryQueries": 13,
+    "withMemoryQueries": 13,
+    "probesSaved": 0,
+    "measuredDelta": 0
+  },
+  "distinctPatterns": [
+    1,
+    1
+  ],
+  "afterEviction": 1,
+  "corruptionRejected": true,
+  "processResume": {
+    "incident": {
+      "occurrences": 3,
+      "lastState": "review"
+    },
+    "state": "review"
+  },
+  "decisionPreserved": true
+}

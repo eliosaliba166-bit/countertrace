@@ -1,0 +1,41 @@
+#!/usr/bin/env node
+import fs from 'node:fs/promises';
+const read=async path=>fs.readFile(path,'utf8');
+const wave5=JSON.parse(await read('WAVE5-RESULTS.json'));
+const wave6=JSON.parse(await read('WAVE6-RESULTS.json'));
+const wave7=JSON.parse(await read('WAVE7-RESULTS.json'));
+const scale=JSON.parse(await read('WAVE11-SCALE.json'));
+const incremental=JSON.parse(await read('WAVE11-INCREMENTAL-RESULTS.json'));
+const dbtLite=JSON.parse(await read('EXTERNAL-AUDIT/RESULTS-V2.json'));
+const realJaffle=JSON.parse(await read('EXTERNAL-AUDIT/RESULTS-V3.json'));
+const ablation=JSON.parse(await read('GOVERNANCE-ABLATION-RESULTS.json'));
+const scaleV12=JSON.parse(await read('WAVE12-SCALE.json'));
+const scaleV14=JSON.parse(await read('WAVE14-PGLITE-SCALE.json'));
+const ciBlocked=JSON.parse(await read('docs/ci-proof/blocked-run.json'));
+const ciPassing=JSON.parse(await read('docs/ci-proof/passing-run.json'));
+const corpus=JSON.parse(await read('REAL-BUG-CORPUS/RESULTS.json'));
+if(wave5.features['F5-detection-power'].killed!==2||wave5.features['F5-detection-power'].mutants!==3)throw Error('Mutation claim differs from WAVE5-RESULTS.json');
+if(wave5.features['F6-pitfall-gallery'].examples!==10||wave5.features['F6-pitfall-gallery'].publicBugAttributions!==0)throw Error('Pitfall attribution claim mismatch');
+if(corpus.reviewed!==20||corpus.runnable!==7||corpus.notRunnable!==8||corpus.excluded!==5)throw Error('Real-bug coverage claim mismatch');
+for(const budget of [2,4,8])for(const policy of ['Countertrace deterministic path','Boundary-value probing','Constant-seeding']){const row=corpus.rows.find(x=>x.budget===budget&&x.policy===policy);if(row?.detected!==7||row.total!==7)throw Error(`${policy} claim mismatch at budget ${budget}`);}
+if(!wave5.features['F4-certificate'].independentChecker.includes('node:sqlite'))throw Error('Certificate checker claim mismatch');
+if(wave6.features['F12-authored-adversarial'].fixtures!==5||wave6.features['F12-authored-adversarial'].goldenCounterexamples+wave6.features['F12-authored-adversarial'].goldenAbstentions!==5)throw Error('Authored adversarial fixture claims mismatch');
+if(wave6.features['F9-cost-benchmark'].cleanControlRuns!==15||wave6.features['F9-cost-benchmark'].countertraceFalsePasses!==0)throw Error('Clean-control results mismatch');
+if(wave7.fixtureCount!==1||wave7.mechanisms.O2.coveragePercent!==33||wave7.mechanisms.O2.regions!==3)throw Error('Wave 7 authored-fixture claims mismatch');
+if(scale.trials!==5||scale.sizes.join(',')!=='100,1000,10000,100000'||scale.cli.at(-1).state!=='ABSTAINED'||scale.browserWorker.at(-1).state!=='abstained')throw Error('Scale claims mismatch');
+if(incremental.method.models!==100||incremental.method.trials!==20||incremental.incremental.checks!==1||incremental.incremental.reused!==99||incremental.speedup.median!==11.62)throw Error('Incremental benchmark claims mismatch');if(dbtLite.models.length!==58||dbtLite.counts.supported!==13||dbtLite.counts.unsupportedJinja!==45||dbtLite.counts.mutationsAuthored!==0)throw Error('dbt-lite counts mismatch');
+if(ablation.rows.length!==4||ablation.method.badCases!==25||ablation.method.goodCases!==25||ablation.rows.some(row=>!row.with.falseApprovals.wilson95||row.with.falseBlocks.errors!==0||row.without.falseBlocks.errors!==0))throw Error('Wave 14 ablation claims mismatch');
+if(scaleV12.rows.filter(row=>row.engine==='SQLite'&&row.outcome!=='NOT_MEASURED').length!==8||scaleV12.rows.filter(row=>row.engine==='PGlite'&&row.outcome==='NOT_MEASURED').length!==8)throw Error('Scale claim mismatch');
+if(realJaffle.models.real!==5||realJaffle.models.built!==5||realJaffle.mutations.authored!==24||realJaffle.mutations.caught!==24||realJaffle.mutations.baselines.boundaryValue.caught!==23||realJaffle.mutations.baselines.constantSeeding.caught!==23||realJaffle.mutations.baselines.random.caught!==22)throw Error('Wave 14 real-model claims mismatch');
+if(scaleV14.rows.length!==4||scaleV14.rows.some(row=>row.trialsCompleted!==5||row.failures.length!==0)||scaleV14.rows.at(-1).candidateCount!==100000)throw Error('Wave 14 PGlite scale claims mismatch');
+if(ciBlocked.exitCode!==1||ciPassing.exitCode!==0||ciBlocked.githubRun!==false||ciPassing.githubRun!==false)throw Error('CI proof claim mismatch');
+const claims=await Promise.all(['README.md','ARCHITECTURE.md','submission/DEVPOST-TEXT.md'].map(read));
+for(const text of claims){for(const fragment of ['7/7','7 runnable'])if(!text.includes(fragment))throw Error(`Required measured claim missing from product copy: ${fragment}`);}
+for(const text of [claims[1],claims[2]])for(const fragment of ['2 of 3','3 regions','33% region-touch'])if(!text.includes(fragment))throw Error(`Bounded repair or Wave 7 risk-map claim missing from product copy: ${fragment}`);
+for(const text of [claims[0],claims[1]])for(const fragment of ['20 reviewed','8 not runnable','5 excluded'])if(!text.includes(fragment))throw Error(`Corpus split claim missing: ${fragment}`);
+const site=await read('browser/index.html'),app=await read('browser/app.mjs');for(const fragment of ['7/7','20 reviewed','7 runnable'])if(!site.includes(fragment))throw Error(`Browser site claim missing: ${fragment}`);if(!app.includes('3 regions, 1 partly probed and 2 untouched (33% region-touch coverage'))throw Error('Browser Wave 7 risk-map claim differs from WAVE7-RESULTS.json');
+if(!claims[0].includes('26.234 ms')||!claims[2].includes('26.234 ms')||!claims[0].includes('2,907.170 ms')||!claims[2].includes('2,907.170 ms'))throw Error('Local scale results or limits are missing from product copy');
+const devpost=claims[2].toLowerCase();if(!devpost.includes('a tie on a small')||!devpost.includes('no customer roi'))throw Error('Devpost positioning or limits claim missing');
+if(!claims[0].includes('five public source models')||!claims[0].includes('24/24 authored mutations')||!claims[2].includes('Five local jaffle_shop models')||!claims[2].includes('24/24 authored mutations'))throw Error('Wave 14 result copy mismatch');
+if(!(await read('docs/CI-PROOF.md')).includes('did not run on GitHub'))throw Error('CI local-only limitation missing');
+console.log('Claims audit passed: corpus, Wave 5, Wave 7, Wave 11 scale/incremental results, README, architecture, site, and Devpost agree with result files.');

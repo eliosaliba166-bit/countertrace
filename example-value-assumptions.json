@@ -1,0 +1,10 @@
+{
+  "incidentsPerMonth": 20,
+  "manualMinutes": 45,
+  "assistedMinutes": 20,
+  "escalationRate": 0.25,
+  "extraEscalationMinutes": 20,
+  "hourlyCost": 60,
+  "toolCostPerIncident": 1,
+  "fixedMonthlyCost": 100
+}

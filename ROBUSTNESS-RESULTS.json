@@ -1,0 +1,43 @@
+{
+  "format": 1,
+  "seed": 13001313,
+  "generatedBySurface": {
+    "cli": 250,
+    "mcp": 2250,
+    "browserWorker": 2250,
+    "certificateChecker": 250
+  },
+  "generatedTotal": 5000,
+  "deadlineMs": 5000,
+  "outputsOutsideTemp": 0,
+  "surfaces": {
+    "cli": {
+      "refusal": 250,
+      "returned-result": 0,
+      "crash": 0,
+      "timeout": 0
+    },
+    "mcp": {
+      "refusal": 2250,
+      "abstained": 0,
+      "returned": 0,
+      "crash": 0,
+      "timeout": 0,
+      "requests": 2250,
+      "responses": 2250
+    },
+    "browserWorker": {
+      "refusal": 2250,
+      "abstained": 0,
+      "returned": 0,
+      "crash": 0,
+      "timeout": 0
+    },
+    "certificateChecker": {
+      "refusal": 250,
+      "crash": 0,
+      "timeout": 0
+    }
+  },
+  "tempFiles": 3
+}

@@ -1,0 +1,1124 @@
+{
+  "metadata": {
+    "invocation_id": "bc0ba399-e9d4-4e8f-80f6-24bc6d3e6315",
+    "dbt_schema_version": "https://schemas.getdbt.com/dbt/manifest/v7.json"
+  },
+  "nodes": {
+    "model.dbt_expectations_integration_tests.data_test": {
+      "resource_type": "model",
+      "depends_on": {
+        "nodes": []
+      }
+    },
+    "model.dbt_expectations_integration_tests.series_4": {
+      "resource_type": "model",
+      "depends_on": {
+        "nodes": []
+      }
+    },
+    "model.dbt_expectations_integration_tests.timeseries_data_grouped": {
+      "resource_type": "model",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.timeseries_base",
+          "model.dbt_expectations_integration_tests.series_4",
+          "model.dbt_expectations_integration_tests.series_10"
+        ]
+      }
+    },
+    "model.dbt_expectations_integration_tests.timeseries_hourly": {
+      "resource_type": "model",
+      "depends_on": {
+        "nodes": []
+      }
+    },
+    "model.dbt_expectations_integration_tests.timeseries_base": {
+      "resource_type": "model",
+      "depends_on": {
+        "nodes": []
+      }
+    },
+    "model.dbt_expectations_integration_tests.timeseries_data": {
+      "resource_type": "model",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.timeseries_base"
+        ]
+      }
+    },
+    "model.dbt_expectations_integration_tests.window_function_test": {
+      "resource_type": "model",
+      "depends_on": {
+        "nodes": []
+      }
+    },
+    "model.dbt_expectations_integration_tests.series_10": {
+      "resource_type": "model",
+      "depends_on": {
+        "nodes": []
+      }
+    },
+    "model.dbt_expectations_integration_tests.timeseries_hourly_data_extended": {
+      "resource_type": "model",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.timeseries_hourly",
+          "model.dbt_expectations_integration_tests.series_10"
+        ]
+      }
+    },
+    "model.dbt_expectations_integration_tests.data_text": {
+      "resource_type": "model",
+      "depends_on": {
+        "nodes": []
+      }
+    },
+    "model.dbt_expectations_integration_tests.data_test_factored": {
+      "resource_type": "model",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.data_test",
+          "model.dbt_expectations_integration_tests.data_test"
+        ]
+      }
+    },
+    "model.dbt_expectations_integration_tests.timeseries_data_extended": {
+      "resource_type": "model",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.timeseries_base",
+          "model.dbt_expectations_integration_tests.series_10"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_column_values_to_match_regex_data_text_email_address___.77c66b57c2": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.data_text"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_column_values_to_not_match_regex_data_text_email_address___.ebe7762c32": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.data_text"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_column_values_to_match_regex_list_data_text_email_address______.cf139f0062": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.data_text"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_column_values_to_not_match_regex_list_data_text_email_address______.4fdf4a17ec": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.data_text"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_column_values_to_match_like_pattern_data_text_email_address___.68d9ba4c6f": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.data_text"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_column_values_to_not_match_like_pattern_data_text_email_address___.f4ec123a75": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.data_text"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_column_values_to_match_like_pattern_list_data_text_email_address______.d7494ff111": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.data_text"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_column_values_to_not_match_like_pattern_list_data_text_email_address______.22136d26c7": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.data_text"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_column_values_to_match_regex_data_text_postal_code_5__True___d_5_.3607321629": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.data_text"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_column_values_to_not_match_regex_data_text_postal_code_5__True___.08ed586381": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.data_text"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_column_values_to_match_regex_list_data_text_postal_code_5__True___d_5_.789d2e2687": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.data_text"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_column_values_to_not_match_regex_list_data_text_postal_code_5__True___.8b98c304b7": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.data_text"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_column_values_to_match_regex_data_text_postal_code_5_3__True___d_5_d_3_.119d58affd": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.data_text"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_row_values_to_have_recent_data_timeseries_data_date_day__day__1.9222375acc": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.timeseries_data"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_column_values_to_be_in_type_list_timeseries_data_date_day__date___dbt_expectations_type_timestamp_.79af0ea1f3": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.timeseries_data"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_column_values_to_be_increasing_timeseries_data_date_day__date_day.b349b0a845": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.timeseries_data"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_column_distinct_count_to_equal_other_table_timeseries_data_date_day__ref_timeseries_data_extended_.6fd6f4ea6b": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.timeseries_data_extended",
+          "model.dbt_expectations_integration_tests.timeseries_data"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_row_values_to_have_recent_data_timeseries_data_date_datetime__day__1.29c33143be": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.timeseries_data"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_column_values_to_be_in_type_list_timeseries_data_date_datetime__date___dbt_expectations_type_datetime_.a431470019": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.timeseries_data"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_row_values_to_have_recent_data_timeseries_data_date_timestamp__day__1.300ccbdad1": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.timeseries_data"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_column_values_to_be_in_type_list_timeseries_data_date_timestamp__date___dbt_expectations_type_timestamp_.4fc8b3eb42": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.timeseries_data"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_column_values_to_be_within_n_stdevs_timeseries_data_row_value__6.be239e407d": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.timeseries_data"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_column_values_to_be_within_n_stdevs_timeseries_data_row_value__date_day__6.9ddcf3af3d": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.timeseries_data"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_column_values_to_be_within_n_moving_stdevs_timeseries_data_row_value__date_day__6__True.86019a24d0": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.timeseries_data"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_column_values_to_be_within_n_moving_stdevs_timeseries_data_row_value__date_day__6__False__True.c9497af54d": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.timeseries_data"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_table_columns_to_match_ordered_list_timeseries_data_date_day__date_datetime__date_timestamp__row_value__row_value_log.fea981f1fa": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.timeseries_data"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_column_distinct_count_to_equal_other_table_timeseries_data_date_day__date_day__ref_timeseries_data_extended_.668a389f21": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.timeseries_data_extended",
+          "model.dbt_expectations_integration_tests.timeseries_data"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_column_distinct_count_to_equal_other_table_timeseries_data_date_day.79cb16c1eb": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.timeseries_data"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_row_values_to_have_data_for_every_n_datepart_timeseries_data_date_day__day.910ac3a171": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.timeseries_data"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_row_values_to_have_data_for_every_n_datepart_timeseries_data_date_day__day__not_date_day_2021_10_19_.39ae519ce7": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.timeseries_data"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_row_values_to_have_data_for_every_n_datepart_timeseries_data_date_day__day___modules_datetime_date_today_modules_datetime_timedelta_2____modules_datetime_date_today_modules_datetime_timedelta_365_.8fb9b2b260": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.timeseries_data"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_row_values_to_have_recent_data_timeseries_data_extended_date_day__day__1.918ff17d7d": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.timeseries_data_extended"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_column_values_to_be_of_type_timeseries_data_extended_date_day___dbt_expectations_type_datetime_.3377fc291f": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.timeseries_data_extended"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_column_values_to_be_in_type_list_timeseries_data_extended_date_day__date___dbt_expectations_type_datetime_.64544aba59": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.timeseries_data_extended"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_column_distinct_count_to_equal_timeseries_data_extended_row_value__date_day_dbt_date_yesterday___10.633f73d315": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.timeseries_data_extended"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_column_distinct_count_to_be_greater_than_timeseries_data_extended_row_value__date_day_dbt_date_yesterday___1.ab45a07e5c": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.timeseries_data_extended"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_column_distinct_count_to_be_less_than_timeseries_data_extended_row_value__date_day_dbt_date_yesterday___11.a972053a0b": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.timeseries_data_extended"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_column_values_to_be_within_n_moving_stdevs_timeseries_data_extended_row_value_log__cast_date_day_as_dbt_expectations_type_datetime___6__False.91749cfd51": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.timeseries_data_extended"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_table_columns_to_match_ordered_list_timeseries_data_extended_date_day__row_value__row_value_log.c4fbe0bb2c": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.timeseries_data_extended"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_row_values_to_have_data_for_every_n_datepart_timeseries_data_extended_date_day__day.fef2d1f342": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.timeseries_data_extended"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_row_values_to_have_data_for_every_n_datepart_timeseries_data_extended_date_day__day__7.e436a78560": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.timeseries_data_extended"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_table_aggregation_to_equal_other_table_timeseries_data_extended_count___ref_timeseries_data___count_distinct_date_day_.aeece4e5bd": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.timeseries_data",
+          "model.dbt_expectations_integration_tests.timeseries_data_extended"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_row_values_to_have_recent_data_timeseries_hourly_data_extended_date_hour__hour__24.a182297cd8": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.timeseries_hourly_data_extended"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_column_values_to_be_of_type_timeseries_hourly_data_extended_date_hour___dbt_expectations_type_datetime_.fa9ac6d2a4": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.timeseries_hourly_data_extended"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_column_values_to_be_in_type_list_timeseries_hourly_data_extended_date_hour___dbt_expectations_type_datetime_.e2af5fe244": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.timeseries_hourly_data_extended"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_column_values_to_be_within_n_moving_stdevs_timeseries_hourly_data_extended_row_value_log__cast_date_hour_as_dbt_expectations_type_datetime___hour__6__False__12__48.c200505cc1": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.timeseries_hourly_data_extended"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_row_values_to_have_data_for_every_n_datepart_timeseries_hourly_data_extended_date_hour__hour.5afac62404": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.timeseries_hourly_data_extended"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_column_to_exist_data_test_1__idx.fe00acd806": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.data_test"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_column_values_to_be_unique_data_test_idx.1fedbd4c8c": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.data_test"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_column_values_to_be_increasing_data_test_idx__idx.f1baf74a63": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.data_test"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_column_to_exist_data_test_col_numeric_a.05ed4c08ef": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.data_test"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_column_to_exist_data_test_3__col_numeric_a.707ebd64f9": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.data_test"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_column_values_to_not_be_null_data_test_col_numeric_a.1c5c036a67": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.data_test"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_column_values_to_be_between_data_test_col_numeric_a__1__0.dd0c29c89d": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.data_test"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_column_values_to_be_between_data_test_col_numeric_a__0.38e10ae5de": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.data_test"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_column_sum_to_be_between_data_test_col_numeric_a__3__1.768d8a3df1": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.data_test"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_column_min_to_be_between_data_test_col_numeric_a__0__0.0b9263ab44": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.data_test"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_column_max_to_be_between_data_test_col_numeric_a__1__1.da51d2d9cb": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.data_test"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_column_mean_to_be_between_data_test_col_numeric_a__1_5__0.885aa2d309": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.data_test"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_column_unique_value_count_to_be_between_data_test_col_numeric_a__3__3.29365f2765": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.data_test"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_column_proportion_of_unique_values_to_be_between_data_test_col_numeric_a__0_75__0.50b672f9f5": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.data_test"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_column_stdev_to_be_between_data_test_col_numeric_a__2__0.6aea0941f3": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.data_test"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_column_stdev_to_be_between_data_test_col_numeric_a__0__True.0828889e83": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.data_test"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_column_most_common_value_to_be_in_set_data_test_col_numeric_a__False__1__0_5.2ac70aa0de": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.data_test"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_column_values_to_be_increasing_data_test_col_numeric_a__col_numeric_a__False.275c036446": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.data_test"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_column_values_to_be_in_set_data_test_col_string_a__True__a__b__c.0d9c524932": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.data_test"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_column_values_to_not_be_in_set_data_test_col_string_a__True__2__3.bba7663cef": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.data_test"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_column_distinct_values_to_equal_set_data_test_col_string_a__a__b__c__c.4e3fafdb58": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.data_test"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_column_distinct_values_to_be_in_set_data_test_col_string_a__True__a__b__c__d.ba496b564d": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.data_test"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_column_distinct_values_to_contain_set_data_test_col_string_a__a__b.c69bd98f06": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.data_test"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_column_value_lengths_to_equal_data_test_col_string_a__1.914eeb47db": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.data_test"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_column_values_to_have_consistent_casing_data_test_col_string_a.97aaa47da3": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.data_test"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_column_values_to_have_consistent_casing_data_test_col_string_a__True.dbf8671a4f": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.data_test"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_column_distinct_count_to_be_less_than_data_test_col_string_a__4.50777d9df5": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.data_test"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_column_values_to_not_be_in_set_data_test_col_string_b__True__a__c.430e7a2045": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.data_test"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_column_value_lengths_to_be_between_data_test_col_string_b__4__1.7124d69fa8": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.data_test"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_column_value_lengths_to_be_between_data_test_col_string_b__1.11ec77adb3": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.data_test"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_column_value_lengths_to_be_between_data_test_col_string_b__4.c9921ddc5a": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.data_test"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_column_values_to_be_null_data_test_col_null.0be3aa326a": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.data_test"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_compound_columns_to_be_unique_data_test_date_col__col_string_b.3dce756aff": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.data_test"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_compound_columns_to_be_unique_data_test_date_col__col_string_b__2_2.e60b79519e": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.data_test"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_compound_columns_to_be_unique_data_test_date_col__col_string_b__any_value_is_missing.6809061372": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.data_test"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_compound_columns_to_be_unique_data_test_date_col__col_string_b__all_values_are_missing.ed28427919": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.data_test"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_compound_columns_to_be_unique_data_test_date_col__col_null__any_value_is_missing.3a23ae9467": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.data_test"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_compound_columns_to_be_unique_data_test_date_col__col_null__all_values_are_missing.36987b03a6": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.data_test"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_compound_columns_to_be_unique_data_test_col_null__col_null_2__all_values_are_missing.8580ce9745": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.data_test"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_table_row_count_to_equal_data_test_4.0893914b47": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.data_test"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_table_row_count_to_be_between_data_test_4__1.68b3ca52d7": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.data_test"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_table_row_count_to_be_between_data_test_1.2707fd03e7": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.data_test"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_table_row_count_to_be_between_data_test_4.740d584f1d": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.data_test"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_table_row_count_to_equal_other_table_data_test_ref_data_test___1_1__1_1.bb1a037ebc": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.data_test",
+          "model.dbt_expectations_integration_tests.data_test"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_table_column_count_to_equal_data_test_8.c7b4da0bdb": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.data_test"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_table_column_count_to_be_between_data_test_10__1.31fd1ecbff": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.data_test"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_table_column_count_to_be_between_data_test_1.81327d9e76": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.data_test"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_table_column_count_to_be_between_data_test_10.53e3f2be23": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.data_test"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_table_columns_to_contain_set_data_test_col_numeric_b__col_string_a.428ef19067": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.data_test"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_table_columns_to_match_set_data_test_idx__date_col__col_numeric_a__col_numeric_b__col_string_a__col_string_b__col_null__col_null_2.4add0c0243": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.data_test"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_table_columns_to_match_ordered_list_data_test_idx__date_col__col_numeric_a__col_numeric_b__col_string_a__col_string_b__col_null__col_null_2.1c76a50883": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.data_test"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_table_column_count_to_equal_other_table_data_test_ref_data_test_.47d89a52cb": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.data_test",
+          "model.dbt_expectations_integration_tests.data_test"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_table_columns_to_not_contain_set_data_test_col_numeric_c__col_string_d.d79c96d480": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.data_test"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expression_is_true_data_test__col_numeric_a_col_numeric_b_1_.72e60a34af": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.data_test"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_equal_expression_data_test_ref_data_test___sum_col_numeric_a___idx.b487d295fb": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.data_test",
+          "model.dbt_expectations_integration_tests.data_test"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_equal_expression_data_test_sum_col_numeric_a_5___ref_data_test___sum_col_numeric_a___idx__0_5.ce68b2893f": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.data_test",
+          "model.dbt_expectations_integration_tests.data_test"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_table_aggregation_to_equal_other_table_data_test_sum_col_numeric_a_99___ref_data_test___sum_col_numeric_a___idx__0_95.3707e91bd2": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.data_test",
+          "model.dbt_expectations_integration_tests.data_test"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_column_pair_values_to_be_in_set_data_test_col_numeric_a__col_numeric_b___0_1____1_0____0_5_0_5____0_5_0_5_.fcd2f00790": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.data_test"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_equal_expression_data_test_sum_col_numeric_b___ref_data_test___sum_col_numeric_a_.674a29f4ac": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.data_test",
+          "model.dbt_expectations_integration_tests.data_test"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_column_pair_values_A_to_be_greater_than_B_data_test_col_numeric_a_10__col_numeric_a.95a5cc1fac": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.data_test"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_column_pair_values_A_to_be_greater_than_B_data_test_col_numeric_a__col_numeric_a__True.996ee156f4": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.data_test"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_column_pair_values_to_be_equal_data_test_col_numeric_a__col_numeric_a.6237de7ec0": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.data_test"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_select_column_values_to_be_unique_within_record_data_test_col_string_a__col_string_b__any_value_is_missing.4673d37284": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.data_test"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_multicolumn_sum_to_equal_data_test_col_numeric_a__col_numeric_b__4.491d71e071": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.data_test"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_table_row_count_to_equal_other_table_times_factor_data_test_factored_ref_data_test___2.297ec8375e": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.data_test",
+          "model.dbt_expectations_integration_tests.data_test_factored"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_table_row_count_to_equal_other_table_times_factor_data_test_factored_ref_data_test___2__date_col.b5fb48a127": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.data_test",
+          "model.dbt_expectations_integration_tests.data_test_factored"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_table_row_count_to_equal_other_table_times_factor_data_test_factored_ref_data_test___2__date_col__idx.5fc903e9f6": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.data_test",
+          "model.dbt_expectations_integration_tests.data_test_factored"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_column_values_to_be_within_n_moving_stdevs_timeseries_data_grouped_row_value__date_day__group_id__6__True.17e9f1d345": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.timeseries_data_grouped"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_column_values_to_be_within_n_stdevs_timeseries_data_grouped_row_value__group_id__6.da57b4267f": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.timeseries_data_grouped"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_column_values_to_be_within_n_stdevs_timeseries_data_grouped_row_value__6.e3e7f89b53": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.timeseries_data_grouped"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_column_values_to_be_within_n_stdevs_timeseries_data_grouped_row_value__group_id__1.dfc27a67b7": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.timeseries_data_grouped"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_table_row_count_to_be_between_timeseries_data_grouped_10.d82948f3e6": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.timeseries_data_grouped"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_table_row_count_to_be_between_timeseries_data_grouped_date_day__10.28ef2972b1": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.timeseries_data_grouped"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_table_row_count_to_be_between_timeseries_data_grouped_group_id__10000__True.1370954d9b": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.timeseries_data_grouped"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_grouped_row_values_to_have_recent_data_timeseries_data_grouped_day__group_id__1__date_timestamp.f5d9c9d22c": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.timeseries_data_grouped"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_grouped_row_values_to_have_recent_data_timeseries_data_grouped_day__group_id__1__group_id_4__date_timestamp.23553c9f5b": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.timeseries_data_grouped"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_grouped_row_values_to_have_recent_data_timeseries_data_grouped_day__1__date_timestamp.06ec03245b": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.timeseries_data_grouped"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_grouped_row_values_to_have_recent_data_timeseries_data_grouped_day__date_day__1__date_timestamp.62aec069b7": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.timeseries_data_grouped"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_column_values_to_be_increasing_window_function_test_rolling_sum_increasing__idx__date_col__True.996e133dc9": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.window_function_test"
+        ]
+      }
+    },
+    "test.dbt_expectations_integration_tests.dbt_expectations_expect_column_values_to_be_decreasing_window_function_test_rolling_sum_decreasing__idx__date_col__True.1c67e8ae47": {
+      "resource_type": "test",
+      "depends_on": {
+        "nodes": [
+          "model.dbt_expectations_integration_tests.window_function_test"
+        ]
+      }
+    }
+  },
+  "sources": {}
+}

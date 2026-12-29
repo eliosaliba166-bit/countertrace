@@ -1,0 +1,79 @@
+{
+  "provenance": {
+    "scope": "Redacted projection of the local dbt/DuckDB tenfold run.",
+    "manifestSha256": "d3bc0406575a96dd1a7e68276c0c1bf476ddf4859f5cba85a32b7fa6829636c6",
+    "resultsSha256": "4b2494541525d7cd5354a35849fbc1c3442a621f75079ed9232c3fd70a0348d2",
+    "sourceDirectory": "evidence/dbt-duckdb/tenfold"
+  },
+  "manifest": {
+    "metadata": {
+      "invocation_id": "9bea6cea-eae5-42cb-b1d4-8d0006a851a5"
+    },
+    "nodes": {
+      "model.ct_jaffle.stg_payments": {
+        "unique_id": "model.ct_jaffle.stg_payments",
+        "resource_type": "model",
+        "depends_on": {
+          "nodes": [
+            "seed.ct_jaffle.raw_payments"
+          ]
+        }
+      },
+      "test.ct_jaffle.amount_matches_raw": {
+        "unique_id": "test.ct_jaffle.amount_matches_raw",
+        "resource_type": "test",
+        "depends_on": {
+          "nodes": [
+            "seed.ct_jaffle.raw_payments",
+            "model.ct_jaffle.stg_payments"
+          ]
+        }
+      },
+      "test.ct_jaffle.row_count_matches": {
+        "unique_id": "test.ct_jaffle.row_count_matches",
+        "resource_type": "test",
+        "depends_on": {
+          "nodes": [
+            "seed.ct_jaffle.raw_payments",
+            "model.ct_jaffle.stg_payments"
+          ]
+        }
+      },
+      "seed.ct_jaffle.raw_payments": {
+        "unique_id": "seed.ct_jaffle.raw_payments",
+        "resource_type": "seed",
+        "depends_on": {
+          "nodes": []
+        }
+      }
+    },
+    "sources": {}
+  },
+  "results": {
+    "metadata": {
+      "invocation_id": "9bea6cea-eae5-42cb-b1d4-8d0006a851a5"
+    },
+    "results": [
+      {
+        "unique_id": "seed.ct_jaffle.raw_payments",
+        "status": "success",
+        "failures": null
+      },
+      {
+        "unique_id": "model.ct_jaffle.stg_payments",
+        "status": "success",
+        "failures": null
+      },
+      {
+        "unique_id": "test.ct_jaffle.amount_matches_raw",
+        "status": "fail",
+        "failures": 3110
+      },
+      {
+        "unique_id": "test.ct_jaffle.row_count_matches",
+        "status": "pass",
+        "failures": 0
+      }
+    ]
+  }
+}

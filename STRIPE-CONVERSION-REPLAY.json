@@ -1,0 +1,52 @@
+{
+  "scope": "Synthetic USD double-conversion replay inspired by dbt_stripe v1.6.0. No dbt or upstream model execution.",
+  "source": "https://github.com/fivetran/dbt_stripe/blob/main/CHANGELOG.md",
+  "cases": [
+    {
+      "convertValues": false,
+      "rows": 9,
+      "firstObservedDivergence": null,
+      "stageViolations": [
+        0,
+        0
+      ],
+      "finalViolations": 0,
+      "sqlBaselineViolations": 0,
+      "witnesses": []
+    },
+    {
+      "convertValues": true,
+      "rows": 9,
+      "firstObservedDivergence": "Metric calculation",
+      "stageViolations": [
+        0,
+        8
+      ],
+      "finalViolations": 8,
+      "sqlBaselineViolations": 8,
+      "witnesses": [
+        {
+          "kind": "local contract violation",
+          "id": "1",
+          "input": -123.45,
+          "observed": -1.2345,
+          "expected": -123.45
+        },
+        {
+          "kind": "local contract violation",
+          "id": "2",
+          "input": -1,
+          "observed": -0.01,
+          "expected": -1
+        },
+        {
+          "kind": "local contract violation",
+          "id": "4",
+          "input": 0.01,
+          "observed": 0.0001,
+          "expected": 0.01
+        }
+      ]
+    }
+  ]
+}

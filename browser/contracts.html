@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Countertrace · Custom contracts</title><link rel="stylesheet" href="./style.css">
+<script type="module" src="./contracts-page.mjs"></script></head><body>
+<header><div class="brand"><span class="mark">C</span> Countertrace</div><a href="./index.html">Pricing workspace</a></header><nav class="workspace-nav" aria-label="Page"><a href="./index.html">Workspace</a><a href="./try-sql.html">Try your SQL</a></nav>
+<main><div class="eyebrow">Numeric transformations</div><h1>Compare a contract.</h1>
+<p class="lead">Declare the expected result and the implementation. Both run locally in SQLite.</p>
+<section class="panel"><h2>Contract inputs</h2>
+<label for="preset">Example</label><select id="preset"><option value="tax">Tax</option><option value="shipping">Shipping tier</option><option value="rounding">Rounding</option></select>
+<div class="controls"><label for="columns">Column names</label><input id="columns" value="amount" maxlength="70">
+<label for="min">Min</label><input id="min" type="number" value="0">
+<label for="max">Max</label><input id="max" type="number" value="10000"></div>
+<label for="actual">Implementation expression</label><textarea id="actual" spellcheck="false"></textarea>
+<label for="expected">Expected expression</label><textarea id="expected" spellcheck="false"></textarea>
+<p class="hint">One or two named integer inputs, each within the declared domain. Supports arithmetic, comparisons, BETWEEN, FLOOR and CASE. SQLite division rules apply.</p>
+<button id="sample">Sample 8 inputs</button><button id="full">Scan entire one-column domain</button></section>
+<section class="panel" aria-live="polite"><h2>Evidence</h2><pre id="result">Choose an audit mode.</pre></section></main><footer>Countertrace local analysis · <a href="./index.html">Workspace</a></footer></body></html>

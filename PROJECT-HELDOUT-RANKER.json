@@ -1,0 +1,555 @@
+{
+  "scope": "Leave-one-project-out on 15 previously inspected public tasks. Labels enter training only for other projects. This is exploratory and not official DataTrace grading.",
+  "features": [
+    "directFailure",
+    "nearFailure",
+    "failureCount",
+    "directPass",
+    "nearPass",
+    "passCount",
+    "failureShare",
+    "nearestFailure",
+    "isSource",
+    "nameOverlap",
+    "issueOverlap",
+    "issueCount"
+  ],
+  "hyperparameters": {
+    "iterations": 200,
+    "rate": 0.1,
+    "penalty": 0.05
+  },
+  "metrics": {
+    "total": 15,
+    "heldOut": {
+      "top1": 2,
+      "top3": 6,
+      "covered": 14
+    },
+    "existingSourceRanker": {
+      "top1": 2,
+      "top3": 8,
+      "covered": 14
+    }
+  },
+  "byProject": {
+    "ecom": {
+      "total": 5,
+      "heldOut": {
+        "top1": 1,
+        "top3": 2,
+        "covered": 5
+      },
+      "existingSourceRanker": {
+        "top1": 1,
+        "top3": 3,
+        "covered": 5
+      }
+    },
+    "retails": {
+      "total": 5,
+      "heldOut": {
+        "top1": 1,
+        "top3": 3,
+        "covered": 5
+      },
+      "existingSourceRanker": {
+        "top1": 1,
+        "top3": 3,
+        "covered": 5
+      }
+    },
+    "warehouse": {
+      "total": 5,
+      "heldOut": {
+        "top1": 0,
+        "top3": 1,
+        "covered": 4
+      },
+      "existingSourceRanker": {
+        "top1": 0,
+        "top3": 2,
+        "covered": 4
+      }
+    }
+  },
+  "folds": [
+    {
+      "heldOut": "ecom",
+      "trainingProjects": [
+        "retails",
+        "warehouse"
+      ],
+      "trainingTasks": 10,
+      "weights": [
+        0.3731606217912019,
+        -0.006360221564705347,
+        0.09316362508616842,
+        0,
+        0,
+        0,
+        0,
+        -0.08029902489265314,
+        -0.21686630906455506,
+        0.19484797337601403,
+        0.4994145043869455,
+        0.2672497926096577
+      ]
+    },
+    {
+      "heldOut": "retails",
+      "trainingProjects": [
+        "ecom",
+        "warehouse"
+      ],
+      "trainingTasks": 10,
+      "weights": [
+        0.22614729011735987,
+        -0.013435934625759578,
+        0.08111982127855452,
+        0,
+        0,
+        0,
+        0,
+        -0.03960829658622401,
+        -0.19217248061813516,
+        -0.16541838257804653,
+        0.46619162858742746,
+        0.2505020140250456
+      ]
+    },
+    {
+      "heldOut": "warehouse",
+      "trainingProjects": [
+        "ecom",
+        "retails"
+      ],
+      "trainingTasks": 10,
+      "weights": [
+        0.4105431889797377,
+        0.011092432271586267,
+        0.0949866765096272,
+        0,
+        0,
+        0,
+        0,
+        -0.0509975085650178,
+        -0.05058538420444893,
+        0.47433953504014886,
+        0,
+        0
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "id": "ecom::null_injection",
+      "project": "ecom",
+      "target": "source.dt.raw_payments",
+      "ranking": [
+        "model.dt.fct_orders",
+        "model.dt.stg_orders",
+        "model.dt.stg_customers",
+        "model.dt.stg_payments",
+        "source.dt.raw_orders",
+        "source.dt.raw_customers",
+        "source.dt.raw_payments"
+      ],
+      "baseline": [
+        "model.dt.fct_orders",
+        "model.dt.stg_customers",
+        "model.dt.stg_orders",
+        "model.dt.stg_payments",
+        "source.dt.raw_customers",
+        "source.dt.raw_orders",
+        "source.dt.raw_payments"
+      ],
+      "rank": 7,
+      "baselineRank": 7
+    },
+    {
+      "id": "ecom::duplicate_pk",
+      "project": "ecom",
+      "target": "source.dt.raw_orders",
+      "ranking": [
+        "model.dt.fct_orders",
+        "model.dt.stg_orders",
+        "model.dt.stg_customers",
+        "model.dt.stg_payments",
+        "source.dt.raw_orders",
+        "source.dt.raw_customers",
+        "source.dt.raw_payments"
+      ],
+      "baseline": [
+        "model.dt.fct_orders",
+        "model.dt.stg_customers",
+        "model.dt.stg_orders",
+        "model.dt.stg_payments",
+        "source.dt.raw_customers",
+        "source.dt.raw_orders",
+        "source.dt.raw_payments"
+      ],
+      "rank": 5,
+      "baselineRank": 6
+    },
+    {
+      "id": "ecom::incorrect_join_key",
+      "project": "ecom",
+      "target": "model.dt.fct_orders",
+      "ranking": [
+        "model.dt.fct_orders",
+        "model.dt.stg_orders",
+        "model.dt.stg_customers",
+        "model.dt.stg_payments",
+        "source.dt.raw_orders",
+        "source.dt.raw_customers",
+        "source.dt.raw_payments"
+      ],
+      "baseline": [
+        "model.dt.fct_orders",
+        "model.dt.stg_customers",
+        "model.dt.stg_orders",
+        "model.dt.stg_payments",
+        "source.dt.raw_customers",
+        "source.dt.raw_orders",
+        "source.dt.raw_payments"
+      ],
+      "rank": 1,
+      "baselineRank": 1
+    },
+    {
+      "id": "ecom::off_by_one_temporal",
+      "project": "ecom",
+      "target": "model.dt.stg_orders",
+      "ranking": [
+        "model.dt.dim_customers",
+        "model.dt.fct_orders",
+        "model.dt.stg_customers",
+        "model.dt.stg_orders",
+        "model.dt.stg_payments",
+        "source.dt.raw_customers",
+        "source.dt.raw_orders",
+        "source.dt.raw_payments"
+      ],
+      "baseline": [
+        "model.dt.stg_customers",
+        "model.dt.stg_orders",
+        "source.dt.raw_customers",
+        "source.dt.raw_orders",
+        "model.dt.dim_customers",
+        "model.dt.fct_orders",
+        "model.dt.stg_payments",
+        "source.dt.raw_payments"
+      ],
+      "rank": 4,
+      "baselineRank": 2
+    },
+    {
+      "id": "ecom::column_rename",
+      "project": "ecom",
+      "target": "model.dt.stg_customers",
+      "ranking": [
+        "model.dt.fct_orders",
+        "model.dt.stg_orders",
+        "model.dt.stg_customers",
+        "model.dt.stg_payments",
+        "source.dt.raw_orders",
+        "source.dt.raw_customers",
+        "source.dt.raw_payments"
+      ],
+      "baseline": [
+        "model.dt.fct_orders",
+        "model.dt.stg_customers",
+        "model.dt.stg_orders",
+        "model.dt.stg_payments",
+        "source.dt.raw_customers",
+        "source.dt.raw_orders",
+        "source.dt.raw_payments"
+      ],
+      "rank": 3,
+      "baselineRank": 2
+    },
+    {
+      "id": "retails::null_injection",
+      "project": "retails",
+      "target": "source.dt.customer",
+      "ranking": [
+        "model.dt.stg_nation",
+        "model.dt.stg_orders",
+        "model.dt.stg_customer",
+        "model.dt.fct_customer",
+        "source.dt.nation",
+        "source.dt.orders",
+        "source.dt.customer"
+      ],
+      "baseline": [
+        "model.dt.fct_customer",
+        "model.dt.stg_customer",
+        "model.dt.stg_nation",
+        "model.dt.stg_orders",
+        "source.dt.customer",
+        "source.dt.nation",
+        "source.dt.orders"
+      ],
+      "rank": 7,
+      "baselineRank": 5
+    },
+    {
+      "id": "retails::duplicate_pk",
+      "project": "retails",
+      "target": "source.dt.customer",
+      "ranking": [
+        "model.dt.stg_orders",
+        "model.dt.stg_supplier",
+        "model.dt.stg_customer",
+        "model.dt.stg_nation",
+        "model.dt.dim_nation",
+        "model.dt.fct_customer",
+        "source.dt.orders",
+        "source.dt.supplier",
+        "source.dt.region",
+        "source.dt.customer",
+        "source.dt.nation"
+      ],
+      "baseline": [
+        "model.dt.stg_customer",
+        "model.dt.stg_nation",
+        "source.dt.customer",
+        "source.dt.nation",
+        "model.dt.dim_nation",
+        "model.dt.fct_customer",
+        "model.dt.stg_orders",
+        "model.dt.stg_supplier",
+        "source.dt.region",
+        "source.dt.orders",
+        "source.dt.supplier"
+      ],
+      "rank": 10,
+      "baselineRank": 3
+    },
+    {
+      "id": "retails::incorrect_join_key",
+      "project": "retails",
+      "target": "model.dt.fct_customer",
+      "ranking": [
+        "model.dt.stg_nation",
+        "model.dt.stg_orders",
+        "model.dt.fct_customer",
+        "model.dt.stg_customer",
+        "source.dt.nation",
+        "source.dt.orders",
+        "source.dt.customer"
+      ],
+      "baseline": [
+        "model.dt.fct_customer",
+        "model.dt.stg_customer",
+        "model.dt.stg_nation",
+        "model.dt.stg_orders",
+        "source.dt.customer",
+        "source.dt.nation",
+        "source.dt.orders"
+      ],
+      "rank": 3,
+      "baselineRank": 1
+    },
+    {
+      "id": "retails::off_by_one_temporal",
+      "project": "retails",
+      "target": "model.dt.stg_orders",
+      "ranking": [
+        "model.dt.stg_nation",
+        "model.dt.stg_orders",
+        "model.dt.stg_customer",
+        "model.dt.fct_customer",
+        "source.dt.nation",
+        "source.dt.orders",
+        "source.dt.customer"
+      ],
+      "baseline": [
+        "model.dt.fct_customer",
+        "model.dt.stg_customer",
+        "model.dt.stg_nation",
+        "model.dt.stg_orders",
+        "source.dt.customer",
+        "source.dt.nation",
+        "source.dt.orders"
+      ],
+      "rank": 2,
+      "baselineRank": 4
+    },
+    {
+      "id": "retails::column_rename",
+      "project": "retails",
+      "target": "model.dt.stg_nation",
+      "ranking": [
+        "model.dt.stg_nation",
+        "model.dt.stg_orders",
+        "model.dt.stg_customer",
+        "model.dt.fct_customer",
+        "source.dt.nation",
+        "source.dt.orders",
+        "source.dt.customer"
+      ],
+      "baseline": [
+        "model.dt.fct_customer",
+        "model.dt.stg_customer",
+        "model.dt.stg_nation",
+        "model.dt.stg_orders",
+        "source.dt.customer",
+        "source.dt.nation",
+        "source.dt.orders"
+      ],
+      "rank": 1,
+      "baselineRank": 3
+    },
+    {
+      "id": "warehouse::null_injection",
+      "project": "warehouse",
+      "target": null,
+      "ranking": [
+        "model.dt.fct_invoices",
+        "model.dt.stg_invoices",
+        "source.dt.raw_invoices",
+        "model.dt.stg_payments",
+        "model.dt.int_invoice_payments",
+        "model.dt.stg_customers",
+        "source.dt.raw_payments",
+        "source.dt.raw_customers"
+      ],
+      "baseline": [
+        "model.dt.fct_invoices",
+        "model.dt.int_invoice_payments",
+        "model.dt.stg_customers",
+        "model.dt.stg_invoices",
+        "model.dt.stg_payments",
+        "source.dt.raw_customers",
+        "source.dt.raw_invoices",
+        "source.dt.raw_payments"
+      ],
+      "rank": 0,
+      "baselineRank": 0
+    },
+    {
+      "id": "warehouse::duplicate_pk",
+      "project": "warehouse",
+      "target": "source.dt.raw_payments",
+      "ranking": [
+        "model.dt.fct_invoices",
+        "model.dt.stg_invoices",
+        "source.dt.raw_invoices",
+        "model.dt.stg_payments",
+        "model.dt.int_invoice_payments",
+        "model.dt.stg_customers",
+        "source.dt.raw_payments",
+        "source.dt.raw_customers"
+      ],
+      "baseline": [
+        "model.dt.fct_invoices",
+        "model.dt.int_invoice_payments",
+        "model.dt.stg_customers",
+        "model.dt.stg_invoices",
+        "model.dt.stg_payments",
+        "source.dt.raw_customers",
+        "source.dt.raw_invoices",
+        "source.dt.raw_payments"
+      ],
+      "rank": 7,
+      "baselineRank": 8
+    },
+    {
+      "id": "warehouse::incorrect_join_key",
+      "project": "warehouse",
+      "target": "model.dt.int_invoice_payments",
+      "ranking": [
+        "model.dt.fct_invoices",
+        "model.dt.stg_invoices",
+        "source.dt.raw_invoices",
+        "model.dt.stg_payments",
+        "model.dt.int_invoice_payments",
+        "model.dt.stg_customers",
+        "source.dt.raw_payments",
+        "source.dt.raw_customers"
+      ],
+      "baseline": [
+        "model.dt.fct_invoices",
+        "model.dt.int_invoice_payments",
+        "model.dt.stg_customers",
+        "model.dt.stg_invoices",
+        "model.dt.stg_payments",
+        "source.dt.raw_customers",
+        "source.dt.raw_invoices",
+        "source.dt.raw_payments"
+      ],
+      "rank": 5,
+      "baselineRank": 2
+    },
+    {
+      "id": "warehouse::off_by_one_temporal",
+      "project": "warehouse",
+      "target": "model.dt.stg_invoices",
+      "ranking": [
+        "model.dt.fct_invoices",
+        "model.dt.dim_customers",
+        "model.dt.stg_invoices",
+        "model.dt.stg_customers",
+        "source.dt.raw_customers",
+        "source.dt.raw_invoices",
+        "model.dt.stg_payments",
+        "model.dt.int_invoice_payments",
+        "source.dt.raw_payments"
+      ],
+      "baseline": [
+        "model.dt.fct_invoices",
+        "model.dt.stg_customers",
+        "model.dt.int_invoice_payments",
+        "source.dt.raw_customers",
+        "model.dt.stg_invoices",
+        "model.dt.stg_payments",
+        "model.dt.dim_customers",
+        "source.dt.raw_invoices",
+        "source.dt.raw_payments"
+      ],
+      "rank": 3,
+      "baselineRank": 5
+    },
+    {
+      "id": "warehouse::column_rename",
+      "project": "warehouse",
+      "target": "model.dt.stg_customers",
+      "ranking": [
+        "model.dt.fct_invoices",
+        "model.dt.stg_invoices",
+        "source.dt.raw_invoices",
+        "model.dt.int_invoice_payments",
+        "model.dt.stg_customers",
+        "model.dt.stg_payments",
+        "source.dt.raw_payments",
+        "source.dt.raw_customers"
+      ],
+      "baseline": [
+        "model.dt.fct_invoices",
+        "model.dt.int_invoice_payments",
+        "model.dt.stg_customers",
+        "model.dt.stg_invoices",
+        "model.dt.stg_payments",
+        "source.dt.raw_customers",
+        "source.dt.raw_invoices",
+        "source.dt.raw_payments"
+      ],
+      "rank": 5,
+      "baselineRank": 3
+    }
+  ],
+  "dependencies": {
+    "project-heldout-ranker.mjs": "7ba21f74656f7a20dd1da0b1c276c2f3155a51bcc3c5ddac0697519b9cd5f122",
+    "evaluate-project-heldout.mjs": "b9844e01a1649116429a76ba293e683e05ca745375f834ac0ad30cf775caf88d",
+    "DATATRACE-STATIC-FIXTURE.json": "5c5f16383418f6fd675adbb0fe7c84efa45ad040671e3c76d0ee569652fed124",
+    "evaluate-datatrace.mjs": "2cf43f98d4491b8fb56123a425d2d0bb03047d7e1015414ca83d08a6063a0385",
+    "dbt-source-review.mjs": "8576ee1d1a0b1c7b7914d5fd02d362f568d8ccce1d79225b92ad40d02bd1f4d1",
+    "dbt-learned-rank.mjs": "386a660c5efb2745291488b017ea31203ae37f0205904a0861f4d351183bb423",
+    "dbt-issue-ranker.mjs": "03b06ae7838b7a7e896fd3cb6c870bbf31b94d617207b6d8291a324b01311a97",
+    "dbt-context.mjs": "a10dee557716726d47f98208d834a2efefb795c442df501918dd1759dc0f3b58",
+    "dbt-triage.mjs": "a7b736b348a2e253fce18cac2bb3214f1e0fcbc99b7b6e84034cfbf7e2bca726",
+    "DBT-RANK-MODEL-V2.json": "9155e50ee4fe270d8528ab01a1240c1adcb645e1ac8c77652a51708d7fd8a99a"
+  }
+}

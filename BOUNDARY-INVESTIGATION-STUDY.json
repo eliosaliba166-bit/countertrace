@@ -1,0 +1,594 @@
+{
+  "scope": "Synthetic branching SQLite fixtures. Fixed full scan observes every boundary. Adaptive stops at the first supported discrepancy; coverage differs. Costs are declared units. No production or causal validation.",
+  "rows": [
+    {
+      "scenario": "clean",
+      "initial": [
+        {
+          "test": "test.lab.valid",
+          "status": "pass"
+        },
+        {
+          "test": "test.lab.end_to_end",
+          "status": "pass"
+        }
+      ],
+      "adaptive": {
+        "state": "observed",
+        "termination": "coverage exhausted",
+        "spent": 6,
+        "localized": [],
+        "unobserved": [],
+        "observations": [
+          {
+            "test": "test.lab.raw_a",
+            "status": "pass",
+            "runId": "followup-1"
+          },
+          {
+            "test": "test.lab.a_mart",
+            "status": "pass",
+            "runId": "followup-2"
+          },
+          {
+            "test": "test.lab.raw_b",
+            "status": "pass",
+            "runId": "followup-3"
+          },
+          {
+            "test": "test.lab.b_mart",
+            "status": "pass",
+            "runId": "followup-4"
+          }
+        ],
+        "trace": [
+          {
+            "stage": "plan",
+            "test": "test.lab.raw_a",
+            "cost": 2,
+            "relatedFailures": 0
+          },
+          {
+            "stage": "observation",
+            "test": "test.lab.raw_a",
+            "status": "pass"
+          },
+          {
+            "stage": "plan",
+            "test": "test.lab.a_mart",
+            "cost": 1,
+            "relatedFailures": 0
+          },
+          {
+            "stage": "observation",
+            "test": "test.lab.a_mart",
+            "status": "pass"
+          },
+          {
+            "stage": "plan",
+            "test": "test.lab.raw_b",
+            "cost": 2,
+            "relatedFailures": 0
+          },
+          {
+            "stage": "observation",
+            "test": "test.lab.raw_b",
+            "status": "pass"
+          },
+          {
+            "stage": "plan",
+            "test": "test.lab.b_mart",
+            "cost": 1,
+            "relatedFailures": 0
+          },
+          {
+            "stage": "observation",
+            "test": "test.lab.b_mart",
+            "status": "pass"
+          }
+        ]
+      },
+      "fixedStop": {
+        "checks": 4,
+        "cost": 6,
+        "localized": []
+      },
+      "fixedFullScan": {
+        "checks": 4,
+        "cost": 6,
+        "failed": []
+      }
+    },
+    {
+      "scenario": "stage-a-scale",
+      "initial": [
+        {
+          "test": "test.lab.valid",
+          "status": "pass"
+        },
+        {
+          "test": "test.lab.end_to_end",
+          "status": "fail"
+        }
+      ],
+      "adaptive": {
+        "state": "review",
+        "termination": "first supported discrepancy",
+        "spent": 2,
+        "localized": [
+          "test.lab.raw_a"
+        ],
+        "unobserved": [
+          "test.lab.raw_b",
+          "test.lab.a_mart",
+          "test.lab.b_mart"
+        ],
+        "observations": [
+          {
+            "test": "test.lab.raw_a",
+            "status": "fail",
+            "runId": "followup-1"
+          }
+        ],
+        "trace": [
+          {
+            "stage": "plan",
+            "test": "test.lab.raw_a",
+            "cost": 2,
+            "relatedFailures": 0
+          },
+          {
+            "stage": "observation",
+            "test": "test.lab.raw_a",
+            "status": "fail"
+          }
+        ]
+      },
+      "fixedStop": {
+        "checks": 1,
+        "cost": 2,
+        "localized": [
+          "test.lab.raw_a"
+        ]
+      },
+      "fixedFullScan": {
+        "checks": 4,
+        "cost": 6,
+        "failed": [
+          "test.lab.raw_a"
+        ]
+      }
+    },
+    {
+      "scenario": "stage-b-drop",
+      "initial": [
+        {
+          "test": "test.lab.valid",
+          "status": "pass"
+        },
+        {
+          "test": "test.lab.end_to_end",
+          "status": "fail"
+        }
+      ],
+      "adaptive": {
+        "state": "review",
+        "termination": "first supported discrepancy",
+        "spent": 5,
+        "localized": [
+          "test.lab.raw_b"
+        ],
+        "unobserved": [
+          "test.lab.b_mart"
+        ],
+        "observations": [
+          {
+            "test": "test.lab.raw_a",
+            "status": "pass",
+            "runId": "followup-1"
+          },
+          {
+            "test": "test.lab.a_mart",
+            "status": "pass",
+            "runId": "followup-2"
+          },
+          {
+            "test": "test.lab.raw_b",
+            "status": "fail",
+            "runId": "followup-3"
+          }
+        ],
+        "trace": [
+          {
+            "stage": "plan",
+            "test": "test.lab.raw_a",
+            "cost": 2,
+            "relatedFailures": 0
+          },
+          {
+            "stage": "observation",
+            "test": "test.lab.raw_a",
+            "status": "pass"
+          },
+          {
+            "stage": "plan",
+            "test": "test.lab.a_mart",
+            "cost": 1,
+            "relatedFailures": 0
+          },
+          {
+            "stage": "observation",
+            "test": "test.lab.a_mart",
+            "status": "pass"
+          },
+          {
+            "stage": "plan",
+            "test": "test.lab.raw_b",
+            "cost": 2,
+            "relatedFailures": 0
+          },
+          {
+            "stage": "observation",
+            "test": "test.lab.raw_b",
+            "status": "fail"
+          }
+        ]
+      },
+      "fixedStop": {
+        "checks": 2,
+        "cost": 4,
+        "localized": [
+          "test.lab.raw_b"
+        ]
+      },
+      "fixedFullScan": {
+        "checks": 4,
+        "cost": 6,
+        "failed": [
+          "test.lab.raw_b"
+        ]
+      }
+    },
+    {
+      "scenario": "mart-a-scale",
+      "initial": [
+        {
+          "test": "test.lab.valid",
+          "status": "pass"
+        },
+        {
+          "test": "test.lab.end_to_end",
+          "status": "fail"
+        }
+      ],
+      "adaptive": {
+        "state": "review",
+        "termination": "first supported discrepancy",
+        "spent": 3,
+        "localized": [
+          "test.lab.a_mart"
+        ],
+        "unobserved": [
+          "test.lab.raw_b",
+          "test.lab.b_mart"
+        ],
+        "observations": [
+          {
+            "test": "test.lab.raw_a",
+            "status": "pass",
+            "runId": "followup-1"
+          },
+          {
+            "test": "test.lab.a_mart",
+            "status": "fail",
+            "runId": "followup-2"
+          }
+        ],
+        "trace": [
+          {
+            "stage": "plan",
+            "test": "test.lab.raw_a",
+            "cost": 2,
+            "relatedFailures": 0
+          },
+          {
+            "stage": "observation",
+            "test": "test.lab.raw_a",
+            "status": "pass"
+          },
+          {
+            "stage": "plan",
+            "test": "test.lab.a_mart",
+            "cost": 1,
+            "relatedFailures": 0
+          },
+          {
+            "stage": "observation",
+            "test": "test.lab.a_mart",
+            "status": "fail"
+          }
+        ]
+      },
+      "fixedStop": {
+        "checks": 3,
+        "cost": 5,
+        "localized": [
+          "test.lab.a_mart"
+        ]
+      },
+      "fixedFullScan": {
+        "checks": 4,
+        "cost": 6,
+        "failed": [
+          "test.lab.a_mart"
+        ]
+      }
+    },
+    {
+      "scenario": "mart-b-duplicate",
+      "initial": [
+        {
+          "test": "test.lab.valid",
+          "status": "pass"
+        },
+        {
+          "test": "test.lab.end_to_end",
+          "status": "fail"
+        }
+      ],
+      "adaptive": {
+        "state": "review",
+        "termination": "first supported discrepancy",
+        "spent": 6,
+        "localized": [
+          "test.lab.b_mart"
+        ],
+        "unobserved": [],
+        "observations": [
+          {
+            "test": "test.lab.raw_a",
+            "status": "pass",
+            "runId": "followup-1"
+          },
+          {
+            "test": "test.lab.a_mart",
+            "status": "pass",
+            "runId": "followup-2"
+          },
+          {
+            "test": "test.lab.raw_b",
+            "status": "pass",
+            "runId": "followup-3"
+          },
+          {
+            "test": "test.lab.b_mart",
+            "status": "fail",
+            "runId": "followup-4"
+          }
+        ],
+        "trace": [
+          {
+            "stage": "plan",
+            "test": "test.lab.raw_a",
+            "cost": 2,
+            "relatedFailures": 0
+          },
+          {
+            "stage": "observation",
+            "test": "test.lab.raw_a",
+            "status": "pass"
+          },
+          {
+            "stage": "plan",
+            "test": "test.lab.a_mart",
+            "cost": 1,
+            "relatedFailures": 0
+          },
+          {
+            "stage": "observation",
+            "test": "test.lab.a_mart",
+            "status": "pass"
+          },
+          {
+            "stage": "plan",
+            "test": "test.lab.raw_b",
+            "cost": 2,
+            "relatedFailures": 0
+          },
+          {
+            "stage": "observation",
+            "test": "test.lab.raw_b",
+            "status": "pass"
+          },
+          {
+            "stage": "plan",
+            "test": "test.lab.b_mart",
+            "cost": 1,
+            "relatedFailures": 0
+          },
+          {
+            "stage": "observation",
+            "test": "test.lab.b_mart",
+            "status": "fail"
+          }
+        ]
+      },
+      "fixedStop": {
+        "checks": 4,
+        "cost": 6,
+        "localized": [
+          "test.lab.b_mart"
+        ]
+      },
+      "fixedFullScan": {
+        "checks": 4,
+        "cost": 6,
+        "failed": [
+          "test.lab.b_mart"
+        ]
+      }
+    },
+    {
+      "scenario": "compensating",
+      "initial": [
+        {
+          "test": "test.lab.valid",
+          "status": "pass"
+        },
+        {
+          "test": "test.lab.end_to_end",
+          "status": "pass"
+        },
+        {
+          "test": "test.lab.a_mart",
+          "status": "fail"
+        }
+      ],
+      "adaptive": {
+        "state": "review",
+        "termination": "first supported discrepancy",
+        "spent": 2,
+        "localized": [
+          "test.lab.raw_a"
+        ],
+        "unobserved": [
+          "test.lab.raw_b",
+          "test.lab.b_mart"
+        ],
+        "observations": [
+          {
+            "test": "test.lab.raw_a",
+            "status": "fail",
+            "runId": "followup-1"
+          }
+        ],
+        "trace": [
+          {
+            "stage": "plan",
+            "test": "test.lab.raw_a",
+            "cost": 2,
+            "relatedFailures": 1
+          },
+          {
+            "stage": "observation",
+            "test": "test.lab.raw_a",
+            "status": "fail"
+          }
+        ]
+      },
+      "fixedStop": {
+        "checks": 1,
+        "cost": 2,
+        "localized": [
+          "test.lab.raw_a"
+        ]
+      },
+      "fixedFullScan": {
+        "checks": 4,
+        "cost": 6,
+        "failed": [
+          "test.lab.raw_a",
+          "test.lab.a_mart"
+        ]
+      }
+    },
+    {
+      "scenario": "two-faults",
+      "initial": [
+        {
+          "test": "test.lab.valid",
+          "status": "pass"
+        },
+        {
+          "test": "test.lab.end_to_end",
+          "status": "fail"
+        }
+      ],
+      "adaptive": {
+        "state": "review",
+        "termination": "first supported discrepancy",
+        "spent": 2,
+        "localized": [
+          "test.lab.raw_a"
+        ],
+        "unobserved": [
+          "test.lab.raw_b",
+          "test.lab.a_mart",
+          "test.lab.b_mart"
+        ],
+        "observations": [
+          {
+            "test": "test.lab.raw_a",
+            "status": "fail",
+            "runId": "followup-1"
+          }
+        ],
+        "trace": [
+          {
+            "stage": "plan",
+            "test": "test.lab.raw_a",
+            "cost": 2,
+            "relatedFailures": 0
+          },
+          {
+            "stage": "observation",
+            "test": "test.lab.raw_a",
+            "status": "fail"
+          }
+        ]
+      },
+      "fixedStop": {
+        "checks": 1,
+        "cost": 2,
+        "localized": [
+          "test.lab.raw_a"
+        ]
+      },
+      "fixedFullScan": {
+        "checks": 4,
+        "cost": 6,
+        "failed": [
+          "test.lab.raw_a",
+          "test.lab.raw_b"
+        ]
+      }
+    },
+    {
+      "scenario": "invalid-source",
+      "initial": [
+        {
+          "test": "test.lab.valid",
+          "status": "fail"
+        },
+        {
+          "test": "test.lab.end_to_end",
+          "status": "pass"
+        }
+      ],
+      "adaptive": {
+        "state": "abstain",
+        "termination": "precondition not passed",
+        "spent": 0,
+        "localized": [],
+        "unobserved": [
+          "test.lab.raw_a",
+          "test.lab.raw_b",
+          "test.lab.a_mart",
+          "test.lab.b_mart"
+        ],
+        "observations": [],
+        "trace": []
+      },
+      "fixedStop": {
+        "checks": 0,
+        "cost": 0,
+        "localized": []
+      },
+      "fixedFullScan": {
+        "checks": 4,
+        "cost": 6,
+        "failed": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,1118 @@
+{
+  "scope": "Fixed mutations of pinned Jaffle payment staging SQL executed in local SQLite. Outputs are rounded to cents. No production incidents or independent user outcomes.",
+  "metrics": {
+    "cases": 13,
+    "declared": 10,
+    "declaredCorrect": 10,
+    "unknownAcceptedBefore": [
+      "unknown_validation",
+      "unknown_holdout"
+    ],
+    "unknownAcceptedAfter": [
+      "unknown_validation"
+    ],
+    "unknownAcceptedAfterAudit": [],
+    "auditInputsCompared": 33023,
+    "auditSqlStatements": 264,
+    "auditInputsQueried": 33082
+  },
+  "rows": [
+    {
+      "id": "identity",
+      "declared": true,
+      "before": {
+        "state": "candidate",
+        "candidate": "identity",
+        "trace": [
+          {
+            "input": 0,
+            "output": 0,
+            "phase": "baseline"
+          },
+          {
+            "input": 1,
+            "output": 1,
+            "phase": "selection"
+          },
+          {
+            "input": 1500,
+            "output": 1500,
+            "phase": "selection"
+          },
+          {
+            "input": 49,
+            "output": 49,
+            "phase": "validation"
+          },
+          {
+            "input": 50,
+            "output": 50,
+            "phase": "validation"
+          }
+        ]
+      },
+      "after": {
+        "state": "candidate",
+        "candidate": "identity",
+        "challenge": {
+          "input": 1234,
+          "expected": 1234,
+          "observed": 1234
+        },
+        "trace": [
+          {
+            "input": 0,
+            "output": 0,
+            "phase": "baseline"
+          },
+          {
+            "input": 1,
+            "output": 1,
+            "phase": "selection"
+          },
+          {
+            "input": 1500,
+            "output": 1500,
+            "phase": "selection"
+          },
+          {
+            "input": 49,
+            "output": 49,
+            "phase": "validation"
+          },
+          {
+            "input": 50,
+            "output": 50,
+            "phase": "validation"
+          },
+          {
+            "input": 1234,
+            "output": 1234,
+            "phase": "challenge"
+          }
+        ]
+      },
+      "audited": {
+        "state": "candidate",
+        "candidate": "identity",
+        "audit": {
+          "domain": [
+            0,
+            3000
+          ],
+          "checked": 3001,
+          "queriedInputs": 3001,
+          "sqlStatements": 24,
+          "counterexample": null
+        }
+      }
+    },
+    {
+      "id": "tenfold",
+      "declared": true,
+      "before": {
+        "state": "candidate",
+        "candidate": "tenfold",
+        "trace": [
+          {
+            "input": 0,
+            "output": 0,
+            "phase": "baseline"
+          },
+          {
+            "input": 1,
+            "output": 10,
+            "phase": "selection"
+          },
+          {
+            "input": 49,
+            "output": 490,
+            "phase": "validation"
+          },
+          {
+            "input": 50,
+            "output": 500,
+            "phase": "validation"
+          }
+        ]
+      },
+      "after": {
+        "state": "candidate",
+        "candidate": "tenfold",
+        "challenge": {
+          "input": 1234,
+          "expected": 12340,
+          "observed": 12340
+        },
+        "trace": [
+          {
+            "input": 0,
+            "output": 0,
+            "phase": "baseline"
+          },
+          {
+            "input": 1,
+            "output": 10,
+            "phase": "selection"
+          },
+          {
+            "input": 49,
+            "output": 490,
+            "phase": "validation"
+          },
+          {
+            "input": 50,
+            "output": 500,
+            "phase": "validation"
+          },
+          {
+            "input": 1234,
+            "output": 12340,
+            "phase": "challenge"
+          }
+        ]
+      },
+      "audited": {
+        "state": "candidate",
+        "candidate": "tenfold",
+        "audit": {
+          "domain": [
+            0,
+            3000
+          ],
+          "checked": 3001,
+          "queriedInputs": 3001,
+          "sqlStatements": 24,
+          "counterexample": null
+        }
+      }
+    },
+    {
+      "id": "hundredth",
+      "declared": true,
+      "before": {
+        "state": "candidate",
+        "candidate": "hundredth",
+        "trace": [
+          {
+            "input": 0,
+            "output": 0,
+            "phase": "baseline"
+          },
+          {
+            "input": 1,
+            "output": 0,
+            "phase": "selection"
+          },
+          {
+            "input": 49,
+            "output": 0,
+            "phase": "selection"
+          },
+          {
+            "input": 1500,
+            "output": 15,
+            "phase": "selection"
+          },
+          {
+            "input": 50,
+            "output": 1,
+            "phase": "validation"
+          },
+          {
+            "input": 99,
+            "output": 1,
+            "phase": "validation"
+          }
+        ]
+      },
+      "after": {
+        "state": "candidate",
+        "candidate": "hundredth",
+        "challenge": {
+          "input": 1234,
+          "expected": 12,
+          "observed": 12
+        },
+        "trace": [
+          {
+            "input": 0,
+            "output": 0,
+            "phase": "baseline"
+          },
+          {
+            "input": 1,
+            "output": 0,
+            "phase": "selection"
+          },
+          {
+            "input": 49,
+            "output": 0,
+            "phase": "selection"
+          },
+          {
+            "input": 1500,
+            "output": 15,
+            "phase": "selection"
+          },
+          {
+            "input": 50,
+            "output": 1,
+            "phase": "validation"
+          },
+          {
+            "input": 99,
+            "output": 1,
+            "phase": "validation"
+          },
+          {
+            "input": 1234,
+            "output": 12,
+            "phase": "challenge"
+          }
+        ]
+      },
+      "audited": {
+        "state": "candidate",
+        "candidate": "hundredth",
+        "audit": {
+          "domain": [
+            0,
+            3000
+          ],
+          "checked": 3001,
+          "queriedInputs": 3001,
+          "sqlStatements": 24,
+          "counterexample": null
+        }
+      }
+    },
+    {
+      "id": "tenth",
+      "declared": true,
+      "before": {
+        "state": "candidate",
+        "candidate": "tenth",
+        "trace": [
+          {
+            "input": 0,
+            "output": 0,
+            "phase": "baseline"
+          },
+          {
+            "input": 1,
+            "output": 0,
+            "phase": "selection"
+          },
+          {
+            "input": 49,
+            "output": 5,
+            "phase": "selection"
+          },
+          {
+            "input": 50,
+            "output": 5,
+            "phase": "validation"
+          },
+          {
+            "input": 99,
+            "output": 10,
+            "phase": "validation"
+          }
+        ]
+      },
+      "after": {
+        "state": "candidate",
+        "candidate": "tenth",
+        "challenge": {
+          "input": 1234,
+          "expected": 123,
+          "observed": 123
+        },
+        "trace": [
+          {
+            "input": 0,
+            "output": 0,
+            "phase": "baseline"
+          },
+          {
+            "input": 1,
+            "output": 0,
+            "phase": "selection"
+          },
+          {
+            "input": 49,
+            "output": 5,
+            "phase": "selection"
+          },
+          {
+            "input": 50,
+            "output": 5,
+            "phase": "validation"
+          },
+          {
+            "input": 99,
+            "output": 10,
+            "phase": "validation"
+          },
+          {
+            "input": 1234,
+            "output": 123,
+            "phase": "challenge"
+          }
+        ]
+      },
+      "audited": {
+        "state": "candidate",
+        "candidate": "tenth",
+        "audit": {
+          "domain": [
+            0,
+            3000
+          ],
+          "checked": 3001,
+          "queriedInputs": 3001,
+          "sqlStatements": 24,
+          "counterexample": null
+        }
+      }
+    },
+    {
+      "id": "plus100",
+      "declared": true,
+      "before": {
+        "state": "candidate",
+        "candidate": "plus100",
+        "trace": [
+          {
+            "input": 0,
+            "output": 100,
+            "phase": "baseline"
+          },
+          {
+            "input": 1,
+            "output": 101,
+            "phase": "validation"
+          },
+          {
+            "input": 49,
+            "output": 149,
+            "phase": "validation"
+          }
+        ]
+      },
+      "after": {
+        "state": "candidate",
+        "candidate": "plus100",
+        "challenge": {
+          "input": 1234,
+          "expected": 1334,
+          "observed": 1334
+        },
+        "trace": [
+          {
+            "input": 0,
+            "output": 100,
+            "phase": "baseline"
+          },
+          {
+            "input": 1,
+            "output": 101,
+            "phase": "validation"
+          },
+          {
+            "input": 49,
+            "output": 149,
+            "phase": "validation"
+          },
+          {
+            "input": 1234,
+            "output": 1334,
+            "phase": "challenge"
+          }
+        ]
+      },
+      "audited": {
+        "state": "candidate",
+        "candidate": "plus100",
+        "audit": {
+          "domain": [
+            0,
+            3000
+          ],
+          "checked": 3001,
+          "queriedInputs": 3001,
+          "sqlStatements": 24,
+          "counterexample": null
+        }
+      }
+    },
+    {
+      "id": "minus100",
+      "declared": true,
+      "before": {
+        "state": "candidate",
+        "candidate": "minus100",
+        "trace": [
+          {
+            "input": 0,
+            "output": -100,
+            "phase": "baseline"
+          },
+          {
+            "input": 1,
+            "output": -99,
+            "phase": "validation"
+          },
+          {
+            "input": 49,
+            "output": -51,
+            "phase": "validation"
+          }
+        ]
+      },
+      "after": {
+        "state": "candidate",
+        "candidate": "minus100",
+        "challenge": {
+          "input": 1234,
+          "expected": 1134,
+          "observed": 1134
+        },
+        "trace": [
+          {
+            "input": 0,
+            "output": -100,
+            "phase": "baseline"
+          },
+          {
+            "input": 1,
+            "output": -99,
+            "phase": "validation"
+          },
+          {
+            "input": 49,
+            "output": -51,
+            "phase": "validation"
+          },
+          {
+            "input": 1234,
+            "output": 1134,
+            "phase": "challenge"
+          }
+        ]
+      },
+      "audited": {
+        "state": "candidate",
+        "candidate": "minus100",
+        "audit": {
+          "domain": [
+            0,
+            3000
+          ],
+          "checked": 3001,
+          "queriedInputs": 3001,
+          "sqlStatements": 24,
+          "counterexample": null
+        }
+      }
+    },
+    {
+      "id": "double",
+      "declared": true,
+      "before": {
+        "state": "candidate",
+        "candidate": "double",
+        "trace": [
+          {
+            "input": 0,
+            "output": 0,
+            "phase": "baseline"
+          },
+          {
+            "input": 1,
+            "output": 2,
+            "phase": "selection"
+          },
+          {
+            "input": 49,
+            "output": 98,
+            "phase": "validation"
+          },
+          {
+            "input": 50,
+            "output": 100,
+            "phase": "validation"
+          }
+        ]
+      },
+      "after": {
+        "state": "candidate",
+        "candidate": "double",
+        "challenge": {
+          "input": 1234,
+          "expected": 2468,
+          "observed": 2468
+        },
+        "trace": [
+          {
+            "input": 0,
+            "output": 0,
+            "phase": "baseline"
+          },
+          {
+            "input": 1,
+            "output": 2,
+            "phase": "selection"
+          },
+          {
+            "input": 49,
+            "output": 98,
+            "phase": "validation"
+          },
+          {
+            "input": 50,
+            "output": 100,
+            "phase": "validation"
+          },
+          {
+            "input": 1234,
+            "output": 2468,
+            "phase": "challenge"
+          }
+        ]
+      },
+      "audited": {
+        "state": "candidate",
+        "candidate": "double",
+        "audit": {
+          "domain": [
+            0,
+            3000
+          ],
+          "checked": 3001,
+          "queriedInputs": 3001,
+          "sqlStatements": 24,
+          "counterexample": null
+        }
+      }
+    },
+    {
+      "id": "zero",
+      "declared": true,
+      "before": {
+        "state": "candidate",
+        "candidate": "zero",
+        "trace": [
+          {
+            "input": 0,
+            "output": 0,
+            "phase": "baseline"
+          },
+          {
+            "input": 1,
+            "output": 0,
+            "phase": "selection"
+          },
+          {
+            "input": 49,
+            "output": 0,
+            "phase": "selection"
+          },
+          {
+            "input": 1500,
+            "output": 0,
+            "phase": "selection"
+          },
+          {
+            "input": 50,
+            "output": 0,
+            "phase": "validation"
+          },
+          {
+            "input": 99,
+            "output": 0,
+            "phase": "validation"
+          }
+        ]
+      },
+      "after": {
+        "state": "candidate",
+        "candidate": "zero",
+        "challenge": {
+          "input": 1234,
+          "expected": 0,
+          "observed": 0
+        },
+        "trace": [
+          {
+            "input": 0,
+            "output": 0,
+            "phase": "baseline"
+          },
+          {
+            "input": 1,
+            "output": 0,
+            "phase": "selection"
+          },
+          {
+            "input": 49,
+            "output": 0,
+            "phase": "selection"
+          },
+          {
+            "input": 1500,
+            "output": 0,
+            "phase": "selection"
+          },
+          {
+            "input": 50,
+            "output": 0,
+            "phase": "validation"
+          },
+          {
+            "input": 99,
+            "output": 0,
+            "phase": "validation"
+          },
+          {
+            "input": 1234,
+            "output": 0,
+            "phase": "challenge"
+          }
+        ]
+      },
+      "audited": {
+        "state": "candidate",
+        "candidate": "zero",
+        "audit": {
+          "domain": [
+            0,
+            3000
+          ],
+          "checked": 3001,
+          "queriedInputs": 3001,
+          "sqlStatements": 24,
+          "counterexample": null
+        }
+      }
+    },
+    {
+      "id": "threshold",
+      "declared": true,
+      "before": {
+        "state": "candidate",
+        "candidate": "threshold",
+        "trace": [
+          {
+            "input": 0,
+            "output": 0,
+            "phase": "baseline"
+          },
+          {
+            "input": 1,
+            "output": 0,
+            "phase": "selection"
+          },
+          {
+            "input": 49,
+            "output": 0,
+            "phase": "selection"
+          },
+          {
+            "input": 1500,
+            "output": 1500,
+            "phase": "selection"
+          },
+          {
+            "input": 50,
+            "output": 0,
+            "phase": "validation"
+          },
+          {
+            "input": 99,
+            "output": 0,
+            "phase": "validation"
+          }
+        ]
+      },
+      "after": {
+        "state": "candidate",
+        "candidate": "threshold",
+        "challenge": {
+          "input": 1234,
+          "expected": 0,
+          "observed": 0
+        },
+        "trace": [
+          {
+            "input": 0,
+            "output": 0,
+            "phase": "baseline"
+          },
+          {
+            "input": 1,
+            "output": 0,
+            "phase": "selection"
+          },
+          {
+            "input": 49,
+            "output": 0,
+            "phase": "selection"
+          },
+          {
+            "input": 1500,
+            "output": 1500,
+            "phase": "selection"
+          },
+          {
+            "input": 50,
+            "output": 0,
+            "phase": "validation"
+          },
+          {
+            "input": 99,
+            "output": 0,
+            "phase": "validation"
+          },
+          {
+            "input": 1234,
+            "output": 0,
+            "phase": "challenge"
+          }
+        ]
+      },
+      "audited": {
+        "state": "candidate",
+        "candidate": "threshold",
+        "audit": {
+          "domain": [
+            0,
+            3000
+          ],
+          "checked": 3001,
+          "queriedInputs": 3001,
+          "sqlStatements": 24,
+          "counterexample": null
+        }
+      }
+    },
+    {
+      "id": "gate_1500_2",
+      "declared": true,
+      "before": {
+        "state": "candidate",
+        "candidate": "gate_1500_2",
+        "trace": [
+          {
+            "input": 0,
+            "output": 0,
+            "phase": "baseline"
+          },
+          {
+            "input": 1,
+            "output": 1,
+            "phase": "selection"
+          },
+          {
+            "input": 1500,
+            "output": 3000,
+            "phase": "selection"
+          },
+          {
+            "input": 49,
+            "output": 49,
+            "phase": "validation"
+          },
+          {
+            "input": 50,
+            "output": 50,
+            "phase": "validation"
+          }
+        ]
+      },
+      "after": {
+        "state": "candidate",
+        "candidate": "gate_1500_2",
+        "challenge": {
+          "input": 1234,
+          "expected": 1234,
+          "observed": 1234
+        },
+        "trace": [
+          {
+            "input": 0,
+            "output": 0,
+            "phase": "baseline"
+          },
+          {
+            "input": 1,
+            "output": 1,
+            "phase": "selection"
+          },
+          {
+            "input": 1500,
+            "output": 3000,
+            "phase": "selection"
+          },
+          {
+            "input": 49,
+            "output": 49,
+            "phase": "validation"
+          },
+          {
+            "input": 50,
+            "output": 50,
+            "phase": "validation"
+          },
+          {
+            "input": 1234,
+            "output": 1234,
+            "phase": "challenge"
+          }
+        ]
+      },
+      "audited": {
+        "state": "candidate",
+        "candidate": "gate_1500_2",
+        "audit": {
+          "domain": [
+            0,
+            3000
+          ],
+          "checked": 3001,
+          "queriedInputs": 3001,
+          "sqlStatements": 24,
+          "counterexample": null
+        }
+      }
+    },
+    {
+      "id": "unknown_validation",
+      "declared": false,
+      "before": {
+        "state": "candidate",
+        "candidate": "identity",
+        "trace": [
+          {
+            "input": 0,
+            "output": 0,
+            "phase": "baseline"
+          },
+          {
+            "input": 1,
+            "output": 1,
+            "phase": "selection"
+          },
+          {
+            "input": 1500,
+            "output": 1500,
+            "phase": "selection"
+          },
+          {
+            "input": 49,
+            "output": 49,
+            "phase": "validation"
+          },
+          {
+            "input": 50,
+            "output": 50,
+            "phase": "validation"
+          }
+        ]
+      },
+      "after": {
+        "state": "candidate",
+        "candidate": "identity",
+        "challenge": {
+          "input": 1234,
+          "expected": 1234,
+          "observed": 1234
+        },
+        "trace": [
+          {
+            "input": 0,
+            "output": 0,
+            "phase": "baseline"
+          },
+          {
+            "input": 1,
+            "output": 1,
+            "phase": "selection"
+          },
+          {
+            "input": 1500,
+            "output": 1500,
+            "phase": "selection"
+          },
+          {
+            "input": 49,
+            "output": 49,
+            "phase": "validation"
+          },
+          {
+            "input": 50,
+            "output": 50,
+            "phase": "validation"
+          },
+          {
+            "input": 1234,
+            "output": 1234,
+            "phase": "challenge"
+          }
+        ]
+      },
+      "audited": {
+        "state": "abstain",
+        "candidate": null,
+        "audit": {
+          "domain": [
+            0,
+            3000
+          ],
+          "checked": 1778,
+          "queriedInputs": 1792,
+          "sqlStatements": 14,
+          "counterexample": {
+            "input": 1777,
+            "expected": 1777,
+            "observed": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "unknown_holdout",
+      "declared": false,
+      "before": {
+        "state": "candidate",
+        "candidate": "identity",
+        "trace": [
+          {
+            "input": 0,
+            "output": 0,
+            "phase": "baseline"
+          },
+          {
+            "input": 1,
+            "output": 1,
+            "phase": "selection"
+          },
+          {
+            "input": 1500,
+            "output": 1500,
+            "phase": "selection"
+          },
+          {
+            "input": 49,
+            "output": 49,
+            "phase": "validation"
+          },
+          {
+            "input": 50,
+            "output": 50,
+            "phase": "validation"
+          }
+        ]
+      },
+      "after": {
+        "state": "abstain",
+        "candidate": null,
+        "challenge": {
+          "input": 1234,
+          "expected": 1234,
+          "observed": 0
+        },
+        "trace": [
+          {
+            "input": 0,
+            "output": 0,
+            "phase": "baseline"
+          },
+          {
+            "input": 1,
+            "output": 1,
+            "phase": "selection"
+          },
+          {
+            "input": 1500,
+            "output": 1500,
+            "phase": "selection"
+          },
+          {
+            "input": 49,
+            "output": 49,
+            "phase": "validation"
+          },
+          {
+            "input": 50,
+            "output": 50,
+            "phase": "validation"
+          },
+          {
+            "input": 1234,
+            "output": 0,
+            "phase": "challenge"
+          }
+        ]
+      },
+      "audited": {
+        "state": "abstain",
+        "candidate": null,
+        "audit": {
+          "domain": [
+            0,
+            3000
+          ],
+          "checked": 1235,
+          "queriedInputs": 1280,
+          "sqlStatements": 10,
+          "counterexample": {
+            "input": 1234,
+            "expected": 1234,
+            "observed": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "unknown_offset",
+      "declared": false,
+      "before": {
+        "state": "abstain",
+        "candidate": null,
+        "trace": [
+          {
+            "input": 0,
+            "output": 37,
+            "phase": "baseline"
+          }
+        ]
+      },
+      "after": {
+        "state": "abstain",
+        "candidate": null,
+        "challenge": null,
+        "trace": [
+          {
+            "input": 0,
+            "output": 37,
+            "phase": "baseline"
+          }
+        ]
+      },
+      "audited": {
+        "state": "abstain",
+        "candidate": null,
+        "audit": null
+      }
+    }
+  ],
+  "dependencies": {
+    "evaluate-jaffle-declared-workflow.mjs": "a2994e1bc6feac9f38895c105fd4c0d8a362a651be78cd16161180824e409c98",
+    "jaffle-declared-workflow.mjs": "5c872e2f92829beda481476c477842a569e9f24c159cda3a4292a1f097698990",
+    "jaffle-active-sql.mjs": "e1cc153ae40252c36782ef9e68abf4096a023dc3a3a4248a00c970d26e188092",
+    "declared-probe-planner.mjs": "9ed9b108b5205a6deb03e67467bf8553131e8284706e1030836f231ae087d54f",
+    "vendor/jaffle-shop/models-staging-stg_payments.sql": "eb899938258d1fba27fca716a7c334119912a2f9601282026097a7b6ce8cfcd2"
+  }
+}

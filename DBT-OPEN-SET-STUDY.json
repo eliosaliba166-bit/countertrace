@@ -1,0 +1,54 @@
+{
+  "scope": "Fresh synthetic open-set stress episodes. Unsupported means the true root is absent from the selector context or unknown. A recommendation is a proposed test, not a claimed root. Expected bits use the full generating posterior. Guard assumptions are uncalibrated.",
+  "seed": 1782259,
+  "groups": [
+    {
+      "regime": "Branching",
+      "cases": 300,
+      "unknown": 36,
+      "unsupported": 86,
+      "baselineQueries": 251,
+      "guardedQueries": 233,
+      "unknownBaseline": 18,
+      "unknownGuarded": 9,
+      "unsupportedBaseline": 37,
+      "unsupportedGuarded": 21,
+      "supportedBaseline": 214,
+      "supportedGuarded": 212,
+      "baselineBits": 0.2217002335804993,
+      "guardedBits": 0.21345830721815384
+    },
+    {
+      "regime": "Long chains",
+      "cases": 300,
+      "unknown": 77,
+      "unsupported": 133,
+      "baselineQueries": 246,
+      "guardedQueries": 219,
+      "unknownBaseline": 50,
+      "unknownGuarded": 38,
+      "unsupportedBaseline": 82,
+      "unsupportedGuarded": 61,
+      "supportedBaseline": 164,
+      "supportedGuarded": 158,
+      "baselineBits": 0.1551787984272531,
+      "guardedBits": 0.14386049110399385
+    },
+    {
+      "regime": "Sparse and noisy",
+      "cases": 300,
+      "unknown": 115,
+      "unsupported": 194,
+      "baselineQueries": 244,
+      "guardedQueries": 227,
+      "unknownBaseline": 90,
+      "unknownGuarded": 82,
+      "unsupportedBaseline": 139,
+      "unsupportedGuarded": 124,
+      "supportedBaseline": 105,
+      "supportedGuarded": 103,
+      "baselineBits": 0.023414894213367954,
+      "guardedBits": 0.022210435144445963
+    }
+  ]
+}

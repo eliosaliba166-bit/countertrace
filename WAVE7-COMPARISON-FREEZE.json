@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "scope": "One authored numeric branch fixture; budget 3; no real-bug corpus claims.",
+  "fixtures": [
+    {
+      "id": "authored-single-branch",
+      "contract": {
+        "columns": [
+          "a"
+        ],
+        "min": 0,
+        "max": 10,
+        "expected": "a"
+      },
+      "expression": "case when a=3 then 0 else a end",
+      "budget": 3
+    }
+  ],
+  "policies": [
+    "currentPlanner",
+    "boundary",
+    "constantSeeding",
+    "random",
+    "riskGuided"
+  ],
+  "sha256": "d3a67b8fbceba4516096fb9d92d4fa33d5db56cf14b29a45d0866a4596b5156e"
+}

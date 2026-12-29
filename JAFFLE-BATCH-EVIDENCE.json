@@ -1,0 +1,115 @@
+{
+  "scope": "SQLite single-input versus batched SELECT parity on fixed local Jaffle mutations. Select counts exclude setup and per-input inserts/deletes. No warehouse latency or production savings measured.",
+  "sources": {
+    "evaluate-jaffle-batches.mjs": "3b86ff0acf61dffeb90c9b0b306e771c341d9289d27fd174e1d0fc8a3bee594e",
+    "jaffle-active-sql.mjs": "e1cc153ae40252c36782ef9e68abf4096a023dc3a3a4248a00c970d26e188092",
+    "jaffle-declared-workflow.mjs": "5c872e2f92829beda481476c477842a569e9f24c159cda3a4292a1f097698990",
+    "vendor/jaffle-shop/models-staging-stg_payments.sql": "eb899938258d1fba27fca716a7c334119912a2f9601282026097a7b6ce8cfcd2"
+  },
+  "rows": [
+    {
+      "id": "identity",
+      "checked": 3001,
+      "mismatches": 0,
+      "singleSelects": 3001,
+      "batchSelects": 24,
+      "sha256": "441ab292c7d7d41fe22b5c82ce5d09208f5e06045e12d7a0b7c1bf0ed165edcc"
+    },
+    {
+      "id": "tenfold",
+      "checked": 3001,
+      "mismatches": 0,
+      "singleSelects": 3001,
+      "batchSelects": 24,
+      "sha256": "61b70578bf49f1719372a3a02326a7123a583b963e4f26da1ce1f887d42a09a2"
+    },
+    {
+      "id": "hundredth",
+      "checked": 3001,
+      "mismatches": 0,
+      "singleSelects": 3001,
+      "batchSelects": 24,
+      "sha256": "aebb99e4ed22704410fe47b2da8c6f9c4effdb57f06e8b10d97eef54e0753f04"
+    },
+    {
+      "id": "tenth",
+      "checked": 3001,
+      "mismatches": 0,
+      "singleSelects": 3001,
+      "batchSelects": 24,
+      "sha256": "326a0431f4ffcd0963b88d54db5844a95a0c2790053f9f06ed416440b5f3a3e1"
+    },
+    {
+      "id": "plus100",
+      "checked": 3001,
+      "mismatches": 0,
+      "singleSelects": 3001,
+      "batchSelects": 24,
+      "sha256": "5819f54c0d43d2ce96168622631a8a0317436f44bb53e3cdf8432de1cbc49f08"
+    },
+    {
+      "id": "minus100",
+      "checked": 3001,
+      "mismatches": 0,
+      "singleSelects": 3001,
+      "batchSelects": 24,
+      "sha256": "18ef4da70640a95cd5e801f661d9e56c5ab1b3aeb1dedd3db5f0cf7cbd48a69b"
+    },
+    {
+      "id": "double",
+      "checked": 3001,
+      "mismatches": 0,
+      "singleSelects": 3001,
+      "batchSelects": 24,
+      "sha256": "b9ad50bfaa61b088c21a68b7a55ff63dac9b387ad2f6e4dc85a856adcb385e34"
+    },
+    {
+      "id": "zero",
+      "checked": 3001,
+      "mismatches": 0,
+      "singleSelects": 3001,
+      "batchSelects": 24,
+      "sha256": "844152142ee6bb31808c33722607e3a03565727bb9a99b644a190ee80aacb405"
+    },
+    {
+      "id": "threshold",
+      "checked": 3001,
+      "mismatches": 0,
+      "singleSelects": 3001,
+      "batchSelects": 24,
+      "sha256": "0a71eef301944a306db5b9eb7089f53abb47d2772e171cd07c62c08f63911892"
+    },
+    {
+      "id": "gate_1500_2",
+      "checked": 3001,
+      "mismatches": 0,
+      "singleSelects": 3001,
+      "batchSelects": 24,
+      "sha256": "0bbac6d7bd9b42d7767813febe8b9c1f4d851e9f3556b5333028e5a7230434a4"
+    },
+    {
+      "id": "unknown_validation",
+      "checked": 3001,
+      "mismatches": 0,
+      "singleSelects": 3001,
+      "batchSelects": 24,
+      "sha256": "50faf27b6dbc49b7e88b928baedd26efdd0c5672201eeb418b8a02063810e760"
+    },
+    {
+      "id": "unknown_holdout",
+      "checked": 3001,
+      "mismatches": 0,
+      "singleSelects": 3001,
+      "batchSelects": 24,
+      "sha256": "7e263211a6e02b0657d38a3388f383c16c2adfc2ff26686d0081ad0a171f86b6"
+    },
+    {
+      "id": "unknown_offset",
+      "checked": 3001,
+      "mismatches": 0,
+      "singleSelects": 3001,
+      "batchSelects": 24,
+      "sha256": "663b904fbfcf1ee407aac5159cbd5e8bbbe2f60685aedaa78584d38007251a28"
+    }
+  ]
+}

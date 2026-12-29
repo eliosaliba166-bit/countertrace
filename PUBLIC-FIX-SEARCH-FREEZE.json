@@ -1,0 +1,11 @@
+{
+  "scope": "Generated-row differential search over minimal authored reconstructions of public fixes.",
+  "sources": {
+    "evaluate-public-fix-search.mjs": "6111f8de650650809fa6d421e475b2de3d505974480054120dc7a2545968b205",
+    "public-fix-search.mjs": "1f2d894c205ce1a1d641c701a66f5dafee728c8f13b2f3976f383f1a2b21a93a",
+    "PUBLIC-FIX-PATCHES.json": "54657887e30bd9aab812c3af5945ff605df3a1bd540dee09350f17dbff49bb00",
+    "STRIPE-APACHE-LICENSE.txt": "3c8449a208d51610cadec52b795384e95422eeef494749e9e82f519a05decd67"
+  },
+  "budget": 8,
+  "trials": 50
+}

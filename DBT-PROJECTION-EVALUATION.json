@@ -1,0 +1,30 @@
+{
+  "scope": "Published dbt-expectations artifact projections. Original successful run and one synthetic status mutation. No dbt command was executed locally.",
+  "provenance": "examples/dbt-expectations-provenance.json",
+  "projectionHashes": {
+    "manifest": "f64b0fae9a43cfa5d0f341483e922fd5596ac094ac77c1cc1620b85d003a1074",
+    "results": "d97d51ca557fee3a95d72abc4e980f11948ea7d4d2cfee41e108280a0c02f275"
+  },
+  "schema": {
+    "manifest": "https://schemas.getdbt.com/dbt/manifest/v7.json",
+    "results": "https://schemas.getdbt.com/dbt/run-results/v4.json"
+  },
+  "original": {
+    "state": "no observed failures",
+    "coverage": {
+      "manifestNodes": 139,
+      "reportedNodes": 139,
+      "unreportedNodes": 0,
+      "warnings": [],
+      "skipped": []
+    },
+    "issues": 0,
+    "repeatedDependencyNodes": 7
+  },
+  "mutation": {
+    "test": "test.dbt_expectations_integration_tests.dbt_expectations_expect_column_values_to_match_regex_data_text_email_address___.77c66b57c2",
+    "state": "review",
+    "failures": 1,
+    "candidates": 1
+  }
+}

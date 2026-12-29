@@ -1,0 +1,38 @@
+{
+  "scope": "Synthetic deterministic transformations and fresh in-range points. Hidden out-of-range changes are deliberately unobservable during fitting. Counts are not production accuracy.",
+  "seed": 912873,
+  "counts": {
+    "affine": {
+      "cases": 100,
+      "previews": 100,
+      "abstentions": 0,
+      "freshInRangeFailures": 0,
+      "outsideRangeBlocked": 100,
+      "unguardedOutsideRangeFailures": 0
+    },
+    "quadratic": {
+      "cases": 100,
+      "previews": 0,
+      "abstentions": 100,
+      "freshInRangeFailures": 0,
+      "outsideRangeBlocked": 0,
+      "unguardedOutsideRangeFailures": 0
+    },
+    "constant": {
+      "cases": 100,
+      "previews": 0,
+      "abstentions": 100,
+      "freshInRangeFailures": 0,
+      "outsideRangeBlocked": 0,
+      "unguardedOutsideRangeFailures": 0
+    },
+    "hidden outside range": {
+      "cases": 100,
+      "previews": 100,
+      "abstentions": 0,
+      "freshInRangeFailures": 0,
+      "outsideRangeBlocked": 100,
+      "unguardedOutsideRangeFailures": 100
+    }
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "source": "https://github.com/dbt-labs/dbt-utils/issues/1149",
+  "scope": "Actual dbt Core with SQLite. Current upstream default macro and a locally reconstructed equality predicate. The report used DuckDB. No historical adapter run or production outcome is claimed.",
+  "hashes": {
+    "vendor/dbt-utils-equal-rowcount/equal_rowcount.sql": "65207197664ccd1bea07456b51ac24fb49d5d9b36d12d5a5d1c08b610112bf92",
+    "vendor/dbt-utils-equal-rowcount/LICENSE": "2e195a11c556d931f6f6d532e9bc2e8e18e18e1dc5d55764a85c9db2fab2b8ba",
+    "replay-equal-rowcount.mjs": "95483fbc6a76671d6bf14c235a8b62525c9581001ae2e21c6b91de01815b2592",
+    "dbt-lab/profiles.yml": "4bf5057744d25f03ad45c72872553c65d06109078a156be34e807da648803727"
+  },
+  "dbtVersion": "1.10.0",
+  "adapter": "sqlite",
+  "invocationId": "326a1693-809c-4ff9-b280-68ce8b31a989",
+  "manifestSha256": "1695aa7a52e27900fd7c685ceb04c486210abdeffb1e73c0ada9eec443207cfa",
+  "runResultsSha256": "5a0922dfc820583336f2309b73e2298be24cdc1cf923694845da29465e480f8a",
+  "results": [
+    {
+      "id": "test.shop.fixed_equal",
+      "status": "pass",
+      "failures": 0,
+      "expected": 0,
+      "compiledSqlSha256": "31811c87ed9e2ce35c6a363655ff8b1aed01d23d79086838e2710b4b71f4fe85"
+    },
+    {
+      "id": "test.shop.legacy_equal",
+      "status": "fail",
+      "failures": 4,
+      "expected": 4,
+      "compiledSqlSha256": "fe602ad72b849b813972eeb321a883bf07708e29786a62272fa679f6458c05d7"
+    },
+    {
+      "id": "test.shop.fixed_unequal",
+      "status": "fail",
+      "failures": 1,
+      "expected": 1,
+      "compiledSqlSha256": "5911a925617106710001da73e07810a720d245a31933d31db5b0a81d908b1855"
+    },
+    {
+      "id": "test.shop.legacy_unequal",
+      "status": "fail",
+      "failures": 3,
+      "expected": 3,
+      "compiledSqlSha256": "c2eed49b45f02b47f74a9749cb170db896ae435a2e5bfd5db87a17f681e851c0"
+    },
+    {
+      "id": "test.shop.fixed_onlya",
+      "status": "fail",
+      "failures": 1,
+      "expected": 1,
+      "compiledSqlSha256": "b494c58165c633f6442b59d5f5c634cc008637d9ace19c9979b4df97405cb203"
+    },
+    {
+      "id": "test.shop.legacy_onlya",
+      "status": "fail",
+      "failures": 1,
+      "expected": 1,
+      "compiledSqlSha256": "5d4961a678f6ad17b1db8630048a22586ffadd21940f28b243a0d8e6c0b827eb"
+    },
+    {
+      "id": "test.shop.fixed_nonnull",
+      "status": "pass",
+      "failures": 0,
+      "expected": 0,
+      "compiledSqlSha256": "0ff21311405e8cd1d6f10c73e032d7956c27d30127d8b736e101a0f1de1cad99"
+    },
+    {
+      "id": "test.shop.legacy_nonnull",
+      "status": "pass",
+      "failures": 0,
+      "expected": 0,
+      "compiledSqlSha256": "c6aec424411a56000f812848c2ae51c4b280f31bf74a86d5782190c66c22a822"
+    },
+    {
+      "id": "test.shop.fixed_compound",
+      "status": "pass",
+      "failures": 0,
+      "expected": 0,
+      "compiledSqlSha256": "13660a9b63c322290d974de895bbb45ac30fb4ff56c4de28cc14bb1418a0ed3c"
+    },
+    {
+      "id": "test.shop.legacy_compound",
+      "status": "fail",
+      "failures": 6,
+      "expected": 6,
+      "compiledSqlSha256": "6b5dba43c7bcbd13380f72485c07a2ef1981582df6daef08916023b9a654a18e"
+    }
+  ]
+}

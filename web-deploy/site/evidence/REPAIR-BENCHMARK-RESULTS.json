@@ -1,0 +1,90 @@
+{
+  "format": 1,
+  "source": "Three authored synthetic numeric fixtures. Wave 12 dbt-lite results contain no authored mutations and no model-level contracts.",
+  "method": "Agent gate used a deterministic proposer per fixture. The smallest-fix suggester used its fixed rules, SQLite, SQLite WASM and generated hold-outs. Probe counts include gate, gate hold-out, suggester SQLite, SQLite WASM and suggester hold-out probes; rounds count gate checks.",
+  "counts": {
+    "fixtures": 3,
+    "repairsFound": 1,
+    "holdoutPass": 1,
+    "overfitRejected": 2,
+    "gateProbesUsed": 25,
+    "suggestionProbesUsed": 135,
+    "probesUsed": 160,
+    "roundsUsed": 4,
+    "failures": [
+      {
+        "id": "authored-witness-overfit",
+        "reason": "REPAIR_OVERFITS"
+      },
+      {
+        "id": "authored-no-repair",
+        "reason": "REPAIR_OVERFITS"
+      }
+    ]
+  },
+  "dbtLite": {
+    "queries": 58,
+    "authoredMutations": 0,
+    "repairCases": 0,
+    "reason": "Wave 12 found no authored model-level contracts; no repair outcome can be scored."
+  },
+  "rows": [
+    {
+      "id": "authored-clean-repair",
+      "label": "Authored synthetic: constant offset",
+      "agentGate": "VERIFIED_WITHIN_BOUNDS",
+      "repairsFound": 1,
+      "holdoutPass": true,
+      "overfitRejected": false,
+      "gateProbesUsed": 21,
+      "suggestionProbesUsed": 45,
+      "probesUsed": 66,
+      "roundsUsed": 2,
+      "suggester": {
+        "checked": 1,
+        "passing": 1,
+        "probesUsed": 45,
+        "miss": null
+      },
+      "failure": null
+    },
+    {
+      "id": "authored-witness-overfit",
+      "label": "Authored synthetic: witness-only branch",
+      "agentGate": "REPAIR_OVERFITS",
+      "repairsFound": 0,
+      "holdoutPass": false,
+      "overfitRejected": true,
+      "gateProbesUsed": 2,
+      "suggestionProbesUsed": 45,
+      "probesUsed": 47,
+      "roundsUsed": 1,
+      "suggester": {
+        "checked": 1,
+        "passing": 1,
+        "probesUsed": 45,
+        "miss": null
+      },
+      "failure": "REPAIR_OVERFITS"
+    },
+    {
+      "id": "authored-no-repair",
+      "label": "Authored synthetic: unchanged faulty expression",
+      "agentGate": "REPAIR_OVERFITS",
+      "repairsFound": 0,
+      "holdoutPass": false,
+      "overfitRejected": true,
+      "gateProbesUsed": 2,
+      "suggestionProbesUsed": 45,
+      "probesUsed": 47,
+      "roundsUsed": 1,
+      "suggester": {
+        "checked": 1,
+        "passing": 1,
+        "probesUsed": 45,
+        "miss": null
+      },
+      "failure": "REPAIR_OVERFITS"
+    }
+  ]
+}

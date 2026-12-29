@@ -1,0 +1,10 @@
+node_modules/
+.npm-cache/
+__pycache__/
+*.py[cod]
+_trash/
+countertrace-repo*/
+web-deploy/site/.cache/
+*.log
+.DS_Store
+Thumbs.db

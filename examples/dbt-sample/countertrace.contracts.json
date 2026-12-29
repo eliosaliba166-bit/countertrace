@@ -1,0 +1,17 @@
+{
+  "models": {
+    "models/revenue.sql": {
+      "expectedSql": "select o.customer_id, sum(o.amount) as revenue from orders o left join (select distinct id from customers) c on o.customer_id = c.id group by o.customer_id",
+      "fixtures": {
+        "orders": {
+          "columns": [{"name":"id","type":"TEXT"},{"name":"customer_id","type":"TEXT"},{"name":"amount","type":"INTEGER"}],
+          "rows": [["o1","c1",100],["o2","c1",50],["o3","c2",20]]
+        },
+        "customers": {
+          "columns": [{"name":"id","type":"TEXT"},{"name":"name","type":"TEXT"}],
+          "rows": [["c1","Casey"],["c1","duplicate"],["c2","Robin"]]
+        }
+      }
+    }
+  }
+}

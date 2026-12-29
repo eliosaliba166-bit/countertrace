@@ -1,0 +1,18 @@
+{
+  "scope": "Synthetic pointwise errors on large and tiny scales. The old comparator is reconstructed. No production error rates are inferred.",
+  "seed": 63719,
+  "counts": {
+    "large": {
+      "cases": 1000,
+      "oldMissed": 1000,
+      "newMissed": 0,
+      "cleanRejected": 0
+    },
+    "tiny": {
+      "cases": 1000,
+      "oldMissed": 1000,
+      "newMissed": 0,
+      "cleanRejected": 0
+    }
+  }
+}

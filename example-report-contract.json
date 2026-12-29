@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "strict": true,
+  "select": ["c.id", "COUNT(DISTINCT o.product_id) AS products"],
+  "orderBy": ["c.id"],
+  "relations": {"c": "customers", "o": "orders"},
+  "aggregates": [{"function": "count", "column": "o.product_id", "distinct": true}],
+  "joins": [["c.id", "o.customer_id"]],
+  "filters": [{"column": "o.order_date", "operator": ">=", "value": "2024-01-01"}],
+  "groupBy": ["c.id"]
+}

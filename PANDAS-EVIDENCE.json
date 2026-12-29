@@ -1,0 +1,239 @@
+{
+  "source": "https://github.com/pandas-dev/pandas/issues/64044",
+  "scope": "Actual local pandas execution. Scalar and bounded integer-nanosecond paths are local workarounds, not upstream fixes. Witness reduction replays recorded subsequences. This does not establish the root cause or historical version behavior.",
+  "pandas": "3.0.1",
+  "numpy": "2.3.5",
+  "historicalUnits": {
+    "source": "https://github.com/pandas-dev/pandas/issues/12136",
+    "observations": {
+      "integer": {
+        "nanoseconds": 1000000000
+      },
+      "float": {
+        "nanoseconds": 1000000000
+      },
+      "explicit_string": {
+        "nanoseconds": 1000000000
+      },
+      "string_with_unit": {
+        "error": "ValueError",
+        "message": "unit must not be specified if the input is/contains a str"
+      },
+      "adapter_string": {
+        "accepted": false
+      }
+    },
+    "note": "Current local behavior is recorded. The historical report does not establish a current bug."
+  },
+  "issueCases": [
+    {
+      "whole": {
+        "inputs": [
+          0.5,
+          2
+        ],
+        "outputs": [
+          30,
+          120
+        ]
+      },
+      "native": {
+        "runs": 5,
+        "observations": 8,
+        "status": "Context-dependent behavior observed",
+        "violations": 1,
+        "conflicts": 1,
+        "unstableRuns": 0
+      },
+      "scalar": {
+        "runs": 5,
+        "observations": 8,
+        "status": "Sampled behavior matches contract",
+        "violations": 0,
+        "conflicts": 0,
+        "unstableRuns": 0
+      },
+      "vector": {
+        "runs": 5,
+        "observations": 8,
+        "status": "Sampled behavior matches contract",
+        "violations": 0,
+        "conflicts": 0,
+        "unstableRuns": 0
+      }
+    },
+    {
+      "whole": {
+        "inputs": [
+          2,
+          0.5
+        ],
+        "outputs": [
+          1.2e-7,
+          30
+        ]
+      },
+      "native": {
+        "runs": 5,
+        "observations": 8,
+        "status": "Context-dependent behavior observed",
+        "violations": 2,
+        "conflicts": 1,
+        "unstableRuns": 0
+      },
+      "scalar": {
+        "runs": 5,
+        "observations": 8,
+        "status": "Sampled behavior matches contract",
+        "violations": 0,
+        "conflicts": 0,
+        "unstableRuns": 0
+      },
+      "vector": {
+        "runs": 5,
+        "observations": 8,
+        "status": "Sampled behavior matches contract",
+        "violations": 0,
+        "conflicts": 0,
+        "unstableRuns": 0
+      }
+    },
+    {
+      "whole": {
+        "inputs": [
+          2,
+          0.5
+        ],
+        "outputs": [
+          1.2e-7,
+          30
+        ]
+      },
+      "native": {
+        "runs": 5,
+        "observations": 8,
+        "status": "Context-dependent behavior observed",
+        "violations": 2,
+        "conflicts": 1,
+        "unstableRuns": 0
+      },
+      "scalar": {
+        "runs": 5,
+        "observations": 8,
+        "status": "Sampled behavior matches contract",
+        "violations": 0,
+        "conflicts": 0,
+        "unstableRuns": 0
+      },
+      "vector": {
+        "runs": 5,
+        "observations": 8,
+        "status": "Sampled behavior matches contract",
+        "violations": 0,
+        "conflicts": 0,
+        "unstableRuns": 0
+      }
+    },
+    {
+      "whole": {
+        "inputs": [
+          0.5,
+          2,
+          -1.25,
+          0,
+          3.125,
+          17
+        ],
+        "outputs": [
+          30,
+          120,
+          -75,
+          0,
+          187.5,
+          1020
+        ]
+      },
+      "native": {
+        "runs": 9,
+        "observations": 24,
+        "status": "Context-dependent behavior observed",
+        "violations": 1,
+        "conflicts": 1,
+        "unstableRuns": 0
+      },
+      "scalar": {
+        "runs": 9,
+        "observations": 24,
+        "status": "Sampled behavior matches contract",
+        "violations": 0,
+        "conflicts": 0,
+        "unstableRuns": 0
+      },
+      "vector": {
+        "runs": 9,
+        "observations": 24,
+        "status": "Sampled behavior matches contract",
+        "violations": 0,
+        "conflicts": 0,
+        "unstableRuns": 0
+      }
+    }
+  ],
+  "generated": {
+    "native": {
+      "cases": 60,
+      "withViolations": 49,
+      "withConflicts": 49,
+      "unstable": 0
+    },
+    "scalar": {
+      "cases": 60,
+      "withViolations": 0,
+      "withConflicts": 0,
+      "unstable": 0
+    },
+    "vector": {
+      "cases": 60,
+      "withViolations": 0,
+      "withConflicts": 0,
+      "unstable": 0
+    }
+  },
+  "timings": {
+    "nativeMedianSeconds": 0.0005875999922864139,
+    "nativeMatchesContract": true,
+    "scalarMedianSeconds": 0.003612999978940934,
+    "scalarMatchesContract": true,
+    "vectorMedianSeconds": 0.000672499998472631,
+    "vectorMatchesContract": true,
+    "rows": 600,
+    "repetitions": 3
+  },
+  "precision": {
+    "values": 6601,
+    "reference": "Decimal(str(x)) minutes, nearest ns, half even",
+    "scalar": {
+      "mismatches": 5487,
+      "maxErrorNs": 4
+    },
+    "vector": {
+      "mismatches": 0,
+      "maxErrorNs": 0
+    }
+  },
+  "witness": {
+    "state": "review",
+    "replayCalls": 10,
+    "result": {
+      "inputs": [
+        2,
+        3.125
+      ],
+      "targetIndex": 0,
+      "target": 2,
+      "batchOutput": 1.2e-7,
+      "singletonOutput": 120,
+      "singleDeletionMinimal": true
+    }
+  }
+}

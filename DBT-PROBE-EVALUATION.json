@@ -1,0 +1,24 @@
+{
+  "scope": "Synthetic four-candidate test partitions. The planner minimizes worst-case remaining candidates under full propagation. Noise flips observed test outcomes. This tests search efficiency under assumptions, not actual dbt causality or AI advantage.",
+  "seed": 381729,
+  "groups": [
+    {
+      "noise": 0,
+      "cases": 500,
+      "recommendations": 500,
+      "plannerRemaining": 1014,
+      "alphabeticalRemaining": 1125,
+      "plannerRootExcluded": 0,
+      "alphabeticalRootExcluded": 0
+    },
+    {
+      "noise": 0.15,
+      "cases": 500,
+      "recommendations": 500,
+      "plannerRemaining": 1009,
+      "alphabeticalRemaining": 1106,
+      "plannerRootExcluded": 60,
+      "alphabeticalRootExcluded": 60
+    }
+  ]
+}

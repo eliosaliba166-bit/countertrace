@@ -1,0 +1,28 @@
+{
+  "algorithm": "Pairwise linear logistic ranking with L2 regularization",
+  "seed": 672801,
+  "trainingEpisodes": 1200,
+  "trainingPairs": 10149,
+  "epochs": 35,
+  "features": [
+    "directFailure",
+    "nearFailure",
+    "failureCount",
+    "directPass",
+    "nearPass",
+    "passCount",
+    "failureShare",
+    "nearestFailure"
+  ],
+  "weights": [
+    0.14464338877691102,
+    2.711734724342584,
+    4.974244480139698,
+    -0.1227253747506731,
+    -4.303148941105117,
+    0.1661864289930095,
+    0.5475961041068917,
+    -0.08361835751227534
+  ],
+  "scope": "Synthetic graph training only. Advisory ordering, no causal confidence."
+}

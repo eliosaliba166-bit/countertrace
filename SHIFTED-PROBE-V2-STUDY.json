@@ -1,0 +1,4982 @@
+{
+  "scope": "Authored shifted-power cases and mixed controls; not independent or production data.",
+  "freezeSha256": "c53d373bbd5cf75b37618ffbc295581829eac060343f55244f0e6064130aa2bb",
+  "summary": [
+    {
+      "budget": 4,
+      "family": "clean",
+      "cases": 1,
+      "v7": {
+        "detected": 0,
+        "calls": 4
+      },
+      "v9": {
+        "detected": 0,
+        "calls": 4
+      },
+      "browser": {
+        "detected": 0,
+        "calls": 4
+      }
+    },
+    {
+      "budget": 4,
+      "family": "shift-2",
+      "cases": 10,
+      "v7": {
+        "detected": 0,
+        "calls": 40
+      },
+      "v9": {
+        "detected": 10,
+        "calls": 10
+      },
+      "browser": {
+        "detected": 10,
+        "calls": 10
+      }
+    },
+    {
+      "budget": 4,
+      "family": "shift-3",
+      "cases": 10,
+      "v7": {
+        "detected": 0,
+        "calls": 40
+      },
+      "v9": {
+        "detected": 10,
+        "calls": 10
+      },
+      "browser": {
+        "detected": 10,
+        "calls": 10
+      }
+    },
+    {
+      "budget": 4,
+      "family": "shift-4",
+      "cases": 10,
+      "v7": {
+        "detected": 0,
+        "calls": 40
+      },
+      "v9": {
+        "detected": 10,
+        "calls": 10
+      },
+      "browser": {
+        "detected": 10,
+        "calls": 10
+      }
+    },
+    {
+      "budget": 4,
+      "family": "shift-5",
+      "cases": 10,
+      "v7": {
+        "detected": 0,
+        "calls": 40
+      },
+      "v9": {
+        "detected": 10,
+        "calls": 10
+      },
+      "browser": {
+        "detected": 10,
+        "calls": 10
+      }
+    },
+    {
+      "budget": 4,
+      "family": "shift-6",
+      "cases": 10,
+      "v7": {
+        "detected": 0,
+        "calls": 40
+      },
+      "v9": {
+        "detected": 10,
+        "calls": 10
+      },
+      "browser": {
+        "detected": 10,
+        "calls": 10
+      }
+    },
+    {
+      "budget": 4,
+      "family": "mixed-control",
+      "cases": 8,
+      "v7": {
+        "detected": 0,
+        "calls": 32
+      },
+      "v9": {
+        "detected": 0,
+        "calls": 32
+      },
+      "browser": {
+        "detected": 0,
+        "calls": 32
+      }
+    },
+    {
+      "budget": 8,
+      "family": "clean",
+      "cases": 1,
+      "v7": {
+        "detected": 0,
+        "calls": 8
+      },
+      "v9": {
+        "detected": 0,
+        "calls": 8
+      },
+      "browser": {
+        "detected": 0,
+        "calls": 8
+      }
+    },
+    {
+      "budget": 8,
+      "family": "shift-2",
+      "cases": 10,
+      "v7": {
+        "detected": 0,
+        "calls": 80
+      },
+      "v9": {
+        "detected": 10,
+        "calls": 10
+      },
+      "browser": {
+        "detected": 10,
+        "calls": 10
+      }
+    },
+    {
+      "budget": 8,
+      "family": "shift-3",
+      "cases": 10,
+      "v7": {
+        "detected": 0,
+        "calls": 80
+      },
+      "v9": {
+        "detected": 10,
+        "calls": 10
+      },
+      "browser": {
+        "detected": 10,
+        "calls": 10
+      }
+    },
+    {
+      "budget": 8,
+      "family": "shift-4",
+      "cases": 10,
+      "v7": {
+        "detected": 0,
+        "calls": 80
+      },
+      "v9": {
+        "detected": 10,
+        "calls": 10
+      },
+      "browser": {
+        "detected": 10,
+        "calls": 10
+      }
+    },
+    {
+      "budget": 8,
+      "family": "shift-5",
+      "cases": 10,
+      "v7": {
+        "detected": 0,
+        "calls": 80
+      },
+      "v9": {
+        "detected": 10,
+        "calls": 10
+      },
+      "browser": {
+        "detected": 10,
+        "calls": 10
+      }
+    },
+    {
+      "budget": 8,
+      "family": "shift-6",
+      "cases": 10,
+      "v7": {
+        "detected": 0,
+        "calls": 80
+      },
+      "v9": {
+        "detected": 10,
+        "calls": 10
+      },
+      "browser": {
+        "detected": 10,
+        "calls": 10
+      }
+    },
+    {
+      "budget": 8,
+      "family": "mixed-control",
+      "cases": 8,
+      "v7": {
+        "detected": 0,
+        "calls": 64
+      },
+      "v9": {
+        "detected": 0,
+        "calls": 64
+      },
+      "browser": {
+        "detected": 0,
+        "calls": 64
+      }
+    },
+    {
+      "budget": 16,
+      "family": "clean",
+      "cases": 1,
+      "v7": {
+        "detected": 0,
+        "calls": 16
+      },
+      "v9": {
+        "detected": 0,
+        "calls": 16
+      },
+      "browser": {
+        "detected": 0,
+        "calls": 16
+      }
+    },
+    {
+      "budget": 16,
+      "family": "shift-2",
+      "cases": 10,
+      "v7": {
+        "detected": 0,
+        "calls": 160
+      },
+      "v9": {
+        "detected": 10,
+        "calls": 10
+      },
+      "browser": {
+        "detected": 10,
+        "calls": 10
+      }
+    },
+    {
+      "budget": 16,
+      "family": "shift-3",
+      "cases": 10,
+      "v7": {
+        "detected": 0,
+        "calls": 160
+      },
+      "v9": {
+        "detected": 10,
+        "calls": 10
+      },
+      "browser": {
+        "detected": 10,
+        "calls": 10
+      }
+    },
+    {
+      "budget": 16,
+      "family": "shift-4",
+      "cases": 10,
+      "v7": {
+        "detected": 0,
+        "calls": 160
+      },
+      "v9": {
+        "detected": 10,
+        "calls": 10
+      },
+      "browser": {
+        "detected": 10,
+        "calls": 10
+      }
+    },
+    {
+      "budget": 16,
+      "family": "shift-5",
+      "cases": 10,
+      "v7": {
+        "detected": 0,
+        "calls": 160
+      },
+      "v9": {
+        "detected": 10,
+        "calls": 10
+      },
+      "browser": {
+        "detected": 10,
+        "calls": 10
+      }
+    },
+    {
+      "budget": 16,
+      "family": "shift-6",
+      "cases": 10,
+      "v7": {
+        "detected": 0,
+        "calls": 160
+      },
+      "v9": {
+        "detected": 10,
+        "calls": 10
+      },
+      "browser": {
+        "detected": 10,
+        "calls": 10
+      }
+    },
+    {
+      "budget": 16,
+      "family": "mixed-control",
+      "cases": 8,
+      "v7": {
+        "detected": 0,
+        "calls": 128
+      },
+      "v9": {
+        "detected": 0,
+        "calls": 128
+      },
+      "browser": {
+        "detected": 0,
+        "calls": 128
+      }
+    }
+  ],
+  "rows": [
+    {
+      "id": "clean",
+      "family": "clean",
+      "fault": false,
+      "budget": 4,
+      "v7": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v9": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "browser": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      }
+    },
+    {
+      "id": "clean",
+      "family": "clean",
+      "fault": false,
+      "budget": 8,
+      "v7": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v9": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "browser": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      }
+    },
+    {
+      "id": "clean",
+      "family": "clean",
+      "fault": false,
+      "budget": 16,
+      "v7": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v9": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "browser": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      }
+    },
+    {
+      "id": "shift-2-0",
+      "family": "shift-2",
+      "fault": true,
+      "budget": 4,
+      "v7": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6047,
+          4827
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6047,
+          4827
+        ]
+      }
+    },
+    {
+      "id": "shift-2-0",
+      "family": "shift-2",
+      "fault": true,
+      "budget": 8,
+      "v7": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6047,
+          4827
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6047,
+          4827
+        ]
+      }
+    },
+    {
+      "id": "shift-2-0",
+      "family": "shift-2",
+      "fault": true,
+      "budget": 16,
+      "v7": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6047,
+          4827
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6047,
+          4827
+        ]
+      }
+    },
+    {
+      "id": "shift-2-1",
+      "family": "shift-2",
+      "fault": true,
+      "budget": 4,
+      "v7": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2896,
+          4492
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2896,
+          4492
+        ]
+      }
+    },
+    {
+      "id": "shift-2-1",
+      "family": "shift-2",
+      "fault": true,
+      "budget": 8,
+      "v7": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2896,
+          4492
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2896,
+          4492
+        ]
+      }
+    },
+    {
+      "id": "shift-2-1",
+      "family": "shift-2",
+      "fault": true,
+      "budget": 16,
+      "v7": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2896,
+          4492
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2896,
+          4492
+        ]
+      }
+    },
+    {
+      "id": "shift-2-2",
+      "family": "shift-2",
+      "fault": true,
+      "budget": 4,
+      "v7": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          5814,
+          9057
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          5814,
+          9057
+        ]
+      }
+    },
+    {
+      "id": "shift-2-2",
+      "family": "shift-2",
+      "fault": true,
+      "budget": 8,
+      "v7": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          5814,
+          9057
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          5814,
+          9057
+        ]
+      }
+    },
+    {
+      "id": "shift-2-2",
+      "family": "shift-2",
+      "fault": true,
+      "budget": 16,
+      "v7": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          5814,
+          9057
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          5814,
+          9057
+        ]
+      }
+    },
+    {
+      "id": "shift-2-3",
+      "family": "shift-2",
+      "fault": true,
+      "budget": 4,
+      "v7": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7150,
+          970
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7150,
+          970
+        ]
+      }
+    },
+    {
+      "id": "shift-2-3",
+      "family": "shift-2",
+      "fault": true,
+      "budget": 8,
+      "v7": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7150,
+          970
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7150,
+          970
+        ]
+      }
+    },
+    {
+      "id": "shift-2-3",
+      "family": "shift-2",
+      "fault": true,
+      "budget": 16,
+      "v7": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7150,
+          970
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7150,
+          970
+        ]
+      }
+    },
+    {
+      "id": "shift-2-4",
+      "family": "shift-2",
+      "fault": true,
+      "budget": 4,
+      "v7": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          1320,
+          415
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          1320,
+          415
+        ]
+      }
+    },
+    {
+      "id": "shift-2-4",
+      "family": "shift-2",
+      "fault": true,
+      "budget": 8,
+      "v7": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          1320,
+          415
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          1320,
+          415
+        ]
+      }
+    },
+    {
+      "id": "shift-2-4",
+      "family": "shift-2",
+      "fault": true,
+      "budget": 16,
+      "v7": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          1320,
+          415
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          1320,
+          415
+        ]
+      }
+    },
+    {
+      "id": "shift-2-5",
+      "family": "shift-2",
+      "fault": true,
+      "budget": 4,
+      "v7": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3148,
+          7626
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3148,
+          7626
+        ]
+      }
+    },
+    {
+      "id": "shift-2-5",
+      "family": "shift-2",
+      "fault": true,
+      "budget": 8,
+      "v7": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3148,
+          7626
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3148,
+          7626
+        ]
+      }
+    },
+    {
+      "id": "shift-2-5",
+      "family": "shift-2",
+      "fault": true,
+      "budget": 16,
+      "v7": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3148,
+          7626
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3148,
+          7626
+        ]
+      }
+    },
+    {
+      "id": "shift-2-6",
+      "family": "shift-2",
+      "fault": true,
+      "budget": 4,
+      "v7": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          1925,
+          1933
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          1925,
+          1933
+        ]
+      }
+    },
+    {
+      "id": "shift-2-6",
+      "family": "shift-2",
+      "fault": true,
+      "budget": 8,
+      "v7": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          1925,
+          1933
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          1925,
+          1933
+        ]
+      }
+    },
+    {
+      "id": "shift-2-6",
+      "family": "shift-2",
+      "fault": true,
+      "budget": 16,
+      "v7": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          1925,
+          1933
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          1925,
+          1933
+        ]
+      }
+    },
+    {
+      "id": "shift-2-7",
+      "family": "shift-2",
+      "fault": true,
+      "budget": 4,
+      "v7": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          8506,
+          3085
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          8506,
+          3085
+        ]
+      }
+    },
+    {
+      "id": "shift-2-7",
+      "family": "shift-2",
+      "fault": true,
+      "budget": 8,
+      "v7": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          8506,
+          3085
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          8506,
+          3085
+        ]
+      }
+    },
+    {
+      "id": "shift-2-7",
+      "family": "shift-2",
+      "fault": true,
+      "budget": 16,
+      "v7": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          8506,
+          3085
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          8506,
+          3085
+        ]
+      }
+    },
+    {
+      "id": "shift-2-8",
+      "family": "shift-2",
+      "fault": true,
+      "budget": 4,
+      "v7": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          878,
+          4571
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          878,
+          4571
+        ]
+      }
+    },
+    {
+      "id": "shift-2-8",
+      "family": "shift-2",
+      "fault": true,
+      "budget": 8,
+      "v7": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          878,
+          4571
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          878,
+          4571
+        ]
+      }
+    },
+    {
+      "id": "shift-2-8",
+      "family": "shift-2",
+      "fault": true,
+      "budget": 16,
+      "v7": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          878,
+          4571
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          878,
+          4571
+        ]
+      }
+    },
+    {
+      "id": "shift-2-9",
+      "family": "shift-2",
+      "fault": true,
+      "budget": 4,
+      "v7": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          1088,
+          2333
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          1088,
+          2333
+        ]
+      }
+    },
+    {
+      "id": "shift-2-9",
+      "family": "shift-2",
+      "fault": true,
+      "budget": 8,
+      "v7": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          1088,
+          2333
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          1088,
+          2333
+        ]
+      }
+    },
+    {
+      "id": "shift-2-9",
+      "family": "shift-2",
+      "fault": true,
+      "budget": 16,
+      "v7": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          1088,
+          2333
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          1088,
+          2333
+        ]
+      }
+    },
+    {
+      "id": "shift-3-0",
+      "family": "shift-3",
+      "fault": true,
+      "budget": 4,
+      "v7": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6255,
+          1289
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6255,
+          1289
+        ]
+      }
+    },
+    {
+      "id": "shift-3-0",
+      "family": "shift-3",
+      "fault": true,
+      "budget": 8,
+      "v7": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6255,
+          1289
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6255,
+          1289
+        ]
+      }
+    },
+    {
+      "id": "shift-3-0",
+      "family": "shift-3",
+      "fault": true,
+      "budget": 16,
+      "v7": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6255,
+          1289
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6255,
+          1289
+        ]
+      }
+    },
+    {
+      "id": "shift-3-1",
+      "family": "shift-3",
+      "fault": true,
+      "budget": 4,
+      "v7": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          1606,
+          7051
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          1606,
+          7051
+        ]
+      }
+    },
+    {
+      "id": "shift-3-1",
+      "family": "shift-3",
+      "fault": true,
+      "budget": 8,
+      "v7": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          1606,
+          7051
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          1606,
+          7051
+        ]
+      }
+    },
+    {
+      "id": "shift-3-1",
+      "family": "shift-3",
+      "fault": true,
+      "budget": 16,
+      "v7": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          1606,
+          7051
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          1606,
+          7051
+        ]
+      }
+    },
+    {
+      "id": "shift-3-2",
+      "family": "shift-3",
+      "fault": true,
+      "budget": 4,
+      "v7": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4533,
+          9423
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4533,
+          9423
+        ]
+      }
+    },
+    {
+      "id": "shift-3-2",
+      "family": "shift-3",
+      "fault": true,
+      "budget": 8,
+      "v7": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4533,
+          9423
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4533,
+          9423
+        ]
+      }
+    },
+    {
+      "id": "shift-3-2",
+      "family": "shift-3",
+      "fault": true,
+      "budget": 16,
+      "v7": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4533,
+          9423
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4533,
+          9423
+        ]
+      }
+    },
+    {
+      "id": "shift-3-3",
+      "family": "shift-3",
+      "fault": true,
+      "budget": 4,
+      "v7": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          5372,
+          2700
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          5372,
+          2700
+        ]
+      }
+    },
+    {
+      "id": "shift-3-3",
+      "family": "shift-3",
+      "fault": true,
+      "budget": 8,
+      "v7": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          5372,
+          2700
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          5372,
+          2700
+        ]
+      }
+    },
+    {
+      "id": "shift-3-3",
+      "family": "shift-3",
+      "fault": true,
+      "budget": 16,
+      "v7": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          5372,
+          2700
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          5372,
+          2700
+        ]
+      }
+    },
+    {
+      "id": "shift-3-4",
+      "family": "shift-3",
+      "fault": true,
+      "budget": 4,
+      "v7": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          1552,
+          9429
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          1552,
+          9429
+        ]
+      }
+    },
+    {
+      "id": "shift-3-4",
+      "family": "shift-3",
+      "fault": true,
+      "budget": 8,
+      "v7": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          1552,
+          9429
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          1552,
+          9429
+        ]
+      }
+    },
+    {
+      "id": "shift-3-4",
+      "family": "shift-3",
+      "fault": true,
+      "budget": 16,
+      "v7": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          1552,
+          9429
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          1552,
+          9429
+        ]
+      }
+    },
+    {
+      "id": "shift-3-5",
+      "family": "shift-3",
+      "fault": true,
+      "budget": 4,
+      "v7": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7642,
+          8244
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7642,
+          8244
+        ]
+      }
+    },
+    {
+      "id": "shift-3-5",
+      "family": "shift-3",
+      "fault": true,
+      "budget": 8,
+      "v7": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7642,
+          8244
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7642,
+          8244
+        ]
+      }
+    },
+    {
+      "id": "shift-3-5",
+      "family": "shift-3",
+      "fault": true,
+      "budget": 16,
+      "v7": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7642,
+          8244
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7642,
+          8244
+        ]
+      }
+    },
+    {
+      "id": "shift-3-6",
+      "family": "shift-3",
+      "fault": true,
+      "budget": 4,
+      "v7": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2989,
+          763
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2989,
+          763
+        ]
+      }
+    },
+    {
+      "id": "shift-3-6",
+      "family": "shift-3",
+      "fault": true,
+      "budget": 8,
+      "v7": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2989,
+          763
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2989,
+          763
+        ]
+      }
+    },
+    {
+      "id": "shift-3-6",
+      "family": "shift-3",
+      "fault": true,
+      "budget": 16,
+      "v7": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2989,
+          763
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2989,
+          763
+        ]
+      }
+    },
+    {
+      "id": "shift-3-7",
+      "family": "shift-3",
+      "fault": true,
+      "budget": 4,
+      "v7": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2200,
+          4343
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2200,
+          4343
+        ]
+      }
+    },
+    {
+      "id": "shift-3-7",
+      "family": "shift-3",
+      "fault": true,
+      "budget": 8,
+      "v7": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2200,
+          4343
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2200,
+          4343
+        ]
+      }
+    },
+    {
+      "id": "shift-3-7",
+      "family": "shift-3",
+      "fault": true,
+      "budget": 16,
+      "v7": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2200,
+          4343
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2200,
+          4343
+        ]
+      }
+    },
+    {
+      "id": "shift-3-8",
+      "family": "shift-3",
+      "fault": true,
+      "budget": 4,
+      "v7": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          5290,
+          8641
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          5290,
+          8641
+        ]
+      }
+    },
+    {
+      "id": "shift-3-8",
+      "family": "shift-3",
+      "fault": true,
+      "budget": 8,
+      "v7": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          5290,
+          8641
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          5290,
+          8641
+        ]
+      }
+    },
+    {
+      "id": "shift-3-8",
+      "family": "shift-3",
+      "fault": true,
+      "budget": 16,
+      "v7": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          5290,
+          8641
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          5290,
+          8641
+        ]
+      }
+    },
+    {
+      "id": "shift-3-9",
+      "family": "shift-3",
+      "fault": true,
+      "budget": 4,
+      "v7": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          9142,
+          4585
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          9142,
+          4585
+        ]
+      }
+    },
+    {
+      "id": "shift-3-9",
+      "family": "shift-3",
+      "fault": true,
+      "budget": 8,
+      "v7": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          9142,
+          4585
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          9142,
+          4585
+        ]
+      }
+    },
+    {
+      "id": "shift-3-9",
+      "family": "shift-3",
+      "fault": true,
+      "budget": 16,
+      "v7": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          9142,
+          4585
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          9142,
+          4585
+        ]
+      }
+    },
+    {
+      "id": "shift-4-0",
+      "family": "shift-4",
+      "fault": true,
+      "budget": 4,
+      "v7": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7680,
+          6847
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7680,
+          6847
+        ]
+      }
+    },
+    {
+      "id": "shift-4-0",
+      "family": "shift-4",
+      "fault": true,
+      "budget": 8,
+      "v7": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7680,
+          6847
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7680,
+          6847
+        ]
+      }
+    },
+    {
+      "id": "shift-4-0",
+      "family": "shift-4",
+      "fault": true,
+      "budget": 16,
+      "v7": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7680,
+          6847
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7680,
+          6847
+        ]
+      }
+    },
+    {
+      "id": "shift-4-1",
+      "family": "shift-4",
+      "fault": true,
+      "budget": 4,
+      "v7": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6116,
+          7699
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6116,
+          7699
+        ]
+      }
+    },
+    {
+      "id": "shift-4-1",
+      "family": "shift-4",
+      "fault": true,
+      "budget": 8,
+      "v7": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6116,
+          7699
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6116,
+          7699
+        ]
+      }
+    },
+    {
+      "id": "shift-4-1",
+      "family": "shift-4",
+      "fault": true,
+      "budget": 16,
+      "v7": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6116,
+          7699
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6116,
+          7699
+        ]
+      }
+    },
+    {
+      "id": "shift-4-2",
+      "family": "shift-4",
+      "fault": true,
+      "budget": 4,
+      "v7": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3089,
+          8949
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3089,
+          8949
+        ]
+      }
+    },
+    {
+      "id": "shift-4-2",
+      "family": "shift-4",
+      "fault": true,
+      "budget": 8,
+      "v7": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3089,
+          8949
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3089,
+          8949
+        ]
+      }
+    },
+    {
+      "id": "shift-4-2",
+      "family": "shift-4",
+      "fault": true,
+      "budget": 16,
+      "v7": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3089,
+          8949
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3089,
+          8949
+        ]
+      }
+    },
+    {
+      "id": "shift-4-3",
+      "family": "shift-4",
+      "fault": true,
+      "budget": 4,
+      "v7": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          370,
+          1547
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          370,
+          1547
+        ]
+      }
+    },
+    {
+      "id": "shift-4-3",
+      "family": "shift-4",
+      "fault": true,
+      "budget": 8,
+      "v7": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          370,
+          1547
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          370,
+          1547
+        ]
+      }
+    },
+    {
+      "id": "shift-4-3",
+      "family": "shift-4",
+      "fault": true,
+      "budget": 16,
+      "v7": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          370,
+          1547
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          370,
+          1547
+        ]
+      }
+    },
+    {
+      "id": "shift-4-4",
+      "family": "shift-4",
+      "fault": true,
+      "budget": 4,
+      "v7": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7221,
+          9131
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7221,
+          9131
+        ]
+      }
+    },
+    {
+      "id": "shift-4-4",
+      "family": "shift-4",
+      "fault": true,
+      "budget": 8,
+      "v7": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7221,
+          9131
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7221,
+          9131
+        ]
+      }
+    },
+    {
+      "id": "shift-4-4",
+      "family": "shift-4",
+      "fault": true,
+      "budget": 16,
+      "v7": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7221,
+          9131
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7221,
+          9131
+        ]
+      }
+    },
+    {
+      "id": "shift-4-5",
+      "family": "shift-4",
+      "fault": true,
+      "budget": 4,
+      "v7": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2040,
+          7235
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2040,
+          7235
+        ]
+      }
+    },
+    {
+      "id": "shift-4-5",
+      "family": "shift-4",
+      "fault": true,
+      "budget": 8,
+      "v7": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2040,
+          7235
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2040,
+          7235
+        ]
+      }
+    },
+    {
+      "id": "shift-4-5",
+      "family": "shift-4",
+      "fault": true,
+      "budget": 16,
+      "v7": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2040,
+          7235
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2040,
+          7235
+        ]
+      }
+    },
+    {
+      "id": "shift-4-6",
+      "family": "shift-4",
+      "fault": true,
+      "budget": 4,
+      "v7": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2058,
+          2857
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2058,
+          2857
+        ]
+      }
+    },
+    {
+      "id": "shift-4-6",
+      "family": "shift-4",
+      "fault": true,
+      "budget": 8,
+      "v7": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2058,
+          2857
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2058,
+          2857
+        ]
+      }
+    },
+    {
+      "id": "shift-4-6",
+      "family": "shift-4",
+      "fault": true,
+      "budget": 16,
+      "v7": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2058,
+          2857
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2058,
+          2857
+        ]
+      }
+    },
+    {
+      "id": "shift-4-7",
+      "family": "shift-4",
+      "fault": true,
+      "budget": 4,
+      "v7": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          1374,
+          2993
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          1374,
+          2993
+        ]
+      }
+    },
+    {
+      "id": "shift-4-7",
+      "family": "shift-4",
+      "fault": true,
+      "budget": 8,
+      "v7": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          1374,
+          2993
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          1374,
+          2993
+        ]
+      }
+    },
+    {
+      "id": "shift-4-7",
+      "family": "shift-4",
+      "fault": true,
+      "budget": 16,
+      "v7": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          1374,
+          2993
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          1374,
+          2993
+        ]
+      }
+    },
+    {
+      "id": "shift-4-8",
+      "family": "shift-4",
+      "fault": true,
+      "budget": 4,
+      "v7": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6699,
+          7831
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6699,
+          7831
+        ]
+      }
+    },
+    {
+      "id": "shift-4-8",
+      "family": "shift-4",
+      "fault": true,
+      "budget": 8,
+      "v7": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6699,
+          7831
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6699,
+          7831
+        ]
+      }
+    },
+    {
+      "id": "shift-4-8",
+      "family": "shift-4",
+      "fault": true,
+      "budget": 16,
+      "v7": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6699,
+          7831
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6699,
+          7831
+        ]
+      }
+    },
+    {
+      "id": "shift-4-9",
+      "family": "shift-4",
+      "fault": true,
+      "budget": 4,
+      "v7": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7140,
+          4517
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7140,
+          4517
+        ]
+      }
+    },
+    {
+      "id": "shift-4-9",
+      "family": "shift-4",
+      "fault": true,
+      "budget": 8,
+      "v7": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7140,
+          4517
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7140,
+          4517
+        ]
+      }
+    },
+    {
+      "id": "shift-4-9",
+      "family": "shift-4",
+      "fault": true,
+      "budget": 16,
+      "v7": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7140,
+          4517
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7140,
+          4517
+        ]
+      }
+    },
+    {
+      "id": "shift-5-0",
+      "family": "shift-5",
+      "fault": true,
+      "budget": 4,
+      "v7": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          1604,
+          2621
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          1604,
+          2621
+        ]
+      }
+    },
+    {
+      "id": "shift-5-0",
+      "family": "shift-5",
+      "fault": true,
+      "budget": 8,
+      "v7": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          1604,
+          2621
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          1604,
+          2621
+        ]
+      }
+    },
+    {
+      "id": "shift-5-0",
+      "family": "shift-5",
+      "fault": true,
+      "budget": 16,
+      "v7": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          1604,
+          2621
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          1604,
+          2621
+        ]
+      }
+    },
+    {
+      "id": "shift-5-1",
+      "family": "shift-5",
+      "fault": true,
+      "budget": 4,
+      "v7": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          9554,
+          5164
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          9554,
+          5164
+        ]
+      }
+    },
+    {
+      "id": "shift-5-1",
+      "family": "shift-5",
+      "fault": true,
+      "budget": 8,
+      "v7": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          9554,
+          5164
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          9554,
+          5164
+        ]
+      }
+    },
+    {
+      "id": "shift-5-1",
+      "family": "shift-5",
+      "fault": true,
+      "budget": 16,
+      "v7": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          9554,
+          5164
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          9554,
+          5164
+        ]
+      }
+    },
+    {
+      "id": "shift-5-2",
+      "family": "shift-5",
+      "fault": true,
+      "budget": 4,
+      "v7": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          1222,
+          371
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          1222,
+          371
+        ]
+      }
+    },
+    {
+      "id": "shift-5-2",
+      "family": "shift-5",
+      "fault": true,
+      "budget": 8,
+      "v7": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          1222,
+          371
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          1222,
+          371
+        ]
+      }
+    },
+    {
+      "id": "shift-5-2",
+      "family": "shift-5",
+      "fault": true,
+      "budget": 16,
+      "v7": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          1222,
+          371
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          1222,
+          371
+        ]
+      }
+    },
+    {
+      "id": "shift-5-3",
+      "family": "shift-5",
+      "fault": true,
+      "budget": 4,
+      "v7": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          376,
+          3009
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          376,
+          3009
+        ]
+      }
+    },
+    {
+      "id": "shift-5-3",
+      "family": "shift-5",
+      "fault": true,
+      "budget": 8,
+      "v7": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          376,
+          3009
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          376,
+          3009
+        ]
+      }
+    },
+    {
+      "id": "shift-5-3",
+      "family": "shift-5",
+      "fault": true,
+      "budget": 16,
+      "v7": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          376,
+          3009
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          376,
+          3009
+        ]
+      }
+    },
+    {
+      "id": "shift-5-4",
+      "family": "shift-5",
+      "fault": true,
+      "budget": 4,
+      "v7": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6210,
+          4033
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6210,
+          4033
+        ]
+      }
+    },
+    {
+      "id": "shift-5-4",
+      "family": "shift-5",
+      "fault": true,
+      "budget": 8,
+      "v7": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6210,
+          4033
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6210,
+          4033
+        ]
+      }
+    },
+    {
+      "id": "shift-5-4",
+      "family": "shift-5",
+      "fault": true,
+      "budget": 16,
+      "v7": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6210,
+          4033
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6210,
+          4033
+        ]
+      }
+    },
+    {
+      "id": "shift-5-5",
+      "family": "shift-5",
+      "fault": true,
+      "budget": 4,
+      "v7": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          1134,
+          7260
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          1134,
+          7260
+        ]
+      }
+    },
+    {
+      "id": "shift-5-5",
+      "family": "shift-5",
+      "fault": true,
+      "budget": 8,
+      "v7": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          1134,
+          7260
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          1134,
+          7260
+        ]
+      }
+    },
+    {
+      "id": "shift-5-5",
+      "family": "shift-5",
+      "fault": true,
+      "budget": 16,
+      "v7": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          1134,
+          7260
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          1134,
+          7260
+        ]
+      }
+    },
+    {
+      "id": "shift-5-6",
+      "family": "shift-5",
+      "fault": true,
+      "budget": 4,
+      "v7": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7983,
+          1015
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7983,
+          1015
+        ]
+      }
+    },
+    {
+      "id": "shift-5-6",
+      "family": "shift-5",
+      "fault": true,
+      "budget": 8,
+      "v7": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7983,
+          1015
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7983,
+          1015
+        ]
+      }
+    },
+    {
+      "id": "shift-5-6",
+      "family": "shift-5",
+      "fault": true,
+      "budget": 16,
+      "v7": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7983,
+          1015
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7983,
+          1015
+        ]
+      }
+    },
+    {
+      "id": "shift-5-7",
+      "family": "shift-5",
+      "fault": true,
+      "budget": 4,
+      "v7": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6796,
+          7249
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6796,
+          7249
+        ]
+      }
+    },
+    {
+      "id": "shift-5-7",
+      "family": "shift-5",
+      "fault": true,
+      "budget": 8,
+      "v7": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6796,
+          7249
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6796,
+          7249
+        ]
+      }
+    },
+    {
+      "id": "shift-5-7",
+      "family": "shift-5",
+      "fault": true,
+      "budget": 16,
+      "v7": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6796,
+          7249
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6796,
+          7249
+        ]
+      }
+    },
+    {
+      "id": "shift-5-8",
+      "family": "shift-5",
+      "fault": true,
+      "budget": 4,
+      "v7": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7662,
+          6893
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7662,
+          6893
+        ]
+      }
+    },
+    {
+      "id": "shift-5-8",
+      "family": "shift-5",
+      "fault": true,
+      "budget": 8,
+      "v7": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7662,
+          6893
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7662,
+          6893
+        ]
+      }
+    },
+    {
+      "id": "shift-5-8",
+      "family": "shift-5",
+      "fault": true,
+      "budget": 16,
+      "v7": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7662,
+          6893
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7662,
+          6893
+        ]
+      }
+    },
+    {
+      "id": "shift-5-9",
+      "family": "shift-5",
+      "fault": true,
+      "budget": 4,
+      "v7": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          8698,
+          5337
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          8698,
+          5337
+        ]
+      }
+    },
+    {
+      "id": "shift-5-9",
+      "family": "shift-5",
+      "fault": true,
+      "budget": 8,
+      "v7": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          8698,
+          5337
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          8698,
+          5337
+        ]
+      }
+    },
+    {
+      "id": "shift-5-9",
+      "family": "shift-5",
+      "fault": true,
+      "budget": 16,
+      "v7": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          8698,
+          5337
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          8698,
+          5337
+        ]
+      }
+    },
+    {
+      "id": "shift-6-0",
+      "family": "shift-6",
+      "fault": true,
+      "budget": 4,
+      "v7": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6146,
+          467
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6146,
+          467
+        ]
+      }
+    },
+    {
+      "id": "shift-6-0",
+      "family": "shift-6",
+      "fault": true,
+      "budget": 8,
+      "v7": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6146,
+          467
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6146,
+          467
+        ]
+      }
+    },
+    {
+      "id": "shift-6-0",
+      "family": "shift-6",
+      "fault": true,
+      "budget": 16,
+      "v7": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6146,
+          467
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6146,
+          467
+        ]
+      }
+    },
+    {
+      "id": "shift-6-1",
+      "family": "shift-6",
+      "fault": true,
+      "budget": 4,
+      "v7": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3248,
+          1786
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3248,
+          1786
+        ]
+      }
+    },
+    {
+      "id": "shift-6-1",
+      "family": "shift-6",
+      "fault": true,
+      "budget": 8,
+      "v7": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3248,
+          1786
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3248,
+          1786
+        ]
+      }
+    },
+    {
+      "id": "shift-6-1",
+      "family": "shift-6",
+      "fault": true,
+      "budget": 16,
+      "v7": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3248,
+          1786
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3248,
+          1786
+        ]
+      }
+    },
+    {
+      "id": "shift-6-2",
+      "family": "shift-6",
+      "fault": true,
+      "budget": 4,
+      "v7": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          8108,
+          4025
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          8108,
+          4025
+        ]
+      }
+    },
+    {
+      "id": "shift-6-2",
+      "family": "shift-6",
+      "fault": true,
+      "budget": 8,
+      "v7": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          8108,
+          4025
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          8108,
+          4025
+        ]
+      }
+    },
+    {
+      "id": "shift-6-2",
+      "family": "shift-6",
+      "fault": true,
+      "budget": 16,
+      "v7": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          8108,
+          4025
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          8108,
+          4025
+        ]
+      }
+    },
+    {
+      "id": "shift-6-3",
+      "family": "shift-6",
+      "fault": true,
+      "budget": 4,
+      "v7": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          9102,
+          5280
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          9102,
+          5280
+        ]
+      }
+    },
+    {
+      "id": "shift-6-3",
+      "family": "shift-6",
+      "fault": true,
+      "budget": 8,
+      "v7": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          9102,
+          5280
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          9102,
+          5280
+        ]
+      }
+    },
+    {
+      "id": "shift-6-3",
+      "family": "shift-6",
+      "fault": true,
+      "budget": 16,
+      "v7": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          9102,
+          5280
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          9102,
+          5280
+        ]
+      }
+    },
+    {
+      "id": "shift-6-4",
+      "family": "shift-6",
+      "fault": true,
+      "budget": 4,
+      "v7": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          1568,
+          8919
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          1568,
+          8919
+        ]
+      }
+    },
+    {
+      "id": "shift-6-4",
+      "family": "shift-6",
+      "fault": true,
+      "budget": 8,
+      "v7": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          1568,
+          8919
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          1568,
+          8919
+        ]
+      }
+    },
+    {
+      "id": "shift-6-4",
+      "family": "shift-6",
+      "fault": true,
+      "budget": 16,
+      "v7": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          1568,
+          8919
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          1568,
+          8919
+        ]
+      }
+    },
+    {
+      "id": "shift-6-5",
+      "family": "shift-6",
+      "fault": true,
+      "budget": 4,
+      "v7": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          1140,
+          8454
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          1140,
+          8454
+        ]
+      }
+    },
+    {
+      "id": "shift-6-5",
+      "family": "shift-6",
+      "fault": true,
+      "budget": 8,
+      "v7": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          1140,
+          8454
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          1140,
+          8454
+        ]
+      }
+    },
+    {
+      "id": "shift-6-5",
+      "family": "shift-6",
+      "fault": true,
+      "budget": 16,
+      "v7": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          1140,
+          8454
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          1140,
+          8454
+        ]
+      }
+    },
+    {
+      "id": "shift-6-6",
+      "family": "shift-6",
+      "fault": true,
+      "budget": 4,
+      "v7": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          8422,
+          2933
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          8422,
+          2933
+        ]
+      }
+    },
+    {
+      "id": "shift-6-6",
+      "family": "shift-6",
+      "fault": true,
+      "budget": 8,
+      "v7": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          8422,
+          2933
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          8422,
+          2933
+        ]
+      }
+    },
+    {
+      "id": "shift-6-6",
+      "family": "shift-6",
+      "fault": true,
+      "budget": 16,
+      "v7": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          8422,
+          2933
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          8422,
+          2933
+        ]
+      }
+    },
+    {
+      "id": "shift-6-7",
+      "family": "shift-6",
+      "fault": true,
+      "budget": 4,
+      "v7": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4658,
+          3018
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4658,
+          3018
+        ]
+      }
+    },
+    {
+      "id": "shift-6-7",
+      "family": "shift-6",
+      "fault": true,
+      "budget": 8,
+      "v7": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4658,
+          3018
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4658,
+          3018
+        ]
+      }
+    },
+    {
+      "id": "shift-6-7",
+      "family": "shift-6",
+      "fault": true,
+      "budget": 16,
+      "v7": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4658,
+          3018
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4658,
+          3018
+        ]
+      }
+    },
+    {
+      "id": "shift-6-8",
+      "family": "shift-6",
+      "fault": true,
+      "budget": 4,
+      "v7": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7284,
+          1523
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7284,
+          1523
+        ]
+      }
+    },
+    {
+      "id": "shift-6-8",
+      "family": "shift-6",
+      "fault": true,
+      "budget": 8,
+      "v7": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7284,
+          1523
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7284,
+          1523
+        ]
+      }
+    },
+    {
+      "id": "shift-6-8",
+      "family": "shift-6",
+      "fault": true,
+      "budget": 16,
+      "v7": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7284,
+          1523
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7284,
+          1523
+        ]
+      }
+    },
+    {
+      "id": "shift-6-9",
+      "family": "shift-6",
+      "fault": true,
+      "budget": 4,
+      "v7": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2256,
+          7264
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2256,
+          7264
+        ]
+      }
+    },
+    {
+      "id": "shift-6-9",
+      "family": "shift-6",
+      "fault": true,
+      "budget": 8,
+      "v7": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2256,
+          7264
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2256,
+          7264
+        ]
+      }
+    },
+    {
+      "id": "shift-6-9",
+      "family": "shift-6",
+      "fault": true,
+      "budget": 16,
+      "v7": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v9": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2256,
+          7264
+        ]
+      },
+      "browser": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2256,
+          7264
+        ]
+      }
+    },
+    {
+      "id": "mixed-0",
+      "family": "mixed-control",
+      "fault": true,
+      "budget": 4,
+      "v7": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v9": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "browser": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      }
+    },
+    {
+      "id": "mixed-0",
+      "family": "mixed-control",
+      "fault": true,
+      "budget": 8,
+      "v7": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v9": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "browser": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      }
+    },
+    {
+      "id": "mixed-0",
+      "family": "mixed-control",
+      "fault": true,
+      "budget": 16,
+      "v7": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v9": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "browser": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      }
+    },
+    {
+      "id": "mixed-1",
+      "family": "mixed-control",
+      "fault": true,
+      "budget": 4,
+      "v7": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v9": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "browser": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      }
+    },
+    {
+      "id": "mixed-1",
+      "family": "mixed-control",
+      "fault": true,
+      "budget": 8,
+      "v7": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v9": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "browser": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      }
+    },
+    {
+      "id": "mixed-1",
+      "family": "mixed-control",
+      "fault": true,
+      "budget": 16,
+      "v7": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v9": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "browser": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      }
+    },
+    {
+      "id": "mixed-2",
+      "family": "mixed-control",
+      "fault": true,
+      "budget": 4,
+      "v7": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v9": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "browser": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      }
+    },
+    {
+      "id": "mixed-2",
+      "family": "mixed-control",
+      "fault": true,
+      "budget": 8,
+      "v7": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v9": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "browser": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      }
+    },
+    {
+      "id": "mixed-2",
+      "family": "mixed-control",
+      "fault": true,
+      "budget": 16,
+      "v7": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v9": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "browser": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      }
+    },
+    {
+      "id": "mixed-3",
+      "family": "mixed-control",
+      "fault": true,
+      "budget": 4,
+      "v7": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v9": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "browser": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      }
+    },
+    {
+      "id": "mixed-3",
+      "family": "mixed-control",
+      "fault": true,
+      "budget": 8,
+      "v7": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v9": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "browser": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      }
+    },
+    {
+      "id": "mixed-3",
+      "family": "mixed-control",
+      "fault": true,
+      "budget": 16,
+      "v7": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v9": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "browser": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      }
+    },
+    {
+      "id": "mixed-4",
+      "family": "mixed-control",
+      "fault": true,
+      "budget": 4,
+      "v7": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v9": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "browser": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      }
+    },
+    {
+      "id": "mixed-4",
+      "family": "mixed-control",
+      "fault": true,
+      "budget": 8,
+      "v7": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v9": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "browser": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      }
+    },
+    {
+      "id": "mixed-4",
+      "family": "mixed-control",
+      "fault": true,
+      "budget": 16,
+      "v7": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v9": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "browser": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      }
+    },
+    {
+      "id": "mixed-5",
+      "family": "mixed-control",
+      "fault": true,
+      "budget": 4,
+      "v7": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v9": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "browser": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      }
+    },
+    {
+      "id": "mixed-5",
+      "family": "mixed-control",
+      "fault": true,
+      "budget": 8,
+      "v7": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v9": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "browser": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      }
+    },
+    {
+      "id": "mixed-5",
+      "family": "mixed-control",
+      "fault": true,
+      "budget": 16,
+      "v7": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v9": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "browser": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      }
+    },
+    {
+      "id": "mixed-6",
+      "family": "mixed-control",
+      "fault": true,
+      "budget": 4,
+      "v7": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v9": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "browser": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      }
+    },
+    {
+      "id": "mixed-6",
+      "family": "mixed-control",
+      "fault": true,
+      "budget": 8,
+      "v7": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v9": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "browser": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      }
+    },
+    {
+      "id": "mixed-6",
+      "family": "mixed-control",
+      "fault": true,
+      "budget": 16,
+      "v7": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v9": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "browser": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      }
+    },
+    {
+      "id": "mixed-7",
+      "family": "mixed-control",
+      "fault": true,
+      "budget": 4,
+      "v7": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v9": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "browser": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      }
+    },
+    {
+      "id": "mixed-7",
+      "family": "mixed-control",
+      "fault": true,
+      "budget": 8,
+      "v7": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v9": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "browser": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      }
+    },
+    {
+      "id": "mixed-7",
+      "family": "mixed-control",
+      "fault": true,
+      "budget": 16,
+      "v7": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v9": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "browser": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "scope": "Three controlled cases on the same dbt/DuckDB artifacts. The custom dbt amount assertion and full-domain Countertrace audit both use the declared identity contract. Planner replay uses cached outputs; costs are not comparable to a live dbt run. No production superiority established.",
+  "sources": {
+    "compare-dbt-detection.mjs": "853b95a70c0679d51298fb2a63e93a3a2360667c9b9ebc543f2086b9783174e2",
+    "declared-probe-planner.mjs": "9ed9b108b5205a6deb03e67467bf8553131e8284706e1030836f231ae087d54f",
+    "jaffle-declared-workflow.mjs": "5c872e2f92829beda481476c477842a569e9f24c159cda3a4292a1f097698990",
+    "DBT-DUCKDB-JAFFLE-EVIDENCE.json": "ac78e7f283e80db8c0fd8fdf383b9fdc8fc6357f0de0b613eaa1899282ab3efb"
+  },
+  "rows": [
+    {
+      "case": "identity",
+      "dbtRowCountDetected": false,
+      "dbtAmountContractDetected": false,
+      "countertraceCandidate": "identity",
+      "candidateRefutedByFullAudit": false,
+      "candidateWitness": null,
+      "identityContractViolation": false,
+      "contractWitness": null,
+      "selectionInputs": 3,
+      "domainRows": 3001
+    },
+    {
+      "case": "tenfold",
+      "dbtRowCountDetected": false,
+      "dbtAmountContractDetected": true,
+      "countertraceCandidate": "tenfold",
+      "candidateRefutedByFullAudit": false,
+      "candidateWitness": null,
+      "identityContractViolation": true,
+      "contractWitness": [
+        1,
+        10
+      ],
+      "selectionInputs": 2,
+      "domainRows": 3001
+    },
+    {
+      "case": "unknown_holdout",
+      "dbtRowCountDetected": false,
+      "dbtAmountContractDetected": true,
+      "countertraceCandidate": "identity",
+      "candidateRefutedByFullAudit": true,
+      "candidateWitness": [
+        1234,
+        0
+      ],
+      "identityContractViolation": true,
+      "contractWitness": [
+        1234,
+        0
+      ],
+      "selectionInputs": 3,
+      "domainRows": 3001
+    }
+  ]
+}

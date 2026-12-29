@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://countertrace.local/certificate.schema.json",
+  "title": "Countertrace bounded assurance certificate",
+  "type": "object",
+  "required": ["schemaVersion", "contract", "expression", "expressionSha256", "probes", "budget", "domain", "verdict", "notCovered", "engineVersion", "integritySha256"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "contract": {"type": "object"},
+    "expression": {"type": "string"},
+    "expressionSha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "probes": {"type": "array", "items": {"type": "object", "required": ["inputs", "actual", "expected"], "properties": {"inputs": {"type": "object"}, "actual": {"type": "integer"}, "expected": {"type": "integer"}}}},
+    "budget": {"type": "integer", "minimum": 1, "maximum": 16},
+    "domain": {"type": "object", "required": ["columns", "min", "max"]},
+    "verdict": {"enum": ["COUNTEREXAMPLE_FOUND", "VERIFIED_WITHIN_BOUNDS"]},
+    "notCovered": {"type": "string"},
+    "engineVersion": {"const": "countertrace-1.0.0/node-sqlite"},
+    "snapshot": {"type": "object", "required": ["schemaVersion", "regions", "hash"], "properties": {"schemaVersion": {"const": 1}, "regions": {"type": "object"}, "hash": {"type": "string", "pattern": "^[a-f0-9]{64}$"}}},
+    "integritySha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+  },
+  "additionalProperties": false
+}

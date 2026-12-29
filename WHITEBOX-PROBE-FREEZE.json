@@ -1,0 +1,13 @@
+{
+  "scope": "Authored cases. Retrospective comparison on previously inspected generated cases plus a separately specified authored corpus.",
+  "sources": {
+    "evaluate-whitebox-probes.mjs": "620b4c48140da5b5a52c55c9b4eaf8088e58bc15d18ee9b1dd27bd935db48093",
+    "whitebox-probe-corpus.mjs": "aaade8eef8c1cbb2dc6d18b08d9739807cb481cf60ce9dcbd5063898d2d7e2a7",
+    "sql-boundary-candidates.py": "8419caea379e4200a3ce3a89a11c64ed0774ff3d88f33ed7b31f503f8e661b69",
+    "generated-probe-sql.mjs": "914473fb8f3d3a160f67bf3c1fb519b80b2d0de4e7cbab85d6c7ee367a603bd7",
+    "generated-probe-corpus.mjs": "c6526e6a89a369e0475eeea8576b9dc1ac5a35ff16bcab78517b60df9d04778c",
+    "two-column-investigator.mjs": "9c3351034396d4c013ee2b16758924dc52d72f9963a20f44602c60590bbad32a",
+    "auditable-probe-agent.mjs": "9c69822cfe35df049c6f8dfcd0721c1bc9944afdc80946e86cc7fae42400fca8"
+  },
+  "caseHash": "505762a49498aeb5c168e6d756abef7e3dd5de109c2ce48339f25db822c8c917"
+}

@@ -1,0 +1,54 @@
+{
+  "scope": "Synthetic deterministic functions. Hidden faults occupy one interval between recorded integer inputs. Four or 24 stratified fresh probes may still miss them. No production outcomes or independent study.",
+  "seed": 871932,
+  "counts": {
+    "0": {
+      "cases": 250,
+      "recordedReview": 250,
+      "smallReview": 250,
+      "largeReview": 250,
+      "smallCalls": 1750,
+      "largeCalls": 6750,
+      "smallMissedFaults": 0,
+      "largeMissedFaults": 0,
+      "smallFalseAbstain": 0,
+      "largeFalseAbstain": 0
+    },
+    "0.1": {
+      "cases": 250,
+      "recordedReview": 250,
+      "smallReview": 245,
+      "largeReview": 210,
+      "smallCalls": 1740,
+      "largeCalls": 6204,
+      "smallMissedFaults": 245,
+      "largeMissedFaults": 210,
+      "smallFalseAbstain": 0,
+      "largeFalseAbstain": 0
+    },
+    "0.5": {
+      "cases": 250,
+      "recordedReview": 250,
+      "smallReview": 224,
+      "largeReview": 88,
+      "smallCalls": 1672,
+      "largeCalls": 4510,
+      "smallMissedFaults": 224,
+      "largeMissedFaults": 88,
+      "smallFalseAbstain": 0,
+      "largeFalseAbstain": 0
+    },
+    "0.9": {
+      "cases": 250,
+      "recordedReview": 250,
+      "smallReview": 196,
+      "largeReview": 3,
+      "smallCalls": 1631,
+      "largeCalls": 3487,
+      "smallMissedFaults": 196,
+      "largeMissedFaults": 3,
+      "smallFalseAbstain": 0,
+      "largeFalseAbstain": 0
+    }
+  }
+}

@@ -1,0 +1,181 @@
+{
+  "scope": "Headless loopback navigation and form submission only. No usability study.",
+  "images": [
+    {
+      "name": "workspace-home-1440.png",
+      "width": 1440,
+      "height": 900,
+      "sha256": "5b9e29fc19d89369437ee2161f72e12170a54e0c878b9903773ce35a2ffddb9c"
+    },
+    {
+      "name": "workspace-planner-1440.png",
+      "width": 1440,
+      "height": 900,
+      "sha256": "cee41190ccf8e31aab74eda6633eeaaef6f923e0d6f7398c87a5e6447d61bcf9"
+    },
+    {
+      "name": "workspace-canary-1440.png",
+      "width": 1440,
+      "height": 900,
+      "sha256": "477cc23a8a36386f20e064daaa770ab7e822128ee24ff06dcc909596ed60191a"
+    },
+    {
+      "name": "workspace-audit-1440.png",
+      "width": 1440,
+      "height": 900,
+      "sha256": "7f31b10561af21e65824b3a9c6c185064f7cf41195bb3f7b47d542f41240b7bd"
+    },
+    {
+      "name": "workspace-replay-1440.png",
+      "width": 1440,
+      "height": 900,
+      "sha256": "299b817b66789a074ab61bd8bc4d2c0d3200642643ae1f9f9ba6d638f5832f1d"
+    },
+    {
+      "name": "workspace-two-column-1440.png",
+      "width": 1440,
+      "height": 900,
+      "sha256": "9ba97468f60d6b40c8523d4af2a464dd923aa0849c0894f0b7fba4d52e1ae413"
+    },
+    {
+      "name": "workspace-export-1440.png",
+      "width": 1440,
+      "height": 900,
+      "sha256": "e920b64146487cfc47031a550e6188351fdd6c8f0f8cd2acfebf112fb6c68f5a"
+    },
+    {
+      "name": "workspace-home-390.png",
+      "width": 390,
+      "height": 900,
+      "sha256": "e7e9d1925511873e1fce6cb5e16ec07940af77ea8f603c0370c9a9fe069aebcd"
+    },
+    {
+      "name": "workspace-planner-390.png",
+      "width": 390,
+      "height": 900,
+      "sha256": "ade687ce1b8dba7acddad05c01986be161a989a1677821e393c54955a8b430bd"
+    },
+    {
+      "name": "workspace-canary-390.png",
+      "width": 390,
+      "height": 900,
+      "sha256": "5201c895c08d94eba06c46491c3649c4363cdae0934c527029c78f54d1b8f732"
+    },
+    {
+      "name": "workspace-audit-390.png",
+      "width": 390,
+      "height": 900,
+      "sha256": "93505847dd0ebff0c49f80be7b0261fd3c34fe0282952fbfc891f14fb0a86120"
+    },
+    {
+      "name": "workspace-replay-390.png",
+      "width": 390,
+      "height": 900,
+      "sha256": "442d0bd99a1b34668ddc90b4b59a1d8e75dd517afab79506898ca486cd6b8fd0"
+    },
+    {
+      "name": "workspace-two-column-390.png",
+      "width": 390,
+      "height": 900,
+      "sha256": "609f76f1836590863a61961b8d0bb0afb29bb346ca6dccee67ab39097c41acf6"
+    },
+    {
+      "name": "workspace-export-390.png",
+      "width": 390,
+      "height": 900,
+      "sha256": "365bd35e49cd0fc2e5e3a08c97e1f8dfafbbf89979627ae708d7a8f74021bcfc"
+    }
+  ],
+  "checks": [
+    {
+      "width": 1440,
+      "home": {
+        "overflow": false,
+        "link": true
+      },
+      "result": {
+        "overflow": false,
+        "back": true,
+        "probe": true
+      },
+      "canary": {
+        "overflow": false,
+        "trace": true,
+        "source": true
+      },
+      "audit": {
+        "overflow": false,
+        "witness": true
+      },
+      "replay": {
+        "overflow": false,
+        "receipt": true,
+        "recorded": true
+      },
+      "twoColumn": {
+        "overflow": false,
+        "witness": true
+      },
+      "exportForm": {
+        "overflow": false,
+        "form": true
+      }
+    },
+    {
+      "width": 390,
+      "home": {
+        "overflow": false,
+        "link": true
+      },
+      "result": {
+        "overflow": false,
+        "back": true,
+        "probe": true
+      },
+      "canary": {
+        "overflow": false,
+        "trace": true,
+        "source": true
+      },
+      "audit": {
+        "overflow": false,
+        "witness": true
+      },
+      "replay": {
+        "overflow": false,
+        "receipt": true,
+        "recorded": true
+      },
+      "twoColumn": {
+        "overflow": false,
+        "witness": true
+      },
+      "exportForm": {
+        "overflow": false,
+        "form": true
+      }
+    }
+  ],
+  "sourceHashes": {
+    "countertrace-workspace.mjs": "be30f901c3a0cf641c8daf6fd0d98769fb2bc20bf4402aa9a6dc2840f1e09b97",
+    "declared-probe-server.mjs": "ded2225443d5087567e9349ee8ddff0ba51bba0b7f7f739908bce277748b5288",
+    "declared-probe-planner.mjs": "9ed9b108b5205a6deb03e67467bf8553131e8284706e1030836f231ae087d54f",
+    "example-declared-probes.json": "b103080094e73e47d7e7e749b398ee9360525b170037eaa35f2ea9625dba1b85",
+    "showcase-server.mjs": "aa687fbc8cfff758cf8b98505317c5958e2eceb9e3114a396082595468b48768",
+    "showcase.html": "f97a27135d62c07745e309683c26bb2c8ffd8b0769113ee852c59f82aabd2589",
+    "local-security.mjs": "a19d8e89df7ea4abc5a1e8d3082377abafbc97154e0197bf022caa8da7fc57d1",
+    "capture-workspace.mjs": "3b32ae50f0e5e9dc10744dd8205042b5b85eb7f8c4f72fd6e0bcb41f1e8b29e3",
+    "jaffle-declared-workflow.mjs": "5c872e2f92829beda481476c477842a569e9f24c159cda3a4292a1f097698990",
+    "jaffle-active-sql.mjs": "e1cc153ae40252c36782ef9e68abf4096a023dc3a3a4248a00c970d26e188092",
+    "vendor/jaffle-shop/models-staging-stg_payments.sql": "eb899938258d1fba27fca716a7c334119912a2f9601282026097a7b6ce8cfcd2",
+    "workspace-hero.html": "6d58f7f16578af69b8d768b989ec126171cfc7d75f0b0fdc09af907ec9abc5dc",
+    "workspace-csv-audit.mjs": "0c6f6e10ea423c1cbc460e44dbb914c7b62df65b045f8f39f586e569b4b1f70d",
+    "dbt-evidence-replay.mjs": "ec7710503c6b1907373b8d8fa6ec5294436dd6a4ae1a9acbc4785a1a46810a6e",
+    "DBT-BRANCH-INVESTIGATION-EVIDENCE.json": "4c236a061e08f53256d883e7e83f4a4f88b44635aeecc5168146b57d2b443a33",
+    "two-column-page.mjs": "c0e57026e2456be97d2aafd2046b61122335174a5de0748accb88683d4fb1e74",
+    "two-column-sql.mjs": "f7f456aaf4a6ec446644c7506f441c28ab3fcb3eecccb810d97494a3556e88d1",
+    "two-column-investigator.mjs": "9c3351034396d4c013ee2b16758924dc52d72f9963a20f44602c60590bbad32a",
+    "two-column-export-audit.mjs": "0a2cbaefb16ea748a9895adf9a4a7a5121ddf1a103b3f59811a6302c089e7394",
+    "two-column-export-page.mjs": "b86c83a86cbdfd221ef77517859a9afef8acd066ef171888d665273b6e2ea4c2"
+  }
+}

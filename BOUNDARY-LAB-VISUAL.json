@@ -1,0 +1,37 @@
+{
+  "scope": "Headless local synthetic lab rendering, no human usability evaluation.",
+  "images": [
+    {
+      "name": "boundary-lab-1440.png",
+      "width": 1440,
+      "height": 900,
+      "sha256": "a3d28e0b9a450a484e7071ea0782991840da0037b1191b526f3ae970d6fb01b4"
+    },
+    {
+      "name": "boundary-lab-390.png",
+      "width": 390,
+      "height": 900,
+      "sha256": "f1e25d0ab3f853b7dbde87dce96608a7ae617feacd8baf29844567607f216f05"
+    }
+  ],
+  "checks": [
+    {
+      "width": 1440,
+      "overflow": false,
+      "localized": true,
+      "form": true
+    },
+    {
+      "width": 390,
+      "overflow": false,
+      "localized": true,
+      "form": true
+    }
+  ],
+  "sourceHashes": {
+    "boundary-lab-server.mjs": "2774ca67068db3eeaaa22834298f678f91f592e5c9dab7c6316d4dd4e15a1738",
+    "boundary-investigation-lab.mjs": "28576b5d89ba0f6c7d0881beeb03bbaba94baded370f0d4a8413a96d186fddab",
+    "boundary-investigator.mjs": "20235a7b14a54f744d4146cfd8a2fa524914e7e646fc1fc0b523dbb5f710e2c2",
+    "capture-boundary-lab.mjs": "c2fa7a38df5535a732664ccf3103a5c797a75e22a7878f2b68ef4953c21b64c7"
+  }
+}

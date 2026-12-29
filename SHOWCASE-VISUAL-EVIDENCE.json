@@ -1,0 +1,18 @@
+{
+  "scope": "Static local HTML hero renders. Mobile uses a 390px iframe viewport. No live interaction or public deployment is verified.",
+  "sourceSha256": "f97a27135d62c07745e309683c26bb2c8ffd8b0769113ee852c59f82aabd2589",
+  "images": [
+    {
+      "file": "showcase-desktop.png",
+      "width": 1440,
+      "height": 1000,
+      "sha256": "d34c579fb5e257f7ad0b992ae8ffb2bc1a15d85f5f38d63846d78d53ec070b62"
+    },
+    {
+      "file": "showcase-mobile.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "bc766bde0730e0135535f2f4d34295cc1ce265c2e3d272c26e64c82f9ce59bc0"
+    }
+  ]
+}

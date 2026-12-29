@@ -1,0 +1,421 @@
+{
+  "scope": "Actual local dbt Core and SQLite on the bundled synthetic project. Each follow-up is a separate dbt test invocation. Receipts are unauthenticated local records. No production or independent operator outcomes.",
+  "toolTimeoutMs": 150000,
+  "source": {
+    "dbt-boundary-investigation.mjs": "370dbca34e39a415a77dc49be4de0f8ab73cf7e7a478bece88ebc4e2e787c258",
+    "boundary-investigator.mjs": "20235a7b14a54f744d4146cfd8a2fa524914e7e646fc1fc0b523dbb5f710e2c2",
+    "contract-coverage-planner.mjs": "86545040194517945bdc8000519f920ee797a27322521271883c07a060fa2b09",
+    "dbt-feedback.mjs": "763d00843deeee6df56cf72c998679d74b503e41f8763027938d62e0169afe4a",
+    "run-dbt-lab.mjs": "371e097537c15206742be8be6de327b34082f9d9f9a643681b51c4452d44e151",
+    "example-boundary-contract.json": "c5dd112dfaf9f0b2d9e731b3b653e6996e43f3539c9950d5f0d581b38ed1ab1f"
+  },
+  "rows": [
+    {
+      "scenario": "orders-scale",
+      "runs": [
+        {
+          "invocationId": "5fa1984a-509c-43c9-84ea-f9daa1910dd8",
+          "manifestSha256": "8cd2d198f2591c99ea91f9eb6009fe7cc266fcd9614a5ad71265d89747f6ad47",
+          "resultsSha256": "e1bcf945a6a80eb1bb2f7ccb9cebe0b27cbd2e42de4b18bf50d3b22198b70baa",
+          "dbtVersion": "1.10.0",
+          "adapter": "sqlite",
+          "results": [
+            {
+              "id": "test.shop.orders_match_raw",
+              "status": "fail",
+              "failures": 16,
+              "compiledSqlSha256": "f1b7d3e0ae02f8110c1799b84643d91b7c723d5de0ec43310453b6ed8f623b50"
+            },
+            {
+              "id": "test.shop.raw_valid",
+              "status": "pass",
+              "failures": 0,
+              "compiledSqlSha256": "4f2a8e2e399b92358e316e192ae04e73a847d2f920994b3ba5cadfd826592a24"
+            }
+          ]
+        },
+        {
+          "invocationId": "10ef7a01-44cb-43d7-ae93-39cc8275261c",
+          "manifestSha256": "30cdfa5c607830c6eae299b7565af0f7d88c61fd8350d9aafec6311effaf0244",
+          "resultsSha256": "db24c3e10f8eaef273c642cc789c142f43c84554e836dd23f3a5d85357eb2516",
+          "dbtVersion": "1.10.0",
+          "adapter": "sqlite",
+          "results": [
+            {
+              "id": "test.shop.staging_matches_raw",
+              "status": "pass",
+              "failures": 0,
+              "compiledSqlSha256": "235714dd3cb9ae219d5e3238b9964d6b02ec73acd3a34c704008a36fadd16c63"
+            }
+          ]
+        },
+        {
+          "invocationId": "d377c5c9-0e95-483b-9224-a01f58db8fb8",
+          "manifestSha256": "5448e5c46911fbc6d7cbe97ee86232ec36362d41f070f0a45ab81c730aa32080",
+          "resultsSha256": "ace8c5bdd7eb9082adf1d76ea1028f19784d58a8c363694f9f25c85d25c1a11c",
+          "dbtVersion": "1.10.0",
+          "adapter": "sqlite",
+          "results": [
+            {
+              "id": "test.shop.orders_match_stage",
+              "status": "fail",
+              "failures": 16,
+              "compiledSqlSha256": "6904b2f95acec1e6c8697517db1f9f0e4f432e9e5a094eed56871578450fa2b0"
+            }
+          ]
+        }
+      ],
+      "outcome": {
+        "state": "review",
+        "termination": "first supported discrepancy",
+        "spent": 4,
+        "discrepancies": [
+          {
+            "test": "test.shop.orders_match_stage",
+            "upstreamUnverified": []
+          }
+        ],
+        "localized": [
+          "test.shop.orders_match_stage"
+        ],
+        "unobserved": [],
+        "unsupported": [],
+        "observations": [
+          {
+            "test": "test.shop.staging_matches_raw",
+            "status": "pass",
+            "runId": "10ef7a01-44cb-43d7-ae93-39cc8275261c"
+          },
+          {
+            "test": "test.shop.orders_match_stage",
+            "status": "fail",
+            "runId": "d377c5c9-0e95-483b-9224-a01f58db8fb8"
+          }
+        ],
+        "trace": [
+          {
+            "stage": "plan",
+            "test": "test.shop.staging_matches_raw",
+            "cost": 2,
+            "relatedFailures": 0
+          },
+          {
+            "stage": "observation",
+            "test": "test.shop.staging_matches_raw",
+            "status": "pass"
+          },
+          {
+            "stage": "plan",
+            "test": "test.shop.orders_match_stage",
+            "cost": 2,
+            "relatedFailures": 0
+          },
+          {
+            "stage": "observation",
+            "test": "test.shop.orders_match_stage",
+            "status": "fail"
+          }
+        ],
+        "scope": "Declared boundary comparisons only. Localization requires passing declared ancestors. A discrepancy does not establish root cause."
+      }
+    },
+    {
+      "scenario": "duplicate-orders",
+      "runs": [
+        {
+          "invocationId": "cb966076-6f13-484e-8b33-25eb5a42eee0",
+          "manifestSha256": "960e9b3fef6634f4fe9dcb57f4a1391bb875570785817a803e1875a3114f1840",
+          "resultsSha256": "d177354490212c227c4570ab0b7915ff21ce1b0773291156ace00890ddf77e97",
+          "dbtVersion": "1.10.0",
+          "adapter": "sqlite",
+          "results": [
+            {
+              "id": "test.shop.orders_match_raw",
+              "status": "fail",
+              "failures": 4,
+              "compiledSqlSha256": "f1b7d3e0ae02f8110c1799b84643d91b7c723d5de0ec43310453b6ed8f623b50"
+            },
+            {
+              "id": "test.shop.raw_valid",
+              "status": "pass",
+              "failures": 0,
+              "compiledSqlSha256": "4f2a8e2e399b92358e316e192ae04e73a847d2f920994b3ba5cadfd826592a24"
+            }
+          ]
+        },
+        {
+          "invocationId": "4eef3733-3d53-4cb9-a4c4-8b89291a031c",
+          "manifestSha256": "7d4413dea8cb50e46cb3027ced7b9d9bbd7151c329c086a11470773b6133d7a2",
+          "resultsSha256": "eae665fc56408acaee39979861c01ef3b03af67f5b83712b86e0ddf832aae22d",
+          "dbtVersion": "1.10.0",
+          "adapter": "sqlite",
+          "results": [
+            {
+              "id": "test.shop.staging_matches_raw",
+              "status": "pass",
+              "failures": 0,
+              "compiledSqlSha256": "235714dd3cb9ae219d5e3238b9964d6b02ec73acd3a34c704008a36fadd16c63"
+            }
+          ]
+        },
+        {
+          "invocationId": "6996163f-b4ec-4b97-a4f1-b1eca30596ea",
+          "manifestSha256": "9cc31ff65ba757cc6ac22eece21143c16fdd225349e4c569b555d40fdbfdbee5",
+          "resultsSha256": "7e709ca1ad19d56764dec9432586b3369ca705a7dbb3d8d3dfd16a46ac97eee3",
+          "dbtVersion": "1.10.0",
+          "adapter": "sqlite",
+          "results": [
+            {
+              "id": "test.shop.orders_match_stage",
+              "status": "fail",
+              "failures": 4,
+              "compiledSqlSha256": "6904b2f95acec1e6c8697517db1f9f0e4f432e9e5a094eed56871578450fa2b0"
+            }
+          ]
+        }
+      ],
+      "outcome": {
+        "state": "review",
+        "termination": "first supported discrepancy",
+        "spent": 4,
+        "discrepancies": [
+          {
+            "test": "test.shop.orders_match_stage",
+            "upstreamUnverified": []
+          }
+        ],
+        "localized": [
+          "test.shop.orders_match_stage"
+        ],
+        "unobserved": [],
+        "unsupported": [],
+        "observations": [
+          {
+            "test": "test.shop.staging_matches_raw",
+            "status": "pass",
+            "runId": "4eef3733-3d53-4cb9-a4c4-8b89291a031c"
+          },
+          {
+            "test": "test.shop.orders_match_stage",
+            "status": "fail",
+            "runId": "6996163f-b4ec-4b97-a4f1-b1eca30596ea"
+          }
+        ],
+        "trace": [
+          {
+            "stage": "plan",
+            "test": "test.shop.staging_matches_raw",
+            "cost": 2,
+            "relatedFailures": 0
+          },
+          {
+            "stage": "observation",
+            "test": "test.shop.staging_matches_raw",
+            "status": "pass"
+          },
+          {
+            "stage": "plan",
+            "test": "test.shop.orders_match_stage",
+            "cost": 2,
+            "relatedFailures": 0
+          },
+          {
+            "stage": "observation",
+            "test": "test.shop.orders_match_stage",
+            "status": "fail"
+          }
+        ],
+        "scope": "Declared boundary comparisons only. Localization requires passing declared ancestors. A discrepancy does not establish root cause."
+      }
+    },
+    {
+      "scenario": "missing-order",
+      "runs": [
+        {
+          "invocationId": "05c5bf75-a568-4f2f-8a3b-e17fc6253982",
+          "manifestSha256": "8b44714fe1421c21c286fc122a897aee08566c418942b00068f8ef8223cf6747",
+          "resultsSha256": "67a61592d215c8331bf5e7c26253c0437b9c797a413e56cfd9d1b8924321401c",
+          "dbtVersion": "1.10.0",
+          "adapter": "sqlite",
+          "results": [
+            {
+              "id": "test.shop.orders_match_raw",
+              "status": "fail",
+              "failures": 1,
+              "compiledSqlSha256": "f1b7d3e0ae02f8110c1799b84643d91b7c723d5de0ec43310453b6ed8f623b50"
+            },
+            {
+              "id": "test.shop.raw_valid",
+              "status": "pass",
+              "failures": 0,
+              "compiledSqlSha256": "4f2a8e2e399b92358e316e192ae04e73a847d2f920994b3ba5cadfd826592a24"
+            }
+          ]
+        },
+        {
+          "invocationId": "031fb364-cdcc-40dc-901a-889b0fa41f40",
+          "manifestSha256": "fd5bf9e98204aaf8e8cfeff63581385ebc1439d6f0862e499650ac2e9a78d445",
+          "resultsSha256": "1a37c8e04784c97afbbfac551cbca9d752382452fd4b296aff662f522efb816a",
+          "dbtVersion": "1.10.0",
+          "adapter": "sqlite",
+          "results": [
+            {
+              "id": "test.shop.staging_matches_raw",
+              "status": "pass",
+              "failures": 0,
+              "compiledSqlSha256": "235714dd3cb9ae219d5e3238b9964d6b02ec73acd3a34c704008a36fadd16c63"
+            }
+          ]
+        },
+        {
+          "invocationId": "a324834d-8b6e-4238-9483-ffc892129ce8",
+          "manifestSha256": "5d6886234b77924d85bffb244b1b54e1e9e2df93c424d29bace900eecf4f7e29",
+          "resultsSha256": "72d1360c19d50778701d16b90e09cc1a9683e683c367ac2451c53775f620e9f6",
+          "dbtVersion": "1.10.0",
+          "adapter": "sqlite",
+          "results": [
+            {
+              "id": "test.shop.orders_match_stage",
+              "status": "fail",
+              "failures": 1,
+              "compiledSqlSha256": "6904b2f95acec1e6c8697517db1f9f0e4f432e9e5a094eed56871578450fa2b0"
+            }
+          ]
+        }
+      ],
+      "outcome": {
+        "state": "review",
+        "termination": "first supported discrepancy",
+        "spent": 4,
+        "discrepancies": [
+          {
+            "test": "test.shop.orders_match_stage",
+            "upstreamUnverified": []
+          }
+        ],
+        "localized": [
+          "test.shop.orders_match_stage"
+        ],
+        "unobserved": [],
+        "unsupported": [],
+        "observations": [
+          {
+            "test": "test.shop.staging_matches_raw",
+            "status": "pass",
+            "runId": "031fb364-cdcc-40dc-901a-889b0fa41f40"
+          },
+          {
+            "test": "test.shop.orders_match_stage",
+            "status": "fail",
+            "runId": "a324834d-8b6e-4238-9483-ffc892129ce8"
+          }
+        ],
+        "trace": [
+          {
+            "stage": "plan",
+            "test": "test.shop.staging_matches_raw",
+            "cost": 2,
+            "relatedFailures": 0
+          },
+          {
+            "stage": "observation",
+            "test": "test.shop.staging_matches_raw",
+            "status": "pass"
+          },
+          {
+            "stage": "plan",
+            "test": "test.shop.orders_match_stage",
+            "cost": 2,
+            "relatedFailures": 0
+          },
+          {
+            "stage": "observation",
+            "test": "test.shop.orders_match_stage",
+            "status": "fail"
+          }
+        ],
+        "scope": "Declared boundary comparisons only. Localization requires passing declared ancestors. A discrepancy does not establish root cause."
+      }
+    },
+    {
+      "scenario": "compensating",
+      "runs": [
+        {
+          "invocationId": "dd71e4c4-1c4e-4083-a839-b9481ec6b3b9",
+          "manifestSha256": "754e665b287ccfa30a9e12a5c949af164f22b45570d1a0c853a7055a3108c775",
+          "resultsSha256": "ae55e8dd70074722d33785d2c438d584ac01d65525f6a446f3091355f6f1bb5e",
+          "dbtVersion": "1.10.0",
+          "adapter": "sqlite",
+          "results": [
+            {
+              "id": "test.shop.orders_match_raw",
+              "status": "pass",
+              "failures": 0,
+              "compiledSqlSha256": "f1b7d3e0ae02f8110c1799b84643d91b7c723d5de0ec43310453b6ed8f623b50"
+            },
+            {
+              "id": "test.shop.raw_valid",
+              "status": "pass",
+              "failures": 0,
+              "compiledSqlSha256": "4f2a8e2e399b92358e316e192ae04e73a847d2f920994b3ba5cadfd826592a24"
+            }
+          ]
+        },
+        {
+          "invocationId": "e6a8aa16-f37e-40e7-9807-76fcaa932bba",
+          "manifestSha256": "87f2de20e6ec57fbcd8c7c0010214590e2a31a27cf2375a573be6f5cd077d7af",
+          "resultsSha256": "b0a31942ab4b52dde0149a8ccf01f7ecf9723eda9bf40021a41d8e234454443b",
+          "dbtVersion": "1.10.0",
+          "adapter": "sqlite",
+          "results": [
+            {
+              "id": "test.shop.staging_matches_raw",
+              "status": "fail",
+              "failures": 16,
+              "compiledSqlSha256": "235714dd3cb9ae219d5e3238b9964d6b02ec73acd3a34c704008a36fadd16c63"
+            }
+          ]
+        }
+      ],
+      "outcome": {
+        "state": "review",
+        "termination": "first supported discrepancy",
+        "spent": 2,
+        "discrepancies": [
+          {
+            "test": "test.shop.staging_matches_raw",
+            "upstreamUnverified": []
+          }
+        ],
+        "localized": [
+          "test.shop.staging_matches_raw"
+        ],
+        "unobserved": [
+          "test.shop.orders_match_stage"
+        ],
+        "unsupported": [],
+        "observations": [
+          {
+            "test": "test.shop.staging_matches_raw",
+            "status": "fail",
+            "runId": "e6a8aa16-f37e-40e7-9807-76fcaa932bba"
+          }
+        ],
+        "trace": [
+          {
+            "stage": "plan",
+            "test": "test.shop.staging_matches_raw",
+            "cost": 2,
+            "relatedFailures": 0
+          },
+          {
+            "stage": "observation",
+            "test": "test.shop.staging_matches_raw",
+            "status": "fail"
+          }
+        ],
+        "scope": "Declared boundary comparisons only. Localization requires passing declared ancestors. A discrepancy does not establish root cause."
+      }
+    }
+  ]
+}

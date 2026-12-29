@@ -1,0 +1,10 @@
+{
+  "orders": {
+    "columns": [{"name":"id","type":"TEXT"},{"name":"customer_id","type":"TEXT"},{"name":"amount","type":"INTEGER"}],
+    "rows": [["o1","c1",100],["o2","c1",50],["o3","c2",20]]
+  },
+  "customers": {
+    "columns": [{"name":"id","type":"TEXT"},{"name":"name","type":"TEXT"}],
+    "rows": [["c1","Casey"],["c1","duplicate"],["c2","Robin"]]
+  }
+}

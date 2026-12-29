@@ -1,0 +1,73 @@
+{
+  "scope": "Frozen incident-task transfer check. Pilot graph adapter cannot infer from unstructured incident artifacts. Exact-node all-task success treats abstention as no hit. Wilson interval assumes independent Bernoulli observations and is descriptive here.",
+  "freezeSha256": "5c0880cb9b7bdbd9f36c42a6da309483e0562600e6d41078580eb3bb7189a3f5",
+  "n": 10,
+  "covered": 0,
+  "top1": 0,
+  "wilson95": [
+    0,
+    0.2775401687666166
+  ],
+  "rows": [
+    {
+      "id": "inc_card_games_38",
+      "covered": false,
+      "top1": false,
+      "reason": "No supported project graph"
+    },
+    {
+      "id": "inc_codebase_community_6",
+      "covered": false,
+      "top1": false,
+      "reason": "No supported project graph"
+    },
+    {
+      "id": "inc_erolp_PostgreSQL_269",
+      "covered": false,
+      "top1": false,
+      "reason": "No supported project graph"
+    },
+    {
+      "id": "inc_esophageal_PostgreSQL_282",
+      "covered": false,
+      "top1": false,
+      "reason": "No supported project graph"
+    },
+    {
+      "id": "inc_european_football_2_66",
+      "covered": false,
+      "top1": false,
+      "reason": "No supported project graph"
+    },
+    {
+      "id": "inc_financial_0",
+      "covered": false,
+      "top1": false,
+      "reason": "No supported project graph"
+    },
+    {
+      "id": "inc_formula_1_50",
+      "covered": false,
+      "top1": false,
+      "reason": "No supported project graph"
+    },
+    {
+      "id": "inc_student_club_PostgreSQL_245",
+      "covered": false,
+      "top1": false,
+      "reason": "No supported project graph"
+    },
+    {
+      "id": "inc_superhero_49",
+      "covered": false,
+      "top1": false,
+      "reason": "No supported project graph"
+    },
+    {
+      "id": "inc_toxicology_53",
+      "covered": false,
+      "top1": false,
+      "reason": "No supported project graph"
+    }
+  ]
+}

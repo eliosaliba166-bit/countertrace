@@ -1,0 +1,36 @@
+{
+  "scope": "Local headless Chromium interaction checks. No public deployment tested.",
+  "browser": "Chrome/159.0.8154.110",
+  "checks": [
+    {
+      "width": 1440,
+      "dimensions": {
+        "viewport": 1440,
+        "document": 1425
+      },
+      "scenarios": 4,
+      "evidenceTable": true,
+      "economics": true,
+      "packet": true,
+      "contributions": true,
+      "stripe": true,
+      "dbt": true,
+      "boundaryLab": true
+    },
+    {
+      "width": 390,
+      "dimensions": {
+        "viewport": 390,
+        "document": 375
+      },
+      "scenarios": 4,
+      "evidenceTable": true,
+      "economics": true,
+      "packet": true,
+      "contributions": true,
+      "stripe": true,
+      "dbt": true,
+      "boundaryLab": true
+    }
+  ]
+}

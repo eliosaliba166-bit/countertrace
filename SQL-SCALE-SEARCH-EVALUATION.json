@@ -1,0 +1,91 @@
+{
+  "seed": 871243,
+  "scope": "Constructed SQLite divisor-search challenge. Previous policy treats observed SQL as approved shape. Guarded policy requires an exact trusted template except for the divisor. A faulty trusted template or changed data can still evade this check. No production accuracy is inferred.",
+  "counts": {
+    "scale": {
+      "cases": 60,
+      "previous": {
+        "review": 60,
+        "abstain": 0,
+        "shapeRejected": 0,
+        "freshPass": 60,
+        "freshFail": 0
+      },
+      "guarded": {
+        "review": 60,
+        "abstain": 0,
+        "shapeRejected": 0,
+        "freshPass": 60,
+        "freshFail": 0
+      }
+    },
+    "heldout drift": {
+      "cases": 60,
+      "previous": {
+        "review": 0,
+        "abstain": 60,
+        "shapeRejected": 0,
+        "freshPass": 0,
+        "freshFail": 0
+      },
+      "guarded": {
+        "review": 0,
+        "abstain": 60,
+        "shapeRejected": 60,
+        "freshPass": 0,
+        "freshFail": 0
+      }
+    },
+    "constant bias": {
+      "cases": 60,
+      "previous": {
+        "review": 0,
+        "abstain": 60,
+        "shapeRejected": 0,
+        "freshPass": 0,
+        "freshFail": 0
+      },
+      "guarded": {
+        "review": 0,
+        "abstain": 60,
+        "shapeRejected": 60,
+        "freshPass": 0,
+        "freshFail": 0
+      }
+    },
+    "zero ambiguity": {
+      "cases": 60,
+      "previous": {
+        "review": 0,
+        "abstain": 60,
+        "shapeRejected": 0,
+        "freshPass": 0,
+        "freshFail": 0
+      },
+      "guarded": {
+        "review": 0,
+        "abstain": 60,
+        "shapeRejected": 0,
+        "freshPass": 0,
+        "freshFail": 0
+      }
+    },
+    "unseen drift": {
+      "cases": 60,
+      "previous": {
+        "review": 60,
+        "abstain": 0,
+        "shapeRejected": 0,
+        "freshPass": 0,
+        "freshFail": 60
+      },
+      "guarded": {
+        "review": 0,
+        "abstain": 60,
+        "shapeRejected": 60,
+        "freshPass": 0,
+        "freshFail": 0
+      }
+    }
+  }
+}

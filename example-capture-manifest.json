@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "captureId": "run-17",
+  "datasets": {
+    "orders": {
+      "captureId": "run-17",
+      "sha256": "5eba505c4bbca8c1984d2ee32b8e0e9f0de574b0c65213c42549224d30c1a2ad",
+      "partitions": [
+        {
+          "id": "day-1",
+          "rows": 1
+        },
+        {
+          "id": "day-2",
+          "rows": 1
+        }
+      ]
+    },
+    "customers": {
+      "captureId": "run-17",
+      "sha256": "a5864444e9528f7e5630b6b9cc71bff0e24e88a98180fceda9f2a787ce80dd5b",
+      "partitions": [
+        {
+          "id": "all",
+          "rows": 2
+        },
+        {
+          "id": "empty",
+          "rows": 0
+        }
+      ]
+    },
+    "joined": {
+      "captureId": "run-17",
+      "sha256": "636d08383d50668d5e71a4ba5cbae01686893bef713a382a551abf6b17d0497f",
+      "partitions": [
+        {
+          "id": "day-1",
+          "rows": 1
+        },
+        {
+          "id": "day-2",
+          "rows": 1
+        }
+      ]
+    }
+  }
+}

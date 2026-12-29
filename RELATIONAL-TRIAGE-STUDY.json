@@ -1,0 +1,60 @@
+{
+  "scope": "Locally authored SQLite fixtures with explicit order uniqueness, required customer references and inner-join conservation contracts. Counts are cross-checked against separate SQL queries. Output-count baseline sees only row counts. Single leads describe violations, not proven causes. No competitor software or real incidents were evaluated.",
+  "seeds": "700001 + family index * 10000 + trial index",
+  "groups": [
+    {
+      "family": "clean",
+      "cases": 150,
+      "outputCountFlags": 0,
+      "traceFlags": 0,
+      "correctSingleLead": 0,
+      "abstentions": 150,
+      "oracleMismatches": 0
+    },
+    {
+      "family": "null",
+      "cases": 150,
+      "outputCountFlags": 150,
+      "traceFlags": 150,
+      "correctSingleLead": 150,
+      "abstentions": 0,
+      "oracleMismatches": 0
+    },
+    {
+      "family": "orphan",
+      "cases": 150,
+      "outputCountFlags": 150,
+      "traceFlags": 150,
+      "correctSingleLead": 150,
+      "abstentions": 0,
+      "oracleMismatches": 0
+    },
+    {
+      "family": "duplicate",
+      "cases": 150,
+      "outputCountFlags": 0,
+      "traceFlags": 150,
+      "correctSingleLead": 150,
+      "abstentions": 0,
+      "oracleMismatches": 0
+    },
+    {
+      "family": "join dropout",
+      "cases": 150,
+      "outputCountFlags": 150,
+      "traceFlags": 150,
+      "correctSingleLead": 150,
+      "abstentions": 0,
+      "oracleMismatches": 0
+    },
+    {
+      "family": "mixed",
+      "cases": 150,
+      "outputCountFlags": 150,
+      "traceFlags": 150,
+      "correctSingleLead": 0,
+      "abstentions": 150,
+      "oracleMismatches": 0
+    }
+  ]
+}

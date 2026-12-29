@@ -1,0 +1,48 @@
+{
+  "scope": "Trace visualization from real loopback HTTP responses and fixed SQLite executions. Not a browser screen recording.",
+  "sourceHashes": {
+    "capture-technical-walkthrough.mjs": "aa283212a876b70499b70208093e1d665426a7a2e397aa22258b3b4aaf5cf90a",
+    "render-technical-frames.mjs": "c33093c76b8ff82e93b9fa0e19e50644110b5559b75bda7ea3def5f3795cb964",
+    "countertrace-workspace.mjs": "323ccfb02a211b5d2e9641dad27f35beacd18ff43309cf0f64889791378c7f3c",
+    "product-lab.mjs": "8702bea5cefaedb9455447f2428c4436a403af0cc7d6274d4092f0e7b7f8cd33",
+    "product-lab-page.mjs": "4e7f650e16bb17983df644cd610c3d4815167358f72910ba515e605c2c3c1b5d",
+    "product-lab-cases.mjs": "57fd083b5ebb6e9739a958de8c61e99b0ac1111916783748b143c19d7c0fe29c",
+    "PRODUCT-LAB-PLANS.json": "e74d1f60775a02a6751cc7731a6a70cf8f4c58ff2d6e9a222ce495894fb394b6",
+    "sql-aware-page.mjs": "68d3a28b8c65064c96ab7313f013cba13c69cd170fededf951641b3ccbc7cf8b",
+    "sql-aware-scenario.mjs": "2eadcb3c8b753bfd24b65400a1ab948fd1ff7a02575731e131014ae38d4547cd",
+    "SQL-AWARE-PLANS.json": "79936e6791693abdd065dd9804a9cf5b5f16185cf354ff8179c54124e4ab278d",
+    "dbt-evidence-replay.mjs": "ec7710503c6b1907373b8d8fa6ec5294436dd6a4ae1a9acbc4785a1a46810a6e",
+    "workspace-hero.html": "ddfd846af209151cc8c644743b396be7354e3ede2639beb2ab0ee4ab0f0b443e",
+    "two-column-sql.mjs": "f7f456aaf4a6ec446644c7506f441c28ab3fcb3eecccb810d97494a3556e88d1",
+    "sql-boundary-candidates-v2.py": "166777c6b5d7791deccde1f3947dbde03754761752537e031d22af8c825103b4",
+    "sql-boundary-candidates-v4.py": "03be855d03a5f2393891dfe780961b3669917ed9d26f1b42a19ef516fce6a23f",
+    "build-product-lab-plans.mjs": "740163c2d3377c59d5321eff865626d2f421c4a8607c593a0e8f93ba70b8b15f",
+    "DBT-BRANCH-INVESTIGATION-EVIDENCE.json": "4c236a061e08f53256d883e7e83f4a4f88b44635aeecc5168146b57d2b443a33",
+    "learned-policy-lab.mjs": "5ef96b3d29a5e6011aa8a150dd59ddfbdb3884288746dd393bd823b13de390d1",
+    "learned-policy-lab-page.mjs": "55d7eb6435e0ac12635fe2007797eeadc50ea64b5a35288e74ef7e31ddf45c50",
+    "learned-probe-policy.mjs": "dbde37f4298db623b216514b570ff803a8c75dbfded1264bf358c31dddd8aadf",
+    "LEARNED-PROBE-MODEL.json": "0833aa0e8bbcbe441e3a88bc66d0e33015daebb5c51a77b2b3d9920d8367109d",
+    "auditable-probe-agent.mjs": "9c69822cfe35df049c6f8dfcd0721c1bc9944afdc80946e86cc7fae42400fca8",
+    "two-column-investigator.mjs": "9c3351034396d4c013ee2b16758924dc52d72f9963a20f44602c60590bbad32a",
+    "SQUARE-EXTENSION-PLANS.json": "35be2c93614c26ad071149f6507290a7003be717fdcc218b2b8754609cc7c114",
+    "build-square-extension.mjs": "c4b2cce1ff2aca866abcf7341c4a72ad97dcd2a1a3f3ee99cc7986d361583b57",
+    "sql-boundary-candidates-v5.py": "4b52f953c627f017933ff76af86d720e5a1673584bf5a36aa96099afe6875596"
+  },
+  "frameHashes": {
+    "scene-1.png": "9424f886d4862be908444de3cb49dc68289f3a33b7ec9036d23c293940ecbeb4",
+    "scene-2.png": "fe72af4b7578d11d7af6cfcf3a56a2c455847b143558956ccdc480893cf3cf39",
+    "scene-3.png": "552eefdd74721fabf5f2a652f5e17cf96c61c1f787994272df3bf86c438546ba",
+    "scene-4.png": "857d418626ced950c3d7fa3461e5d8846aa41f900954e901c4855bdd6382dfff",
+    "scene-5.png": "8f0eacafb4b20758cad06623cc9f02112eee7a60e77be61388b73b5229abee94",
+    "scene-6.png": "569413f8faa281c46c6476d53573407841be21e0263c54446a05292f1bed5c0b"
+  },
+  "traceSha256": "843dc03bc18e0f121f2b8c42b312a799979289e5017a84b8fe1e79b1a0d5dac9",
+  "video": {
+    "file": "technical-walkthrough.mp4",
+    "sha256": "c9ba77c03e2b461c622f4bd824f60c76990e265b7aa64331d84259d007ca64fb",
+    "bytes": 263230,
+    "seconds": 30,
+    "width": 1280,
+    "height": 720
+  }
+}

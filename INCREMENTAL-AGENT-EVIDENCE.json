@@ -1,0 +1,1115 @@
+{
+  "scope": "Deterministic local SQLite simulations. Tool failures and unknown faults are injected. No production or user results.",
+  "sourceHashes": {
+    "incremental-agent.mjs": "05732bd383e80872a7cc54977e3399387d8dd360e73db1fce71f90f75af6fddb",
+    "minimax-canary.mjs": "f61616c4baf95b966d597c00847bee4bd8b3839c10cf820f5a27bfd30040c971",
+    "incremental-review.mjs": "34c60ec673281d0d2e1a5fcf0a80a77a487a9474c8492c66831e24f6413ff181",
+    "incremental-study.mjs": "80b6708546fcf9edef0845b0610b15d572f13b44922e0cb883605b2339992734",
+    "agent-demo-server.mjs": "074a6b908a5507b96ac14a2af6a117afd2c370bdfb18e2370807d5700b06e895",
+    "agent-trace-view.mjs": "797a805b1a3ec7824fdc5ee893578e4a053b0c4e668e5bcc968d32ba2e92268c",
+    "surrogate-key-audit.mjs": "73d6bbdef40287ef11dbdff6bbb161d4cd1f63fbfdedfce30b40a9b18436667c",
+    "surrogate-view.mjs": "39cfee5dc08e6602285bfd6910b88aecac790ebac629a4aedbb97065e83281bb",
+    "example-surrogate-keys.json": "809ae663e958de82feb3d0f80697625818bce9580ea369d14d1217b1d8abd01a",
+    "example-incremental-issue.json": "f5ca2d46fe5dab4ea62ee93147ee8a2f007afb30166c3c91ecf4f63e58c87eb6",
+    "dbt-merge-evidence.mjs": "26f0c4344fae21b8381bfb37daf892b9415029a3dc352a967c26c8623d15b0a5",
+    "example-compiled-merge.sql": "957032eb668bea0f46c382c42ef1a98667e2ee6adaf3c56fea960644ac595994"
+  },
+  "scenarios": {
+    "normal": {
+      "state": "review",
+      "reason": "One listed behavior matches supplied evidence",
+      "calls": 3,
+      "maxCalls": 8,
+      "compatible": [
+        "sql-equals-add"
+      ],
+      "observations": [
+        {
+          "initial": [
+            {
+              "kind": null,
+              "name": "onion",
+              "count": 5
+            },
+            {
+              "kind": "fruit",
+              "name": "apple",
+              "count": 10
+            }
+          ],
+          "incoming": [
+            {
+              "kind": null,
+              "name": "onion",
+              "count": 7
+            }
+          ],
+          "observed": [
+            {
+              "kind": null,
+              "name": "onion",
+              "count": 5
+            },
+            {
+              "kind": "fruit",
+              "name": "apple",
+              "count": 10
+            },
+            {
+              "kind": null,
+              "name": "onion",
+              "count": 7
+            }
+          ]
+        },
+        {
+          "initial": [
+            {
+              "kind": "fruit",
+              "name": "apple",
+              "count": 1
+            }
+          ],
+          "incoming": [
+            {
+              "kind": "fruit",
+              "name": "apple",
+              "count": 1
+            }
+          ],
+          "observed": [
+            {
+              "kind": "fruit",
+              "name": "apple",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "initial": [
+            {
+              "kind": "fruit",
+              "name": "apple",
+              "count": 5
+            }
+          ],
+          "incoming": [
+            {
+              "kind": "fruit",
+              "name": "apple",
+              "count": 7
+            }
+          ],
+          "observed": [
+            {
+              "kind": "fruit",
+              "name": "apple",
+              "count": 12
+            }
+          ]
+        },
+        {
+          "initial": [
+            {
+              "kind": null,
+              "name": "apple",
+              "count": 11
+            }
+          ],
+          "incoming": [
+            {
+              "kind": null,
+              "name": "apple",
+              "count": 13
+            }
+          ],
+          "observed": [
+            {
+              "kind": null,
+              "name": "apple",
+              "count": 11
+            },
+            {
+              "kind": null,
+              "name": "apple",
+              "count": 13
+            }
+          ]
+        }
+      ],
+      "history": [
+        {
+          "sha256": "c7616f10b5de13e18e9eef560a645fa7ec375be9d6df6d6c2eb4b5a7728f78e5",
+          "before": [
+            "append",
+            "sql-equals-replace",
+            "null-safe-replace",
+            "sql-equals-add",
+            "null-safe-add"
+          ],
+          "after": [
+            "append",
+            "sql-equals-replace",
+            "sql-equals-add"
+          ],
+          "unsupported": []
+        },
+        {
+          "sha256": "9d33a41488b5722dd68fda1ba07a40e1970b9ea79df95651012dfc4093fd9c3e",
+          "before": [
+            "append",
+            "sql-equals-replace",
+            "sql-equals-add"
+          ],
+          "after": [
+            "sql-equals-add"
+          ],
+          "unsupported": []
+        },
+        {
+          "sha256": "adfc56300b652f3e37cfdffd6c5acde8728c4178d2670a23facfba54c1723a4d",
+          "before": [
+            "sql-equals-add"
+          ],
+          "after": [
+            "sql-equals-add"
+          ],
+          "unsupported": []
+        },
+        {
+          "sha256": "aaa8f9a3063244bda7146905ee2c6fc641ca2a7e65c3fa44dc00060eda97fd7d",
+          "before": [
+            "sql-equals-add"
+          ],
+          "after": [
+            "sql-equals-add"
+          ],
+          "unsupported": []
+        }
+      ],
+      "events": [
+        {
+          "stage": "intake",
+          "detail": "Validated supplied observations",
+          "calls": 0
+        },
+        {
+          "stage": "plan",
+          "detail": "Select bounded discriminating probe",
+          "calls": 0
+        },
+        {
+          "stage": "probe",
+          "detail": "Request 1",
+          "calls": 1
+        },
+        {
+          "stage": "evidence",
+          "detail": "Validated response; 1 compatible behaviors",
+          "calls": 1
+        },
+        {
+          "stage": "validate",
+          "detail": "Request 1",
+          "calls": 2
+        },
+        {
+          "stage": "evidence",
+          "detail": "Validated response; 1 compatible behaviors",
+          "calls": 2
+        },
+        {
+          "stage": "validate",
+          "detail": "Request 1",
+          "calls": 3
+        },
+        {
+          "stage": "evidence",
+          "detail": "Validated response; 1 compatible behaviors",
+          "calls": 3
+        },
+        {
+          "stage": "review",
+          "detail": "Candidate and supplied validation evidence ready for human review",
+          "calls": 3
+        }
+      ],
+      "scope": "Local finite behavior investigation. A surviving candidate requires human confirmation. No changes applied.",
+      "fingerprint": "c8074c65c885ec520ee671c72adaee8b307da4f0c705459753e8f208a0885fa0"
+    },
+    "retry": {
+      "state": "review",
+      "reason": "One listed behavior matches supplied evidence",
+      "calls": 4,
+      "maxCalls": 8,
+      "compatible": [
+        "sql-equals-add"
+      ],
+      "observations": [
+        {
+          "initial": [
+            {
+              "kind": null,
+              "name": "onion",
+              "count": 5
+            },
+            {
+              "kind": "fruit",
+              "name": "apple",
+              "count": 10
+            }
+          ],
+          "incoming": [
+            {
+              "kind": null,
+              "name": "onion",
+              "count": 7
+            }
+          ],
+          "observed": [
+            {
+              "kind": null,
+              "name": "onion",
+              "count": 5
+            },
+            {
+              "kind": "fruit",
+              "name": "apple",
+              "count": 10
+            },
+            {
+              "kind": null,
+              "name": "onion",
+              "count": 7
+            }
+          ]
+        },
+        {
+          "initial": [
+            {
+              "kind": "fruit",
+              "name": "apple",
+              "count": 1
+            }
+          ],
+          "incoming": [
+            {
+              "kind": "fruit",
+              "name": "apple",
+              "count": 1
+            }
+          ],
+          "observed": [
+            {
+              "kind": "fruit",
+              "name": "apple",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "initial": [
+            {
+              "kind": "fruit",
+              "name": "apple",
+              "count": 5
+            }
+          ],
+          "incoming": [
+            {
+              "kind": "fruit",
+              "name": "apple",
+              "count": 7
+            }
+          ],
+          "observed": [
+            {
+              "kind": "fruit",
+              "name": "apple",
+              "count": 12
+            }
+          ]
+        },
+        {
+          "initial": [
+            {
+              "kind": null,
+              "name": "apple",
+              "count": 11
+            }
+          ],
+          "incoming": [
+            {
+              "kind": null,
+              "name": "apple",
+              "count": 13
+            }
+          ],
+          "observed": [
+            {
+              "kind": null,
+              "name": "apple",
+              "count": 11
+            },
+            {
+              "kind": null,
+              "name": "apple",
+              "count": 13
+            }
+          ]
+        }
+      ],
+      "history": [
+        {
+          "sha256": "c7616f10b5de13e18e9eef560a645fa7ec375be9d6df6d6c2eb4b5a7728f78e5",
+          "before": [
+            "append",
+            "sql-equals-replace",
+            "null-safe-replace",
+            "sql-equals-add",
+            "null-safe-add"
+          ],
+          "after": [
+            "append",
+            "sql-equals-replace",
+            "sql-equals-add"
+          ],
+          "unsupported": []
+        },
+        {
+          "sha256": "9d33a41488b5722dd68fda1ba07a40e1970b9ea79df95651012dfc4093fd9c3e",
+          "before": [
+            "append",
+            "sql-equals-replace",
+            "sql-equals-add"
+          ],
+          "after": [
+            "sql-equals-add"
+          ],
+          "unsupported": []
+        },
+        {
+          "sha256": "adfc56300b652f3e37cfdffd6c5acde8728c4178d2670a23facfba54c1723a4d",
+          "before": [
+            "sql-equals-add"
+          ],
+          "after": [
+            "sql-equals-add"
+          ],
+          "unsupported": []
+        },
+        {
+          "sha256": "aaa8f9a3063244bda7146905ee2c6fc641ca2a7e65c3fa44dc00060eda97fd7d",
+          "before": [
+            "sql-equals-add"
+          ],
+          "after": [
+            "sql-equals-add"
+          ],
+          "unsupported": []
+        }
+      ],
+      "events": [
+        {
+          "stage": "intake",
+          "detail": "Validated supplied observations",
+          "calls": 0
+        },
+        {
+          "stage": "plan",
+          "detail": "Select bounded discriminating probe",
+          "calls": 0
+        },
+        {
+          "stage": "probe",
+          "detail": "Request 1",
+          "calls": 1
+        },
+        {
+          "stage": "tool failure",
+          "detail": "Simulated transient tool failure",
+          "calls": 1
+        },
+        {
+          "stage": "probe",
+          "detail": "Request 2",
+          "calls": 2
+        },
+        {
+          "stage": "evidence",
+          "detail": "Validated response; 1 compatible behaviors",
+          "calls": 2
+        },
+        {
+          "stage": "validate",
+          "detail": "Request 1",
+          "calls": 3
+        },
+        {
+          "stage": "evidence",
+          "detail": "Validated response; 1 compatible behaviors",
+          "calls": 3
+        },
+        {
+          "stage": "validate",
+          "detail": "Request 1",
+          "calls": 4
+        },
+        {
+          "stage": "evidence",
+          "detail": "Validated response; 1 compatible behaviors",
+          "calls": 4
+        },
+        {
+          "stage": "review",
+          "detail": "Candidate and supplied validation evidence ready for human review",
+          "calls": 4
+        }
+      ],
+      "scope": "Local finite behavior investigation. A surviving candidate requires human confirmation. No changes applied.",
+      "fingerprint": "c8074c65c885ec520ee671c72adaee8b307da4f0c705459753e8f208a0885fa0"
+    },
+    "unknown": {
+      "state": "abstain",
+      "reason": "Fresh validation contradicts the candidate",
+      "calls": 2,
+      "maxCalls": 8,
+      "compatible": [],
+      "observations": [
+        {
+          "initial": [
+            {
+              "kind": null,
+              "name": "onion",
+              "count": 5
+            },
+            {
+              "kind": "fruit",
+              "name": "apple",
+              "count": 10
+            }
+          ],
+          "incoming": [
+            {
+              "kind": null,
+              "name": "onion",
+              "count": 7
+            }
+          ],
+          "observed": [
+            {
+              "kind": null,
+              "name": "onion",
+              "count": 5
+            },
+            {
+              "kind": "fruit",
+              "name": "apple",
+              "count": 10
+            },
+            {
+              "kind": null,
+              "name": "onion",
+              "count": 7
+            }
+          ]
+        },
+        {
+          "initial": [
+            {
+              "kind": "fruit",
+              "name": "apple",
+              "count": 1
+            }
+          ],
+          "incoming": [
+            {
+              "kind": "fruit",
+              "name": "apple",
+              "count": 1
+            }
+          ],
+          "observed": [
+            {
+              "kind": "fruit",
+              "name": "apple",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "initial": [
+            {
+              "kind": "fruit",
+              "name": "apple",
+              "count": 5
+            }
+          ],
+          "incoming": [
+            {
+              "kind": "fruit",
+              "name": "apple",
+              "count": 7
+            }
+          ],
+          "observed": [
+            {
+              "kind": "fruit",
+              "name": "apple",
+              "count": 13
+            }
+          ]
+        }
+      ],
+      "history": [
+        {
+          "sha256": "c7616f10b5de13e18e9eef560a645fa7ec375be9d6df6d6c2eb4b5a7728f78e5",
+          "before": [
+            "append",
+            "sql-equals-replace",
+            "null-safe-replace",
+            "sql-equals-add",
+            "null-safe-add"
+          ],
+          "after": [
+            "append",
+            "sql-equals-replace",
+            "sql-equals-add"
+          ],
+          "unsupported": []
+        },
+        {
+          "sha256": "9d33a41488b5722dd68fda1ba07a40e1970b9ea79df95651012dfc4093fd9c3e",
+          "before": [
+            "append",
+            "sql-equals-replace",
+            "sql-equals-add"
+          ],
+          "after": [
+            "sql-equals-add"
+          ],
+          "unsupported": []
+        },
+        {
+          "sha256": "148e190051d0c6438865303b13082f814313211296bcba3b1f2712e33c663870",
+          "before": [
+            "sql-equals-add"
+          ],
+          "after": [],
+          "unsupported": []
+        }
+      ],
+      "events": [
+        {
+          "stage": "intake",
+          "detail": "Validated supplied observations",
+          "calls": 0
+        },
+        {
+          "stage": "plan",
+          "detail": "Select bounded discriminating probe",
+          "calls": 0
+        },
+        {
+          "stage": "probe",
+          "detail": "Request 1",
+          "calls": 1
+        },
+        {
+          "stage": "evidence",
+          "detail": "Validated response; 1 compatible behaviors",
+          "calls": 1
+        },
+        {
+          "stage": "validate",
+          "detail": "Request 1",
+          "calls": 2
+        },
+        {
+          "stage": "evidence",
+          "detail": "Validated response; 0 compatible behaviors",
+          "calls": 2
+        }
+      ],
+      "scope": "Local finite behavior investigation. A surviving candidate requires human confirmation. No changes applied."
+    },
+    "budget": {
+      "state": "abstain",
+      "reason": "Observation budget exhausted",
+      "calls": 1,
+      "maxCalls": 1,
+      "compatible": [
+        "sql-equals-add"
+      ],
+      "observations": [
+        {
+          "initial": [
+            {
+              "kind": null,
+              "name": "onion",
+              "count": 5
+            },
+            {
+              "kind": "fruit",
+              "name": "apple",
+              "count": 10
+            }
+          ],
+          "incoming": [
+            {
+              "kind": null,
+              "name": "onion",
+              "count": 7
+            }
+          ],
+          "observed": [
+            {
+              "kind": null,
+              "name": "onion",
+              "count": 5
+            },
+            {
+              "kind": "fruit",
+              "name": "apple",
+              "count": 10
+            },
+            {
+              "kind": null,
+              "name": "onion",
+              "count": 7
+            }
+          ]
+        },
+        {
+          "initial": [
+            {
+              "kind": "fruit",
+              "name": "apple",
+              "count": 1
+            }
+          ],
+          "incoming": [
+            {
+              "kind": "fruit",
+              "name": "apple",
+              "count": 1
+            }
+          ],
+          "observed": [
+            {
+              "kind": "fruit",
+              "name": "apple",
+              "count": 2
+            }
+          ]
+        }
+      ],
+      "history": [
+        {
+          "sha256": "c7616f10b5de13e18e9eef560a645fa7ec375be9d6df6d6c2eb4b5a7728f78e5",
+          "before": [
+            "append",
+            "sql-equals-replace",
+            "null-safe-replace",
+            "sql-equals-add",
+            "null-safe-add"
+          ],
+          "after": [
+            "append",
+            "sql-equals-replace",
+            "sql-equals-add"
+          ],
+          "unsupported": []
+        },
+        {
+          "sha256": "9d33a41488b5722dd68fda1ba07a40e1970b9ea79df95651012dfc4093fd9c3e",
+          "before": [
+            "append",
+            "sql-equals-replace",
+            "sql-equals-add"
+          ],
+          "after": [
+            "sql-equals-add"
+          ],
+          "unsupported": []
+        }
+      ],
+      "events": [
+        {
+          "stage": "intake",
+          "detail": "Validated supplied observations",
+          "calls": 0
+        },
+        {
+          "stage": "plan",
+          "detail": "Select bounded discriminating probe",
+          "calls": 0
+        },
+        {
+          "stage": "probe",
+          "detail": "Request 1",
+          "calls": 1
+        },
+        {
+          "stage": "evidence",
+          "detail": "Validated response; 1 compatible behaviors",
+          "calls": 1
+        },
+        {
+          "stage": "abstain",
+          "detail": "Observation budget exhausted",
+          "calls": 1
+        }
+      ],
+      "scope": "Local finite behavior investigation. A surviving candidate requires human confirmation. No changes applied."
+    },
+    "source": {
+      "state": "review",
+      "reason": "One listed behavior matches supplied evidence",
+      "calls": 2,
+      "maxCalls": 8,
+      "compatible": [
+        "sql-equals-replace"
+      ],
+      "sourceEvidence": {
+        "state": "review",
+        "reason": "Supplied SQL and observations agree within the declared model.",
+        "sha256": "957032eb668bea0f46c382c42ef1a98667e2ee6adaf3c56fea960644ac595994",
+        "shape": {
+          "target": "analytics.target",
+          "source": "staging.source_rows",
+          "keys": [
+            "kind",
+            "name"
+          ],
+          "behavior": "sql-equals-replace"
+        },
+        "observedCandidates": [
+          "append",
+          "sql-equals-replace",
+          "sql-equals-add"
+        ],
+        "compatible": [
+          "sql-equals-replace"
+        ],
+        "scope": "Static recognition of supplied SQL only. Verify that it is the effective compiled statement for the same run and configuration. No SQL is executed."
+      },
+      "observations": [
+        {
+          "initial": [
+            {
+              "kind": null,
+              "name": "onion",
+              "count": 5
+            },
+            {
+              "kind": "fruit",
+              "name": "apple",
+              "count": 10
+            }
+          ],
+          "incoming": [
+            {
+              "kind": null,
+              "name": "onion",
+              "count": 7
+            }
+          ],
+          "observed": [
+            {
+              "kind": null,
+              "name": "onion",
+              "count": 5
+            },
+            {
+              "kind": "fruit",
+              "name": "apple",
+              "count": 10
+            },
+            {
+              "kind": null,
+              "name": "onion",
+              "count": 7
+            }
+          ]
+        },
+        {
+          "initial": [
+            {
+              "kind": "fruit",
+              "name": "apple",
+              "count": 5
+            }
+          ],
+          "incoming": [
+            {
+              "kind": "fruit",
+              "name": "apple",
+              "count": 7
+            }
+          ],
+          "observed": [
+            {
+              "kind": "fruit",
+              "name": "apple",
+              "count": 7
+            }
+          ]
+        },
+        {
+          "initial": [
+            {
+              "kind": null,
+              "name": "apple",
+              "count": 11
+            }
+          ],
+          "incoming": [
+            {
+              "kind": null,
+              "name": "apple",
+              "count": 13
+            }
+          ],
+          "observed": [
+            {
+              "kind": null,
+              "name": "apple",
+              "count": 11
+            },
+            {
+              "kind": null,
+              "name": "apple",
+              "count": 13
+            }
+          ]
+        }
+      ],
+      "history": [
+        {
+          "sha256": "c7616f10b5de13e18e9eef560a645fa7ec375be9d6df6d6c2eb4b5a7728f78e5",
+          "before": [
+            "append",
+            "sql-equals-replace",
+            "null-safe-replace",
+            "sql-equals-add",
+            "null-safe-add"
+          ],
+          "after": [
+            "append",
+            "sql-equals-replace",
+            "sql-equals-add"
+          ],
+          "unsupported": []
+        },
+        {
+          "sha256": "5c894e25c3bf618d47d0b2e73f0d98670376ca503a5344498758e59684f61647",
+          "before": [
+            "append",
+            "sql-equals-replace",
+            "sql-equals-add"
+          ],
+          "after": [
+            "sql-equals-replace"
+          ],
+          "unsupported": []
+        },
+        {
+          "sha256": "aaa8f9a3063244bda7146905ee2c6fc641ca2a7e65c3fa44dc00060eda97fd7d",
+          "before": [
+            "sql-equals-replace"
+          ],
+          "after": [
+            "sql-equals-replace"
+          ],
+          "unsupported": []
+        }
+      ],
+      "events": [
+        {
+          "stage": "intake",
+          "detail": "Validated supplied observations",
+          "calls": 0
+        },
+        {
+          "stage": "source",
+          "detail": "Checked supplied compiled SQL under declared assumptions",
+          "calls": 0
+        },
+        {
+          "stage": "validate",
+          "detail": "Request 1",
+          "calls": 1
+        },
+        {
+          "stage": "evidence",
+          "detail": "Validated response; 1 compatible behaviors",
+          "calls": 1
+        },
+        {
+          "stage": "validate",
+          "detail": "Request 1",
+          "calls": 2
+        },
+        {
+          "stage": "evidence",
+          "detail": "Validated response; 1 compatible behaviors",
+          "calls": 2
+        },
+        {
+          "stage": "review",
+          "detail": "Candidate and supplied validation evidence ready for human review",
+          "calls": 2
+        }
+      ],
+      "scope": "Local finite behavior investigation. A surviving candidate requires human confirmation. No changes applied.",
+      "fingerprint": "dbb9e3d11a4b01923218d76b34385460aa280ee38ff5ee0cea1be5dc728e2604"
+    },
+    "source-conflict": {
+      "state": "abstain",
+      "reason": "Fresh validation contradicts the candidate",
+      "calls": 1,
+      "maxCalls": 8,
+      "compatible": [],
+      "sourceEvidence": {
+        "state": "review",
+        "reason": "Supplied SQL and observations agree within the declared model.",
+        "sha256": "957032eb668bea0f46c382c42ef1a98667e2ee6adaf3c56fea960644ac595994",
+        "shape": {
+          "target": "analytics.target",
+          "source": "staging.source_rows",
+          "keys": [
+            "kind",
+            "name"
+          ],
+          "behavior": "sql-equals-replace"
+        },
+        "observedCandidates": [
+          "append",
+          "sql-equals-replace",
+          "sql-equals-add"
+        ],
+        "compatible": [
+          "sql-equals-replace"
+        ],
+        "scope": "Static recognition of supplied SQL only. Verify that it is the effective compiled statement for the same run and configuration. No SQL is executed."
+      },
+      "observations": [
+        {
+          "initial": [
+            {
+              "kind": null,
+              "name": "onion",
+              "count": 5
+            },
+            {
+              "kind": "fruit",
+              "name": "apple",
+              "count": 10
+            }
+          ],
+          "incoming": [
+            {
+              "kind": null,
+              "name": "onion",
+              "count": 7
+            }
+          ],
+          "observed": [
+            {
+              "kind": null,
+              "name": "onion",
+              "count": 5
+            },
+            {
+              "kind": "fruit",
+              "name": "apple",
+              "count": 10
+            },
+            {
+              "kind": null,
+              "name": "onion",
+              "count": 7
+            }
+          ]
+        },
+        {
+          "initial": [
+            {
+              "kind": "fruit",
+              "name": "apple",
+              "count": 5
+            }
+          ],
+          "incoming": [
+            {
+              "kind": "fruit",
+              "name": "apple",
+              "count": 7
+            }
+          ],
+          "observed": [
+            {
+              "kind": "fruit",
+              "name": "apple",
+              "count": 12
+            }
+          ]
+        }
+      ],
+      "history": [
+        {
+          "sha256": "c7616f10b5de13e18e9eef560a645fa7ec375be9d6df6d6c2eb4b5a7728f78e5",
+          "before": [
+            "append",
+            "sql-equals-replace",
+            "null-safe-replace",
+            "sql-equals-add",
+            "null-safe-add"
+          ],
+          "after": [
+            "append",
+            "sql-equals-replace",
+            "sql-equals-add"
+          ],
+          "unsupported": []
+        },
+        {
+          "sha256": "adfc56300b652f3e37cfdffd6c5acde8728c4178d2670a23facfba54c1723a4d",
+          "before": [
+            "append",
+            "sql-equals-replace",
+            "sql-equals-add"
+          ],
+          "after": [
+            "sql-equals-add"
+          ],
+          "unsupported": []
+        }
+      ],
+      "events": [
+        {
+          "stage": "intake",
+          "detail": "Validated supplied observations",
+          "calls": 0
+        },
+        {
+          "stage": "source",
+          "detail": "Checked supplied compiled SQL under declared assumptions",
+          "calls": 0
+        },
+        {
+          "stage": "validate",
+          "detail": "Request 1",
+          "calls": 1
+        },
+        {
+          "stage": "evidence",
+          "detail": "Validated response; 0 compatible behaviors",
+          "calls": 1
+        }
+      ],
+      "scope": "Local finite behavior investigation. A surviving candidate requires human confirmation. No changes applied."
+    }
+  }
+}

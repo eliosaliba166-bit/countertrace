@@ -1,0 +1,87 @@
+import {createRequire} from 'node:module';
+import {spawn,execFile} from 'node:child_process';
+import {promisify} from 'node:util';
+import {once} from 'node:events';
+import {mkdtemp,writeFile} from 'node:fs/promises';
+import {resolve,join} from 'node:path';
+import {fileURLToPath} from 'node:url';
+const [modulePath,chromiumPath,ffmpegPath,workDir,output]=process.argv.slice(2);
+if(!output)throw Error('Pass Playwright module, Chromium executable, FFmpeg executable, workspace scratch directory and new output path');
+const {chromium}=createRequire(import.meta.url)(modulePath);
+const frames=await mkdtemp(join(resolve(workDir),'browser-capture-'));
+const child=spawn(process.execPath,[fileURLToPath(new URL('./server.mjs',import.meta.url)),'0'],{stdio:['ignore','pipe','pipe']});
+let browser;
+try{
+ const [chunk]=await Promise.race([once(child.stdout,'data'),once(child,'exit').then(()=>{throw Error('Server exited')}),
+  new Promise((_,reject)=>{const t=setTimeout(()=>reject(Error('Startup timeout')),5000);t.unref()})]);
+ const url=String(chunk).match(/http:\/\/127\.0\.0\.1:\d+/)?.[0];if(!url)throw Error('Missing server URL');
+ browser=await chromium.launch({executablePath:chromiumPath,headless:true});
+ const page=await browser.newPage({viewport:{width:1440,height:900},deviceScaleFactor:1});
+ await page.route('**/*',r=>r.request().url().startsWith(url+'/')?r.continue():r.abort());
+ await page.goto(url+'/');await page.locator('#contract option').first().waitFor({state:'attached'});
+ await page.locator('#report .status').waitFor();
+ const names=[];
+ const shot=async(label,selector)=>{
+  if(selector)await page.locator(selector).evaluate(el=>el.scrollIntoView({block:'start'}));
+  else await page.evaluate(()=>window.scrollTo(0,0));
+  await page.screenshot({path:join(frames,'frame-'+String(names.length).padStart(2,'0')+'.png')});
+  names.push(label);
+ };
+ await shot('Local workspace');
+ await page.locator('#judgeRun').click();
+ await page.locator('#judgeResult').getByText('03 · Tool recovery').waitFor();
+ await shot('Guided live review');
+ await page.locator('#presetOffset').click();await page.locator('#report .status').waitFor();
+ await shot('Offset diagnosis and agent routing','#experiment');
+ await shot('Local model assessment','#report h3:has-text("Local model assessment")');
+ const memoryText=await page.locator('#report').getByText('Local incident memory',{exact:false}).innerText();
+ const count=Number(memoryText.match(/memory · (\d+) occurrence/)?.[1]);
+ if(!count)throw Error('Missing incident count');
+ await page.locator('#presetOffset').click();
+ await page.locator('#report').getByText('Local incident memory · '+(count+1)+' occurrence(s)',{exact:false}).waitFor();
+ await shot('Repeated incident in local memory','#report');
+ await page.locator('#presetAffine').click();await page.locator('#report').getByText('Affine deviation inferred').waitFor();
+ await shot('Unlisted affine deviation','#report');
+ await page.locator('#presetUnknown').click();await page.locator('#report').getByText('Outside hypothesis set').waitFor();
+ await shot('Unknown fault and abstention','#report');
+ await page.locator('#pipelineScenario').selectOption('cancelled offsets');
+ await page.locator('#pipelineRun').click();await page.locator('#pipelineResult .stage-card').first().waitFor();
+ await shot('Stage inspection','#pipeline');
+ await page.locator('#referenceRun').click();await page.locator('#referenceResult .status').waitFor();
+ await shot('Upstream SQL reference check','#reference');
+ await page.locator('#pandasRun').click();await page.locator('#pandasResult .status').waitFor();
+ await shot('Recorded pandas evidence','#pandasResult');
+ await page.locator('#pythonWitnessRun').click();
+ await page.locator('#pythonWitnessResult .witness-card').waitFor();
+ await shot('Reduced Python witness','#pythonWitnessResult');
+ await page.locator('#numpyRun').click();await page.locator('#numpyResult .status').waitFor();
+ await shot('Recorded NumPy regression','#numpyResult');
+ await page.locator('#batchScenario').selectOption('mixed-unit fixture');
+ await page.locator('#batchRun').click();await page.locator('#batchResult .witness-card').waitFor();
+ await shot('Reduced batch witness','#batch');
+ await page.locator('#cohortExample').click();
+ await page.locator('#cohortResult').getByText('Jaffle example loaded.',{exact:false}).waitFor();
+ await page.locator('#cohortRun').click();
+ await page.locator('#cohortResult').getByText('68 of 113 rows violate the contract').waitFor();
+ await shot('Group drift masked by the overall sum','#cohorts');
+ await page.locator('#isolatedTool').selectOption('hang');
+ await page.locator('#isolatedRun').click();
+ await page.locator('#isolatedResult').getByText('Worker · timeout').waitFor();
+ await shot('Stalled tool terminated','#isolation');
+ await page.locator('#isolatedTool').selectOption('correct');
+ await page.locator('#isolatedRun').click();
+ await page.locator('#isolatedResult').getByText('Worker · done').waitFor();
+ await shot('Healthy tool after timeout','#isolation');
+ await page.locator('#isolatedTool').selectOption('jaffle scale mutation');
+ await page.locator('#isolatedRun').click();
+ await page.locator('#isolatedResult').getByText('Agent · review',{exact:false}).waitFor();
+ await shot('Isolated Jaffle SQL mutation','#isolation');
+ const list=names.map((name,i)=>"file 'frame-"+String(i).padStart(2,'0')+".png'\nduration 4").join('\n')+
+  "\nfile 'frame-"+String(names.length-1).padStart(2,'0')+".png'\n";
+ await writeFile(join(frames,'frames.txt'),list);
+ await writeFile(join(frames,'sequence.json'),JSON.stringify(names,null,2));
+ await promisify(execFile)(ffmpegPath,['-n','-hide_banner','-loglevel','error','-f','concat','-safe','0','-i','frames.txt',
+  '-vf','fps=30,format=yuv420p','-c:v','libx264','-preset','fast','-crf','20','-movflags','+faststart',resolve(output)],
+  {cwd:frames,timeout:120000,maxBuffer:1024*1024});
+ console.log(JSON.stringify({frames,output:resolve(output),scenes:names,scope:'Sampled screenshots from actual local browser interactions, four seconds per state.'},null,2));
+}finally{if(browser)await browser.close();child.kill();}

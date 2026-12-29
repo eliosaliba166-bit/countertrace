@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; worker-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>Countertrace · SQL fault investigation</title><link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.mjs"></script></head>
+<body><header><div class="brand"><span class="mark">C</span> Countertrace</div><span class="status">Browser-local workspace</span></header>
+<nav class="workspace-nav" aria-label="Workspace"><a href="./index.html" aria-current="page">SQL audit</a>
+<a href="./contracts.html">Contracts</a><a href="./dbt.html">dbt review</a><a href="./public-search.html">Public cases</a></nav>
+<main><div class="eyebrow">SQL investigation / WebAssembly</div><h1>Find the silent fault.</h1>
+<p class="lead">Compare targeted probes with boundary checks on a pricing expression. SQLite runs in a browser worker.</p>
+<section class="panel"><div class="eyebrow">01 / Input</div><h2>Pricing expression</h2>
+<p>Use <code>a</code> for amount in cents and <code>d</code> for discount in basis points, both 0–10000.
+The contract is <code>floor(a * (10000 - d) / 10000)</code>.</p>
+<div class="controls"><label for="example">Example</label><select id="example"><option value="square">Square fault</option>
+<option value="product">Product fault</option><option value="clean">Clean control</option><option value="cube">Cube fault</option>
+<option value="shifted">Shifted cube · unsupported control</option></select>
+<label for="budget">Budget</label><select id="budget"><option>4</option><option selected>8</option><option>16</option></select></div>
+<label for="sql">Restricted numeric SQL expression</label><textarea id="sql" spellcheck="false"></textarea>
+<button id="run">Run browser audit</button><button id="cancel" disabled>Cancel</button>
+<p class="hint">Supports a, d, integers, arithmetic, comparisons, AND, OR, NOT, BETWEEN, FLOOR and CASE WHEN.
+Statements, tables and other functions are rejected.</p></section>
+<section class="panel" aria-live="polite"><div class="eyebrow">02 / Evidence</div><h2>Probe results</h2>
+<p id="message">Run an audit to inspect the observations.</p><div id="results" class="grid"></div>
+<button id="export" disabled>Download SQL reproduction</button>
+<p class="hint">Available when a sampled violation is found. The file is generated locally.</p></section>
+<section class="panel"><div class="eyebrow">Public fix sources</div><h2>Explore reconstructed fixes</h2>
+<p>Run small behavioral reconstructions of three merged Fivetran dbt-stripe PRs. The fixtures are synthetic and do not run the full dbt models.</p>
+<a href="./source-cases.html">Open source-case explorer →</a></section>
+<section class="panel"><div class="eyebrow">Generated evidence</div><h2>Search public-fix reconstructions</h2>
+<a href="./public-search.html">Generate and minimize a counterexample →</a></section>
+<section class="panel"><div class="eyebrow">Custom contracts</div><h2>Test another transformation</h2>
+<a href="./contracts.html">Define a numeric contract →</a></section>
+<section class="panel"><div class="eyebrow">Project evidence</div><h2>Investigate dbt failures</h2>
+<a href="./dbt.html">Review local dbt artifacts →</a></section>
+<section class="panel"><div class="eyebrow">03 / Privacy</div><h2>Resource activity</h2>
+<p>Expression text stays in the worker. Static assets load from this site. No analytics or remote APIs are used.</p>
+<pre id="network">Resource timing will appear after a run.</pre></section>
+</main><footer>Controlled local analysis · Sampled matches cannot establish correctness · <a href="./vendor/sqljs/LICENSE">sql.js license</a></footer></body></html>

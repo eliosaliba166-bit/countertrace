@@ -1,0 +1,5 @@
+{
+  "success": false,
+  "reason": "A local Pyodide runtime and SQLGlot wheel were not supplied.",
+  "scope": "Availability check only. Browser SQLGlot execution remains unverified."
+}

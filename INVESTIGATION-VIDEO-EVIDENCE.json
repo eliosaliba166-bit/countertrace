@@ -1,0 +1,49 @@
+{
+  "scope": "Silent captioned presentation of generated local screenshots and controlled study results.",
+  "video": "INVESTIGATION-WALKTHROUGH.mp4",
+  "videoSha256": "fee83305d534215e885b0ad93925ff6596eadaeefd888b4ceaf1ae755d446b99",
+  "duration": 30,
+  "streams": [
+    {
+      "codec_name": "h264",
+      "width": 1280,
+      "height": 720
+    }
+  ],
+  "sourceHashes": {
+    "INVESTIGATION-VISUAL.json": "96ae7899f613c827df417c302a0b85d110adabc8f1ab5484bf00ff724b3530ef",
+    "investigate-initial-1440.png": "849078bd8477d4be036c9fdbecfae1aceb2482bd9d0f43da1ccaa11468bf0333",
+    "investigate-followup-1440.png": "5aa417a8e7396a736d83329f56feda5b426d47b80ed12edbde9f21989cb0f575",
+    "investigation-workspace.mjs": "3bd1e47db323202471091d18bba9991cebbe7979c0c02dd38d571c0e6ade9718",
+    "incremental-review.mjs": "34c60ec673281d0d2e1a5fcf0a80a77a487a9474c8492c66831e24f6413ff181",
+    "JAFFLE-ACTIVE-STUDY.json": "0df103ba63d90a098ab581988961f1574a35247c4d5009df71e8f213391c8f2f",
+    "build-investigation-video.mjs": "970e50dabedbca57b101ba0f3e0f38c17122d089bc57ff73401410e2cca507ee"
+  },
+  "scenes": [
+    {
+      "segment": "segment-01.mp4",
+      "caption": "01 / Start with the observed rows and compatible behaviors.",
+      "image": "investigate-initial-1440.png"
+    },
+    {
+      "segment": "segment-02.mp4",
+      "caption": "02 / The simulated canary narrows the candidate set.",
+      "image": "investigate-followup-1440.png"
+    },
+    {
+      "segment": "segment-03.mp4",
+      "caption": "03 / Export the observation history and its fingerprints.",
+      "image": null
+    },
+    {
+      "segment": "segment-04.mp4",
+      "caption": "04 / The controlled study measures identification and call cost.",
+      "image": null
+    },
+    {
+      "segment": "segment-05.mp4",
+      "caption": "05 / Review the evidence before attributing a root cause.",
+      "image": null
+    }
+  ]
+}

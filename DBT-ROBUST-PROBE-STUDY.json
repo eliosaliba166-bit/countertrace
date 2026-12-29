@@ -1,0 +1,48 @@
+{
+  "scope": "Synthetic four-root cases with a known generating likelihood. Both selectors see the same graph and paired test outcomes. Log loss and top-one use the true generating likelihood and a uniform prior after one selected test. Lower log loss is better. This does not establish real causal accuracy or operator benefit.",
+  "seed": 826731,
+  "groups": [
+    {
+      "name": "strong propagation",
+      "scenario": {
+        "propagation": 0.9,
+        "noise": 0.05
+      },
+      "cases": 600,
+      "baselineQueries": 600,
+      "robustQueries": 600,
+      "baselineLogLoss": 0.994737133565556,
+      "robustLogLoss": 0.9409793598877381,
+      "baselineTop1": 259,
+      "robustTop1": 267
+    },
+    {
+      "name": "selective propagation",
+      "scenario": {
+        "propagation": 0.45,
+        "noise": 0.2
+      },
+      "cases": 600,
+      "baselineQueries": 600,
+      "robustQueries": 600,
+      "baselineLogLoss": 1.298487207409406,
+      "robustLogLoss": 1.2338429577137218,
+      "baselineTop1": 221,
+      "robustTop1": 244
+    },
+    {
+      "name": "shifted noise",
+      "scenario": {
+        "propagation": 0.3,
+        "noise": 0.35
+      },
+      "cases": 600,
+      "baselineQueries": 600,
+      "robustQueries": 600,
+      "baselineLogLoss": 1.3725201218221923,
+      "robustLogLoss": 1.3519105022591527,
+      "baselineTop1": 175,
+      "robustTop1": 198
+    }
+  ]
+}

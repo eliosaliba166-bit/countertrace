@@ -1,0 +1,112 @@
+{
+  "seed": 936127,
+  "scope": "Constructed SQLite fixtures, 60 per family. The trusted template is correct by construction. Fresh rows test sampled values only. Model permission mirrors the incident scale-advisory gate. No production or independent user outcomes are measured.",
+  "counts": {
+    "scale": {
+      "cases": 60,
+      "guardReview": 60,
+      "modelReview": 60,
+      "modelVeto": 0,
+      "policyReview": 60,
+      "policyVeto": 0,
+      "guardFreshFailures": 0,
+      "modelFreshFailures": 0,
+      "policyFreshFailures": 0,
+      "directTemplateFreshFailures": 0,
+      "modelStates": {
+        "advisory:scale": 60
+      }
+    },
+    "refunds": {
+      "cases": 60,
+      "guardReview": 60,
+      "modelReview": 60,
+      "modelVeto": 0,
+      "policyReview": 60,
+      "policyVeto": 0,
+      "guardFreshFailures": 0,
+      "modelFreshFailures": 0,
+      "policyFreshFailures": 0,
+      "directTemplateFreshFailures": 0,
+      "modelStates": {
+        "advisory:scale": 60
+      }
+    },
+    "sparse": {
+      "cases": 60,
+      "guardReview": 50,
+      "modelReview": 50,
+      "modelVeto": 0,
+      "policyReview": 50,
+      "policyVeto": 0,
+      "guardFreshFailures": 0,
+      "modelFreshFailures": 0,
+      "policyFreshFailures": 0,
+      "directTemplateFreshFailures": 0,
+      "modelStates": {
+        "no fault observed:none": 10,
+        "advisory:scale": 50
+      }
+    },
+    "constant": {
+      "cases": 60,
+      "guardReview": 60,
+      "modelReview": 0,
+      "modelVeto": 60,
+      "policyReview": 60,
+      "policyVeto": 0,
+      "guardFreshFailures": 0,
+      "modelFreshFailures": 0,
+      "policyFreshFailures": 0,
+      "directTemplateFreshFailures": 0,
+      "modelStates": {
+        "abstain:none": 60
+      }
+    },
+    "zeros": {
+      "cases": 60,
+      "guardReview": 0,
+      "modelReview": 0,
+      "modelVeto": 0,
+      "policyReview": 0,
+      "policyVeto": 0,
+      "guardFreshFailures": 0,
+      "modelFreshFailures": 0,
+      "policyFreshFailures": 0,
+      "directTemplateFreshFailures": 0,
+      "modelStates": {
+        "no fault observed:none": 60
+      }
+    },
+    "conditional": {
+      "cases": 60,
+      "guardReview": 0,
+      "modelReview": 0,
+      "modelVeto": 0,
+      "policyReview": 0,
+      "policyVeto": 0,
+      "guardFreshFailures": 0,
+      "modelFreshFailures": 0,
+      "policyFreshFailures": 0,
+      "directTemplateFreshFailures": 0,
+      "modelStates": {
+        "advisory:scale": 60
+      }
+    },
+    "unseen conditional": {
+      "cases": 60,
+      "guardReview": 0,
+      "modelReview": 0,
+      "modelVeto": 0,
+      "policyReview": 0,
+      "policyVeto": 0,
+      "guardFreshFailures": 0,
+      "modelFreshFailures": 0,
+      "policyFreshFailures": 0,
+      "directTemplateFreshFailures": 0,
+      "modelStates": {
+        "advisory:scale": 60
+      }
+    }
+  }
+}

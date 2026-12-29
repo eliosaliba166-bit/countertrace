@@ -1,0 +1,11 @@
+import {spawnSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
+import {writeFile} from 'node:fs/promises';
+const [python,...flags]=process.argv.slice(2);
+if(!python)throw Error('Usage: node numpy-agent-check.mjs <trusted-python-executable> [--save]');
+const script=fileURLToPath(new URL('./timedelta-agent-demo.py',import.meta.url));
+const child=spawnSync(python,['-I','-B',script],{encoding:'utf8',timeout:60000,maxBuffer:1024*1024});
+if(child.error||child.status!==0)throw Error(child.error?.message||child.stderr||'NumPy agent check failed');
+const result=JSON.parse(child.stdout);
+console.log(JSON.stringify(result,null,2));
+if(flags.includes('--save'))await writeFile(new URL('./NUMPY-AGENT-EVIDENCE.json',import.meta.url),JSON.stringify(result,null,2)+'\n');

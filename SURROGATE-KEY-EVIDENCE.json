@@ -1,0 +1,20 @@
+{
+  "scope": "Synthetic string/null pairs compared with SQLite concatenation. No dbt adapter or production data executed.",
+  "rows": 139,
+  "checks": [
+    {
+      "nullAsEmpty": false,
+      "sqlCollisions": 22,
+      "duplicateTupleGroups": 18
+    },
+    {
+      "nullAsEmpty": true,
+      "sqlCollisions": 21,
+      "duplicateTupleGroups": 18
+    }
+  ],
+  "sourceHashes": {
+    "surrogate-key-audit.mjs": "73d6bbdef40287ef11dbdff6bbb161d4cd1f63fbfdedfce30b40a9b18436667c",
+    "evaluate-surrogate-key.mjs": "115f80ef6d8c1dc5c31866d5559d2b3d6e2a1ad32c5fdecabc41a3a41f942a42"
+  }
+}

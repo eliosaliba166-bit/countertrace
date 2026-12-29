@@ -1,0 +1,85 @@
+{
+  "formatVersion": 1,
+  "parser": "sqlglot 26.33.0",
+  "dialect": "sqlite",
+  "manifestSha256": "43361c462f228aacabbe669fff6164707b1494cff3438f5749534d1f7385e2aa",
+  "manifestTextSha256": "43361c462f228aacabbe669fff6164707b1494cff3438f5749534d1f7385e2aa",
+  "modelManifestSha256": null,
+  "invocationId": "24d4ccb0-1b86-47eb-842e-bd86ce2e5561",
+  "paths": {
+    "model.shop.orders": {
+      "order_id": {
+        "models": [
+          "model.shop.orders",
+          "model.shop.stg_payments"
+        ],
+        "sources": [
+          "seed.shop.raw_payments"
+        ]
+      },
+      "cents": {
+        "models": [
+          "model.shop.orders",
+          "model.shop.stg_payments"
+        ],
+        "sources": [
+          "seed.shop.raw_payments"
+        ]
+      }
+    },
+    "model.shop.stg_payments": {
+      "order_id": {
+        "models": [
+          "model.shop.stg_payments"
+        ],
+        "sources": [
+          "seed.shop.raw_payments"
+        ]
+      },
+      "cents": {
+        "models": [
+          "model.shop.stg_payments"
+        ],
+        "sources": [
+          "seed.shop.raw_payments"
+        ]
+      }
+    }
+  },
+  "predicates": {
+    "model.shop.orders": [],
+    "model.shop.stg_payments": []
+  },
+  "tests": {
+    "test.shop.orders_match_raw": {
+      "models": [
+        "model.shop.orders"
+      ],
+      "columns": [
+        "cents",
+        "order_id"
+      ],
+      "kind": "cardinality"
+    },
+    "test.shop.raw_valid": {
+      "models": [],
+      "columns": [
+        "cents",
+        "order_id"
+      ],
+      "kind": "null"
+    },
+    "test.shop.staging_matches_raw": {
+      "models": [
+        "model.shop.stg_payments"
+      ],
+      "columns": [
+        "cents",
+        "order_id"
+      ],
+      "kind": "cardinality"
+    }
+  },
+  "skipped": [],
+  "scope": "Static SELECT projection and bounded predicate references. No SQL execution."
+}

@@ -1,0 +1,14 @@
+{
+  "metadata": {"invocation_id": "synthetic-run-001"},
+  "sources": {
+    "source.shop.payments": {"resource_type": "source"}
+  },
+  "nodes": {
+    "model.shop.stg_payments": {"resource_type": "model", "depends_on": {"nodes": ["source.shop.payments"]}},
+    "model.shop.orders": {"resource_type": "model", "depends_on": {"nodes": ["model.shop.stg_payments"]}},
+    "model.shop.revenue": {"resource_type": "model", "depends_on": {"nodes": ["model.shop.orders"]}},
+    "test.shop.payment_units": {"resource_type": "test", "depends_on": {"nodes": ["model.shop.stg_payments"]}},
+    "test.shop.order_totals": {"resource_type": "test", "depends_on": {"nodes": ["model.shop.orders"]}},
+    "test.shop.payment_reconciliation": {"resource_type": "test", "depends_on": {"nodes": ["model.shop.stg_payments"]}}
+  }
+}

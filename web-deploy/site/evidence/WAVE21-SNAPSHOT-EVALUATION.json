@@ -1,0 +1,364 @@
+{
+  "schemaVersion": 1,
+  "scope": "Independent canonical output-row snapshots over five source models and 24 frozen authored mutations, run once on seed and once on generated-domain fixture (48 mutation executions). Snapshot uses no expected expression; it compares each mutated model output with the unmutated model output. Contract column uses the existing relational check.",
+  "mutationFreezeSha256": "d236eb6e8d061df36d8e6071f67f178130c5d6185845fd88abee4c4d3a152fad",
+  "models": [
+    "stg_customers",
+    "stg_orders",
+    "stg_payments",
+    "orders",
+    "customers"
+  ],
+  "authoredMutations": 24,
+  "mutationExecutions": 48,
+  "snapshotFlags": 44,
+  "contractFlags": 44,
+  "overlap": 44,
+  "snapshotRunMisses": 0,
+  "contractRunMisses": 0,
+  "neither": 4,
+  "snapshotMutationFlags": 24,
+  "contractMutationFlags": 24,
+  "mutationOverlap": 24,
+  "mutationSnapshotMisses": 0,
+  "mutationContractMisses": 0,
+  "mutationNeither": 0,
+  "cases": [
+    {
+      "id": "M01",
+      "model": "stg_payments",
+      "fixture": "seed",
+      "snapshotFlag": false,
+      "contractFlag": false
+    },
+    {
+      "id": "M01",
+      "model": "stg_payments",
+      "fixture": "generated-domain",
+      "snapshotFlag": true,
+      "contractFlag": true
+    },
+    {
+      "id": "M02",
+      "model": "stg_payments",
+      "fixture": "seed",
+      "snapshotFlag": true,
+      "contractFlag": true
+    },
+    {
+      "id": "M02",
+      "model": "stg_payments",
+      "fixture": "generated-domain",
+      "snapshotFlag": true,
+      "contractFlag": true
+    },
+    {
+      "id": "M03",
+      "model": "stg_payments",
+      "fixture": "seed",
+      "snapshotFlag": true,
+      "contractFlag": true
+    },
+    {
+      "id": "M03",
+      "model": "stg_payments",
+      "fixture": "generated-domain",
+      "snapshotFlag": true,
+      "contractFlag": true
+    },
+    {
+      "id": "M04",
+      "model": "stg_payments",
+      "fixture": "seed",
+      "snapshotFlag": true,
+      "contractFlag": true
+    },
+    {
+      "id": "M04",
+      "model": "stg_payments",
+      "fixture": "generated-domain",
+      "snapshotFlag": true,
+      "contractFlag": true
+    },
+    {
+      "id": "M05",
+      "model": "stg_payments",
+      "fixture": "seed",
+      "snapshotFlag": true,
+      "contractFlag": true
+    },
+    {
+      "id": "M05",
+      "model": "stg_payments",
+      "fixture": "generated-domain",
+      "snapshotFlag": true,
+      "contractFlag": true
+    },
+    {
+      "id": "M06",
+      "model": "stg_orders",
+      "fixture": "seed",
+      "snapshotFlag": true,
+      "contractFlag": true
+    },
+    {
+      "id": "M06",
+      "model": "stg_orders",
+      "fixture": "generated-domain",
+      "snapshotFlag": true,
+      "contractFlag": true
+    },
+    {
+      "id": "M07",
+      "model": "stg_orders",
+      "fixture": "seed",
+      "snapshotFlag": true,
+      "contractFlag": true
+    },
+    {
+      "id": "M07",
+      "model": "stg_orders",
+      "fixture": "generated-domain",
+      "snapshotFlag": true,
+      "contractFlag": true
+    },
+    {
+      "id": "M08",
+      "model": "stg_orders",
+      "fixture": "seed",
+      "snapshotFlag": true,
+      "contractFlag": true
+    },
+    {
+      "id": "M08",
+      "model": "stg_orders",
+      "fixture": "generated-domain",
+      "snapshotFlag": true,
+      "contractFlag": true
+    },
+    {
+      "id": "M09",
+      "model": "stg_orders",
+      "fixture": "seed",
+      "snapshotFlag": true,
+      "contractFlag": true
+    },
+    {
+      "id": "M09",
+      "model": "stg_orders",
+      "fixture": "generated-domain",
+      "snapshotFlag": true,
+      "contractFlag": true
+    },
+    {
+      "id": "M10",
+      "model": "stg_customers",
+      "fixture": "seed",
+      "snapshotFlag": true,
+      "contractFlag": true
+    },
+    {
+      "id": "M10",
+      "model": "stg_customers",
+      "fixture": "generated-domain",
+      "snapshotFlag": true,
+      "contractFlag": true
+    },
+    {
+      "id": "M11",
+      "model": "stg_customers",
+      "fixture": "seed",
+      "snapshotFlag": false,
+      "contractFlag": false
+    },
+    {
+      "id": "M11",
+      "model": "stg_customers",
+      "fixture": "generated-domain",
+      "snapshotFlag": true,
+      "contractFlag": true
+    },
+    {
+      "id": "M12",
+      "model": "orders",
+      "fixture": "seed",
+      "snapshotFlag": false,
+      "contractFlag": false
+    },
+    {
+      "id": "M12",
+      "model": "orders",
+      "fixture": "generated-domain",
+      "snapshotFlag": true,
+      "contractFlag": true
+    },
+    {
+      "id": "M13",
+      "model": "orders",
+      "fixture": "seed",
+      "snapshotFlag": true,
+      "contractFlag": true
+    },
+    {
+      "id": "M13",
+      "model": "orders",
+      "fixture": "generated-domain",
+      "snapshotFlag": true,
+      "contractFlag": true
+    },
+    {
+      "id": "M14",
+      "model": "orders",
+      "fixture": "seed",
+      "snapshotFlag": true,
+      "contractFlag": true
+    },
+    {
+      "id": "M14",
+      "model": "orders",
+      "fixture": "generated-domain",
+      "snapshotFlag": true,
+      "contractFlag": true
+    },
+    {
+      "id": "M15",
+      "model": "orders",
+      "fixture": "seed",
+      "snapshotFlag": false,
+      "contractFlag": false
+    },
+    {
+      "id": "M15",
+      "model": "orders",
+      "fixture": "generated-domain",
+      "snapshotFlag": true,
+      "contractFlag": true
+    },
+    {
+      "id": "M16",
+      "model": "orders",
+      "fixture": "seed",
+      "snapshotFlag": true,
+      "contractFlag": true
+    },
+    {
+      "id": "M16",
+      "model": "orders",
+      "fixture": "generated-domain",
+      "snapshotFlag": true,
+      "contractFlag": true
+    },
+    {
+      "id": "M17",
+      "model": "customers",
+      "fixture": "seed",
+      "snapshotFlag": true,
+      "contractFlag": true
+    },
+    {
+      "id": "M17",
+      "model": "customers",
+      "fixture": "generated-domain",
+      "snapshotFlag": true,
+      "contractFlag": true
+    },
+    {
+      "id": "M18",
+      "model": "customers",
+      "fixture": "seed",
+      "snapshotFlag": true,
+      "contractFlag": true
+    },
+    {
+      "id": "M18",
+      "model": "customers",
+      "fixture": "generated-domain",
+      "snapshotFlag": true,
+      "contractFlag": true
+    },
+    {
+      "id": "M19",
+      "model": "customers",
+      "fixture": "seed",
+      "snapshotFlag": true,
+      "contractFlag": true
+    },
+    {
+      "id": "M19",
+      "model": "customers",
+      "fixture": "generated-domain",
+      "snapshotFlag": true,
+      "contractFlag": true
+    },
+    {
+      "id": "M20",
+      "model": "customers",
+      "fixture": "seed",
+      "snapshotFlag": true,
+      "contractFlag": true
+    },
+    {
+      "id": "M20",
+      "model": "customers",
+      "fixture": "generated-domain",
+      "snapshotFlag": true,
+      "contractFlag": true
+    },
+    {
+      "id": "M21",
+      "model": "customers",
+      "fixture": "seed",
+      "snapshotFlag": true,
+      "contractFlag": true
+    },
+    {
+      "id": "M21",
+      "model": "customers",
+      "fixture": "generated-domain",
+      "snapshotFlag": true,
+      "contractFlag": true
+    },
+    {
+      "id": "M22",
+      "model": "orders",
+      "fixture": "seed",
+      "snapshotFlag": true,
+      "contractFlag": true
+    },
+    {
+      "id": "M22",
+      "model": "orders",
+      "fixture": "generated-domain",
+      "snapshotFlag": true,
+      "contractFlag": true
+    },
+    {
+      "id": "M23",
+      "model": "stg_orders",
+      "fixture": "seed",
+      "snapshotFlag": true,
+      "contractFlag": true
+    },
+    {
+      "id": "M23",
+      "model": "stg_orders",
+      "fixture": "generated-domain",
+      "snapshotFlag": true,
+      "contractFlag": true
+    },
+    {
+      "id": "M24",
+      "model": "stg_payments",
+      "fixture": "seed",
+      "snapshotFlag": true,
+      "contractFlag": true
+    },
+    {
+      "id": "M24",
+      "model": "stg_payments",
+      "fixture": "generated-domain",
+      "snapshotFlag": true,
+      "contractFlag": true
+    }
+  ]
+}

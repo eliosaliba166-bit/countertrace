@@ -1,0 +1,229 @@
+{
+  "freeze_hash": "sha256:a5554eb8f55e109c01ffcef0e11c6df32a1111a1f5ce693b3ac2eb672520d56f",
+  "status": "COMPLETE_BOUNDED_AUDIT",
+  "requested_sample_size": 10,
+  "audited_sample_size": 10,
+  "repository_counts": {
+    "dbt_utils_history_commits": 400,
+    "dbt_utils_selected": 10,
+    "jaffle_shop_history_commits": 1,
+    "jaffle_shop_selected": 0
+  },
+  "counts": {
+    "counterexamples": 9,
+    "no_difference": 1,
+    "abstentions": 0,
+    "unsupported_constructs": 0,
+    "historical_changes_refound": 9
+  },
+  "runs": [
+    {
+      "id": "dbt-utils-1065",
+      "commit": "e2add690b7042630b8891e171451d7c8a078622f",
+      "status": "COUNTEREXAMPLE_FOUND",
+      "engine": "SQLite via node:sqlite",
+      "observations": 1,
+      "oldRows": [
+        {
+          "n": 1
+        }
+      ],
+      "newRows": [
+        {
+          "n": 2
+        }
+      ],
+      "oldSql": "select count(*) as n from recency where x < 5",
+      "newSql": "select count(*) as n from recency where x < 5 or x is null",
+      "scope": "One authored finite fixture that exercises the source change; not the original project model or production data."
+    },
+    {
+      "id": "dbt-utils-1151",
+      "commit": "d1b7e87bd491ac79bd2482a47f00ad7ad1dc9a71",
+      "status": "COUNTEREXAMPLE_FOUND",
+      "engine": "SQLite via node:sqlite",
+      "observations": 1,
+      "oldRows": [
+        {
+          "n": 3
+        }
+      ],
+      "newRows": [
+        {
+          "n": 2
+        }
+      ],
+      "oldSql": "select count(*) as n from a full join b on a.g=b.g",
+      "newSql": "select count(*) as n from a full join b on a.g=b.g or (a.g is null and b.g is null)",
+      "scope": "One authored finite fixture that exercises the source change; not the original project model or production data."
+    },
+    {
+      "id": "dbt-utils-1152",
+      "commit": "2ecd179a7ad42a17e7c49e047a01d061932e6598",
+      "status": "COUNTEREXAMPLE_FOUND",
+      "engine": "SQLite via node:sqlite",
+      "observations": 1,
+      "oldRows": [
+        {
+          "n": 2
+        }
+      ],
+      "newRows": [
+        {
+          "n": 1
+        }
+      ],
+      "oldSql": "select count(*) as n from a full join b on a.g=b.g",
+      "newSql": "select count(*) as n from a full join b on a.g=b.g or (a.g is null and b.g is null)",
+      "scope": "One authored finite fixture that exercises the source change; not the original project model or production data."
+    },
+    {
+      "id": "dbt-utils-1146",
+      "commit": "d3c1e3c4efa16e8f2563d4cdba93f3dda6c43bd6",
+      "status": "COUNTEREXAMPLE_FOUND",
+      "engine": "SQLite via node:sqlite",
+      "observations": 1,
+      "oldRows": [
+        {
+          "a": null,
+          "b": 3
+        }
+      ],
+      "newRows": [
+        {
+          "a": 0,
+          "b": 3
+        }
+      ],
+      "oldSql": "select a,b from counts",
+      "newSql": "select coalesce(a,0) as a,coalesce(b,0) as b from counts",
+      "scope": "One authored finite fixture that exercises the source change; not the original project model or production data."
+    },
+    {
+      "id": "dbt-utils-1144",
+      "commit": "432d3ec8ba8a893b0d910ed36c54e35fb3aa95de",
+      "status": "COUNTEREXAMPLE_FOUND",
+      "engine": "SQLite via node:sqlite",
+      "observations": 1,
+      "oldRows": [
+        {
+          "total": null
+        }
+      ],
+      "newRows": [
+        {
+          "total": 1
+        }
+      ],
+      "oldSql": "select sum(n) as total from empty_rows",
+      "newSql": "select coalesce(sum(n),1) as total from empty_rows",
+      "scope": "One authored finite fixture that exercises the source change; not the original project model or production data."
+    },
+    {
+      "id": "dbt-utils-1090",
+      "commit": "15ad99dbf6def441c8e82a2d8a36f6d1a9f5b7a1",
+      "status": "COUNTEREXAMPLE_FOUND",
+      "engine": "SQLite via node:sqlite",
+      "observations": 1,
+      "oldRows": [
+        {
+          "diff": null
+        }
+      ],
+      "newRows": [
+        {
+          "diff": 2
+        }
+      ],
+      "oldSql": "select abs(a.n-b.n) as diff from a full join b on a.k=b.k",
+      "newSql": "select abs(coalesce(a.n,0)-coalesce(b.n,0)) as diff from a full join b on a.k=b.k",
+      "scope": "One authored finite fixture that exercises the source change; not the original project model or production data."
+    },
+    {
+      "id": "dbt-utils-974",
+      "commit": "a0a10fd3903262fc50c132547776f07cc7176c1b",
+      "status": "COUNTEREXAMPLE_FOUND",
+      "engine": "SQLite via node:sqlite",
+      "observations": 1,
+      "oldRows": [
+        {
+          "total": null
+        }
+      ],
+      "newRows": [
+        {
+          "total": 0
+        }
+      ],
+      "oldSql": "select sum(n) as total from empty_rows",
+      "newSql": "select coalesce(sum(n),0) as total from empty_rows",
+      "scope": "One authored finite fixture that exercises the source change; not the original project model or production data."
+    },
+    {
+      "id": "dbt-utils-987",
+      "commit": "a1081ea3920265216cceb3e0c9856a77d14f9f6b",
+      "status": "COUNTEREXAMPLE_FOUND",
+      "engine": "SQLite via node:sqlite",
+      "observations": 1,
+      "oldRows": [
+        {
+          "n": 0
+        }
+      ],
+      "newRows": [
+        {
+          "n": 2
+        }
+      ],
+      "oldSql": "select count(*) as n from a join b on a.k=b.k",
+      "newSql": "select count(*) as n from a full join b on a.k=b.k",
+      "scope": "One authored finite fixture that exercises the source change; not the original project model or production data."
+    },
+    {
+      "id": "dbt-utils-697",
+      "commit": "f368cecca34a6488e14029d60d5116d7cc5fca51",
+      "status": "NO_DIFFERENCE_OBSERVED",
+      "engine": "SQLite via node:sqlite",
+      "observations": 1,
+      "oldRows": [
+        {
+          "result": null
+        }
+      ],
+      "newRows": [
+        {
+          "result": null
+        }
+      ],
+      "oldSql": "select n / d as result from v",
+      "newSql": "select n / nullif(d,0) as result from v",
+      "scope": "One authored finite fixture that exercises the source change; not the original project model or production data."
+    },
+    {
+      "id": "dbt-utils-safe-subtract",
+      "commit": "ba99ffbed8ae751cccbab0a22596ca15dadd6ac5",
+      "status": "COUNTEREXAMPLE_FOUND",
+      "engine": "SQLite via node:sqlite",
+      "observations": 1,
+      "oldRows": [
+        {
+          "result": null
+        }
+      ],
+      "newRows": [
+        {
+          "result": 5
+        }
+      ],
+      "oldSql": "select a-b as result from v",
+      "newSql": "select coalesce(a,0)-coalesce(b,0) as result from v",
+      "scope": "One authored finite fixture that exercises the source change; not the original project model or production data."
+    }
+  ],
+  "limitations": [
+    "Cases are minimal authored reconstructions derived from git log -p, not the original models or warehouse executions.",
+    "SQLite integer division and zero-division behavior can differ from PostgreSQL and other engines.",
+    "No dbt/Jinja expansion, adapter dispatch, warehouse collation, timezone, or production data was executed.",
+    "The jaffle-shop history contains only one imported snapshot commit and supplied no historical change candidate."
+  ]
+}

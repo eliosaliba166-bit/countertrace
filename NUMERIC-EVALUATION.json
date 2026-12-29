@@ -1,0 +1,17 @@
+{
+  "scope": "Synthetic large-output offset challenge. The old comparator is evaluated on holdouts; the current diagnostic runs its full workflow. No production prevalence is inferred.",
+  "seed": 94723,
+  "cases": 1000,
+  "previousMissed": 1000,
+  "currentMissed": 0,
+  "cleanRejected": 0,
+  "unstableAbstentions": 1000,
+  "ineligible": 0,
+  "reviewProposals": 1000,
+  "smallUnits": {
+    "cases": 1000,
+    "previousMissed": 1000,
+    "currentMissed": 0,
+    "cleanRejected": 0
+  }
+}

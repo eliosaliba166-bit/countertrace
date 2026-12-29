@@ -1,0 +1,19 @@
+{
+  "changedModel": "orders",
+  "fixtures": {
+    "raw_orders": {
+      "columns": [{"name":"id","type":"TEXT"},{"name":"customer_id","type":"TEXT"},{"name":"amount","type":"INTEGER"}],
+      "rows": [["o1","c1",100],["o2","c1",50],["o3","c2",20]]
+    },
+    "customers": {
+      "columns": [{"name":"id","type":"TEXT"},{"name":"name","type":"TEXT"}],
+      "rows": [["c1","Casey"],["c1","duplicate"],["c2","Robin"]]
+    }
+  },
+  "models": [
+    {"name":"staging","dependsOn":[],"sql":"select id, customer_id, amount from raw_orders"},
+    {"name":"orders","dependsOn":["staging"],"kpi":"orders revenue input","sql":"select o.id, o.customer_id, o.amount from staging o left join customers c on o.customer_id=c.id","expectedSql":"select o.id, o.customer_id, o.amount from staging o left join (select distinct id from customers) c on o.customer_id=c.id"},
+    {"name":"revenue","dependsOn":["orders"],"kpi":"revenue","sql":"select customer_id, sum(amount) as revenue from orders group by customer_id"},
+    {"name":"customer_count","dependsOn":["orders"],"kpi":"customer_count","sql":"select count(distinct customer_id) as customer_count from orders"}
+  ]
+}

@@ -1,0 +1,352 @@
+{
+  "method": "Evidence-supported assessment, not official judging or an estimate of actual product quality. Public descriptions and selected source files were reviewed. Winner code and outcomes were not executed. Scores cannot establish original rankings.",
+  "weights": [
+    0.35,
+    0.25,
+    0.25,
+    0.15
+  ],
+  "dimensions": [
+    "architecture",
+    "originality",
+    "utility",
+    "execution"
+  ],
+  "qualityMethod": "Quality bands are subjective scenarios under the Zyrelyx rubric, conditional on the described claims. They are not statistical confidence intervals. Quality anchors run from 0 absent to 1 minimal, 2 plausible, 3 detailed, 4 strong and 5 exceptional. Midpoints are arithmetic summaries, not measured scores.",
+  "anchors": [
+    "No supporting evidence observed",
+    "General claim only",
+    "Specific plausible mechanism or workflow described",
+    "Detailed design and concrete example or documented artifact",
+    "Relevant behavior reproduced in this local review",
+    "Independent validation of strong outcomes in the relevant setting"
+  ],
+  "projects": [
+    {
+      "name": "LORE",
+      "award": "GitLab AI Hackathon grand prize",
+      "awardSource": "https://gitlab.devpost.com/updates/41783-meet-the-winners",
+      "source": "https://devpost.com/software/lore-living-organizational-record-engine",
+      "levels": [
+        3,
+        2,
+        2,
+        3
+      ],
+      "qualityBands": [
+        [
+          3,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "bandBasis": [
+        "Lower reflects detailed routing and memory design. Upper requires the described checks to work reliably.",
+        "Decision enforcement is plausible, with the upper scenario requiring meaningful differentiation from existing review tools.",
+        "The developer workflow is specific. Upper assumes useful adoption and reliable enforcement.",
+        "The described demo artifacts support a plausible prototype. Upper assumes the complete workflow runs as described."
+      ],
+      "basis": [
+        "Describes event routing, eight specialized agents, decision storage and CLI checks. Public implementation was not run.",
+        "Decision memory and review enforcement are specifically described. Differentiation from existing tools was not independently established.",
+        "Describes a developer review and onboarding workflow. No independently measured adoption or impact was available.",
+        "The submission lists architecture diagrams, dashboard images and a video, and reports 43 tests. These tests were not run."
+      ]
+    },
+    {
+      "name": "Gitdefender",
+      "award": "Most Impactful on GitLab & Google, partner grand prize",
+      "awardSource": "https://gitlab.devpost.com/updates/41783-meet-the-winners",
+      "source": "https://devpost.com/software/gitdefender",
+      "levels": [
+        3,
+        2,
+        3,
+        3
+      ],
+      "qualityBands": [
+        [
+          3,
+          4
+        ],
+        [
+          2,
+          3.5
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "bandBasis": [
+        "Detailed feature extraction and model pipeline support the lower scenario. Upper assumes reliable integration.",
+        "Online learning is an established method. The upper scenario assumes a useful combination in this workflow.",
+        "Maintainer triage is concrete. Upper requires evidence that scores help maintainers.",
+        "The described flow and service support a prototype scenario. Upper assumes end-to-end operation."
+      ],
+      "basis": [
+        "Describes five feature agents, GraphQL collection, a scoring service and feedback storage. The system was not executed here.",
+        "Combines feature extraction and an online random forest. No independent comparison with existing review products was available.",
+        "Names maintainers as users and reports training on 896 merge requests. The dataset and real-world benefit were not verified.",
+        "Describes a GitLab flow, IDE agent and cloud service, with an embedded video and architecture diagrams. The demo was not executed."
+      ]
+    },
+    {
+      "name": "GraphDev",
+      "award": "Most Impactful on GitLab & Anthropic, partner grand prize",
+      "awardSource": "https://gitlab.devpost.com/updates/41783-meet-the-winners",
+      "source": "https://devpost.com/software/graphdev",
+      "levels": [
+        3,
+        2,
+        2,
+        3
+      ],
+      "qualityBands": [
+        [
+          3,
+          4
+        ],
+        [
+          2,
+          3.5
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "bandBasis": [
+        "The graph and BFS pipeline are described. Upper assumes reliable parsing and impact reports.",
+        "Graph-based impact analysis is established. Upper assumes the integration adds distinctive value.",
+        "PR impact is a defined task. Upper requires useful results for real reviewers.",
+        "A demo and architecture are described. Upper assumes the complete workflow operates as claimed."
+      ],
+      "basis": [
+        "Describes tree-sitter parsing, graph edges, BFS impact analysis and agent reporting. No independent execution was performed.",
+        "Describes combining code graphs and PR impact analysis. Comparative novelty remains unverified.",
+        "Describes a reviewer workflow with affected subsystems and approval. No independently measured impact was available.",
+        "The submission describes a demo, graph UI and two repositories with different roles. The deployment was not tested."
+      ]
+    },
+    {
+      "name": "PetFit AI",
+      "award": "TiDB AgentX Hackathon 2025, first place",
+      "awardSource": "https://www.pingcap.com/blog/tidb-agentx-hackathon-2025-recap/",
+      "source": "https://devpost.com/software/petfit-ai",
+      "levels": [
+        3,
+        2,
+        2,
+        3
+      ],
+      "qualityBands": [
+        [
+          3,
+          4
+        ],
+        [
+          2,
+          3.5
+        ],
+        [
+          1.5,
+          3.5
+        ],
+        [
+          2,
+          3.5
+        ]
+      ],
+      "bandBasis": [
+        "Describes Kafka ingestion, TiDB storage and ADK routing. Upper assumes reliable end-to-end operation.",
+        "Multimodal pet monitoring is a specific combination. Independent novelty is unverified.",
+        "The pet-owner workflow is concrete. Upper requires evidence of safe, useful outcomes.",
+        "The submission describes dashboards and deployment. The demo and production behavior were not tested."
+      ],
+      "basis": [
+        "Describes streaming ingestion, specialized agents and a central router with architecture diagrams. Selected source files were statically reviewed. See sourceReview.",
+        "Combines vitals, audio and image retrieval. Comparison with existing products was not verified.",
+        "Pet monitoring is a defined use case. Clinical accuracy and owner outcomes were not verified.",
+        "The page describes dashboards and Cloud Run deployment. These were not run in this review."
+      ],
+      "sourceReview": [
+        {
+          "url": "https://github.com/aishux/PetFit/blob/main/backend/petfit_agent/agent.py",
+          "blob": "bdc955be9a45e279c2be2bb9c1348aa6b917e389",
+          "finding": "The root agent declares six specialized subagents and a pet-information tool. Routing instructions distinguish symptoms from measured vitals."
+        },
+        {
+          "url": "https://github.com/aishux/PetFit/blob/main/backend/petfit_agent/tools.py",
+          "blob": "2c78e61e648d97db949772a287b41cd37fa9fba3",
+          "finding": "The context tool retrieves a pet record and stores it in agent state. Live routing and clinical outcomes were not tested."
+        }
+      ]
+    },
+    {
+      "name": "EduPath",
+      "award": "TiDB AgentX Hackathon 2025, second place",
+      "awardSource": "https://www.pingcap.com/blog/tidb-agentx-hackathon-2025-recap/",
+      "source": "https://www.pingcap.com/blog/tidb-agentx-hackathon-2025-recap/",
+      "levels": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "qualityBands": [
+        [
+          2.5,
+          3.5
+        ],
+        [
+          1.5,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          3.5
+        ]
+      ],
+      "bandBasis": [
+        "The organizer describes profile extraction and vector matching. Upper assumes reliable matching.",
+        "Personalized matching is established. Upper assumes distinctive recommendations.",
+        "Graduate applicants are a clear audience. Upper requires evidence of useful recommendations.",
+        "A conversational workflow is described. The deployed experience was not tested."
+      ],
+      "basis": [
+        "The organizer describes conversational extraction, vector search and timeline generation.",
+        "The combination targets graduate-school matching. Comparative novelty was not verified.",
+        "The workflow addresses applicant guidance. Recommendation quality and outcomes were not measured here.",
+        "The organizer describes a conversational workflow. The submission page and deployment were unavailable for execution review."
+      ]
+    },
+    {
+      "name": "AutoIR",
+      "award": "TiDB AgentX Hackathon 2025, third place",
+      "awardSource": "https://www.pingcap.com/blog/tidb-agentx-hackathon-2025-recap/",
+      "source": "https://devpost.com/software/autoir-agentic-incident-response-on-tidb-aws",
+      "levels": [
+        3,
+        2,
+        3,
+        3
+      ],
+      "qualityBands": [
+        [
+          3,
+          4
+        ],
+        [
+          1.5,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          3.5
+        ]
+      ],
+      "bandBasis": [
+        "The design specifies ingestion, retrieval and constrained tools. Upper assumes reliable operation.",
+        "Incident agents and retrieval are established. Upper assumes distinctive integration.",
+        "Evidence-backed incident reports are useful in principle. Upper requires measured operator benefit.",
+        "The submission describes CLI and deployment components. The full workflow was not run."
+      ],
+      "basis": [
+        "The page describes CloudWatch ingestion, embeddings, SQL retrieval and constrained tool calls. Selected source files were statically reviewed. See sourceReview.",
+        "The approach combines incident retrieval and agent analysis. Comparative novelty was not verified.",
+        "The incident workflow and latency are described by the author. Performance was not reproduced.",
+        "The submission and public repository README describe CLI and deployment components. The cloud workflow was not executed."
+      ],
+      "sourceReview": [
+        {
+          "url": "https://github.com/youneslaaroussi/AutoIR/blob/main/src/lib/tools/tool-manager.ts",
+          "blob": "ad1f5a63648eca60a07b8b3488daed22bc24bd50",
+          "finding": "The tool manager registers time, calculator, file, TiDB and analysis tools and returns per-call errors for batch execution."
+        },
+        {
+          "url": "https://github.com/youneslaaroussi/AutoIR/blob/main/src/lib/tools/tidb-tool.ts",
+          "blob": "1540547de9ed8a66cb39f2ffe11c24dc04b2bc1f",
+          "finding": "The SQL tool checks a SELECT prefix and adds a LIMIT when absent. This file alone does not establish database permissions or a comprehensive security boundary."
+        }
+      ]
+    },
+    {
+      "name": "Countertrace",
+      "independentEvidence": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "award": "Unsubmitted prototype",
+      "awardSource": null,
+      "source": "README.md",
+      "levels": [
+        4,
+        3,
+        4,
+        4
+      ],
+      "qualityBands": [
+        [
+          3,
+          4
+        ],
+        [
+          2,
+          3.5
+        ],
+        [
+          2.5,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "bandBasis": [
+        "Local agent planning, SQLite and DuckDB dbt invocations, batched SQL parity and NoREC/TLP controls are reproduced. Production reliability remains unverified.",
+        "The workflow combines declared probes and bounded audits. Boundary-value probing matched the adaptive policy on the authored comparison. Existing lineage tools overlap and comparative novelty remains unverified.",
+        "Actual dbt/SQLite runs reproduce staging and order discrepancies. The upstream-first baseline tied the planner on the linear study. Independent operator outcomes remain unmeasured.",
+        "Local HTTP, headless showcase navigation, branching review layouts and captioned walkthroughs are verified. Hosted judge access remains unverified."
+      ],
+      "basis": [
+        "The agent executed allowlisted dbt tests through the community SQLite adapter and recorded separate invocation IDs, compiled SQL hashes and bounded decisions. Four initial 30-second runs timed out and were rerun with a longer bound.",
+        "The mechanism combines bounded probes and explicit abstention. The boundary-value baseline tied the adaptive policy. Independent novelty remains unverified.",
+        "Seven local dbt scenarios reproduce boundary evidence and the compensating-error blind spot. No independent operator benefit has been measured.",
+        "Local HTTP and visual artifacts are verified. Public deployment and independent review remain unverified."
+      ]
+    }
+  ]
+}
+
+

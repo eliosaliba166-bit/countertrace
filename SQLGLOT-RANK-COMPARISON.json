@@ -1,0 +1,110 @@
+{
+  "scope": "Previously inspected DataTrace tasks. Scoped SQLGlot graph versus regex graph using the same ranker. Exact-node scoring only, no fresh holdout.",
+  "sources": {
+    "compare-sqlglot-ranks.mjs": "8258f3bbe69577c06e2159a35ed25ed704f0f6309e5134e0a8ae3bfaf807aab1",
+    "SQLGLOT-RELATION-COMPARISON.json": "f79966008d59b036d8608a19afce16faba2a8320f0ce11043dc484462c52c785",
+    "DATATRACE-STATIC-FIXTURE.json": "5c5f16383418f6fd675adbb0fe7c84efa45ad040671e3c76d0ee569652fed124",
+    "datatrace-paired-study.mjs": "0bb478459c7498d5fce23f47a9cc94cb9fdf5dffabd5d40422b9936b99ac9771"
+  },
+  "legacy": {
+    "top1": 2,
+    "top3": 8
+  },
+  "scoped": {
+    "top1": 2,
+    "top3": 8
+  },
+  "sameRankings": 15,
+  "rows": [
+    {
+      "id": "ecom::null_injection",
+      "legacyRank": 7,
+      "scopedRank": 7,
+      "sameRanking": true
+    },
+    {
+      "id": "ecom::duplicate_pk",
+      "legacyRank": 6,
+      "scopedRank": 6,
+      "sameRanking": true
+    },
+    {
+      "id": "ecom::incorrect_join_key",
+      "legacyRank": 1,
+      "scopedRank": 1,
+      "sameRanking": true
+    },
+    {
+      "id": "ecom::off_by_one_temporal",
+      "legacyRank": 2,
+      "scopedRank": 2,
+      "sameRanking": true
+    },
+    {
+      "id": "ecom::column_rename",
+      "legacyRank": 2,
+      "scopedRank": 2,
+      "sameRanking": true
+    },
+    {
+      "id": "retails::null_injection",
+      "legacyRank": 5,
+      "scopedRank": 5,
+      "sameRanking": true
+    },
+    {
+      "id": "retails::duplicate_pk",
+      "legacyRank": 3,
+      "scopedRank": 3,
+      "sameRanking": true
+    },
+    {
+      "id": "retails::incorrect_join_key",
+      "legacyRank": 1,
+      "scopedRank": 1,
+      "sameRanking": true
+    },
+    {
+      "id": "retails::off_by_one_temporal",
+      "legacyRank": 4,
+      "scopedRank": 4,
+      "sameRanking": true
+    },
+    {
+      "id": "retails::column_rename",
+      "legacyRank": 3,
+      "scopedRank": 3,
+      "sameRanking": true
+    },
+    {
+      "id": "warehouse::null_injection",
+      "legacyRank": 0,
+      "scopedRank": 0,
+      "sameRanking": true
+    },
+    {
+      "id": "warehouse::duplicate_pk",
+      "legacyRank": 8,
+      "scopedRank": 8,
+      "sameRanking": true
+    },
+    {
+      "id": "warehouse::incorrect_join_key",
+      "legacyRank": 2,
+      "scopedRank": 2,
+      "sameRanking": true
+    },
+    {
+      "id": "warehouse::off_by_one_temporal",
+      "legacyRank": 5,
+      "scopedRank": 5,
+      "sameRanking": true
+    },
+    {
+      "id": "warehouse::column_rename",
+      "legacyRank": 3,
+      "scopedRank": 3,
+      "sameRanking": true
+    }
+  ]
+}

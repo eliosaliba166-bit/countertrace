@@ -1,0 +1,8 @@
+{
+  "scope": "Synthetic projection combining model-run compiled SQL with matching test-run artifacts.",
+  "originalManifestSha256": "b329cdb900a6f9662a3750b2427c12ca799c535850c5535edbd4b516da3fb2aa",
+  "modelRunManifestSha256": "e2cc13c4e11406bae4d0f471c556cf62ae0ce774030e60a3848208b8e22df71a",
+  "modelRunInvocationId": "8b0764d9-b79c-4a3e-922a-755d07c9bd37",
+  "originalResultsSha256": "110509a39039091834a609b2dd8cea9860ac4baf76170699f2d61f2da514044a",
+  "projectedManifestSha256": "43361c462f228aacabbe669fff6164707b1494cff3438f5749534d1f7385e2aa"
+}

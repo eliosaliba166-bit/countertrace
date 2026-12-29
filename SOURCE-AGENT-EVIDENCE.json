@@ -1,0 +1,59 @@
+{
+  "scope": "Synthetic compiled SQL fixture and SQLite tools. Source matches one declared behavior. No dbt execution or production validation.",
+  "sourceHashes": {
+    "incremental-agent.mjs": "05732bd383e80872a7cc54977e3399387d8dd360e73db1fce71f90f75af6fddb",
+    "dbt-merge-evidence.mjs": "26f0c4344fae21b8381bfb37daf892b9415029a3dc352a967c26c8623d15b0a5",
+    "example-compiled-merge.sql": "957032eb668bea0f46c382c42ef1a98667e2ee6adaf3c56fea960644ac595994",
+    "example-incremental-issue.json": "f5ca2d46fe5dab4ea62ee93147ee8a2f007afb30166c3c91ecf4f63e58c87eb6",
+    "incremental-study.mjs": "80b6708546fcf9edef0845b0610b15d572f13b44922e0cb883605b2339992734"
+  },
+  "scenarios": [
+    {
+      "truth": "append",
+      "plain": {
+        "state": "review",
+        "calls": 3,
+        "compatible": [
+          "append"
+        ]
+      },
+      "guided": {
+        "state": "abstain",
+        "calls": 1,
+        "compatible": []
+      }
+    },
+    {
+      "truth": "sql-equals-replace",
+      "plain": {
+        "state": "review",
+        "calls": 3,
+        "compatible": [
+          "sql-equals-replace"
+        ]
+      },
+      "guided": {
+        "state": "review",
+        "calls": 2,
+        "compatible": [
+          "sql-equals-replace"
+        ]
+      }
+    },
+    {
+      "truth": "sql-equals-add",
+      "plain": {
+        "state": "review",
+        "calls": 3,
+        "compatible": [
+          "sql-equals-add"
+        ]
+      },
+      "guided": {
+        "state": "abstain",
+        "calls": 1,
+        "compatible": []
+      }
+    }
+  ]
+}

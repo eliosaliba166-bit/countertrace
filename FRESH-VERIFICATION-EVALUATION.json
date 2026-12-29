@@ -1,0 +1,39 @@
+{
+  "scope": "Synthetic challenge. Affine is invertible by construction. Quadratic and localized bumps violate the affine assumption. The prior policy is reconstructed with the same model and no fresh probes. Verification seeds vary by case. Hidden narrow bumps can escape both policies. Counts do not measure production accuracy.",
+  "seed": 194716,
+  "counts": {
+    "affine": {
+      "cases": 300,
+      "priorReview": 300,
+      "newReview": 300,
+      "priorCalls": 2100,
+      "newCalls": 3900,
+      "priorWrongReview": 0,
+      "newWrongReview": 0,
+      "priorCorrectReview": 300,
+      "newCorrectReview": 300
+    },
+    "quadratic": {
+      "cases": 300,
+      "priorReview": 0,
+      "newReview": 0,
+      "priorCalls": 2100,
+      "newCalls": 2100,
+      "priorWrongReview": 0,
+      "newWrongReview": 0,
+      "priorCorrectReview": 0,
+      "newCorrectReview": 0
+    },
+    "localized bump": {
+      "cases": 300,
+      "priorReview": 93,
+      "newReview": 34,
+      "priorCalls": 2100,
+      "newCalls": 2499,
+      "priorWrongReview": 93,
+      "newWrongReview": 34,
+      "priorCorrectReview": 0,
+      "newCorrectReview": 0
+    }
+  }
+}

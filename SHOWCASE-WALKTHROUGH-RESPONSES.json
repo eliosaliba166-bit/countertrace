@@ -1,0 +1,421 @@
+{
+  "/incident-story?scenario=scale": {
+    "scenario": "scale",
+    "state": "review",
+    "scope": "Local SQLite incident with pinned upstream SQL and fictional Jaffle seeds. Faults are injected locally. No production change is applied.",
+    "source": "https://github.com/dbt-labs/jaffle_shop_duckdb",
+    "stage": "stg_payments",
+    "witness": {
+      "id": 1,
+      "observed": 100,
+      "expected": 10
+    },
+    "lineage": {
+      "firstObservedDivergence": "stg_payments",
+      "stages": [
+        {
+          "name": "raw_payments",
+          "counts": {
+            "rows": 113,
+            "localViolations": 0,
+            "linkMismatches": 0,
+            "missingSourceIds": 0,
+            "unexpectedIds": 0,
+            "missingPreviousIds": 0
+          }
+        },
+        {
+          "name": "stg_payments",
+          "counts": {
+            "rows": 113,
+            "localViolations": 110,
+            "linkMismatches": 0,
+            "missingSourceIds": 0,
+            "unexpectedIds": 0,
+            "missingPreviousIds": 0
+          }
+        }
+      ]
+    },
+    "diagnosis": {
+      "candidateFactor": 0.1,
+      "trainingRows": 76,
+      "holdoutRows": 37,
+      "holdoutMatches": 37,
+      "candidates": [
+        {
+          "divisor": 1,
+          "trainingRows": 76,
+          "matching": 2,
+          "valid": true
+        },
+        {
+          "divisor": 100,
+          "trainingRows": 76,
+          "matching": 76,
+          "valid": true
+        },
+        {
+          "divisor": 1000,
+          "trainingRows": 76,
+          "matching": 2,
+          "valid": true
+        }
+      ],
+      "model": {
+        "state": "advisory",
+        "label": "scale",
+        "confidence": 0.8628498312151495,
+        "probabilities": {
+          "offset": 0.0000624129056562427,
+          "scale": 0.8628498312151495,
+          "affine": 0.01539474234209798,
+          "nonlinear": 0.12169301353709648
+        },
+        "note": "Synthetic-trained model advice only. Confidence is uncalibrated."
+      }
+    },
+    "before": {
+      "orders": 99,
+      "totalViolations": 98
+    },
+    "candidate": {
+      "sourceChange": "amount / 10 → amount / 100",
+      "totalViolations": 0,
+      "methodViolations": 0,
+      "requiresHumanApproval": true
+    },
+    "rollback": {
+      "totalViolations": 98,
+      "restored": true
+    },
+    "trace": [
+      {
+        "step": "Lineage routing",
+        "status": "divergence",
+        "detail": "stg_payments",
+        "elapsedMs": 27.73
+      },
+      {
+        "step": "Contract inspection",
+        "status": "violation",
+        "detail": "113 payment rows inspected",
+        "elapsedMs": 61.38
+      },
+      {
+        "step": "Model advisory",
+        "status": "advisory",
+        "detail": "scale",
+        "elapsedMs": 67.76
+      },
+      {
+        "step": "SQL candidate checks",
+        "status": "review",
+        "detail": "37 holdout matches",
+        "elapsedMs": 95.43
+      },
+      {
+        "step": "Review policy",
+        "status": "passed",
+        "detail": "Scale advisory and SQL checks accepted",
+        "elapsedMs": 96.5
+      },
+      {
+        "step": "Sandbox replay",
+        "status": "passed",
+        "detail": "0 order-total violations",
+        "elapsedMs": 148.48
+      },
+      {
+        "step": "Rollback",
+        "status": "restored",
+        "detail": "98 original violations",
+        "elapsedMs": 173.92
+      }
+    ],
+    "schemaEvidence": {
+      "rows": 99,
+      "violations": 0,
+      "checks": {
+        "orderIdUnique": 0,
+        "orderIdNotNull": 0,
+        "customerIdNotNull": 0,
+        "statusAccepted": 0,
+        "amountNotNull": 0,
+        "credit_card_amountNotNull": 0,
+        "coupon_amountNotNull": 0,
+        "bank_transfer_amountNotNull": 0,
+        "gift_card_amountNotNull": 0
+      },
+      "scope": "Translated upstream schema subset. Relationship checks and dbt execution are excluded."
+    }
+  },
+  "/incident-story?scenario=conditional": {
+    "scenario": "conditional",
+    "state": "abstain",
+    "scope": "Local SQLite incident with pinned upstream SQL and fictional Jaffle seeds. Faults are injected locally. No production change is applied.",
+    "stage": "stg_payments",
+    "witness": {
+      "id": 1,
+      "observed": 100,
+      "expected": 10
+    },
+    "lineage": {
+      "firstObservedDivergence": "stg_payments",
+      "stages": [
+        {
+          "name": "raw_payments",
+          "counts": {
+            "rows": 113,
+            "localViolations": 0,
+            "linkMismatches": 0,
+            "missingSourceIds": 0,
+            "unexpectedIds": 0,
+            "missingPreviousIds": 0
+          }
+        },
+        {
+          "name": "stg_payments",
+          "counts": {
+            "rows": 113,
+            "localViolations": 110,
+            "linkMismatches": 0,
+            "missingSourceIds": 0,
+            "unexpectedIds": 0,
+            "missingPreviousIds": 0
+          }
+        }
+      ]
+    },
+    "before": {
+      "orders": 99,
+      "totalViolations": 98
+    },
+    "diagnosis": {
+      "reason": "SQL differs from the approved template outside the divisor",
+      "candidates": [],
+      "model": {
+        "state": "advisory",
+        "label": "scale",
+        "confidence": 0.8604197257148996,
+        "probabilities": {
+          "offset": 0.00006255368234093862,
+          "scale": 0.8604197257148996,
+          "affine": 0.01546970795907171,
+          "nonlinear": 0.1240480126436879
+        },
+        "note": "Synthetic-trained model advice only. Confidence is uncalibrated."
+      }
+    },
+    "candidate": null,
+    "rollback": null,
+    "trace": [
+      {
+        "step": "Lineage routing",
+        "status": "divergence",
+        "detail": "stg_payments",
+        "elapsedMs": 44.69
+      },
+      {
+        "step": "Contract inspection",
+        "status": "violation",
+        "detail": "113 payment rows inspected",
+        "elapsedMs": 60.82
+      },
+      {
+        "step": "Model advisory",
+        "status": "advisory",
+        "detail": "scale",
+        "elapsedMs": 64.64
+      },
+      {
+        "step": "SQL candidate checks",
+        "status": "abstain",
+        "detail": "SQL differs from the approved template outside the divisor",
+        "elapsedMs": 65.59
+      }
+    ],
+    "schemaEvidence": {
+      "rows": 99,
+      "violations": 0,
+      "checks": {
+        "orderIdUnique": 0,
+        "orderIdNotNull": 0,
+        "customerIdNotNull": 0,
+        "statusAccepted": 0,
+        "amountNotNull": 0,
+        "credit_card_amountNotNull": 0,
+        "coupon_amountNotNull": 0,
+        "bank_transfer_amountNotNull": 0,
+        "gift_card_amountNotNull": 0
+      },
+      "scope": "Translated upstream schema subset. Relationship checks and dbt execution are excluded."
+    }
+  },
+  "/incident-story?scenario=downstream": {
+    "scenario": "downstream",
+    "state": "abstain",
+    "scope": "Local SQLite incident with pinned upstream SQL and fictional Jaffle seeds. Faults are injected locally. No production change is applied.",
+    "stage": "order aggregation",
+    "lineage": {
+      "firstObservedDivergence": null,
+      "stages": [
+        {
+          "name": "raw_payments",
+          "counts": {
+            "rows": 113,
+            "localViolations": 0,
+            "linkMismatches": 0,
+            "missingSourceIds": 0,
+            "unexpectedIds": 0,
+            "missingPreviousIds": 0
+          }
+        },
+        {
+          "name": "stg_payments",
+          "counts": {
+            "rows": 113,
+            "localViolations": 0,
+            "linkMismatches": 0,
+            "missingSourceIds": 0,
+            "unexpectedIds": 0,
+            "missingPreviousIds": 0
+          }
+        }
+      ]
+    },
+    "before": {
+      "orders": 99,
+      "totalViolations": 1
+    },
+    "aggregateWitnesses": [
+      {
+        "id": "1",
+        "kind": "total",
+        "expected": 10,
+        "observed": 11
+      }
+    ],
+    "diagnosis": {
+      "reason": "Order aggregation failed while payment staging passed",
+      "model": {
+        "state": "not run",
+        "label": null
+      }
+    },
+    "candidate": null,
+    "rollback": null,
+    "trace": [
+      {
+        "step": "Lineage routing",
+        "status": "passed",
+        "detail": "No stage divergence observed",
+        "elapsedMs": 18.73
+      },
+      {
+        "step": "Contract inspection",
+        "status": "violation",
+        "detail": "113 payment rows inspected",
+        "elapsedMs": 29.7
+      },
+      {
+        "step": "Review policy",
+        "status": "abstain",
+        "detail": "Failure occurs outside the supported payment stage",
+        "elapsedMs": 29.76
+      }
+    ],
+    "schemaEvidence": {
+      "rows": 99,
+      "violations": 99,
+      "checks": {
+        "orderIdUnique": 0,
+        "orderIdNotNull": 0,
+        "customerIdNotNull": 99,
+        "statusAccepted": 0,
+        "amountNotNull": 0,
+        "credit_card_amountNotNull": 0,
+        "coupon_amountNotNull": 0,
+        "bank_transfer_amountNotNull": 0,
+        "gift_card_amountNotNull": 0
+      },
+      "scope": "Translated upstream schema subset. Relationship checks and dbt execution are excluded."
+    }
+  },
+  "/incident-story?scenario=healthy": {
+    "scenario": "healthy",
+    "state": "complete",
+    "scope": "Local SQLite incident with pinned upstream SQL and fictional Jaffle seeds. Faults are injected locally. No production change is applied.",
+    "stage": "stg_payments",
+    "lineage": {
+      "firstObservedDivergence": null,
+      "stages": [
+        {
+          "name": "raw_payments",
+          "counts": {
+            "rows": 113,
+            "localViolations": 0,
+            "linkMismatches": 0,
+            "missingSourceIds": 0,
+            "unexpectedIds": 0,
+            "missingPreviousIds": 0
+          }
+        },
+        {
+          "name": "stg_payments",
+          "counts": {
+            "rows": 113,
+            "localViolations": 0,
+            "linkMismatches": 0,
+            "missingSourceIds": 0,
+            "unexpectedIds": 0,
+            "missingPreviousIds": 0
+          }
+        }
+      ]
+    },
+    "before": {
+      "orders": 99,
+      "totalViolations": 0
+    },
+    "diagnosis": {
+      "reason": "Recorded stage and order contracts match",
+      "model": {
+        "state": "no fault observed",
+        "label": null
+      }
+    },
+    "candidate": null,
+    "rollback": null,
+    "trace": [
+      {
+        "step": "Lineage routing",
+        "status": "passed",
+        "detail": "No stage divergence observed",
+        "elapsedMs": 31.7
+      },
+      {
+        "step": "Contract inspection",
+        "status": "passed",
+        "detail": "113 payment rows inspected",
+        "elapsedMs": 45.85
+      }
+    ],
+    "schemaEvidence": {
+      "rows": 99,
+      "violations": 0,
+      "checks": {
+        "orderIdUnique": 0,
+        "orderIdNotNull": 0,
+        "customerIdNotNull": 0,
+        "statusAccepted": 0,
+        "amountNotNull": 0,
+        "credit_card_amountNotNull": 0,
+        "coupon_amountNotNull": 0,
+        "bank_transfer_amountNotNull": 0,
+        "gift_card_amountNotNull": 0
+      },
+      "scope": "Translated upstream schema subset. Relationship checks and dbt execution are excluded."
+    }
+  }
+}

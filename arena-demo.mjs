@@ -1,0 +1,1 @@
+import {runAgentArena} from './agent-arena.mjs';const report=await runAgentArena();console.log(`Scripted arena: ${report.results.length} actors`);for(const x of report.results)console.log(`${x.agent}: ${x.verdict}`);

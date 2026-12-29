@@ -1,0 +1,1560 @@
+{
+  "scope": "SQLite in-memory oracle consistency on generated nullable duplicate rows. Mutations deliberately alter oracle queries as positive controls. No DBMS bug or production correctness is established.",
+  "sources": {
+    "sql-oracles.mjs": "7e8ec3c33a2e2cfee5468d1991ccc53a52c2b8d81e77aa03b06bb171515917e7"
+  },
+  "cases": [
+    {
+      "seed": 1,
+      "mutation": "none",
+      "rows": [
+        {
+          "predicate": "amount > 0",
+          "noRec": {
+            "selected": 28,
+            "reference": 28,
+            "match": true
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 80,
+            "match": true
+          }
+        },
+        {
+          "predicate": "amount = 0",
+          "noRec": {
+            "selected": 4,
+            "reference": 4,
+            "match": true
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 80,
+            "match": true
+          }
+        },
+        {
+          "predicate": "amount between -10 and 10",
+          "noRec": {
+            "selected": 32,
+            "reference": 32,
+            "match": true
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 80,
+            "match": true
+          }
+        },
+        {
+          "predicate": "amount % 3 = 0",
+          "noRec": {
+            "selected": 17,
+            "reference": 17,
+            "match": true
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 80,
+            "match": true
+          }
+        },
+        {
+          "predicate": "method = 'card'",
+          "noRec": {
+            "selected": 27,
+            "reference": 27,
+            "match": true
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 80,
+            "match": true
+          }
+        },
+        {
+          "predicate": "amount is null",
+          "noRec": {
+            "selected": 19,
+            "reference": 19,
+            "match": true
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 80,
+            "match": true
+          }
+        },
+        {
+          "predicate": "amount > 0 and method = 'card'",
+          "noRec": {
+            "selected": 8,
+            "reference": 8,
+            "match": true
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 80,
+            "match": true
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1,
+      "mutation": "omit-null",
+      "rows": [
+        {
+          "predicate": "amount > 0",
+          "noRec": {
+            "selected": 28,
+            "reference": 28,
+            "match": true
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 61,
+            "match": false
+          }
+        },
+        {
+          "predicate": "amount = 0",
+          "noRec": {
+            "selected": 4,
+            "reference": 4,
+            "match": true
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 61,
+            "match": false
+          }
+        },
+        {
+          "predicate": "amount between -10 and 10",
+          "noRec": {
+            "selected": 32,
+            "reference": 32,
+            "match": true
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 61,
+            "match": false
+          }
+        },
+        {
+          "predicate": "amount % 3 = 0",
+          "noRec": {
+            "selected": 17,
+            "reference": 17,
+            "match": true
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 61,
+            "match": false
+          }
+        },
+        {
+          "predicate": "method = 'card'",
+          "noRec": {
+            "selected": 27,
+            "reference": 27,
+            "match": true
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 55,
+            "match": false
+          }
+        },
+        {
+          "predicate": "amount is null",
+          "noRec": {
+            "selected": 19,
+            "reference": 19,
+            "match": true
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 80,
+            "match": true
+          }
+        },
+        {
+          "predicate": "amount > 0 and method = 'card'",
+          "noRec": {
+            "selected": 8,
+            "reference": 8,
+            "match": true
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 60,
+            "match": false
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1,
+      "mutation": "distinct",
+      "rows": [
+        {
+          "predicate": "amount > 0",
+          "noRec": {
+            "selected": 28,
+            "reference": 28,
+            "match": true
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 73,
+            "match": false
+          }
+        },
+        {
+          "predicate": "amount = 0",
+          "noRec": {
+            "selected": 4,
+            "reference": 4,
+            "match": true
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 73,
+            "match": false
+          }
+        },
+        {
+          "predicate": "amount between -10 and 10",
+          "noRec": {
+            "selected": 32,
+            "reference": 32,
+            "match": true
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 73,
+            "match": false
+          }
+        },
+        {
+          "predicate": "amount % 3 = 0",
+          "noRec": {
+            "selected": 17,
+            "reference": 17,
+            "match": true
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 73,
+            "match": false
+          }
+        },
+        {
+          "predicate": "method = 'card'",
+          "noRec": {
+            "selected": 27,
+            "reference": 27,
+            "match": true
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 73,
+            "match": false
+          }
+        },
+        {
+          "predicate": "amount is null",
+          "noRec": {
+            "selected": 19,
+            "reference": 19,
+            "match": true
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 73,
+            "match": false
+          }
+        },
+        {
+          "predicate": "amount > 0 and method = 'card'",
+          "noRec": {
+            "selected": 8,
+            "reference": 8,
+            "match": true
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 73,
+            "match": false
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1,
+      "mutation": "count-null",
+      "rows": [
+        {
+          "predicate": "amount > 0",
+          "noRec": {
+            "selected": 61,
+            "reference": 28,
+            "match": false
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 80,
+            "match": true
+          }
+        },
+        {
+          "predicate": "amount = 0",
+          "noRec": {
+            "selected": 61,
+            "reference": 4,
+            "match": false
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 80,
+            "match": true
+          }
+        },
+        {
+          "predicate": "amount between -10 and 10",
+          "noRec": {
+            "selected": 61,
+            "reference": 32,
+            "match": false
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 80,
+            "match": true
+          }
+        },
+        {
+          "predicate": "amount % 3 = 0",
+          "noRec": {
+            "selected": 61,
+            "reference": 17,
+            "match": false
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 80,
+            "match": true
+          }
+        },
+        {
+          "predicate": "method = 'card'",
+          "noRec": {
+            "selected": 55,
+            "reference": 27,
+            "match": false
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 80,
+            "match": true
+          }
+        },
+        {
+          "predicate": "amount is null",
+          "noRec": {
+            "selected": 80,
+            "reference": 19,
+            "match": false
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 80,
+            "match": true
+          }
+        },
+        {
+          "predicate": "amount > 0 and method = 'card'",
+          "noRec": {
+            "selected": 60,
+            "reference": 8,
+            "match": false
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 80,
+            "match": true
+          }
+        }
+      ]
+    },
+    {
+      "seed": 17,
+      "mutation": "none",
+      "rows": [
+        {
+          "predicate": "amount > 0",
+          "noRec": {
+            "selected": 24,
+            "reference": 24,
+            "match": true
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 80,
+            "match": true
+          }
+        },
+        {
+          "predicate": "amount = 0",
+          "noRec": {
+            "selected": 3,
+            "reference": 3,
+            "match": true
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 80,
+            "match": true
+          }
+        },
+        {
+          "predicate": "amount between -10 and 10",
+          "noRec": {
+            "selected": 34,
+            "reference": 34,
+            "match": true
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 80,
+            "match": true
+          }
+        },
+        {
+          "predicate": "amount % 3 = 0",
+          "noRec": {
+            "selected": 16,
+            "reference": 16,
+            "match": true
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 80,
+            "match": true
+          }
+        },
+        {
+          "predicate": "method = 'card'",
+          "noRec": {
+            "selected": 21,
+            "reference": 21,
+            "match": true
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 80,
+            "match": true
+          }
+        },
+        {
+          "predicate": "amount is null",
+          "noRec": {
+            "selected": 15,
+            "reference": 15,
+            "match": true
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 80,
+            "match": true
+          }
+        },
+        {
+          "predicate": "amount > 0 and method = 'card'",
+          "noRec": {
+            "selected": 5,
+            "reference": 5,
+            "match": true
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 80,
+            "match": true
+          }
+        }
+      ]
+    },
+    {
+      "seed": 17,
+      "mutation": "omit-null",
+      "rows": [
+        {
+          "predicate": "amount > 0",
+          "noRec": {
+            "selected": 24,
+            "reference": 24,
+            "match": true
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 65,
+            "match": false
+          }
+        },
+        {
+          "predicate": "amount = 0",
+          "noRec": {
+            "selected": 3,
+            "reference": 3,
+            "match": true
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 65,
+            "match": false
+          }
+        },
+        {
+          "predicate": "amount between -10 and 10",
+          "noRec": {
+            "selected": 34,
+            "reference": 34,
+            "match": true
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 65,
+            "match": false
+          }
+        },
+        {
+          "predicate": "amount % 3 = 0",
+          "noRec": {
+            "selected": 16,
+            "reference": 16,
+            "match": true
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 65,
+            "match": false
+          }
+        },
+        {
+          "predicate": "method = 'card'",
+          "noRec": {
+            "selected": 21,
+            "reference": 21,
+            "match": true
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 46,
+            "match": false
+          }
+        },
+        {
+          "predicate": "amount is null",
+          "noRec": {
+            "selected": 15,
+            "reference": 15,
+            "match": true
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 80,
+            "match": true
+          }
+        },
+        {
+          "predicate": "amount > 0 and method = 'card'",
+          "noRec": {
+            "selected": 5,
+            "reference": 5,
+            "match": true
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 62,
+            "match": false
+          }
+        }
+      ]
+    },
+    {
+      "seed": 17,
+      "mutation": "distinct",
+      "rows": [
+        {
+          "predicate": "amount > 0",
+          "noRec": {
+            "selected": 24,
+            "reference": 24,
+            "match": true
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 75,
+            "match": false
+          }
+        },
+        {
+          "predicate": "amount = 0",
+          "noRec": {
+            "selected": 3,
+            "reference": 3,
+            "match": true
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 75,
+            "match": false
+          }
+        },
+        {
+          "predicate": "amount between -10 and 10",
+          "noRec": {
+            "selected": 34,
+            "reference": 34,
+            "match": true
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 75,
+            "match": false
+          }
+        },
+        {
+          "predicate": "amount % 3 = 0",
+          "noRec": {
+            "selected": 16,
+            "reference": 16,
+            "match": true
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 75,
+            "match": false
+          }
+        },
+        {
+          "predicate": "method = 'card'",
+          "noRec": {
+            "selected": 21,
+            "reference": 21,
+            "match": true
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 75,
+            "match": false
+          }
+        },
+        {
+          "predicate": "amount is null",
+          "noRec": {
+            "selected": 15,
+            "reference": 15,
+            "match": true
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 75,
+            "match": false
+          }
+        },
+        {
+          "predicate": "amount > 0 and method = 'card'",
+          "noRec": {
+            "selected": 5,
+            "reference": 5,
+            "match": true
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 75,
+            "match": false
+          }
+        }
+      ]
+    },
+    {
+      "seed": 17,
+      "mutation": "count-null",
+      "rows": [
+        {
+          "predicate": "amount > 0",
+          "noRec": {
+            "selected": 65,
+            "reference": 24,
+            "match": false
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 80,
+            "match": true
+          }
+        },
+        {
+          "predicate": "amount = 0",
+          "noRec": {
+            "selected": 65,
+            "reference": 3,
+            "match": false
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 80,
+            "match": true
+          }
+        },
+        {
+          "predicate": "amount between -10 and 10",
+          "noRec": {
+            "selected": 65,
+            "reference": 34,
+            "match": false
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 80,
+            "match": true
+          }
+        },
+        {
+          "predicate": "amount % 3 = 0",
+          "noRec": {
+            "selected": 65,
+            "reference": 16,
+            "match": false
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 80,
+            "match": true
+          }
+        },
+        {
+          "predicate": "method = 'card'",
+          "noRec": {
+            "selected": 46,
+            "reference": 21,
+            "match": false
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 80,
+            "match": true
+          }
+        },
+        {
+          "predicate": "amount is null",
+          "noRec": {
+            "selected": 80,
+            "reference": 15,
+            "match": false
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 80,
+            "match": true
+          }
+        },
+        {
+          "predicate": "amount > 0 and method = 'card'",
+          "noRec": {
+            "selected": 62,
+            "reference": 5,
+            "match": false
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 80,
+            "match": true
+          }
+        }
+      ]
+    },
+    {
+      "seed": 42,
+      "mutation": "none",
+      "rows": [
+        {
+          "predicate": "amount > 0",
+          "noRec": {
+            "selected": 33,
+            "reference": 33,
+            "match": true
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 80,
+            "match": true
+          }
+        },
+        {
+          "predicate": "amount = 0",
+          "noRec": {
+            "selected": 0,
+            "reference": 0,
+            "match": true
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 80,
+            "match": true
+          }
+        },
+        {
+          "predicate": "amount between -10 and 10",
+          "noRec": {
+            "selected": 34,
+            "reference": 34,
+            "match": true
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 80,
+            "match": true
+          }
+        },
+        {
+          "predicate": "amount % 3 = 0",
+          "noRec": {
+            "selected": 25,
+            "reference": 25,
+            "match": true
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 80,
+            "match": true
+          }
+        },
+        {
+          "predicate": "method = 'card'",
+          "noRec": {
+            "selected": 30,
+            "reference": 30,
+            "match": true
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 80,
+            "match": true
+          }
+        },
+        {
+          "predicate": "amount is null",
+          "noRec": {
+            "selected": 17,
+            "reference": 17,
+            "match": true
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 80,
+            "match": true
+          }
+        },
+        {
+          "predicate": "amount > 0 and method = 'card'",
+          "noRec": {
+            "selected": 10,
+            "reference": 10,
+            "match": true
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 80,
+            "match": true
+          }
+        }
+      ]
+    },
+    {
+      "seed": 42,
+      "mutation": "omit-null",
+      "rows": [
+        {
+          "predicate": "amount > 0",
+          "noRec": {
+            "selected": 33,
+            "reference": 33,
+            "match": true
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 63,
+            "match": false
+          }
+        },
+        {
+          "predicate": "amount = 0",
+          "noRec": {
+            "selected": 0,
+            "reference": 0,
+            "match": true
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 63,
+            "match": false
+          }
+        },
+        {
+          "predicate": "amount between -10 and 10",
+          "noRec": {
+            "selected": 34,
+            "reference": 34,
+            "match": true
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 63,
+            "match": false
+          }
+        },
+        {
+          "predicate": "amount % 3 = 0",
+          "noRec": {
+            "selected": 25,
+            "reference": 25,
+            "match": true
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 63,
+            "match": false
+          }
+        },
+        {
+          "predicate": "method = 'card'",
+          "noRec": {
+            "selected": 30,
+            "reference": 30,
+            "match": true
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 56,
+            "match": false
+          }
+        },
+        {
+          "predicate": "amount is null",
+          "noRec": {
+            "selected": 17,
+            "reference": 17,
+            "match": true
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 80,
+            "match": true
+          }
+        },
+        {
+          "predicate": "amount > 0 and method = 'card'",
+          "noRec": {
+            "selected": 10,
+            "reference": 10,
+            "match": true
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 59,
+            "match": false
+          }
+        }
+      ]
+    },
+    {
+      "seed": 42,
+      "mutation": "distinct",
+      "rows": [
+        {
+          "predicate": "amount > 0",
+          "noRec": {
+            "selected": 33,
+            "reference": 33,
+            "match": true
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 72,
+            "match": false
+          }
+        },
+        {
+          "predicate": "amount = 0",
+          "noRec": {
+            "selected": 0,
+            "reference": 0,
+            "match": true
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 72,
+            "match": false
+          }
+        },
+        {
+          "predicate": "amount between -10 and 10",
+          "noRec": {
+            "selected": 34,
+            "reference": 34,
+            "match": true
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 72,
+            "match": false
+          }
+        },
+        {
+          "predicate": "amount % 3 = 0",
+          "noRec": {
+            "selected": 25,
+            "reference": 25,
+            "match": true
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 72,
+            "match": false
+          }
+        },
+        {
+          "predicate": "method = 'card'",
+          "noRec": {
+            "selected": 30,
+            "reference": 30,
+            "match": true
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 72,
+            "match": false
+          }
+        },
+        {
+          "predicate": "amount is null",
+          "noRec": {
+            "selected": 17,
+            "reference": 17,
+            "match": true
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 72,
+            "match": false
+          }
+        },
+        {
+          "predicate": "amount > 0 and method = 'card'",
+          "noRec": {
+            "selected": 10,
+            "reference": 10,
+            "match": true
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 72,
+            "match": false
+          }
+        }
+      ]
+    },
+    {
+      "seed": 42,
+      "mutation": "count-null",
+      "rows": [
+        {
+          "predicate": "amount > 0",
+          "noRec": {
+            "selected": 63,
+            "reference": 33,
+            "match": false
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 80,
+            "match": true
+          }
+        },
+        {
+          "predicate": "amount = 0",
+          "noRec": {
+            "selected": 63,
+            "reference": 0,
+            "match": false
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 80,
+            "match": true
+          }
+        },
+        {
+          "predicate": "amount between -10 and 10",
+          "noRec": {
+            "selected": 63,
+            "reference": 34,
+            "match": false
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 80,
+            "match": true
+          }
+        },
+        {
+          "predicate": "amount % 3 = 0",
+          "noRec": {
+            "selected": 63,
+            "reference": 25,
+            "match": false
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 80,
+            "match": true
+          }
+        },
+        {
+          "predicate": "method = 'card'",
+          "noRec": {
+            "selected": 56,
+            "reference": 30,
+            "match": false
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 80,
+            "match": true
+          }
+        },
+        {
+          "predicate": "amount is null",
+          "noRec": {
+            "selected": 80,
+            "reference": 17,
+            "match": false
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 80,
+            "match": true
+          }
+        },
+        {
+          "predicate": "amount > 0 and method = 'card'",
+          "noRec": {
+            "selected": 59,
+            "reference": 10,
+            "match": false
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 80,
+            "match": true
+          }
+        }
+      ]
+    },
+    {
+      "seed": 91,
+      "mutation": "none",
+      "rows": [
+        {
+          "predicate": "amount > 0",
+          "noRec": {
+            "selected": 30,
+            "reference": 30,
+            "match": true
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 80,
+            "match": true
+          }
+        },
+        {
+          "predicate": "amount = 0",
+          "noRec": {
+            "selected": 2,
+            "reference": 2,
+            "match": true
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 80,
+            "match": true
+          }
+        },
+        {
+          "predicate": "amount between -10 and 10",
+          "noRec": {
+            "selected": 33,
+            "reference": 33,
+            "match": true
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 80,
+            "match": true
+          }
+        },
+        {
+          "predicate": "amount % 3 = 0",
+          "noRec": {
+            "selected": 22,
+            "reference": 22,
+            "match": true
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 80,
+            "match": true
+          }
+        },
+        {
+          "predicate": "method = 'card'",
+          "noRec": {
+            "selected": 20,
+            "reference": 20,
+            "match": true
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 80,
+            "match": true
+          }
+        },
+        {
+          "predicate": "amount is null",
+          "noRec": {
+            "selected": 17,
+            "reference": 17,
+            "match": true
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 80,
+            "match": true
+          }
+        },
+        {
+          "predicate": "amount > 0 and method = 'card'",
+          "noRec": {
+            "selected": 8,
+            "reference": 8,
+            "match": true
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 80,
+            "match": true
+          }
+        }
+      ]
+    },
+    {
+      "seed": 91,
+      "mutation": "omit-null",
+      "rows": [
+        {
+          "predicate": "amount > 0",
+          "noRec": {
+            "selected": 30,
+            "reference": 30,
+            "match": true
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 63,
+            "match": false
+          }
+        },
+        {
+          "predicate": "amount = 0",
+          "noRec": {
+            "selected": 2,
+            "reference": 2,
+            "match": true
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 63,
+            "match": false
+          }
+        },
+        {
+          "predicate": "amount between -10 and 10",
+          "noRec": {
+            "selected": 33,
+            "reference": 33,
+            "match": true
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 63,
+            "match": false
+          }
+        },
+        {
+          "predicate": "amount % 3 = 0",
+          "noRec": {
+            "selected": 22,
+            "reference": 22,
+            "match": true
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 63,
+            "match": false
+          }
+        },
+        {
+          "predicate": "method = 'card'",
+          "noRec": {
+            "selected": 20,
+            "reference": 20,
+            "match": true
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 49,
+            "match": false
+          }
+        },
+        {
+          "predicate": "amount is null",
+          "noRec": {
+            "selected": 17,
+            "reference": 17,
+            "match": true
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 80,
+            "match": true
+          }
+        },
+        {
+          "predicate": "amount > 0 and method = 'card'",
+          "noRec": {
+            "selected": 8,
+            "reference": 8,
+            "match": true
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 60,
+            "match": false
+          }
+        }
+      ]
+    },
+    {
+      "seed": 91,
+      "mutation": "distinct",
+      "rows": [
+        {
+          "predicate": "amount > 0",
+          "noRec": {
+            "selected": 30,
+            "reference": 30,
+            "match": true
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 72,
+            "match": false
+          }
+        },
+        {
+          "predicate": "amount = 0",
+          "noRec": {
+            "selected": 2,
+            "reference": 2,
+            "match": true
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 72,
+            "match": false
+          }
+        },
+        {
+          "predicate": "amount between -10 and 10",
+          "noRec": {
+            "selected": 33,
+            "reference": 33,
+            "match": true
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 72,
+            "match": false
+          }
+        },
+        {
+          "predicate": "amount % 3 = 0",
+          "noRec": {
+            "selected": 22,
+            "reference": 22,
+            "match": true
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 72,
+            "match": false
+          }
+        },
+        {
+          "predicate": "method = 'card'",
+          "noRec": {
+            "selected": 20,
+            "reference": 20,
+            "match": true
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 72,
+            "match": false
+          }
+        },
+        {
+          "predicate": "amount is null",
+          "noRec": {
+            "selected": 17,
+            "reference": 17,
+            "match": true
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 72,
+            "match": false
+          }
+        },
+        {
+          "predicate": "amount > 0 and method = 'card'",
+          "noRec": {
+            "selected": 8,
+            "reference": 8,
+            "match": true
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 72,
+            "match": false
+          }
+        }
+      ]
+    },
+    {
+      "seed": 91,
+      "mutation": "count-null",
+      "rows": [
+        {
+          "predicate": "amount > 0",
+          "noRec": {
+            "selected": 63,
+            "reference": 30,
+            "match": false
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 80,
+            "match": true
+          }
+        },
+        {
+          "predicate": "amount = 0",
+          "noRec": {
+            "selected": 63,
+            "reference": 2,
+            "match": false
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 80,
+            "match": true
+          }
+        },
+        {
+          "predicate": "amount between -10 and 10",
+          "noRec": {
+            "selected": 63,
+            "reference": 33,
+            "match": false
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 80,
+            "match": true
+          }
+        },
+        {
+          "predicate": "amount % 3 = 0",
+          "noRec": {
+            "selected": 63,
+            "reference": 22,
+            "match": false
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 80,
+            "match": true
+          }
+        },
+        {
+          "predicate": "method = 'card'",
+          "noRec": {
+            "selected": 49,
+            "reference": 20,
+            "match": false
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 80,
+            "match": true
+          }
+        },
+        {
+          "predicate": "amount is null",
+          "noRec": {
+            "selected": 80,
+            "reference": 17,
+            "match": false
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 80,
+            "match": true
+          }
+        },
+        {
+          "predicate": "amount > 0 and method = 'card'",
+          "noRec": {
+            "selected": 60,
+            "reference": 8,
+            "match": false
+          },
+          "tlp": {
+            "baseRows": 80,
+            "partitionRows": 80,
+            "match": true
+          }
+        }
+      ]
+    }
+  ]
+}

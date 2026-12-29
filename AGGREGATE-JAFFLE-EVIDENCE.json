@@ -1,0 +1,210 @@
+{
+  "source": "https://github.com/dbt-labs/jaffle_shop_duckdb/tree/duckdb",
+  "blobs": {
+    "LICENSE": "8dada3edaf50dbc082c9a125058f25def75e625a",
+    "models-orders.sql": "cbb293491182131b5f630e619bcb74a70f08deda",
+    "models-staging-stg_orders.sql": "a654dcb9474a783aa8cb0aee566e87d9ad185421",
+    "models-staging-stg_payments.sql": "700cf7f4f657b7c42c679699d0005f97cec52f4b",
+    "seeds-raw_orders.csv": "7c2be078882c545e662356f865c0d3ca03060a80",
+    "seeds-raw_payments.csv": "a587baab5955d158a8892e0f79c3ace43d372828"
+  },
+  "scope": "Pinned upstream staging and orders SQL executed in SQLite after narrow Jinja expansion. Seeds are fictional. The wrapper mutation is local. No dbt or DuckDB execution.",
+  "clean": {
+    "scope": "Integer-cent payment sums grouped by order. Missing payment groups use left-join nulls. Input issues require review.",
+    "orders": 99,
+    "payments": 113,
+    "orphanPayments": 0,
+    "unknownMethods": 0,
+    "missingOrders": 0,
+    "unexpectedOrders": 0,
+    "totalViolations": 0,
+    "methodViolations": 0,
+    "affectedOrders": 0,
+    "expectedCents": 167200,
+    "observedDollars": 1672,
+    "observedCents": 167200,
+    "globalTotalMatches": true,
+    "inputWitnesses": [],
+    "inputWitnessesTruncated": false,
+    "witnessesTruncated": false,
+    "aggregateMasksViolations": false,
+    "witnesses": [],
+    "requiresHumanReview": false
+  },
+  "schemaComparison": {
+    "source": "https://github.com/dbt-labs/jaffle_shop_duckdb/blob/duckdb/models/schema.yml",
+    "scope": "Locally translated subset of upstream schema checks. The customer relationship test and dbt execution are excluded.",
+    "clean": {
+      "rows": 99,
+      "violations": 0,
+      "checks": {
+        "orderIdUnique": 0,
+        "orderIdNotNull": 0,
+        "customerIdNotNull": 0,
+        "statusAccepted": 0,
+        "amountNotNull": 0,
+        "credit_card_amountNotNull": 0,
+        "coupon_amountNotNull": 0,
+        "bank_transfer_amountNotNull": 0,
+        "gift_card_amountNotNull": 0
+      }
+    },
+    "scaled": {
+      "rows": 99,
+      "violations": 0,
+      "checks": {
+        "orderIdUnique": 0,
+        "orderIdNotNull": 0,
+        "customerIdNotNull": 0,
+        "statusAccepted": 0,
+        "amountNotNull": 0,
+        "credit_card_amountNotNull": 0,
+        "coupon_amountNotNull": 0,
+        "bank_transfer_amountNotNull": 0,
+        "gift_card_amountNotNull": 0
+      }
+    },
+    "scaledContract": {
+      "scope": "Integer-cent payment sums grouped by order. Missing payment groups use left-join nulls. Input issues require review.",
+      "orders": 99,
+      "payments": 113,
+      "orphanPayments": 0,
+      "unknownMethods": 0,
+      "missingOrders": 0,
+      "unexpectedOrders": 0,
+      "totalViolations": 98,
+      "methodViolations": 106,
+      "affectedOrders": 98,
+      "expectedCents": 167200,
+      "observedDollars": 16720,
+      "observedCents": 1672000,
+      "globalTotalMatches": false,
+      "inputWitnesses": [],
+      "inputWitnessesTruncated": false,
+      "witnessesTruncated": true,
+      "aggregateMasksViolations": false,
+      "witnesses": [
+        {
+          "id": "1",
+          "kind": "total",
+          "expected": 10,
+          "observed": 100
+        },
+        {
+          "id": "1",
+          "kind": "method",
+          "method": "credit_card",
+          "expected": 10,
+          "observed": 100
+        },
+        {
+          "id": "2",
+          "kind": "total",
+          "expected": 20,
+          "observed": 200
+        },
+        {
+          "id": "2",
+          "kind": "method",
+          "method": "credit_card",
+          "expected": 20,
+          "observed": 200
+        },
+        {
+          "id": "3",
+          "kind": "total",
+          "expected": 1,
+          "observed": 10
+        },
+        {
+          "id": "3",
+          "kind": "method",
+          "method": "coupon",
+          "expected": 1,
+          "observed": 10
+        },
+        {
+          "id": "4",
+          "kind": "total",
+          "expected": 25,
+          "observed": 250
+        },
+        {
+          "id": "4",
+          "kind": "method",
+          "method": "coupon",
+          "expected": 25,
+          "observed": 250
+        },
+        {
+          "id": "5",
+          "kind": "total",
+          "expected": 17,
+          "observed": 170
+        },
+        {
+          "id": "5",
+          "kind": "method",
+          "method": "bank_transfer",
+          "expected": 17,
+          "observed": 170
+        },
+        {
+          "id": "6",
+          "kind": "total",
+          "expected": 6,
+          "observed": 60
+        },
+        {
+          "id": "6",
+          "kind": "method",
+          "method": "credit_card",
+          "expected": 6,
+          "observed": 60
+        }
+      ],
+      "requiresHumanReview": true
+    }
+  },
+  "mutation": {
+    "orderIds": [
+      "1",
+      "2"
+    ],
+    "audit": {
+      "scope": "Integer-cent payment sums grouped by order. Missing payment groups use left-join nulls. Input issues require review.",
+      "orders": 99,
+      "payments": 113,
+      "orphanPayments": 0,
+      "unknownMethods": 0,
+      "missingOrders": 0,
+      "unexpectedOrders": 0,
+      "totalViolations": 2,
+      "methodViolations": 0,
+      "affectedOrders": 2,
+      "expectedCents": 167200,
+      "observedDollars": 1672,
+      "observedCents": 167200,
+      "globalTotalMatches": true,
+      "inputWitnesses": [],
+      "inputWitnessesTruncated": false,
+      "witnessesTruncated": false,
+      "aggregateMasksViolations": true,
+      "witnesses": [
+        {
+          "id": "1",
+          "kind": "total",
+          "expected": 10,
+          "observed": 11
+        },
+        {
+          "id": "2",
+          "kind": "total",
+          "expected": 20,
+          "observed": 19
+        }
+      ],
+      "requiresHumanReview": true
+    }
+  }
+}

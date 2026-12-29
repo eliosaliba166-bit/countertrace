@@ -1,0 +1,6 @@
+{
+  "contract": "one-to-one-cents",
+  "reference": {"asOf": "example-1", "rows": [{"id":"p1","cents":1000},{"id":"p2","cents":2500}]},
+  "source": {"asOf": "example-1", "rows": [{"id":"p1","cents":900},{"id":"p2","cents":2500}]},
+  "output": {"asOf": "example-1", "rows": [{"id":"p1","cents":900},{"id":"p2","cents":5000}]}
+}

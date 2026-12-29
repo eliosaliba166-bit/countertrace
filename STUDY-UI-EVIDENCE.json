@@ -1,0 +1,29 @@
+{
+  "scope": "Automated browser flow using known fixture answers. No human study has been conducted.",
+  "checks": [
+    {
+      "order": 0,
+      "automatedAnswers": 12,
+      "correct": 12,
+      "scoreRequests": 1,
+      "downloadVerified": true,
+      "errors": []
+    },
+    {
+      "order": 1,
+      "automatedAnswers": 12,
+      "correct": 12,
+      "scoreRequests": 1,
+      "downloadVerified": true,
+      "errors": []
+    },
+    {
+      "order": 2,
+      "automatedAnswers": 12,
+      "correct": 12,
+      "scoreRequests": 1,
+      "downloadVerified": true,
+      "errors": []
+    }
+  ]
+}

@@ -1,0 +1,506 @@
+{
+  "scope": "Externally authored Jaffle Shop SQL and seed data, adapted to SQLite dbt. Faults and boundary tests were authored locally. This is not independent validation or production evidence. Compensating faults can conceal discrepancies in final totals.",
+  "hashes": {
+    "run-jaffle-dbt.mjs": "42d966fedfd4469beb7d0a829ad9f8f47ee8a316319b80de3cbf3dda5fad8841",
+    "evaluate-jaffle-dbt.mjs": "2862c5f88302f49dfca25653f27a21a0f15472919461166a3081856a20d86c6b",
+    "dbt-sqlite-agent.mjs": "b2f253f130a5c5c4a43f3dd3de636098c06757bb2f88ef614e6ce1e064e8d33a",
+    "dbt-lab/profiles.yml": "4bf5057744d25f03ad45c72872553c65d06109078a156be34e807da648803727",
+    "dbt-jaffle-lab/dbt_project.yml": "c96a1b80226e68b79d9b88a26b20941dce53d6d4edc7020a28f230a8d6c710ef",
+    "dbt-jaffle-lab/tests/orders_match_raw.sql": "28420ce3402aeced7a8af0614bfbe470ac0b1a45358a178ce87a2cf283d77aa8",
+    "dbt-jaffle-lab/tests/orders_match_stage.sql": "0327e98bd0c25d85ff69704201af27fff3be9282c864f819e972acfda7488b8e",
+    "dbt-jaffle-lab/tests/raw_valid.sql": "7a35fe30fb7a9fdf07b8b528002c46b5149c3e88432678b45f0a567053c00d63",
+    "dbt-jaffle-lab/tests/staging_matches_raw.sql": "f8a763b250c27e792c0e34f7e85f9989012bcb402482f88c92bf6f4d16f91a84",
+    "vendor/jaffle-shop/LICENSE": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+    "vendor/jaffle-shop/models-orders.sql": "53950235d8e29690d259e95ee49bda6a5b7911b44c739b738a646dc6014bcfcd",
+    "vendor/jaffle-shop/models-staging-stg_orders.sql": "afffa9cbc57e5fd2cf5898ebf571d444a62c9d6d7929d8133d30567fb9a2ce97",
+    "vendor/jaffle-shop/models-staging-stg_payments.sql": "eb899938258d1fba27fca716a7c334119912a2f9601282026097a7b6ce8cfcd2",
+    "vendor/jaffle-shop/seeds-raw_orders.csv": "ee6c68d1639ec2b23a4495ec12475e09b8ed4b61e23ab0411ea7ec76648356f7",
+    "vendor/jaffle-shop/seeds-raw_payments.csv": "03fd407f3135f84456431a923f22fc185a2154079e210c20b690e3ab11687d11"
+  },
+  "scenarios": [
+    {
+      "scenario": "clean",
+      "runs": [
+        {
+          "invocationId": "26035042-fd0e-4464-a196-7ec83feb6df3",
+          "manifestSha256": "2d7f74b1be2ab5b4ad2b85953f4296609d12b4ba85ed051b5f231db32c39a3ad",
+          "runResultsSha256": "25e8f084e3fa270a907037caf21c1ee93fba7afb551b5228bd06276396d9c79a",
+          "dbtVersion": "1.10.0",
+          "adapter": "sqlite",
+          "results": [
+            {
+              "id": "test.shop.orders_match_raw",
+              "status": "pass",
+              "failures": 0,
+              "compiledSqlSha256": "dd79dbe1f15d41d3c0587ee4ce4a294d5c701f64242ed046f60451388b3b39bb"
+            },
+            {
+              "id": "test.shop.raw_valid",
+              "status": "pass",
+              "failures": 0,
+              "compiledSqlSha256": "fd367fdbe812ac07aef70894bc9706b09a12dac51270c0ff01ffd550b7778fcb"
+            }
+          ]
+        }
+      ],
+      "outcome": {
+        "state": "abstain",
+        "reason": "No relevant discrepancy observed in supplied checks",
+        "discrepancies": [],
+        "observations": [],
+        "trace": [
+          {
+            "stage": "plan",
+            "test": null,
+            "guard": "abstain",
+            "policy": null
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "staging-scale",
+      "runs": [
+        {
+          "invocationId": "4f70391c-149d-4d38-a18a-520f2a701a62",
+          "manifestSha256": "7f323a78e021415fe134d3275d8c4d770f08ffbd347e3a4d8c5a404cc762cb52",
+          "runResultsSha256": "610114c65e89e984e9c1a14e03b8b86dea047d447aab55a2245e904ad7b2d3a0",
+          "dbtVersion": "1.10.0",
+          "adapter": "sqlite",
+          "results": [
+            {
+              "id": "test.shop.orders_match_raw",
+              "status": "fail",
+              "failures": 196,
+              "compiledSqlSha256": "dd79dbe1f15d41d3c0587ee4ce4a294d5c701f64242ed046f60451388b3b39bb"
+            },
+            {
+              "id": "test.shop.raw_valid",
+              "status": "pass",
+              "failures": 0,
+              "compiledSqlSha256": "fd367fdbe812ac07aef70894bc9706b09a12dac51270c0ff01ffd550b7778fcb"
+            }
+          ]
+        },
+        {
+          "invocationId": "e0ae25b5-5763-407c-9123-b385a61a4d5d",
+          "manifestSha256": "fe1e760079b726e3a2645da7d74b022b51c9f841e8a3e765276365fe2fc23407",
+          "runResultsSha256": "452de2ac0b4a0bd4b4935d6959d3e00d666b486f8ee61f35109d7a7e685091b3",
+          "dbtVersion": "1.10.0",
+          "adapter": "sqlite",
+          "results": [
+            {
+              "id": "test.shop.staging_matches_raw",
+              "status": "fail",
+              "failures": 220,
+              "compiledSqlSha256": "28e965a2081051382119e979b4a6300b036578a7afb49a5001f0a3a20e8af4f8"
+            }
+          ]
+        },
+        {
+          "invocationId": "d1b6cc2e-68b3-4599-b3bd-9bcafdeef715",
+          "manifestSha256": "4a71149d4918349dff60230e28582609cb145a5342357bcf51f6fb72e19097e6",
+          "runResultsSha256": "88659174b74827ebc59f0aa49f61c69a99221c3d4ee2df76362d2c2ebd41991c",
+          "dbtVersion": "1.10.0",
+          "adapter": "sqlite",
+          "results": [
+            {
+              "id": "test.shop.orders_match_stage",
+              "status": "pass",
+              "failures": 0,
+              "compiledSqlSha256": "7d00a7f8536905c03d3492cba8745e71f79500fef0efa0e758cbd33fb734cfe3"
+            }
+          ]
+        }
+      ],
+      "outcome": {
+        "state": "review",
+        "reason": "Observed boundary discrepancies require review",
+        "discrepancies": [
+          "test.shop.staging_matches_raw"
+        ],
+        "observations": [
+          {
+            "test": "test.shop.staging_matches_raw",
+            "status": "fail",
+            "runId": "e0ae25b5-5763-407c-9123-b385a61a4d5d"
+          },
+          {
+            "test": "test.shop.orders_match_stage",
+            "status": "pass",
+            "runId": "d1b6cc2e-68b3-4599-b3bd-9bcafdeef715"
+          }
+        ],
+        "trace": [
+          {
+            "stage": "plan",
+            "test": "test.shop.staging_matches_raw",
+            "guard": "review",
+            "policy": "learned"
+          },
+          {
+            "stage": "observation",
+            "test": "test.shop.staging_matches_raw",
+            "status": "fail",
+            "violations": 220
+          },
+          {
+            "stage": "plan",
+            "test": "test.shop.orders_match_stage",
+            "guard": "review",
+            "policy": "boundary fallback"
+          },
+          {
+            "stage": "observation",
+            "test": "test.shop.orders_match_stage",
+            "status": "pass",
+            "violations": 0
+          },
+          {
+            "stage": "plan",
+            "test": null,
+            "guard": "review",
+            "policy": null
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "orders-scale",
+      "runs": [
+        {
+          "invocationId": "4fa5bd24-697e-43e8-b80a-293526b6b5d7",
+          "manifestSha256": "67a2ac2aaffa361d4b8624ddf2a01e6bfab129177351b151b76b19f9aa7bb959",
+          "runResultsSha256": "a8448b6d56e770f41e5f952b5c49ca4d7265488cdea4b81297dcc5287680d0e0",
+          "dbtVersion": "1.10.0",
+          "adapter": "sqlite",
+          "results": [
+            {
+              "id": "test.shop.orders_match_raw",
+              "status": "fail",
+              "failures": 196,
+              "compiledSqlSha256": "dd79dbe1f15d41d3c0587ee4ce4a294d5c701f64242ed046f60451388b3b39bb"
+            },
+            {
+              "id": "test.shop.raw_valid",
+              "status": "pass",
+              "failures": 0,
+              "compiledSqlSha256": "fd367fdbe812ac07aef70894bc9706b09a12dac51270c0ff01ffd550b7778fcb"
+            }
+          ]
+        },
+        {
+          "invocationId": "d18439b3-bb47-494e-af8d-137a9761356f",
+          "manifestSha256": "faba38710fe18579e6be5cc77a4cef5ceb006781ab58823e8aa2e7f191b556c7",
+          "runResultsSha256": "ccf5097f57f57c41f57b7a9f339ab13dcb462fc7c4301c08124f488375c8ac83",
+          "dbtVersion": "1.10.0",
+          "adapter": "sqlite",
+          "results": [
+            {
+              "id": "test.shop.staging_matches_raw",
+              "status": "pass",
+              "failures": 0,
+              "compiledSqlSha256": "28e965a2081051382119e979b4a6300b036578a7afb49a5001f0a3a20e8af4f8"
+            }
+          ]
+        },
+        {
+          "invocationId": "0a5e9dce-df51-4665-b2f6-84e8b3bc39f4",
+          "manifestSha256": "0d1e3e7ee238504aad54764f900203e9042f3e0eadb8c61935eeee3a17a8d4ea",
+          "runResultsSha256": "cbba8c5f1159192d7e5f0faece6a01ab5f9c92716a528f01b49867d64ba59cc0",
+          "dbtVersion": "1.10.0",
+          "adapter": "sqlite",
+          "results": [
+            {
+              "id": "test.shop.orders_match_stage",
+              "status": "fail",
+              "failures": 196,
+              "compiledSqlSha256": "7d00a7f8536905c03d3492cba8745e71f79500fef0efa0e758cbd33fb734cfe3"
+            }
+          ]
+        }
+      ],
+      "outcome": {
+        "state": "review",
+        "reason": "Observed boundary discrepancies require review",
+        "discrepancies": [
+          "test.shop.orders_match_stage"
+        ],
+        "observations": [
+          {
+            "test": "test.shop.staging_matches_raw",
+            "status": "pass",
+            "runId": "d18439b3-bb47-494e-af8d-137a9761356f"
+          },
+          {
+            "test": "test.shop.orders_match_stage",
+            "status": "fail",
+            "runId": "0a5e9dce-df51-4665-b2f6-84e8b3bc39f4"
+          }
+        ],
+        "trace": [
+          {
+            "stage": "plan",
+            "test": "test.shop.staging_matches_raw",
+            "guard": "review",
+            "policy": "learned"
+          },
+          {
+            "stage": "observation",
+            "test": "test.shop.staging_matches_raw",
+            "status": "pass",
+            "violations": 0
+          },
+          {
+            "stage": "plan",
+            "test": "test.shop.orders_match_stage",
+            "guard": "review",
+            "policy": "boundary fallback"
+          },
+          {
+            "stage": "observation",
+            "test": "test.shop.orders_match_stage",
+            "status": "fail",
+            "violations": 196
+          },
+          {
+            "stage": "plan",
+            "test": null,
+            "guard": "review",
+            "policy": null
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "dual-scale",
+      "runs": [
+        {
+          "invocationId": "69fc4b2d-baa7-4aff-9102-f7ebbf2e2963",
+          "manifestSha256": "6dc3698536c1189665bc8a55d49fcc38262eea22be823e7458e0adb1233d5b1d",
+          "runResultsSha256": "8ec747a75bfbb48eac469195eb9ec7a40e727dd410ad72afaa1519f1bd067950",
+          "dbtVersion": "1.10.0",
+          "adapter": "sqlite",
+          "results": [
+            {
+              "id": "test.shop.orders_match_raw",
+              "status": "fail",
+              "failures": 196,
+              "compiledSqlSha256": "dd79dbe1f15d41d3c0587ee4ce4a294d5c701f64242ed046f60451388b3b39bb"
+            },
+            {
+              "id": "test.shop.raw_valid",
+              "status": "pass",
+              "failures": 0,
+              "compiledSqlSha256": "fd367fdbe812ac07aef70894bc9706b09a12dac51270c0ff01ffd550b7778fcb"
+            }
+          ]
+        },
+        {
+          "invocationId": "cae2be99-a555-46bd-9a81-07fc525ae752",
+          "manifestSha256": "a0321739d6417fff5c149bf80dd1d11b8c376aff517d87cfaf26712e62970ebd",
+          "runResultsSha256": "91ef97ad62561aded90c18883e9b70ddd1af6f6245f24eff3300f027adda72af",
+          "dbtVersion": "1.10.0",
+          "adapter": "sqlite",
+          "results": [
+            {
+              "id": "test.shop.staging_matches_raw",
+              "status": "fail",
+              "failures": 220,
+              "compiledSqlSha256": "28e965a2081051382119e979b4a6300b036578a7afb49a5001f0a3a20e8af4f8"
+            }
+          ]
+        },
+        {
+          "invocationId": "7577335a-faae-424b-b382-1ade14d4a2a1",
+          "manifestSha256": "d609a4165e74b97c8116c1be28ccfba19b351fc0820ac40b7a0419f391d71f45",
+          "runResultsSha256": "2d9f92d2346ec316fde740c3bdf70f214a3bbe708d3f583cefec3c4513014206",
+          "dbtVersion": "1.10.0",
+          "adapter": "sqlite",
+          "results": [
+            {
+              "id": "test.shop.orders_match_stage",
+              "status": "fail",
+              "failures": 196,
+              "compiledSqlSha256": "7d00a7f8536905c03d3492cba8745e71f79500fef0efa0e758cbd33fb734cfe3"
+            }
+          ]
+        }
+      ],
+      "outcome": {
+        "state": "review",
+        "reason": "Observed boundary discrepancies require review",
+        "discrepancies": [
+          "test.shop.staging_matches_raw",
+          "test.shop.orders_match_stage"
+        ],
+        "observations": [
+          {
+            "test": "test.shop.staging_matches_raw",
+            "status": "fail",
+            "runId": "cae2be99-a555-46bd-9a81-07fc525ae752"
+          },
+          {
+            "test": "test.shop.orders_match_stage",
+            "status": "fail",
+            "runId": "7577335a-faae-424b-b382-1ade14d4a2a1"
+          }
+        ],
+        "trace": [
+          {
+            "stage": "plan",
+            "test": "test.shop.staging_matches_raw",
+            "guard": "review",
+            "policy": "learned"
+          },
+          {
+            "stage": "observation",
+            "test": "test.shop.staging_matches_raw",
+            "status": "fail",
+            "violations": 220
+          },
+          {
+            "stage": "plan",
+            "test": "test.shop.orders_match_stage",
+            "guard": "review",
+            "policy": "boundary fallback"
+          },
+          {
+            "stage": "observation",
+            "test": "test.shop.orders_match_stage",
+            "status": "fail",
+            "violations": 196
+          },
+          {
+            "stage": "plan",
+            "test": null,
+            "guard": "review",
+            "policy": null
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "compensating",
+      "runs": [
+        {
+          "invocationId": "d0a0fc18-3a88-4e6e-8629-e46060688af2",
+          "manifestSha256": "cded02aea405aafce89b7f2aa84a0e268a67ba70c88551f28947a1015cf9c2a7",
+          "runResultsSha256": "7697246f59f07aa90469d3299b99d4625d2b6963a6a85ef00c3bcaa16f13e05d",
+          "dbtVersion": "1.10.0",
+          "adapter": "sqlite",
+          "results": [
+            {
+              "id": "test.shop.orders_match_raw",
+              "status": "pass",
+              "failures": 0,
+              "compiledSqlSha256": "dd79dbe1f15d41d3c0587ee4ce4a294d5c701f64242ed046f60451388b3b39bb"
+            },
+            {
+              "id": "test.shop.raw_valid",
+              "status": "pass",
+              "failures": 0,
+              "compiledSqlSha256": "fd367fdbe812ac07aef70894bc9706b09a12dac51270c0ff01ffd550b7778fcb"
+            }
+          ]
+        }
+      ],
+      "outcome": {
+        "state": "abstain",
+        "reason": "No relevant discrepancy observed in supplied checks",
+        "discrepancies": [],
+        "observations": [],
+        "trace": [
+          {
+            "stage": "plan",
+            "test": null,
+            "guard": "abstain",
+            "policy": null
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "compensating-upstream",
+      "runs": [
+        {
+          "invocationId": "5e678261-325d-4be6-a535-f0a35fbf163f",
+          "manifestSha256": "454189bc1f902bdb41aaf26eac3433b3a39285b4a94a4bbae6a56a1b970ee605",
+          "runResultsSha256": "2626b4a7bd15fdf94caada5c50cb500e4d86a06cfc9845c36f48078b8a2e3343",
+          "dbtVersion": "1.10.0",
+          "adapter": "sqlite",
+          "results": [
+            {
+              "id": "test.shop.orders_match_raw",
+              "status": "pass",
+              "failures": 0,
+              "compiledSqlSha256": "dd79dbe1f15d41d3c0587ee4ce4a294d5c701f64242ed046f60451388b3b39bb"
+            },
+            {
+              "id": "test.shop.raw_valid",
+              "status": "pass",
+              "failures": 0,
+              "compiledSqlSha256": "fd367fdbe812ac07aef70894bc9706b09a12dac51270c0ff01ffd550b7778fcb"
+            },
+            {
+              "id": "test.shop.staging_matches_raw",
+              "status": "fail",
+              "failures": 220,
+              "compiledSqlSha256": "28e965a2081051382119e979b4a6300b036578a7afb49a5001f0a3a20e8af4f8"
+            }
+          ]
+        },
+        {
+          "invocationId": "65fca7b5-ae8c-4ad3-91a7-f2df525009a8",
+          "manifestSha256": "0512177340654a89ac302916acfd8675e57aae8258d60249cdb7d7ad2086f586",
+          "runResultsSha256": "84bb2aa39ce178c1ab1198b9e95875f1a1bd315976d677cc5870cea1a2fe0a0b",
+          "dbtVersion": "1.10.0",
+          "adapter": "sqlite",
+          "results": [
+            {
+              "id": "test.shop.orders_match_stage",
+              "status": "fail",
+              "failures": 196,
+              "compiledSqlSha256": "7d00a7f8536905c03d3492cba8745e71f79500fef0efa0e758cbd33fb734cfe3"
+            }
+          ]
+        }
+      ],
+      "outcome": {
+        "state": "review",
+        "reason": "Observed boundary discrepancies require review",
+        "discrepancies": [
+          "test.shop.staging_matches_raw",
+          "test.shop.orders_match_stage"
+        ],
+        "observations": [
+          {
+            "test": "test.shop.orders_match_stage",
+            "status": "fail",
+            "runId": "65fca7b5-ae8c-4ad3-91a7-f2df525009a8"
+          }
+        ],
+        "trace": [
+          {
+            "stage": "plan",
+            "test": "test.shop.orders_match_stage",
+            "guard": "abstain",
+            "policy": "boundary fallback"
+          },
+          {
+            "stage": "observation",
+            "test": "test.shop.orders_match_stage",
+            "status": "fail",
+            "violations": 196
+          },
+          {
+            "stage": "plan",
+            "test": null,
+            "guard": "review",
+            "policy": null
+          }
+        ]
+      }
+    }
+  ]
+}

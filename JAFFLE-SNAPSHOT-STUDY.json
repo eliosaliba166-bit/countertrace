@@ -1,0 +1,36 @@
+{
+  "scope": "Five pinned public dbt models, controlled textual edits and formatting controls. Snapshot differences do not establish semantic defects or repair correctness.",
+  "rows": [
+    {
+      "model": "models_customers.sql",
+      "localizedChange": "final",
+      "formattingIgnored": true,
+      "rootChangeDetected": true
+    },
+    {
+      "model": "models_orders.sql",
+      "localizedChange": "order_payments",
+      "formattingIgnored": true,
+      "rootChangeDetected": true
+    },
+    {
+      "model": "models_staging_stg_customers.sql",
+      "localizedChange": "renamed",
+      "formattingIgnored": true,
+      "rootChangeDetected": true
+    },
+    {
+      "model": "models_staging_stg_orders.sql",
+      "localizedChange": "renamed",
+      "formattingIgnored": true,
+      "rootChangeDetected": true
+    },
+    {
+      "model": "models_staging_stg_payments.sql",
+      "localizedChange": "renamed",
+      "formattingIgnored": true,
+      "rootChangeDetected": true
+    }
+  ],
+  "unsupportedTemplateRejected": true
+}

@@ -1,0 +1,2757 @@
+{
+  "summary": {
+    "cases": 144,
+    "strategies": {
+      "active": {
+        "correctPassDecisions": 144,
+        "totalUniqueQueries": 872,
+        "totalProbeSteps": 152,
+        "repairProposals": 76
+      },
+      "fixed": {
+        "correctPassDecisions": 144,
+        "totalUniqueQueries": 966,
+        "totalProbeSteps": 150,
+        "repairProposals": 76
+      }
+    }
+  },
+  "rows": [
+    {
+      "contract": "temperature",
+      "case": "correct",
+      "shouldPass": true,
+      "active": {
+        "status": "Contract matches sampled behavior",
+        "uniqueQueries": 7,
+        "probeSteps": 2,
+        "samplePass": true,
+        "repair": false
+      },
+      "fixed": {
+        "status": "Contract matches sampled behavior",
+        "uniqueQueries": 8,
+        "probeSteps": 3,
+        "samplePass": true,
+        "repair": false
+      }
+    },
+    {
+      "contract": "temperature",
+      "case": "identity",
+      "shouldPass": false,
+      "active": {
+        "status": "Candidate fault identified",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      },
+      "fixed": {
+        "status": "Candidate fault identified",
+        "uniqueQueries": 7,
+        "probeSteps": 2,
+        "samplePass": false,
+        "repair": true
+      }
+    },
+    {
+      "contract": "temperature",
+      "case": "missing offset",
+      "shouldPass": false,
+      "active": {
+        "status": "Candidate fault identified",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      },
+      "fixed": {
+        "status": "Candidate fault identified",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      }
+    },
+    {
+      "contract": "temperature",
+      "case": "wrong scale",
+      "shouldPass": false,
+      "active": {
+        "status": "Candidate fault identified",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      },
+      "fixed": {
+        "status": "Candidate fault identified",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      }
+    },
+    {
+      "contract": "temperature",
+      "case": "reversed",
+      "shouldPass": false,
+      "active": {
+        "status": "Candidate fault identified",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      },
+      "fixed": {
+        "status": "Candidate fault identified",
+        "uniqueQueries": 7,
+        "probeSteps": 2,
+        "samplePass": false,
+        "repair": true
+      }
+    },
+    {
+      "contract": "temperature",
+      "case": "rounded input",
+      "shouldPass": false,
+      "active": {
+        "status": "Candidate fault identified",
+        "uniqueQueries": 7,
+        "probeSteps": 2,
+        "samplePass": false,
+        "repair": true
+      },
+      "fixed": {
+        "status": "Candidate fault identified",
+        "uniqueQueries": 8,
+        "probeSteps": 3,
+        "samplePass": false,
+        "repair": true
+      }
+    },
+    {
+      "contract": "temperature",
+      "case": "unlisted affine",
+      "shouldPass": false,
+      "active": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      },
+      "fixed": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      }
+    },
+    {
+      "contract": "temperature",
+      "case": "nonlinear unknown",
+      "shouldPass": false,
+      "active": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      },
+      "fixed": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      }
+    },
+    {
+      "contract": "temperature",
+      "case": "generated affine 1",
+      "shouldPass": false,
+      "active": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      },
+      "fixed": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      }
+    },
+    {
+      "contract": "temperature",
+      "case": "generated curve 1",
+      "shouldPass": false,
+      "active": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      },
+      "fixed": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      }
+    },
+    {
+      "contract": "temperature",
+      "case": "generated affine 2",
+      "shouldPass": false,
+      "active": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      },
+      "fixed": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      }
+    },
+    {
+      "contract": "temperature",
+      "case": "generated curve 2",
+      "shouldPass": false,
+      "active": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      },
+      "fixed": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      }
+    },
+    {
+      "contract": "temperature",
+      "case": "generated affine 3",
+      "shouldPass": false,
+      "active": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      },
+      "fixed": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      }
+    },
+    {
+      "contract": "temperature",
+      "case": "generated curve 3",
+      "shouldPass": false,
+      "active": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      },
+      "fixed": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      }
+    },
+    {
+      "contract": "temperature",
+      "case": "generated affine 4",
+      "shouldPass": false,
+      "active": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      },
+      "fixed": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      }
+    },
+    {
+      "contract": "temperature",
+      "case": "generated curve 4",
+      "shouldPass": false,
+      "active": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      },
+      "fixed": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      }
+    },
+    {
+      "contract": "temperature",
+      "case": "generated affine 5",
+      "shouldPass": false,
+      "active": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      },
+      "fixed": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      }
+    },
+    {
+      "contract": "temperature",
+      "case": "generated curve 5",
+      "shouldPass": false,
+      "active": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      },
+      "fixed": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      }
+    },
+    {
+      "contract": "temperature",
+      "case": "generated affine 6",
+      "shouldPass": false,
+      "active": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      },
+      "fixed": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      }
+    },
+    {
+      "contract": "temperature",
+      "case": "generated curve 6",
+      "shouldPass": false,
+      "active": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      },
+      "fixed": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      }
+    },
+    {
+      "contract": "temperature",
+      "case": "generated affine 7",
+      "shouldPass": false,
+      "active": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      },
+      "fixed": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      }
+    },
+    {
+      "contract": "temperature",
+      "case": "generated curve 7",
+      "shouldPass": false,
+      "active": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      },
+      "fixed": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      }
+    },
+    {
+      "contract": "temperature",
+      "case": "generated affine 8",
+      "shouldPass": false,
+      "active": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      },
+      "fixed": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      }
+    },
+    {
+      "contract": "temperature",
+      "case": "generated curve 8",
+      "shouldPass": false,
+      "active": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      },
+      "fixed": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      }
+    },
+    {
+      "contract": "temperature",
+      "case": "generated affine 9",
+      "shouldPass": false,
+      "active": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      },
+      "fixed": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      }
+    },
+    {
+      "contract": "temperature",
+      "case": "generated curve 9",
+      "shouldPass": false,
+      "active": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      },
+      "fixed": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      }
+    },
+    {
+      "contract": "temperature",
+      "case": "generated affine 10",
+      "shouldPass": false,
+      "active": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      },
+      "fixed": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      }
+    },
+    {
+      "contract": "temperature",
+      "case": "generated curve 10",
+      "shouldPass": false,
+      "active": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      },
+      "fixed": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      }
+    },
+    {
+      "contract": "temperature",
+      "case": "generated affine 11",
+      "shouldPass": false,
+      "active": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      },
+      "fixed": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      }
+    },
+    {
+      "contract": "temperature",
+      "case": "generated curve 11",
+      "shouldPass": false,
+      "active": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      },
+      "fixed": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      }
+    },
+    {
+      "contract": "temperature",
+      "case": "generated affine 12",
+      "shouldPass": false,
+      "active": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      },
+      "fixed": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      }
+    },
+    {
+      "contract": "temperature",
+      "case": "generated curve 12",
+      "shouldPass": false,
+      "active": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      },
+      "fixed": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      }
+    },
+    {
+      "contract": "temperature",
+      "case": "generated affine 13",
+      "shouldPass": false,
+      "active": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      },
+      "fixed": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      }
+    },
+    {
+      "contract": "temperature",
+      "case": "generated curve 13",
+      "shouldPass": false,
+      "active": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      },
+      "fixed": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      }
+    },
+    {
+      "contract": "temperature",
+      "case": "generated affine 14",
+      "shouldPass": false,
+      "active": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      },
+      "fixed": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      }
+    },
+    {
+      "contract": "temperature",
+      "case": "generated curve 14",
+      "shouldPass": false,
+      "active": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      },
+      "fixed": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      }
+    },
+    {
+      "contract": "temperature",
+      "case": "generated affine 15",
+      "shouldPass": false,
+      "active": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      },
+      "fixed": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      }
+    },
+    {
+      "contract": "temperature",
+      "case": "generated curve 15",
+      "shouldPass": false,
+      "active": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      },
+      "fixed": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      }
+    },
+    {
+      "contract": "temperature",
+      "case": "generated affine 16",
+      "shouldPass": false,
+      "active": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      },
+      "fixed": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      }
+    },
+    {
+      "contract": "temperature",
+      "case": "generated curve 16",
+      "shouldPass": false,
+      "active": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      },
+      "fixed": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      }
+    },
+    {
+      "contract": "temperature",
+      "case": "generated affine 17",
+      "shouldPass": false,
+      "active": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      },
+      "fixed": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      }
+    },
+    {
+      "contract": "temperature",
+      "case": "generated curve 17",
+      "shouldPass": false,
+      "active": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      },
+      "fixed": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      }
+    },
+    {
+      "contract": "temperature",
+      "case": "generated affine 18",
+      "shouldPass": false,
+      "active": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      },
+      "fixed": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      }
+    },
+    {
+      "contract": "temperature",
+      "case": "generated curve 18",
+      "shouldPass": false,
+      "active": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      },
+      "fixed": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      }
+    },
+    {
+      "contract": "temperature",
+      "case": "generated affine 19",
+      "shouldPass": false,
+      "active": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      },
+      "fixed": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      }
+    },
+    {
+      "contract": "temperature",
+      "case": "generated curve 19",
+      "shouldPass": false,
+      "active": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      },
+      "fixed": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      }
+    },
+    {
+      "contract": "temperature",
+      "case": "generated affine 20",
+      "shouldPass": false,
+      "active": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      },
+      "fixed": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      }
+    },
+    {
+      "contract": "temperature",
+      "case": "generated curve 20",
+      "shouldPass": false,
+      "active": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      },
+      "fixed": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      }
+    },
+    {
+      "contract": "mass",
+      "case": "correct",
+      "shouldPass": true,
+      "active": {
+        "status": "Contract matches sampled behavior",
+        "uniqueQueries": 7,
+        "probeSteps": 2,
+        "samplePass": true,
+        "repair": false
+      },
+      "fixed": {
+        "status": "Contract matches sampled behavior",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": true,
+        "repair": false
+      }
+    },
+    {
+      "contract": "mass",
+      "case": "identity",
+      "shouldPass": false,
+      "active": {
+        "status": "Candidate fault identified",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      },
+      "fixed": {
+        "status": "Candidate fault identified",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      }
+    },
+    {
+      "contract": "mass",
+      "case": "missing offset",
+      "shouldPass": true,
+      "active": {
+        "status": "Contract matches sampled behavior",
+        "uniqueQueries": 7,
+        "probeSteps": 2,
+        "samplePass": true,
+        "repair": false
+      },
+      "fixed": {
+        "status": "Contract matches sampled behavior",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": true,
+        "repair": false
+      }
+    },
+    {
+      "contract": "mass",
+      "case": "wrong scale",
+      "shouldPass": false,
+      "active": {
+        "status": "Candidate fault identified",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      },
+      "fixed": {
+        "status": "Candidate fault identified",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      }
+    },
+    {
+      "contract": "mass",
+      "case": "reversed",
+      "shouldPass": false,
+      "active": {
+        "status": "Candidate fault identified",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      },
+      "fixed": {
+        "status": "Candidate fault identified",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      }
+    },
+    {
+      "contract": "mass",
+      "case": "rounded input",
+      "shouldPass": false,
+      "active": {
+        "status": "Candidate fault identified",
+        "uniqueQueries": 7,
+        "probeSteps": 2,
+        "samplePass": false,
+        "repair": true
+      },
+      "fixed": {
+        "status": "Candidate fault identified",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      }
+    },
+    {
+      "contract": "mass",
+      "case": "unlisted affine",
+      "shouldPass": false,
+      "active": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      },
+      "fixed": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      }
+    },
+    {
+      "contract": "mass",
+      "case": "nonlinear unknown",
+      "shouldPass": false,
+      "active": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      },
+      "fixed": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      }
+    },
+    {
+      "contract": "mass",
+      "case": "generated affine 1",
+      "shouldPass": false,
+      "active": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      },
+      "fixed": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      }
+    },
+    {
+      "contract": "mass",
+      "case": "generated curve 1",
+      "shouldPass": false,
+      "active": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      },
+      "fixed": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      }
+    },
+    {
+      "contract": "mass",
+      "case": "generated affine 2",
+      "shouldPass": false,
+      "active": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      },
+      "fixed": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      }
+    },
+    {
+      "contract": "mass",
+      "case": "generated curve 2",
+      "shouldPass": false,
+      "active": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      },
+      "fixed": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      }
+    },
+    {
+      "contract": "mass",
+      "case": "generated affine 3",
+      "shouldPass": false,
+      "active": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      },
+      "fixed": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      }
+    },
+    {
+      "contract": "mass",
+      "case": "generated curve 3",
+      "shouldPass": false,
+      "active": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      },
+      "fixed": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      }
+    },
+    {
+      "contract": "mass",
+      "case": "generated affine 4",
+      "shouldPass": false,
+      "active": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      },
+      "fixed": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      }
+    },
+    {
+      "contract": "mass",
+      "case": "generated curve 4",
+      "shouldPass": false,
+      "active": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      },
+      "fixed": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      }
+    },
+    {
+      "contract": "mass",
+      "case": "generated affine 5",
+      "shouldPass": false,
+      "active": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      },
+      "fixed": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      }
+    },
+    {
+      "contract": "mass",
+      "case": "generated curve 5",
+      "shouldPass": false,
+      "active": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      },
+      "fixed": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      }
+    },
+    {
+      "contract": "mass",
+      "case": "generated affine 6",
+      "shouldPass": false,
+      "active": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      },
+      "fixed": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      }
+    },
+    {
+      "contract": "mass",
+      "case": "generated curve 6",
+      "shouldPass": false,
+      "active": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      },
+      "fixed": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      }
+    },
+    {
+      "contract": "mass",
+      "case": "generated affine 7",
+      "shouldPass": false,
+      "active": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      },
+      "fixed": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      }
+    },
+    {
+      "contract": "mass",
+      "case": "generated curve 7",
+      "shouldPass": false,
+      "active": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      },
+      "fixed": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      }
+    },
+    {
+      "contract": "mass",
+      "case": "generated affine 8",
+      "shouldPass": false,
+      "active": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      },
+      "fixed": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      }
+    },
+    {
+      "contract": "mass",
+      "case": "generated curve 8",
+      "shouldPass": false,
+      "active": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      },
+      "fixed": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      }
+    },
+    {
+      "contract": "mass",
+      "case": "generated affine 9",
+      "shouldPass": false,
+      "active": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      },
+      "fixed": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      }
+    },
+    {
+      "contract": "mass",
+      "case": "generated curve 9",
+      "shouldPass": false,
+      "active": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      },
+      "fixed": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      }
+    },
+    {
+      "contract": "mass",
+      "case": "generated affine 10",
+      "shouldPass": false,
+      "active": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      },
+      "fixed": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      }
+    },
+    {
+      "contract": "mass",
+      "case": "generated curve 10",
+      "shouldPass": false,
+      "active": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      },
+      "fixed": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      }
+    },
+    {
+      "contract": "mass",
+      "case": "generated affine 11",
+      "shouldPass": false,
+      "active": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      },
+      "fixed": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      }
+    },
+    {
+      "contract": "mass",
+      "case": "generated curve 11",
+      "shouldPass": false,
+      "active": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      },
+      "fixed": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      }
+    },
+    {
+      "contract": "mass",
+      "case": "generated affine 12",
+      "shouldPass": false,
+      "active": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      },
+      "fixed": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      }
+    },
+    {
+      "contract": "mass",
+      "case": "generated curve 12",
+      "shouldPass": false,
+      "active": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      },
+      "fixed": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      }
+    },
+    {
+      "contract": "mass",
+      "case": "generated affine 13",
+      "shouldPass": false,
+      "active": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      },
+      "fixed": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      }
+    },
+    {
+      "contract": "mass",
+      "case": "generated curve 13",
+      "shouldPass": false,
+      "active": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      },
+      "fixed": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      }
+    },
+    {
+      "contract": "mass",
+      "case": "generated affine 14",
+      "shouldPass": false,
+      "active": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      },
+      "fixed": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      }
+    },
+    {
+      "contract": "mass",
+      "case": "generated curve 14",
+      "shouldPass": false,
+      "active": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      },
+      "fixed": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      }
+    },
+    {
+      "contract": "mass",
+      "case": "generated affine 15",
+      "shouldPass": false,
+      "active": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      },
+      "fixed": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      }
+    },
+    {
+      "contract": "mass",
+      "case": "generated curve 15",
+      "shouldPass": false,
+      "active": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      },
+      "fixed": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      }
+    },
+    {
+      "contract": "mass",
+      "case": "generated affine 16",
+      "shouldPass": false,
+      "active": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      },
+      "fixed": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      }
+    },
+    {
+      "contract": "mass",
+      "case": "generated curve 16",
+      "shouldPass": false,
+      "active": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      },
+      "fixed": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      }
+    },
+    {
+      "contract": "mass",
+      "case": "generated affine 17",
+      "shouldPass": false,
+      "active": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      },
+      "fixed": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      }
+    },
+    {
+      "contract": "mass",
+      "case": "generated curve 17",
+      "shouldPass": false,
+      "active": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      },
+      "fixed": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      }
+    },
+    {
+      "contract": "mass",
+      "case": "generated affine 18",
+      "shouldPass": false,
+      "active": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      },
+      "fixed": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      }
+    },
+    {
+      "contract": "mass",
+      "case": "generated curve 18",
+      "shouldPass": false,
+      "active": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      },
+      "fixed": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      }
+    },
+    {
+      "contract": "mass",
+      "case": "generated affine 19",
+      "shouldPass": false,
+      "active": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      },
+      "fixed": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      }
+    },
+    {
+      "contract": "mass",
+      "case": "generated curve 19",
+      "shouldPass": false,
+      "active": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      },
+      "fixed": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      }
+    },
+    {
+      "contract": "mass",
+      "case": "generated affine 20",
+      "shouldPass": false,
+      "active": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      },
+      "fixed": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      }
+    },
+    {
+      "contract": "mass",
+      "case": "generated curve 20",
+      "shouldPass": false,
+      "active": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      },
+      "fixed": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      }
+    },
+    {
+      "contract": "volume",
+      "case": "correct",
+      "shouldPass": true,
+      "active": {
+        "status": "Contract matches sampled behavior",
+        "uniqueQueries": 7,
+        "probeSteps": 2,
+        "samplePass": true,
+        "repair": false
+      },
+      "fixed": {
+        "status": "Contract matches sampled behavior",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": true,
+        "repair": false
+      }
+    },
+    {
+      "contract": "volume",
+      "case": "identity",
+      "shouldPass": false,
+      "active": {
+        "status": "Candidate fault identified",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      },
+      "fixed": {
+        "status": "Candidate fault identified",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      }
+    },
+    {
+      "contract": "volume",
+      "case": "missing offset",
+      "shouldPass": true,
+      "active": {
+        "status": "Contract matches sampled behavior",
+        "uniqueQueries": 7,
+        "probeSteps": 2,
+        "samplePass": true,
+        "repair": false
+      },
+      "fixed": {
+        "status": "Contract matches sampled behavior",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": true,
+        "repair": false
+      }
+    },
+    {
+      "contract": "volume",
+      "case": "wrong scale",
+      "shouldPass": false,
+      "active": {
+        "status": "Candidate fault identified",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      },
+      "fixed": {
+        "status": "Candidate fault identified",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      }
+    },
+    {
+      "contract": "volume",
+      "case": "reversed",
+      "shouldPass": false,
+      "active": {
+        "status": "Candidate fault identified",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      },
+      "fixed": {
+        "status": "Candidate fault identified",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      }
+    },
+    {
+      "contract": "volume",
+      "case": "rounded input",
+      "shouldPass": false,
+      "active": {
+        "status": "Candidate fault identified",
+        "uniqueQueries": 7,
+        "probeSteps": 2,
+        "samplePass": false,
+        "repair": true
+      },
+      "fixed": {
+        "status": "Candidate fault identified",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      }
+    },
+    {
+      "contract": "volume",
+      "case": "unlisted affine",
+      "shouldPass": false,
+      "active": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      },
+      "fixed": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      }
+    },
+    {
+      "contract": "volume",
+      "case": "nonlinear unknown",
+      "shouldPass": false,
+      "active": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      },
+      "fixed": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      }
+    },
+    {
+      "contract": "volume",
+      "case": "generated affine 1",
+      "shouldPass": false,
+      "active": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      },
+      "fixed": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      }
+    },
+    {
+      "contract": "volume",
+      "case": "generated curve 1",
+      "shouldPass": false,
+      "active": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      },
+      "fixed": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      }
+    },
+    {
+      "contract": "volume",
+      "case": "generated affine 2",
+      "shouldPass": false,
+      "active": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      },
+      "fixed": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      }
+    },
+    {
+      "contract": "volume",
+      "case": "generated curve 2",
+      "shouldPass": false,
+      "active": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      },
+      "fixed": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      }
+    },
+    {
+      "contract": "volume",
+      "case": "generated affine 3",
+      "shouldPass": false,
+      "active": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      },
+      "fixed": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      }
+    },
+    {
+      "contract": "volume",
+      "case": "generated curve 3",
+      "shouldPass": false,
+      "active": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      },
+      "fixed": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      }
+    },
+    {
+      "contract": "volume",
+      "case": "generated affine 4",
+      "shouldPass": false,
+      "active": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      },
+      "fixed": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      }
+    },
+    {
+      "contract": "volume",
+      "case": "generated curve 4",
+      "shouldPass": false,
+      "active": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      },
+      "fixed": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      }
+    },
+    {
+      "contract": "volume",
+      "case": "generated affine 5",
+      "shouldPass": false,
+      "active": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      },
+      "fixed": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      }
+    },
+    {
+      "contract": "volume",
+      "case": "generated curve 5",
+      "shouldPass": false,
+      "active": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      },
+      "fixed": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      }
+    },
+    {
+      "contract": "volume",
+      "case": "generated affine 6",
+      "shouldPass": false,
+      "active": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      },
+      "fixed": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      }
+    },
+    {
+      "contract": "volume",
+      "case": "generated curve 6",
+      "shouldPass": false,
+      "active": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      },
+      "fixed": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      }
+    },
+    {
+      "contract": "volume",
+      "case": "generated affine 7",
+      "shouldPass": false,
+      "active": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      },
+      "fixed": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      }
+    },
+    {
+      "contract": "volume",
+      "case": "generated curve 7",
+      "shouldPass": false,
+      "active": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      },
+      "fixed": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      }
+    },
+    {
+      "contract": "volume",
+      "case": "generated affine 8",
+      "shouldPass": false,
+      "active": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      },
+      "fixed": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      }
+    },
+    {
+      "contract": "volume",
+      "case": "generated curve 8",
+      "shouldPass": false,
+      "active": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      },
+      "fixed": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      }
+    },
+    {
+      "contract": "volume",
+      "case": "generated affine 9",
+      "shouldPass": false,
+      "active": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      },
+      "fixed": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      }
+    },
+    {
+      "contract": "volume",
+      "case": "generated curve 9",
+      "shouldPass": false,
+      "active": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      },
+      "fixed": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      }
+    },
+    {
+      "contract": "volume",
+      "case": "generated affine 10",
+      "shouldPass": false,
+      "active": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      },
+      "fixed": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      }
+    },
+    {
+      "contract": "volume",
+      "case": "generated curve 10",
+      "shouldPass": false,
+      "active": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      },
+      "fixed": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      }
+    },
+    {
+      "contract": "volume",
+      "case": "generated affine 11",
+      "shouldPass": false,
+      "active": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      },
+      "fixed": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      }
+    },
+    {
+      "contract": "volume",
+      "case": "generated curve 11",
+      "shouldPass": false,
+      "active": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      },
+      "fixed": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      }
+    },
+    {
+      "contract": "volume",
+      "case": "generated affine 12",
+      "shouldPass": false,
+      "active": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      },
+      "fixed": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      }
+    },
+    {
+      "contract": "volume",
+      "case": "generated curve 12",
+      "shouldPass": false,
+      "active": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      },
+      "fixed": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      }
+    },
+    {
+      "contract": "volume",
+      "case": "generated affine 13",
+      "shouldPass": false,
+      "active": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      },
+      "fixed": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      }
+    },
+    {
+      "contract": "volume",
+      "case": "generated curve 13",
+      "shouldPass": false,
+      "active": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      },
+      "fixed": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      }
+    },
+    {
+      "contract": "volume",
+      "case": "generated affine 14",
+      "shouldPass": false,
+      "active": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      },
+      "fixed": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      }
+    },
+    {
+      "contract": "volume",
+      "case": "generated curve 14",
+      "shouldPass": false,
+      "active": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      },
+      "fixed": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      }
+    },
+    {
+      "contract": "volume",
+      "case": "generated affine 15",
+      "shouldPass": false,
+      "active": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      },
+      "fixed": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      }
+    },
+    {
+      "contract": "volume",
+      "case": "generated curve 15",
+      "shouldPass": false,
+      "active": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      },
+      "fixed": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      }
+    },
+    {
+      "contract": "volume",
+      "case": "generated affine 16",
+      "shouldPass": false,
+      "active": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      },
+      "fixed": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      }
+    },
+    {
+      "contract": "volume",
+      "case": "generated curve 16",
+      "shouldPass": false,
+      "active": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      },
+      "fixed": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      }
+    },
+    {
+      "contract": "volume",
+      "case": "generated affine 17",
+      "shouldPass": false,
+      "active": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      },
+      "fixed": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      }
+    },
+    {
+      "contract": "volume",
+      "case": "generated curve 17",
+      "shouldPass": false,
+      "active": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      },
+      "fixed": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      }
+    },
+    {
+      "contract": "volume",
+      "case": "generated affine 18",
+      "shouldPass": false,
+      "active": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      },
+      "fixed": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      }
+    },
+    {
+      "contract": "volume",
+      "case": "generated curve 18",
+      "shouldPass": false,
+      "active": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      },
+      "fixed": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      }
+    },
+    {
+      "contract": "volume",
+      "case": "generated affine 19",
+      "shouldPass": false,
+      "active": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      },
+      "fixed": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      }
+    },
+    {
+      "contract": "volume",
+      "case": "generated curve 19",
+      "shouldPass": false,
+      "active": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      },
+      "fixed": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      }
+    },
+    {
+      "contract": "volume",
+      "case": "generated affine 20",
+      "shouldPass": false,
+      "active": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      },
+      "fixed": {
+        "status": "Affine deviation inferred",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": true
+      }
+    },
+    {
+      "contract": "volume",
+      "case": "generated curve 20",
+      "shouldPass": false,
+      "active": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 6,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      },
+      "fixed": {
+        "status": "Outside hypothesis set",
+        "uniqueQueries": 7,
+        "probeSteps": 1,
+        "samplePass": false,
+        "repair": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,1029 @@
+{
+  "scope": "Exploratory exact-node evaluation on 15 public DataTrace tasks across three projects. Static graph, symptom parsing and optional issue mentions only. No upstream agents or SQL executed. Columns and constraints cannot match. This is not official DataTrace grading. These tasks were previously inspected, so this is not a pristine held-out test.",
+  "source": "https://github.com/HKUSTDial/datatrace",
+  "gitBlobs": {
+    "project_ecom.py": "097f8feb301933cceea0fd222b2eb7f5e9f8b03d",
+    "project_retails.py": "6eae64f31c1fc69d0355e70dd0bee4a2fc0e967e",
+    "project_warehouse.py": "a8d6f523931c2d62a65e336b9fb4b38bdeec881e",
+    "tasks.jsonl": "96394afcb3539daff0b5163bd28810ebfb87af82"
+  },
+  "metrics": {
+    "learned": {
+      "total": 15,
+      "ranked": 15,
+      "top1": 2,
+      "top3": 8,
+      "meanReciprocalRank": 0.3723015873015873
+    },
+    "distance": {
+      "total": 15,
+      "ranked": 15,
+      "top1": 2,
+      "top3": 6,
+      "meanReciprocalRank": 0.3445238095238095
+    },
+    "modelOnly": {
+      "total": 15,
+      "ranked": 15,
+      "top1": 2,
+      "top3": 7,
+      "meanReciprocalRank": 0.3111111111111111
+    },
+    "issueAware": {
+      "total": 15,
+      "ranked": 15,
+      "top1": 3,
+      "top3": 7,
+      "meanReciprocalRank": 0.39174603174603173
+    },
+    "fused": {
+      "total": 15,
+      "ranked": 15,
+      "top1": 3,
+      "top3": 8,
+      "meanReciprocalRank": 0.40841269841269845
+    }
+  },
+  "projects": {
+    "ecom": {
+      "total": 5,
+      "top1": {
+        "learned": 1,
+        "distance": 1,
+        "modelOnly": 1,
+        "issueAware": 1,
+        "fused": 1
+      },
+      "top3": {
+        "learned": 3,
+        "distance": 2,
+        "modelOnly": 3,
+        "issueAware": 2,
+        "fused": 3
+      }
+    },
+    "retails": {
+      "total": 5,
+      "top1": {
+        "learned": 1,
+        "distance": 1,
+        "modelOnly": 1,
+        "issueAware": 1,
+        "fused": 1
+      },
+      "top3": {
+        "learned": 3,
+        "distance": 2,
+        "modelOnly": 2,
+        "issueAware": 2,
+        "fused": 3
+      }
+    },
+    "warehouse": {
+      "total": 5,
+      "top1": {
+        "learned": 0,
+        "distance": 0,
+        "modelOnly": 0,
+        "issueAware": 1,
+        "fused": 1
+      },
+      "top3": {
+        "learned": 2,
+        "distance": 2,
+        "modelOnly": 2,
+        "issueAware": 3,
+        "fused": 2
+      }
+    }
+  },
+  "paired": {
+    "learnedVsDistance": {
+      "top1": {
+        "first": "learned",
+        "second": "distance",
+        "firstOnly": 0,
+        "secondOnly": 0,
+        "both": 2
+      },
+      "top3": {
+        "first": "learned",
+        "second": "distance",
+        "firstOnly": 2,
+        "secondOnly": 0,
+        "both": 6
+      }
+    },
+    "fusedVsLearned": {
+      "top1": {
+        "first": "fused",
+        "second": "learned",
+        "firstOnly": 1,
+        "secondOnly": 0,
+        "both": 2
+      },
+      "top3": {
+        "first": "fused",
+        "second": "learned",
+        "firstOnly": 0,
+        "secondOnly": 0,
+        "both": 8
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "ecom::null_injection",
+      "project": "ecom",
+      "goldNode": "table:raw_payments",
+      "ranks": {
+        "learned": 7,
+        "distance": 7,
+        "modelOnly": 0,
+        "issueAware": 7,
+        "fused": 7
+      },
+      "prediction": {
+        "learned": [
+          "model.dt.fct_orders",
+          "model.dt.stg_customers",
+          "model.dt.stg_orders",
+          "model.dt.stg_payments",
+          "source.dt.raw_customers",
+          "source.dt.raw_orders",
+          "source.dt.raw_payments"
+        ],
+        "distance": [
+          "model.dt.fct_orders",
+          "model.dt.stg_customers",
+          "model.dt.stg_orders",
+          "model.dt.stg_payments",
+          "source.dt.raw_customers",
+          "source.dt.raw_orders",
+          "source.dt.raw_payments"
+        ],
+        "modelOnly": [
+          "model.dt.fct_orders",
+          "model.dt.stg_customers",
+          "model.dt.stg_orders",
+          "model.dt.stg_payments"
+        ],
+        "issueAware": [
+          "model.dt.fct_orders",
+          "model.dt.stg_customers",
+          "model.dt.stg_orders",
+          "model.dt.stg_payments",
+          "source.dt.raw_customers",
+          "source.dt.raw_orders",
+          "source.dt.raw_payments"
+        ],
+        "fused": [
+          "model.dt.fct_orders",
+          "model.dt.stg_customers",
+          "model.dt.stg_orders",
+          "model.dt.stg_payments",
+          "source.dt.raw_customers",
+          "source.dt.raw_orders",
+          "source.dt.raw_payments"
+        ]
+      }
+    },
+    {
+      "id": "ecom::duplicate_pk",
+      "project": "ecom",
+      "goldNode": "table:raw_orders",
+      "ranks": {
+        "learned": 6,
+        "distance": 6,
+        "modelOnly": 0,
+        "issueAware": 6,
+        "fused": 6
+      },
+      "prediction": {
+        "learned": [
+          "model.dt.fct_orders",
+          "model.dt.stg_customers",
+          "model.dt.stg_orders",
+          "model.dt.stg_payments",
+          "source.dt.raw_customers",
+          "source.dt.raw_orders",
+          "source.dt.raw_payments"
+        ],
+        "distance": [
+          "model.dt.fct_orders",
+          "model.dt.stg_customers",
+          "model.dt.stg_orders",
+          "model.dt.stg_payments",
+          "source.dt.raw_customers",
+          "source.dt.raw_orders",
+          "source.dt.raw_payments"
+        ],
+        "modelOnly": [
+          "model.dt.fct_orders",
+          "model.dt.stg_customers",
+          "model.dt.stg_orders",
+          "model.dt.stg_payments"
+        ],
+        "issueAware": [
+          "model.dt.fct_orders",
+          "model.dt.stg_customers",
+          "model.dt.stg_orders",
+          "model.dt.stg_payments",
+          "source.dt.raw_customers",
+          "source.dt.raw_orders",
+          "source.dt.raw_payments"
+        ],
+        "fused": [
+          "model.dt.fct_orders",
+          "model.dt.stg_customers",
+          "model.dt.stg_orders",
+          "model.dt.stg_payments",
+          "source.dt.raw_customers",
+          "source.dt.raw_orders",
+          "source.dt.raw_payments"
+        ]
+      }
+    },
+    {
+      "id": "ecom::incorrect_join_key",
+      "project": "ecom",
+      "goldNode": "model:fct_orders",
+      "ranks": {
+        "learned": 1,
+        "distance": 1,
+        "modelOnly": 1,
+        "issueAware": 1,
+        "fused": 1
+      },
+      "prediction": {
+        "learned": [
+          "model.dt.fct_orders",
+          "model.dt.stg_customers",
+          "model.dt.stg_orders",
+          "model.dt.stg_payments",
+          "source.dt.raw_customers",
+          "source.dt.raw_orders",
+          "source.dt.raw_payments"
+        ],
+        "distance": [
+          "model.dt.fct_orders",
+          "model.dt.stg_customers",
+          "model.dt.stg_orders",
+          "model.dt.stg_payments",
+          "source.dt.raw_customers",
+          "source.dt.raw_orders",
+          "source.dt.raw_payments"
+        ],
+        "modelOnly": [
+          "model.dt.fct_orders",
+          "model.dt.stg_customers",
+          "model.dt.stg_orders",
+          "model.dt.stg_payments"
+        ],
+        "issueAware": [
+          "model.dt.fct_orders",
+          "model.dt.stg_customers",
+          "model.dt.stg_orders",
+          "model.dt.stg_payments",
+          "source.dt.raw_customers",
+          "source.dt.raw_orders",
+          "source.dt.raw_payments"
+        ],
+        "fused": [
+          "model.dt.fct_orders",
+          "model.dt.stg_customers",
+          "model.dt.stg_orders",
+          "model.dt.stg_payments",
+          "source.dt.raw_customers",
+          "source.dt.raw_orders",
+          "source.dt.raw_payments"
+        ]
+      }
+    },
+    {
+      "id": "ecom::off_by_one_temporal",
+      "project": "ecom",
+      "goldNode": "model:stg_orders",
+      "ranks": {
+        "learned": 2,
+        "distance": 4,
+        "modelOnly": 2,
+        "issueAware": 4,
+        "fused": 2
+      },
+      "prediction": {
+        "learned": [
+          "model.dt.stg_customers",
+          "model.dt.stg_orders",
+          "source.dt.raw_customers",
+          "source.dt.raw_orders",
+          "model.dt.dim_customers",
+          "model.dt.fct_orders",
+          "model.dt.stg_payments",
+          "source.dt.raw_payments"
+        ],
+        "distance": [
+          "model.dt.dim_customers",
+          "model.dt.fct_orders",
+          "model.dt.stg_customers",
+          "model.dt.stg_orders",
+          "source.dt.raw_customers",
+          "source.dt.raw_orders",
+          "model.dt.stg_payments",
+          "source.dt.raw_payments"
+        ],
+        "modelOnly": [
+          "model.dt.stg_customers",
+          "model.dt.stg_orders",
+          "model.dt.dim_customers",
+          "model.dt.fct_orders",
+          "model.dt.stg_payments"
+        ],
+        "issueAware": [
+          "model.dt.dim_customers",
+          "model.dt.fct_orders",
+          "model.dt.stg_customers",
+          "model.dt.stg_orders",
+          "source.dt.raw_customers",
+          "source.dt.raw_orders",
+          "model.dt.stg_payments",
+          "source.dt.raw_payments"
+        ],
+        "fused": [
+          "model.dt.stg_customers",
+          "model.dt.stg_orders",
+          "source.dt.raw_customers",
+          "source.dt.raw_orders",
+          "model.dt.dim_customers",
+          "model.dt.fct_orders",
+          "model.dt.stg_payments",
+          "source.dt.raw_payments"
+        ]
+      }
+    },
+    {
+      "id": "ecom::column_rename",
+      "project": "ecom",
+      "goldNode": "model:stg_customers",
+      "ranks": {
+        "learned": 2,
+        "distance": 2,
+        "modelOnly": 2,
+        "issueAware": 2,
+        "fused": 2
+      },
+      "prediction": {
+        "learned": [
+          "model.dt.fct_orders",
+          "model.dt.stg_customers",
+          "model.dt.stg_orders",
+          "model.dt.stg_payments",
+          "source.dt.raw_customers",
+          "source.dt.raw_orders",
+          "source.dt.raw_payments"
+        ],
+        "distance": [
+          "model.dt.fct_orders",
+          "model.dt.stg_customers",
+          "model.dt.stg_orders",
+          "model.dt.stg_payments",
+          "source.dt.raw_customers",
+          "source.dt.raw_orders",
+          "source.dt.raw_payments"
+        ],
+        "modelOnly": [
+          "model.dt.fct_orders",
+          "model.dt.stg_customers",
+          "model.dt.stg_orders",
+          "model.dt.stg_payments"
+        ],
+        "issueAware": [
+          "model.dt.fct_orders",
+          "model.dt.stg_customers",
+          "model.dt.stg_orders",
+          "model.dt.stg_payments",
+          "source.dt.raw_customers",
+          "source.dt.raw_orders",
+          "source.dt.raw_payments"
+        ],
+        "fused": [
+          "model.dt.fct_orders",
+          "model.dt.stg_customers",
+          "model.dt.stg_orders",
+          "model.dt.stg_payments",
+          "source.dt.raw_customers",
+          "source.dt.raw_orders",
+          "source.dt.raw_payments"
+        ]
+      }
+    },
+    {
+      "id": "retails::null_injection",
+      "project": "retails",
+      "goldNode": "table:customer",
+      "ranks": {
+        "learned": 5,
+        "distance": 5,
+        "modelOnly": 0,
+        "issueAware": 5,
+        "fused": 5
+      },
+      "prediction": {
+        "learned": [
+          "model.dt.fct_customer",
+          "model.dt.stg_customer",
+          "model.dt.stg_nation",
+          "model.dt.stg_orders",
+          "source.dt.customer",
+          "source.dt.nation",
+          "source.dt.orders"
+        ],
+        "distance": [
+          "model.dt.fct_customer",
+          "model.dt.stg_customer",
+          "model.dt.stg_nation",
+          "model.dt.stg_orders",
+          "source.dt.customer",
+          "source.dt.nation",
+          "source.dt.orders"
+        ],
+        "modelOnly": [
+          "model.dt.fct_customer",
+          "model.dt.stg_customer",
+          "model.dt.stg_nation",
+          "model.dt.stg_orders"
+        ],
+        "issueAware": [
+          "model.dt.fct_customer",
+          "model.dt.stg_customer",
+          "model.dt.stg_nation",
+          "model.dt.stg_orders",
+          "source.dt.customer",
+          "source.dt.nation",
+          "source.dt.orders"
+        ],
+        "fused": [
+          "model.dt.fct_customer",
+          "model.dt.stg_customer",
+          "model.dt.stg_nation",
+          "model.dt.stg_orders",
+          "source.dt.customer",
+          "source.dt.nation",
+          "source.dt.orders"
+        ]
+      }
+    },
+    {
+      "id": "retails::duplicate_pk",
+      "project": "retails",
+      "goldNode": "table:customer",
+      "ranks": {
+        "learned": 3,
+        "distance": 5,
+        "modelOnly": 0,
+        "issueAware": 5,
+        "fused": 3
+      },
+      "prediction": {
+        "learned": [
+          "model.dt.stg_customer",
+          "model.dt.stg_nation",
+          "source.dt.customer",
+          "source.dt.nation",
+          "model.dt.dim_nation",
+          "model.dt.fct_customer",
+          "model.dt.stg_orders",
+          "model.dt.stg_supplier",
+          "source.dt.region",
+          "source.dt.orders",
+          "source.dt.supplier"
+        ],
+        "distance": [
+          "model.dt.dim_nation",
+          "model.dt.fct_customer",
+          "model.dt.stg_customer",
+          "model.dt.stg_nation",
+          "source.dt.customer",
+          "source.dt.nation",
+          "model.dt.stg_orders",
+          "model.dt.stg_supplier",
+          "source.dt.region",
+          "source.dt.orders",
+          "source.dt.supplier"
+        ],
+        "modelOnly": [
+          "model.dt.stg_customer",
+          "model.dt.stg_nation",
+          "model.dt.dim_nation",
+          "model.dt.fct_customer",
+          "model.dt.stg_orders",
+          "model.dt.stg_supplier"
+        ],
+        "issueAware": [
+          "model.dt.dim_nation",
+          "model.dt.fct_customer",
+          "model.dt.stg_customer",
+          "model.dt.stg_nation",
+          "source.dt.customer",
+          "source.dt.nation",
+          "model.dt.stg_orders",
+          "model.dt.stg_supplier",
+          "source.dt.region",
+          "source.dt.orders",
+          "source.dt.supplier"
+        ],
+        "fused": [
+          "model.dt.stg_customer",
+          "model.dt.stg_nation",
+          "source.dt.customer",
+          "source.dt.nation",
+          "model.dt.dim_nation",
+          "model.dt.fct_customer",
+          "model.dt.stg_orders",
+          "model.dt.stg_supplier",
+          "source.dt.region",
+          "source.dt.orders",
+          "source.dt.supplier"
+        ]
+      }
+    },
+    {
+      "id": "retails::incorrect_join_key",
+      "project": "retails",
+      "goldNode": "model:fct_customer",
+      "ranks": {
+        "learned": 1,
+        "distance": 1,
+        "modelOnly": 1,
+        "issueAware": 1,
+        "fused": 1
+      },
+      "prediction": {
+        "learned": [
+          "model.dt.fct_customer",
+          "model.dt.stg_customer",
+          "model.dt.stg_nation",
+          "model.dt.stg_orders",
+          "source.dt.customer",
+          "source.dt.nation",
+          "source.dt.orders"
+        ],
+        "distance": [
+          "model.dt.fct_customer",
+          "model.dt.stg_customer",
+          "model.dt.stg_nation",
+          "model.dt.stg_orders",
+          "source.dt.customer",
+          "source.dt.nation",
+          "source.dt.orders"
+        ],
+        "modelOnly": [
+          "model.dt.fct_customer",
+          "model.dt.stg_customer",
+          "model.dt.stg_nation",
+          "model.dt.stg_orders"
+        ],
+        "issueAware": [
+          "model.dt.fct_customer",
+          "model.dt.stg_customer",
+          "model.dt.stg_nation",
+          "model.dt.stg_orders",
+          "source.dt.customer",
+          "source.dt.nation",
+          "source.dt.orders"
+        ],
+        "fused": [
+          "model.dt.fct_customer",
+          "model.dt.stg_customer",
+          "model.dt.stg_nation",
+          "model.dt.stg_orders",
+          "source.dt.customer",
+          "source.dt.nation",
+          "source.dt.orders"
+        ]
+      }
+    },
+    {
+      "id": "retails::off_by_one_temporal",
+      "project": "retails",
+      "goldNode": "model:stg_orders",
+      "ranks": {
+        "learned": 4,
+        "distance": 4,
+        "modelOnly": 4,
+        "issueAware": 4,
+        "fused": 4
+      },
+      "prediction": {
+        "learned": [
+          "model.dt.fct_customer",
+          "model.dt.stg_customer",
+          "model.dt.stg_nation",
+          "model.dt.stg_orders",
+          "source.dt.customer",
+          "source.dt.nation",
+          "source.dt.orders"
+        ],
+        "distance": [
+          "model.dt.fct_customer",
+          "model.dt.stg_customer",
+          "model.dt.stg_nation",
+          "model.dt.stg_orders",
+          "source.dt.customer",
+          "source.dt.nation",
+          "source.dt.orders"
+        ],
+        "modelOnly": [
+          "model.dt.fct_customer",
+          "model.dt.stg_customer",
+          "model.dt.stg_nation",
+          "model.dt.stg_orders"
+        ],
+        "issueAware": [
+          "model.dt.fct_customer",
+          "model.dt.stg_customer",
+          "model.dt.stg_nation",
+          "model.dt.stg_orders",
+          "source.dt.customer",
+          "source.dt.nation",
+          "source.dt.orders"
+        ],
+        "fused": [
+          "model.dt.fct_customer",
+          "model.dt.stg_customer",
+          "model.dt.stg_nation",
+          "model.dt.stg_orders",
+          "source.dt.customer",
+          "source.dt.nation",
+          "source.dt.orders"
+        ]
+      }
+    },
+    {
+      "id": "retails::column_rename",
+      "project": "retails",
+      "goldNode": "model:stg_nation",
+      "ranks": {
+        "learned": 3,
+        "distance": 3,
+        "modelOnly": 3,
+        "issueAware": 3,
+        "fused": 3
+      },
+      "prediction": {
+        "learned": [
+          "model.dt.fct_customer",
+          "model.dt.stg_customer",
+          "model.dt.stg_nation",
+          "model.dt.stg_orders",
+          "source.dt.customer",
+          "source.dt.nation",
+          "source.dt.orders"
+        ],
+        "distance": [
+          "model.dt.fct_customer",
+          "model.dt.stg_customer",
+          "model.dt.stg_nation",
+          "model.dt.stg_orders",
+          "source.dt.customer",
+          "source.dt.nation",
+          "source.dt.orders"
+        ],
+        "modelOnly": [
+          "model.dt.fct_customer",
+          "model.dt.stg_customer",
+          "model.dt.stg_nation",
+          "model.dt.stg_orders"
+        ],
+        "issueAware": [
+          "model.dt.fct_customer",
+          "model.dt.stg_customer",
+          "model.dt.stg_nation",
+          "model.dt.stg_orders",
+          "source.dt.customer",
+          "source.dt.nation",
+          "source.dt.orders"
+        ],
+        "fused": [
+          "model.dt.fct_customer",
+          "model.dt.stg_customer",
+          "model.dt.stg_nation",
+          "model.dt.stg_orders",
+          "source.dt.customer",
+          "source.dt.nation",
+          "source.dt.orders"
+        ]
+      }
+    },
+    {
+      "id": "warehouse::null_injection",
+      "project": "warehouse",
+      "goldNode": "column:raw_customers.country_code",
+      "ranks": {
+        "learned": 0,
+        "distance": 0,
+        "modelOnly": 0,
+        "issueAware": 0,
+        "fused": 0
+      },
+      "prediction": {
+        "learned": [
+          "model.dt.fct_invoices",
+          "model.dt.int_invoice_payments",
+          "model.dt.stg_customers",
+          "model.dt.stg_invoices",
+          "model.dt.stg_payments",
+          "source.dt.raw_customers",
+          "source.dt.raw_invoices",
+          "source.dt.raw_payments"
+        ],
+        "distance": [
+          "model.dt.fct_invoices",
+          "model.dt.int_invoice_payments",
+          "model.dt.stg_customers",
+          "model.dt.stg_invoices",
+          "model.dt.stg_payments",
+          "source.dt.raw_customers",
+          "source.dt.raw_invoices",
+          "source.dt.raw_payments"
+        ],
+        "modelOnly": [
+          "model.dt.fct_invoices",
+          "model.dt.int_invoice_payments",
+          "model.dt.stg_customers",
+          "model.dt.stg_invoices",
+          "model.dt.stg_payments"
+        ],
+        "issueAware": [
+          "model.dt.fct_invoices",
+          "model.dt.int_invoice_payments",
+          "model.dt.stg_customers",
+          "model.dt.stg_invoices",
+          "model.dt.stg_payments",
+          "source.dt.raw_customers",
+          "source.dt.raw_invoices",
+          "source.dt.raw_payments"
+        ],
+        "fused": [
+          "model.dt.fct_invoices",
+          "model.dt.int_invoice_payments",
+          "model.dt.stg_customers",
+          "model.dt.stg_invoices",
+          "model.dt.stg_payments",
+          "source.dt.raw_customers",
+          "source.dt.raw_invoices",
+          "source.dt.raw_payments"
+        ]
+      }
+    },
+    {
+      "id": "warehouse::duplicate_pk",
+      "project": "warehouse",
+      "goldNode": "table:raw_payments",
+      "ranks": {
+        "learned": 8,
+        "distance": 8,
+        "modelOnly": 0,
+        "issueAware": 3,
+        "fused": 5
+      },
+      "prediction": {
+        "learned": [
+          "model.dt.fct_invoices",
+          "model.dt.int_invoice_payments",
+          "model.dt.stg_customers",
+          "model.dt.stg_invoices",
+          "model.dt.stg_payments",
+          "source.dt.raw_customers",
+          "source.dt.raw_invoices",
+          "source.dt.raw_payments"
+        ],
+        "distance": [
+          "model.dt.fct_invoices",
+          "model.dt.int_invoice_payments",
+          "model.dt.stg_customers",
+          "model.dt.stg_invoices",
+          "model.dt.stg_payments",
+          "source.dt.raw_customers",
+          "source.dt.raw_invoices",
+          "source.dt.raw_payments"
+        ],
+        "modelOnly": [
+          "model.dt.fct_invoices",
+          "model.dt.int_invoice_payments",
+          "model.dt.stg_customers",
+          "model.dt.stg_invoices",
+          "model.dt.stg_payments"
+        ],
+        "issueAware": [
+          "model.dt.int_invoice_payments",
+          "model.dt.stg_customers",
+          "source.dt.raw_payments",
+          "model.dt.fct_invoices",
+          "model.dt.stg_invoices",
+          "model.dt.stg_payments",
+          "source.dt.raw_customers",
+          "source.dt.raw_invoices"
+        ],
+        "fused": [
+          "model.dt.int_invoice_payments",
+          "model.dt.fct_invoices",
+          "model.dt.stg_customers",
+          "model.dt.stg_invoices",
+          "source.dt.raw_payments",
+          "model.dt.stg_payments",
+          "source.dt.raw_customers",
+          "source.dt.raw_invoices"
+        ]
+      }
+    },
+    {
+      "id": "warehouse::incorrect_join_key",
+      "project": "warehouse",
+      "goldNode": "model:int_invoice_payments",
+      "ranks": {
+        "learned": 2,
+        "distance": 2,
+        "modelOnly": 2,
+        "issueAware": 1,
+        "fused": 1
+      },
+      "prediction": {
+        "learned": [
+          "model.dt.fct_invoices",
+          "model.dt.int_invoice_payments",
+          "model.dt.stg_customers",
+          "model.dt.stg_invoices",
+          "model.dt.stg_payments",
+          "source.dt.raw_customers",
+          "source.dt.raw_invoices",
+          "source.dt.raw_payments"
+        ],
+        "distance": [
+          "model.dt.fct_invoices",
+          "model.dt.int_invoice_payments",
+          "model.dt.stg_customers",
+          "model.dt.stg_invoices",
+          "model.dt.stg_payments",
+          "source.dt.raw_customers",
+          "source.dt.raw_invoices",
+          "source.dt.raw_payments"
+        ],
+        "modelOnly": [
+          "model.dt.fct_invoices",
+          "model.dt.int_invoice_payments",
+          "model.dt.stg_customers",
+          "model.dt.stg_invoices",
+          "model.dt.stg_payments"
+        ],
+        "issueAware": [
+          "model.dt.int_invoice_payments",
+          "model.dt.stg_customers",
+          "source.dt.raw_payments",
+          "model.dt.fct_invoices",
+          "model.dt.stg_invoices",
+          "model.dt.stg_payments",
+          "source.dt.raw_customers",
+          "source.dt.raw_invoices"
+        ],
+        "fused": [
+          "model.dt.int_invoice_payments",
+          "model.dt.fct_invoices",
+          "model.dt.stg_customers",
+          "model.dt.stg_invoices",
+          "source.dt.raw_payments",
+          "model.dt.stg_payments",
+          "source.dt.raw_customers",
+          "source.dt.raw_invoices"
+        ]
+      }
+    },
+    {
+      "id": "warehouse::off_by_one_temporal",
+      "project": "warehouse",
+      "goldNode": "model:stg_invoices",
+      "ranks": {
+        "learned": 5,
+        "distance": 6,
+        "modelOnly": 4,
+        "issueAware": 6,
+        "fused": 6
+      },
+      "prediction": {
+        "learned": [
+          "model.dt.fct_invoices",
+          "model.dt.stg_customers",
+          "model.dt.int_invoice_payments",
+          "source.dt.raw_customers",
+          "model.dt.stg_invoices",
+          "model.dt.stg_payments",
+          "model.dt.dim_customers",
+          "source.dt.raw_invoices",
+          "source.dt.raw_payments"
+        ],
+        "distance": [
+          "model.dt.fct_invoices",
+          "model.dt.dim_customers",
+          "model.dt.stg_customers",
+          "model.dt.int_invoice_payments",
+          "source.dt.raw_customers",
+          "model.dt.stg_invoices",
+          "model.dt.stg_payments",
+          "source.dt.raw_invoices",
+          "source.dt.raw_payments"
+        ],
+        "modelOnly": [
+          "model.dt.fct_invoices",
+          "model.dt.stg_customers",
+          "model.dt.int_invoice_payments",
+          "model.dt.stg_invoices",
+          "model.dt.stg_payments",
+          "model.dt.dim_customers"
+        ],
+        "issueAware": [
+          "model.dt.stg_customers",
+          "model.dt.fct_invoices",
+          "model.dt.dim_customers",
+          "model.dt.int_invoice_payments",
+          "source.dt.raw_customers",
+          "model.dt.stg_invoices",
+          "model.dt.stg_payments",
+          "source.dt.raw_invoices",
+          "source.dt.raw_payments"
+        ],
+        "fused": [
+          "model.dt.fct_invoices",
+          "model.dt.stg_customers",
+          "model.dt.int_invoice_payments",
+          "source.dt.raw_customers",
+          "model.dt.dim_customers",
+          "model.dt.stg_invoices",
+          "model.dt.stg_payments",
+          "source.dt.raw_invoices",
+          "source.dt.raw_payments"
+        ]
+      }
+    },
+    {
+      "id": "warehouse::column_rename",
+      "project": "warehouse",
+      "goldNode": "model:stg_customers",
+      "ranks": {
+        "learned": 3,
+        "distance": 3,
+        "modelOnly": 3,
+        "issueAware": 3,
+        "fused": 3
+      },
+      "prediction": {
+        "learned": [
+          "model.dt.fct_invoices",
+          "model.dt.int_invoice_payments",
+          "model.dt.stg_customers",
+          "model.dt.stg_invoices",
+          "model.dt.stg_payments",
+          "source.dt.raw_customers",
+          "source.dt.raw_invoices",
+          "source.dt.raw_payments"
+        ],
+        "distance": [
+          "model.dt.fct_invoices",
+          "model.dt.int_invoice_payments",
+          "model.dt.stg_customers",
+          "model.dt.stg_invoices",
+          "model.dt.stg_payments",
+          "source.dt.raw_customers",
+          "source.dt.raw_invoices",
+          "source.dt.raw_payments"
+        ],
+        "modelOnly": [
+          "model.dt.fct_invoices",
+          "model.dt.int_invoice_payments",
+          "model.dt.stg_customers",
+          "model.dt.stg_invoices",
+          "model.dt.stg_payments"
+        ],
+        "issueAware": [
+          "model.dt.fct_invoices",
+          "model.dt.int_invoice_payments",
+          "model.dt.stg_customers",
+          "model.dt.stg_invoices",
+          "model.dt.stg_payments",
+          "source.dt.raw_customers",
+          "source.dt.raw_invoices",
+          "source.dt.raw_payments"
+        ],
+        "fused": [
+          "model.dt.fct_invoices",
+          "model.dt.int_invoice_payments",
+          "model.dt.stg_customers",
+          "model.dt.stg_invoices",
+          "model.dt.stg_payments",
+          "source.dt.raw_customers",
+          "source.dt.raw_invoices",
+          "source.dt.raw_payments"
+        ]
+      }
+    }
+  ]
+}

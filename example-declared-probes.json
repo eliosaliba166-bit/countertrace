@@ -1,0 +1,13 @@
+{
+  "domain": [-3000, 3000],
+  "budget": 2,
+  "probes": [-1501, -101, -50, 0, 49, 50, 99, 101, 499, 500, 999, 1501, 2999],
+  "hypotheses": [
+    {"id":"identity","segments":[{"from":-3000,"multiplier":1,"divisor":1,"offset":0,"rounding":"trunc"}]},
+    {"id":"scale_tenth","segments":[{"from":-3000,"multiplier":1,"divisor":10,"offset":0,"rounding":"nearest-away"}]},
+    {"id":"rounded_dollar","segments":[{"from":-3000,"multiplier":1,"divisor":100,"offset":0,"rounding":"nearest-away","max":10}]},
+    {"id":"offset","segments":[{"from":-3000,"multiplier":1,"divisor":1,"offset":100,"rounding":"trunc"}]},
+    {"id":"threshold","segments":[{"from":-3000,"multiplier":0,"divisor":1,"offset":0,"rounding":"trunc"},{"from":500,"multiplier":1,"divisor":1,"offset":0,"rounding":"trunc"}]}
+  ],
+  "observations": [{"input":0,"output":0}]
+}

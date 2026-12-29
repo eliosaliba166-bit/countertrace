@@ -1,0 +1,29 @@
+{
+  "source": "https://github.com/HKUSTDial/datatrace/blob/main/data/incident_tasks.jsonl",
+  "gitBlob": "3356f506e657d155011873ceaf5194eb4b3808f6",
+  "sha256": "68b3912759ec8767f978ec4c4469a3527d73383994516135fb6436264edcdcfa",
+  "ids": [
+    "inc_card_games_38",
+    "inc_codebase_community_6",
+    "inc_erolp_PostgreSQL_269",
+    "inc_esophageal_PostgreSQL_282",
+    "inc_european_football_2_66",
+    "inc_financial_0",
+    "inc_formula_1_50",
+    "inc_student_club_PostgreSQL_245",
+    "inc_superhero_49",
+    "inc_toxicology_53"
+  ],
+  "sources": {
+    "evaluate-incident-holdout.mjs": "acc42ceb6f170a8ee65630348836d4b971031f8f3ed7ff0b78860d4efe8f5aec",
+    "datatrace-paired-study.mjs": "0bb478459c7498d5fce23f47a9cc94cb9fdf5dffabd5d40422b9936b99ac9771",
+    "evaluate-datatrace.mjs": "2cf43f98d4491b8fb56123a425d2d0bb03047d7e1015414ca83d08a6063a0385",
+    "DATATRACE-FIXTURE.json": "7571c79cf02743d71a659392cd53aa33257834e19965afd3772bba2eaed87ee8",
+    "dbt-learned-rank.mjs": "386a660c5efb2745291488b017ea31203ae37f0205904a0861f4d351183bb423",
+    "DBT-RANK-MODEL-V2.json": "9155e50ee4fe270d8528ab01a1240c1adcb645e1ac8c77652a51708d7fd8a99a",
+    "dbt-source-review.mjs": "8576ee1d1a0b1c7b7914d5fd02d362f568d8ccce1d79225b92ad40d02bd1f4d1",
+    "dbt-issue-ranker.mjs": "03b06ae7838b7a7e896fd3cb6c870bbf31b94d617207b6d8291a324b01311a97",
+    "dbt-context.mjs": "a10dee557716726d47f98208d834a2efefb795c442df501918dd1759dc0f3b58"
+  },
+  "scope": "All ten incident tasks. Distinct from the fifteen previously inspected pilot tasks. Domain transfer is exploratory."
+}

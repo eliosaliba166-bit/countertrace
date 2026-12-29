@@ -1,0 +1,1560 @@
+{
+  "scope": "Exploratory structural planning on 15 published controlled-fault tasks. No proposed check was executed. A split is conditional on complete propagation and correct lineage.",
+  "total": 15,
+  "proposed": 11,
+  "abstained": 4,
+  "targetInCandidates": 14,
+  "rows": [
+    {
+      "id": "ecom::null_injection",
+      "state": "review",
+      "reason": "An unrun check separates candidates under full propagation.",
+      "targetInCandidates": true,
+      "recommendation": "test.dt.dim_customers__row_count",
+      "worstRemaining": 4,
+      "candidateCount": 7,
+      "indistinguishable": [
+        [
+          "model.dt.fct_orders",
+          "model.dt.stg_payments",
+          "source.dt.raw_payments"
+        ],
+        [
+          "model.dt.stg_customers",
+          "model.dt.stg_orders",
+          "source.dt.raw_customers",
+          "source.dt.raw_orders"
+        ]
+      ],
+      "evidenceRequests": [
+        {
+          "hypotheses": [
+            {
+              "node": "model.dt.fct_orders",
+              "path": [
+                "test.dt.fct_orders__paid_amount_not_null",
+                "model.dt.fct_orders"
+              ],
+              "inspect": "Inspect the compiled transformation and compare input and output rows."
+            },
+            {
+              "node": "model.dt.stg_payments",
+              "path": [
+                "test.dt.fct_orders__paid_amount_not_null",
+                "model.dt.fct_orders",
+                "model.dt.stg_payments"
+              ],
+              "inspect": "Inspect the compiled transformation and compare input and output rows."
+            },
+            {
+              "node": "source.dt.raw_payments",
+              "path": [
+                "test.dt.fct_orders__paid_amount_not_null",
+                "model.dt.fct_orders",
+                "model.dt.stg_payments",
+                "source.dt.raw_payments"
+              ],
+              "inspect": "Request a time-aligned source profile for relevant keys and values."
+            }
+          ],
+          "purpose": "Find evidence that differs between these hypotheses before attributing a root cause."
+        },
+        {
+          "hypotheses": [
+            {
+              "node": "model.dt.stg_customers",
+              "path": [
+                "test.dt.fct_orders__paid_amount_not_null",
+                "model.dt.fct_orders",
+                "model.dt.stg_customers"
+              ],
+              "inspect": "Inspect the compiled transformation and compare input and output rows."
+            },
+            {
+              "node": "model.dt.stg_orders",
+              "path": [
+                "test.dt.fct_orders__paid_amount_not_null",
+                "model.dt.fct_orders",
+                "model.dt.stg_orders"
+              ],
+              "inspect": "Inspect the compiled transformation and compare input and output rows."
+            },
+            {
+              "node": "source.dt.raw_customers",
+              "path": [
+                "test.dt.fct_orders__paid_amount_not_null",
+                "model.dt.fct_orders",
+                "model.dt.stg_customers",
+                "source.dt.raw_customers"
+              ],
+              "inspect": "Request a time-aligned source profile for relevant keys and values."
+            },
+            {
+              "node": "source.dt.raw_orders",
+              "path": [
+                "test.dt.fct_orders__paid_amount_not_null",
+                "model.dt.fct_orders",
+                "model.dt.stg_orders",
+                "source.dt.raw_orders"
+              ],
+              "inspect": "Request a time-aligned source profile for relevant keys and values."
+            }
+          ],
+          "purpose": "Find evidence that differs between these hypotheses before attributing a root cause."
+        }
+      ]
+    },
+    {
+      "id": "ecom::duplicate_pk",
+      "state": "review",
+      "reason": "An unrun check separates candidates under full propagation.",
+      "targetInCandidates": true,
+      "recommendation": "test.dt.dim_customers__row_count",
+      "worstRemaining": 4,
+      "candidateCount": 7,
+      "indistinguishable": [
+        [
+          "model.dt.fct_orders",
+          "model.dt.stg_payments",
+          "source.dt.raw_payments"
+        ],
+        [
+          "model.dt.stg_customers",
+          "model.dt.stg_orders",
+          "source.dt.raw_customers",
+          "source.dt.raw_orders"
+        ]
+      ],
+      "evidenceRequests": [
+        {
+          "hypotheses": [
+            {
+              "node": "model.dt.fct_orders",
+              "path": [
+                "test.dt.fct_orders__unique_order_id",
+                "model.dt.fct_orders"
+              ],
+              "inspect": "Inspect the compiled transformation and compare input and output rows."
+            },
+            {
+              "node": "model.dt.stg_payments",
+              "path": [
+                "test.dt.fct_orders__unique_order_id",
+                "model.dt.fct_orders",
+                "model.dt.stg_payments"
+              ],
+              "inspect": "Inspect the compiled transformation and compare input and output rows."
+            },
+            {
+              "node": "source.dt.raw_payments",
+              "path": [
+                "test.dt.fct_orders__unique_order_id",
+                "model.dt.fct_orders",
+                "model.dt.stg_payments",
+                "source.dt.raw_payments"
+              ],
+              "inspect": "Request a time-aligned source profile for relevant keys and values."
+            }
+          ],
+          "purpose": "Find evidence that differs between these hypotheses before attributing a root cause."
+        },
+        {
+          "hypotheses": [
+            {
+              "node": "model.dt.stg_customers",
+              "path": [
+                "test.dt.fct_orders__unique_order_id",
+                "model.dt.fct_orders",
+                "model.dt.stg_customers"
+              ],
+              "inspect": "Inspect the compiled transformation and compare input and output rows."
+            },
+            {
+              "node": "model.dt.stg_orders",
+              "path": [
+                "test.dt.fct_orders__unique_order_id",
+                "model.dt.fct_orders",
+                "model.dt.stg_orders"
+              ],
+              "inspect": "Inspect the compiled transformation and compare input and output rows."
+            },
+            {
+              "node": "source.dt.raw_customers",
+              "path": [
+                "test.dt.fct_orders__unique_order_id",
+                "model.dt.fct_orders",
+                "model.dt.stg_customers",
+                "source.dt.raw_customers"
+              ],
+              "inspect": "Request a time-aligned source profile for relevant keys and values."
+            },
+            {
+              "node": "source.dt.raw_orders",
+              "path": [
+                "test.dt.fct_orders__unique_order_id",
+                "model.dt.fct_orders",
+                "model.dt.stg_orders",
+                "source.dt.raw_orders"
+              ],
+              "inspect": "Request a time-aligned source profile for relevant keys and values."
+            }
+          ],
+          "purpose": "Find evidence that differs between these hypotheses before attributing a root cause."
+        }
+      ]
+    },
+    {
+      "id": "ecom::incorrect_join_key",
+      "state": "review",
+      "reason": "An unrun check separates candidates under full propagation.",
+      "targetInCandidates": true,
+      "recommendation": "test.dt.dim_customers__row_count",
+      "worstRemaining": 4,
+      "candidateCount": 7,
+      "indistinguishable": [
+        [
+          "model.dt.fct_orders",
+          "model.dt.stg_payments",
+          "source.dt.raw_payments"
+        ],
+        [
+          "model.dt.stg_customers",
+          "model.dt.stg_orders",
+          "source.dt.raw_customers",
+          "source.dt.raw_orders"
+        ]
+      ],
+      "evidenceRequests": [
+        {
+          "hypotheses": [
+            {
+              "node": "model.dt.fct_orders",
+              "path": [
+                "test.dt.fct_orders__paid_matches_order",
+                "model.dt.fct_orders"
+              ],
+              "inspect": "Inspect the compiled transformation and compare input and output rows."
+            },
+            {
+              "node": "model.dt.stg_payments",
+              "path": [
+                "test.dt.fct_orders__paid_matches_order",
+                "model.dt.fct_orders",
+                "model.dt.stg_payments"
+              ],
+              "inspect": "Inspect the compiled transformation and compare input and output rows."
+            },
+            {
+              "node": "source.dt.raw_payments",
+              "path": [
+                "test.dt.fct_orders__paid_matches_order",
+                "model.dt.fct_orders",
+                "model.dt.stg_payments",
+                "source.dt.raw_payments"
+              ],
+              "inspect": "Request a time-aligned source profile for relevant keys and values."
+            }
+          ],
+          "purpose": "Find evidence that differs between these hypotheses before attributing a root cause."
+        },
+        {
+          "hypotheses": [
+            {
+              "node": "model.dt.stg_customers",
+              "path": [
+                "test.dt.fct_orders__paid_matches_order",
+                "model.dt.fct_orders",
+                "model.dt.stg_customers"
+              ],
+              "inspect": "Inspect the compiled transformation and compare input and output rows."
+            },
+            {
+              "node": "model.dt.stg_orders",
+              "path": [
+                "test.dt.fct_orders__paid_matches_order",
+                "model.dt.fct_orders",
+                "model.dt.stg_orders"
+              ],
+              "inspect": "Inspect the compiled transformation and compare input and output rows."
+            },
+            {
+              "node": "source.dt.raw_customers",
+              "path": [
+                "test.dt.fct_orders__paid_matches_order",
+                "model.dt.fct_orders",
+                "model.dt.stg_customers",
+                "source.dt.raw_customers"
+              ],
+              "inspect": "Request a time-aligned source profile for relevant keys and values."
+            },
+            {
+              "node": "source.dt.raw_orders",
+              "path": [
+                "test.dt.fct_orders__paid_matches_order",
+                "model.dt.fct_orders",
+                "model.dt.stg_orders",
+                "source.dt.raw_orders"
+              ],
+              "inspect": "Request a time-aligned source profile for relevant keys and values."
+            }
+          ],
+          "purpose": "Find evidence that differs between these hypotheses before attributing a root cause."
+        }
+      ]
+    },
+    {
+      "id": "ecom::off_by_one_temporal",
+      "state": "review",
+      "reason": "An unrun check separates candidates under full propagation.",
+      "targetInCandidates": true,
+      "recommendation": "test.dt.dim_customers__row_count",
+      "worstRemaining": 5,
+      "candidateCount": 8,
+      "indistinguishable": [
+        [
+          "model.dt.stg_customers",
+          "model.dt.stg_orders",
+          "source.dt.raw_customers",
+          "source.dt.raw_orders"
+        ],
+        [
+          "model.dt.fct_orders",
+          "model.dt.stg_payments",
+          "source.dt.raw_payments"
+        ]
+      ],
+      "evidenceRequests": [
+        {
+          "hypotheses": [
+            {
+              "node": "model.dt.stg_customers",
+              "path": [
+                "test.dt.observed_drift__dim_customers",
+                "model.dt.dim_customers",
+                "model.dt.stg_customers"
+              ],
+              "inspect": "Inspect the compiled transformation and compare input and output rows."
+            },
+            {
+              "node": "model.dt.stg_orders",
+              "path": [
+                "test.dt.observed_drift__dim_customers",
+                "model.dt.dim_customers",
+                "model.dt.stg_orders"
+              ],
+              "inspect": "Inspect the compiled transformation and compare input and output rows."
+            },
+            {
+              "node": "source.dt.raw_customers",
+              "path": [
+                "test.dt.observed_drift__dim_customers",
+                "model.dt.dim_customers",
+                "model.dt.stg_customers",
+                "source.dt.raw_customers"
+              ],
+              "inspect": "Request a time-aligned source profile for relevant keys and values."
+            },
+            {
+              "node": "source.dt.raw_orders",
+              "path": [
+                "test.dt.observed_drift__dim_customers",
+                "model.dt.dim_customers",
+                "model.dt.stg_orders",
+                "source.dt.raw_orders"
+              ],
+              "inspect": "Request a time-aligned source profile for relevant keys and values."
+            }
+          ],
+          "purpose": "Find evidence that differs between these hypotheses before attributing a root cause."
+        },
+        {
+          "hypotheses": [
+            {
+              "node": "model.dt.fct_orders",
+              "path": [
+                "test.dt.observed_drift__fct_orders",
+                "model.dt.fct_orders"
+              ],
+              "inspect": "Inspect the compiled transformation and compare input and output rows."
+            },
+            {
+              "node": "model.dt.stg_payments",
+              "path": [
+                "test.dt.observed_drift__fct_orders",
+                "model.dt.fct_orders",
+                "model.dt.stg_payments"
+              ],
+              "inspect": "Inspect the compiled transformation and compare input and output rows."
+            },
+            {
+              "node": "source.dt.raw_payments",
+              "path": [
+                "test.dt.observed_drift__fct_orders",
+                "model.dt.fct_orders",
+                "model.dt.stg_payments",
+                "source.dt.raw_payments"
+              ],
+              "inspect": "Request a time-aligned source profile for relevant keys and values."
+            }
+          ],
+          "purpose": "Find evidence that differs between these hypotheses before attributing a root cause."
+        }
+      ]
+    },
+    {
+      "id": "ecom::column_rename",
+      "state": "review",
+      "reason": "An unrun check separates candidates under full propagation.",
+      "targetInCandidates": true,
+      "recommendation": "test.dt.dim_customers__row_count",
+      "worstRemaining": 4,
+      "candidateCount": 7,
+      "indistinguishable": [
+        [
+          "model.dt.fct_orders",
+          "model.dt.stg_payments",
+          "source.dt.raw_payments"
+        ],
+        [
+          "model.dt.stg_customers",
+          "model.dt.stg_orders",
+          "source.dt.raw_customers",
+          "source.dt.raw_orders"
+        ]
+      ],
+      "evidenceRequests": [
+        {
+          "hypotheses": [
+            {
+              "node": "model.dt.fct_orders",
+              "path": [
+                "model.dt.fct_orders"
+              ],
+              "inspect": "Inspect the compiled transformation and compare input and output rows."
+            },
+            {
+              "node": "model.dt.stg_payments",
+              "path": [
+                "model.dt.fct_orders",
+                "model.dt.stg_payments"
+              ],
+              "inspect": "Inspect the compiled transformation and compare input and output rows."
+            },
+            {
+              "node": "source.dt.raw_payments",
+              "path": [
+                "model.dt.fct_orders",
+                "model.dt.stg_payments",
+                "source.dt.raw_payments"
+              ],
+              "inspect": "Request a time-aligned source profile for relevant keys and values."
+            }
+          ],
+          "purpose": "Find evidence that differs between these hypotheses before attributing a root cause."
+        },
+        {
+          "hypotheses": [
+            {
+              "node": "model.dt.stg_customers",
+              "path": [
+                "model.dt.fct_orders",
+                "model.dt.stg_customers"
+              ],
+              "inspect": "Inspect the compiled transformation and compare input and output rows."
+            },
+            {
+              "node": "model.dt.stg_orders",
+              "path": [
+                "model.dt.fct_orders",
+                "model.dt.stg_orders"
+              ],
+              "inspect": "Inspect the compiled transformation and compare input and output rows."
+            },
+            {
+              "node": "source.dt.raw_customers",
+              "path": [
+                "model.dt.fct_orders",
+                "model.dt.stg_customers",
+                "source.dt.raw_customers"
+              ],
+              "inspect": "Request a time-aligned source profile for relevant keys and values."
+            },
+            {
+              "node": "source.dt.raw_orders",
+              "path": [
+                "model.dt.fct_orders",
+                "model.dt.stg_orders",
+                "source.dt.raw_orders"
+              ],
+              "inspect": "Request a time-aligned source profile for relevant keys and values."
+            }
+          ],
+          "purpose": "Find evidence that differs between these hypotheses before attributing a root cause."
+        }
+      ]
+    },
+    {
+      "id": "retails::null_injection",
+      "state": "review",
+      "reason": "An unrun check separates candidates under full propagation.",
+      "targetInCandidates": true,
+      "recommendation": "test.dt.dim_nation__row_count",
+      "worstRemaining": 4,
+      "candidateCount": 7,
+      "indistinguishable": [
+        [
+          "model.dt.fct_customer",
+          "model.dt.stg_orders",
+          "source.dt.orders"
+        ],
+        [
+          "model.dt.stg_customer",
+          "model.dt.stg_nation",
+          "source.dt.customer",
+          "source.dt.nation"
+        ]
+      ],
+      "evidenceRequests": [
+        {
+          "hypotheses": [
+            {
+              "node": "model.dt.fct_customer",
+              "path": [
+                "test.dt.fct_customer__no_null_name",
+                "model.dt.fct_customer"
+              ],
+              "inspect": "Inspect the compiled transformation and compare input and output rows."
+            },
+            {
+              "node": "model.dt.stg_orders",
+              "path": [
+                "test.dt.fct_customer__no_null_name",
+                "model.dt.fct_customer",
+                "model.dt.stg_orders"
+              ],
+              "inspect": "Inspect the compiled transformation and compare input and output rows."
+            },
+            {
+              "node": "source.dt.orders",
+              "path": [
+                "test.dt.fct_customer__no_null_name",
+                "model.dt.fct_customer",
+                "model.dt.stg_orders",
+                "source.dt.orders"
+              ],
+              "inspect": "Request a time-aligned source profile for relevant keys and values."
+            }
+          ],
+          "purpose": "Find evidence that differs between these hypotheses before attributing a root cause."
+        },
+        {
+          "hypotheses": [
+            {
+              "node": "model.dt.stg_customer",
+              "path": [
+                "test.dt.fct_customer__no_null_name",
+                "model.dt.fct_customer",
+                "model.dt.stg_customer"
+              ],
+              "inspect": "Inspect the compiled transformation and compare input and output rows."
+            },
+            {
+              "node": "model.dt.stg_nation",
+              "path": [
+                "test.dt.fct_customer__no_null_name",
+                "model.dt.fct_customer",
+                "model.dt.stg_nation"
+              ],
+              "inspect": "Inspect the compiled transformation and compare input and output rows."
+            },
+            {
+              "node": "source.dt.customer",
+              "path": [
+                "test.dt.fct_customer__no_null_name",
+                "model.dt.fct_customer",
+                "model.dt.stg_customer",
+                "source.dt.customer"
+              ],
+              "inspect": "Request a time-aligned source profile for relevant keys and values."
+            },
+            {
+              "node": "source.dt.nation",
+              "path": [
+                "test.dt.fct_customer__no_null_name",
+                "model.dt.fct_customer",
+                "model.dt.stg_nation",
+                "source.dt.nation"
+              ],
+              "inspect": "Request a time-aligned source profile for relevant keys and values."
+            }
+          ],
+          "purpose": "Find evidence that differs between these hypotheses before attributing a root cause."
+        }
+      ]
+    },
+    {
+      "id": "retails::duplicate_pk",
+      "state": "review",
+      "reason": "An unrun check separates candidates under full propagation.",
+      "targetInCandidates": true,
+      "recommendation": "test.dt.fct_customer__no_null_name",
+      "worstRemaining": 7,
+      "candidateCount": 11,
+      "indistinguishable": [
+        [
+          "model.dt.stg_customer",
+          "model.dt.stg_nation",
+          "source.dt.customer",
+          "source.dt.nation"
+        ],
+        [
+          "model.dt.dim_nation",
+          "model.dt.stg_supplier",
+          "source.dt.region",
+          "source.dt.supplier"
+        ],
+        [
+          "model.dt.fct_customer",
+          "model.dt.stg_orders",
+          "source.dt.orders"
+        ]
+      ],
+      "evidenceRequests": [
+        {
+          "hypotheses": [
+            {
+              "node": "model.dt.stg_customer",
+              "path": [
+                "test.dt.observed_drift__dim_nation",
+                "model.dt.dim_nation",
+                "model.dt.stg_customer"
+              ],
+              "inspect": "Inspect the compiled transformation and compare input and output rows."
+            },
+            {
+              "node": "model.dt.stg_nation",
+              "path": [
+                "test.dt.observed_drift__dim_nation",
+                "model.dt.dim_nation",
+                "model.dt.stg_nation"
+              ],
+              "inspect": "Inspect the compiled transformation and compare input and output rows."
+            },
+            {
+              "node": "source.dt.customer",
+              "path": [
+                "test.dt.observed_drift__dim_nation",
+                "model.dt.dim_nation",
+                "model.dt.stg_customer",
+                "source.dt.customer"
+              ],
+              "inspect": "Request a time-aligned source profile for relevant keys and values."
+            },
+            {
+              "node": "source.dt.nation",
+              "path": [
+                "test.dt.observed_drift__dim_nation",
+                "model.dt.dim_nation",
+                "model.dt.stg_nation",
+                "source.dt.nation"
+              ],
+              "inspect": "Request a time-aligned source profile for relevant keys and values."
+            }
+          ],
+          "purpose": "Find evidence that differs between these hypotheses before attributing a root cause."
+        },
+        {
+          "hypotheses": [
+            {
+              "node": "model.dt.dim_nation",
+              "path": [
+                "test.dt.observed_drift__dim_nation",
+                "model.dt.dim_nation"
+              ],
+              "inspect": "Inspect the compiled transformation and compare input and output rows."
+            },
+            {
+              "node": "model.dt.stg_supplier",
+              "path": [
+                "test.dt.observed_drift__dim_nation",
+                "model.dt.dim_nation",
+                "model.dt.stg_supplier"
+              ],
+              "inspect": "Inspect the compiled transformation and compare input and output rows."
+            },
+            {
+              "node": "source.dt.region",
+              "path": [
+                "test.dt.observed_drift__dim_nation",
+                "model.dt.dim_nation",
+                "source.dt.region"
+              ],
+              "inspect": "Request a time-aligned source profile for relevant keys and values."
+            },
+            {
+              "node": "source.dt.supplier",
+              "path": [
+                "test.dt.observed_drift__dim_nation",
+                "model.dt.dim_nation",
+                "model.dt.stg_supplier",
+                "source.dt.supplier"
+              ],
+              "inspect": "Request a time-aligned source profile for relevant keys and values."
+            }
+          ],
+          "purpose": "Find evidence that differs between these hypotheses before attributing a root cause."
+        },
+        {
+          "hypotheses": [
+            {
+              "node": "model.dt.fct_customer",
+              "path": [
+                "test.dt.observed_drift__fct_customer",
+                "model.dt.fct_customer"
+              ],
+              "inspect": "Inspect the compiled transformation and compare input and output rows."
+            },
+            {
+              "node": "model.dt.stg_orders",
+              "path": [
+                "test.dt.observed_drift__fct_customer",
+                "model.dt.fct_customer",
+                "model.dt.stg_orders"
+              ],
+              "inspect": "Inspect the compiled transformation and compare input and output rows."
+            },
+            {
+              "node": "source.dt.orders",
+              "path": [
+                "test.dt.observed_drift__fct_customer",
+                "model.dt.fct_customer",
+                "model.dt.stg_orders",
+                "source.dt.orders"
+              ],
+              "inspect": "Request a time-aligned source profile for relevant keys and values."
+            }
+          ],
+          "purpose": "Find evidence that differs between these hypotheses before attributing a root cause."
+        }
+      ]
+    },
+    {
+      "id": "retails::incorrect_join_key",
+      "state": "review",
+      "reason": "An unrun check separates candidates under full propagation.",
+      "targetInCandidates": true,
+      "recommendation": "test.dt.dim_nation__row_count",
+      "worstRemaining": 4,
+      "candidateCount": 7,
+      "indistinguishable": [
+        [
+          "model.dt.fct_customer",
+          "model.dt.stg_orders",
+          "source.dt.orders"
+        ],
+        [
+          "model.dt.stg_customer",
+          "model.dt.stg_nation",
+          "source.dt.customer",
+          "source.dt.nation"
+        ]
+      ],
+      "evidenceRequests": [
+        {
+          "hypotheses": [
+            {
+              "node": "model.dt.fct_customer",
+              "path": [
+                "test.dt.fct_customer__unique_custkey",
+                "model.dt.fct_customer"
+              ],
+              "inspect": "Inspect the compiled transformation and compare input and output rows."
+            },
+            {
+              "node": "model.dt.stg_orders",
+              "path": [
+                "test.dt.fct_customer__unique_custkey",
+                "model.dt.fct_customer",
+                "model.dt.stg_orders"
+              ],
+              "inspect": "Inspect the compiled transformation and compare input and output rows."
+            },
+            {
+              "node": "source.dt.orders",
+              "path": [
+                "test.dt.fct_customer__unique_custkey",
+                "model.dt.fct_customer",
+                "model.dt.stg_orders",
+                "source.dt.orders"
+              ],
+              "inspect": "Request a time-aligned source profile for relevant keys and values."
+            }
+          ],
+          "purpose": "Find evidence that differs between these hypotheses before attributing a root cause."
+        },
+        {
+          "hypotheses": [
+            {
+              "node": "model.dt.stg_customer",
+              "path": [
+                "test.dt.fct_customer__unique_custkey",
+                "model.dt.fct_customer",
+                "model.dt.stg_customer"
+              ],
+              "inspect": "Inspect the compiled transformation and compare input and output rows."
+            },
+            {
+              "node": "model.dt.stg_nation",
+              "path": [
+                "test.dt.fct_customer__unique_custkey",
+                "model.dt.fct_customer",
+                "model.dt.stg_nation"
+              ],
+              "inspect": "Inspect the compiled transformation and compare input and output rows."
+            },
+            {
+              "node": "source.dt.customer",
+              "path": [
+                "test.dt.fct_customer__unique_custkey",
+                "model.dt.fct_customer",
+                "model.dt.stg_customer",
+                "source.dt.customer"
+              ],
+              "inspect": "Request a time-aligned source profile for relevant keys and values."
+            },
+            {
+              "node": "source.dt.nation",
+              "path": [
+                "test.dt.fct_customer__unique_custkey",
+                "model.dt.fct_customer",
+                "model.dt.stg_nation",
+                "source.dt.nation"
+              ],
+              "inspect": "Request a time-aligned source profile for relevant keys and values."
+            }
+          ],
+          "purpose": "Find evidence that differs between these hypotheses before attributing a root cause."
+        }
+      ]
+    },
+    {
+      "id": "retails::off_by_one_temporal",
+      "state": "review",
+      "reason": "An unrun check separates candidates under full propagation.",
+      "targetInCandidates": true,
+      "recommendation": "test.dt.dim_nation__row_count",
+      "worstRemaining": 4,
+      "candidateCount": 7,
+      "indistinguishable": [
+        [
+          "model.dt.fct_customer",
+          "model.dt.stg_orders",
+          "source.dt.orders"
+        ],
+        [
+          "model.dt.stg_customer",
+          "model.dt.stg_nation",
+          "source.dt.customer",
+          "source.dt.nation"
+        ]
+      ],
+      "evidenceRequests": [
+        {
+          "hypotheses": [
+            {
+              "node": "model.dt.fct_customer",
+              "path": [
+                "test.dt.observed_drift__fct_customer",
+                "model.dt.fct_customer"
+              ],
+              "inspect": "Inspect the compiled transformation and compare input and output rows."
+            },
+            {
+              "node": "model.dt.stg_orders",
+              "path": [
+                "test.dt.observed_drift__fct_customer",
+                "model.dt.fct_customer",
+                "model.dt.stg_orders"
+              ],
+              "inspect": "Inspect the compiled transformation and compare input and output rows."
+            },
+            {
+              "node": "source.dt.orders",
+              "path": [
+                "test.dt.observed_drift__fct_customer",
+                "model.dt.fct_customer",
+                "model.dt.stg_orders",
+                "source.dt.orders"
+              ],
+              "inspect": "Request a time-aligned source profile for relevant keys and values."
+            }
+          ],
+          "purpose": "Find evidence that differs between these hypotheses before attributing a root cause."
+        },
+        {
+          "hypotheses": [
+            {
+              "node": "model.dt.stg_customer",
+              "path": [
+                "test.dt.observed_drift__fct_customer",
+                "model.dt.fct_customer",
+                "model.dt.stg_customer"
+              ],
+              "inspect": "Inspect the compiled transformation and compare input and output rows."
+            },
+            {
+              "node": "model.dt.stg_nation",
+              "path": [
+                "test.dt.observed_drift__fct_customer",
+                "model.dt.fct_customer",
+                "model.dt.stg_nation"
+              ],
+              "inspect": "Inspect the compiled transformation and compare input and output rows."
+            },
+            {
+              "node": "source.dt.customer",
+              "path": [
+                "test.dt.observed_drift__fct_customer",
+                "model.dt.fct_customer",
+                "model.dt.stg_customer",
+                "source.dt.customer"
+              ],
+              "inspect": "Request a time-aligned source profile for relevant keys and values."
+            },
+            {
+              "node": "source.dt.nation",
+              "path": [
+                "test.dt.observed_drift__fct_customer",
+                "model.dt.fct_customer",
+                "model.dt.stg_nation",
+                "source.dt.nation"
+              ],
+              "inspect": "Request a time-aligned source profile for relevant keys and values."
+            }
+          ],
+          "purpose": "Find evidence that differs between these hypotheses before attributing a root cause."
+        }
+      ]
+    },
+    {
+      "id": "retails::column_rename",
+      "state": "review",
+      "reason": "An unrun check separates candidates under full propagation.",
+      "targetInCandidates": true,
+      "recommendation": "test.dt.dim_nation__row_count",
+      "worstRemaining": 4,
+      "candidateCount": 7,
+      "indistinguishable": [
+        [
+          "model.dt.fct_customer",
+          "model.dt.stg_orders",
+          "source.dt.orders"
+        ],
+        [
+          "model.dt.stg_customer",
+          "model.dt.stg_nation",
+          "source.dt.customer",
+          "source.dt.nation"
+        ]
+      ],
+      "evidenceRequests": [
+        {
+          "hypotheses": [
+            {
+              "node": "model.dt.fct_customer",
+              "path": [
+                "model.dt.fct_customer"
+              ],
+              "inspect": "Inspect the compiled transformation and compare input and output rows."
+            },
+            {
+              "node": "model.dt.stg_orders",
+              "path": [
+                "model.dt.fct_customer",
+                "model.dt.stg_orders"
+              ],
+              "inspect": "Inspect the compiled transformation and compare input and output rows."
+            },
+            {
+              "node": "source.dt.orders",
+              "path": [
+                "model.dt.fct_customer",
+                "model.dt.stg_orders",
+                "source.dt.orders"
+              ],
+              "inspect": "Request a time-aligned source profile for relevant keys and values."
+            }
+          ],
+          "purpose": "Find evidence that differs between these hypotheses before attributing a root cause."
+        },
+        {
+          "hypotheses": [
+            {
+              "node": "model.dt.stg_customer",
+              "path": [
+                "model.dt.fct_customer",
+                "model.dt.stg_customer"
+              ],
+              "inspect": "Inspect the compiled transformation and compare input and output rows."
+            },
+            {
+              "node": "model.dt.stg_nation",
+              "path": [
+                "model.dt.fct_customer",
+                "model.dt.stg_nation"
+              ],
+              "inspect": "Inspect the compiled transformation and compare input and output rows."
+            },
+            {
+              "node": "source.dt.customer",
+              "path": [
+                "model.dt.fct_customer",
+                "model.dt.stg_customer",
+                "source.dt.customer"
+              ],
+              "inspect": "Request a time-aligned source profile for relevant keys and values."
+            },
+            {
+              "node": "source.dt.nation",
+              "path": [
+                "model.dt.fct_customer",
+                "model.dt.stg_nation",
+                "source.dt.nation"
+              ],
+              "inspect": "Request a time-aligned source profile for relevant keys and values."
+            }
+          ],
+          "purpose": "Find evidence that differs between these hypotheses before attributing a root cause."
+        }
+      ]
+    },
+    {
+      "id": "warehouse::null_injection",
+      "state": "abstain",
+      "reason": "No available unrun check separates these candidates. Request source-level or join-level evidence.",
+      "targetInCandidates": false,
+      "recommendation": null,
+      "worstRemaining": null,
+      "candidateCount": 8,
+      "indistinguishable": [
+        [
+          "model.dt.fct_invoices",
+          "model.dt.int_invoice_payments",
+          "model.dt.stg_customers",
+          "model.dt.stg_invoices",
+          "model.dt.stg_payments",
+          "source.dt.raw_customers",
+          "source.dt.raw_invoices",
+          "source.dt.raw_payments"
+        ]
+      ],
+      "evidenceRequests": [
+        {
+          "hypotheses": [
+            {
+              "node": "model.dt.fct_invoices",
+              "path": [
+                "test.dt.fct_invoices__country_not_null",
+                "model.dt.fct_invoices"
+              ],
+              "inspect": "Inspect the compiled transformation and compare input and output rows."
+            },
+            {
+              "node": "model.dt.int_invoice_payments",
+              "path": [
+                "test.dt.fct_invoices__country_not_null",
+                "model.dt.fct_invoices",
+                "model.dt.int_invoice_payments"
+              ],
+              "inspect": "Inspect the compiled transformation and compare input and output rows."
+            },
+            {
+              "node": "model.dt.stg_customers",
+              "path": [
+                "test.dt.fct_invoices__country_not_null",
+                "model.dt.fct_invoices",
+                "model.dt.stg_customers"
+              ],
+              "inspect": "Inspect the compiled transformation and compare input and output rows."
+            },
+            {
+              "node": "model.dt.stg_invoices",
+              "path": [
+                "test.dt.fct_invoices__country_not_null",
+                "model.dt.fct_invoices",
+                "model.dt.int_invoice_payments",
+                "model.dt.stg_invoices"
+              ],
+              "inspect": "Inspect the compiled transformation and compare input and output rows."
+            },
+            {
+              "node": "model.dt.stg_payments",
+              "path": [
+                "test.dt.fct_invoices__country_not_null",
+                "model.dt.fct_invoices",
+                "model.dt.int_invoice_payments",
+                "model.dt.stg_payments"
+              ],
+              "inspect": "Inspect the compiled transformation and compare input and output rows."
+            },
+            {
+              "node": "source.dt.raw_customers",
+              "path": [
+                "test.dt.fct_invoices__country_not_null",
+                "model.dt.fct_invoices",
+                "model.dt.stg_customers",
+                "source.dt.raw_customers"
+              ],
+              "inspect": "Request a time-aligned source profile for relevant keys and values."
+            },
+            {
+              "node": "source.dt.raw_invoices",
+              "path": [
+                "test.dt.fct_invoices__country_not_null",
+                "model.dt.fct_invoices",
+                "model.dt.int_invoice_payments",
+                "model.dt.stg_invoices",
+                "source.dt.raw_invoices"
+              ],
+              "inspect": "Request a time-aligned source profile for relevant keys and values."
+            },
+            {
+              "node": "source.dt.raw_payments",
+              "path": [
+                "test.dt.fct_invoices__country_not_null",
+                "model.dt.fct_invoices",
+                "model.dt.int_invoice_payments",
+                "model.dt.stg_payments",
+                "source.dt.raw_payments"
+              ],
+              "inspect": "Request a time-aligned source profile for relevant keys and values."
+            }
+          ],
+          "purpose": "Find evidence that differs between these hypotheses before attributing a root cause."
+        }
+      ]
+    },
+    {
+      "id": "warehouse::duplicate_pk",
+      "state": "abstain",
+      "reason": "No available unrun check separates these candidates. Request source-level or join-level evidence.",
+      "targetInCandidates": true,
+      "recommendation": null,
+      "worstRemaining": null,
+      "candidateCount": 8,
+      "indistinguishable": [
+        [
+          "model.dt.fct_invoices",
+          "model.dt.int_invoice_payments",
+          "model.dt.stg_customers",
+          "model.dt.stg_invoices",
+          "model.dt.stg_payments",
+          "source.dt.raw_customers",
+          "source.dt.raw_invoices",
+          "source.dt.raw_payments"
+        ]
+      ],
+      "evidenceRequests": [
+        {
+          "hypotheses": [
+            {
+              "node": "model.dt.fct_invoices",
+              "path": [
+                "test.dt.fct_invoices__paid_le_invoiced",
+                "model.dt.fct_invoices"
+              ],
+              "inspect": "Inspect the compiled transformation and compare input and output rows."
+            },
+            {
+              "node": "model.dt.int_invoice_payments",
+              "path": [
+                "test.dt.fct_invoices__paid_le_invoiced",
+                "model.dt.fct_invoices",
+                "model.dt.int_invoice_payments"
+              ],
+              "inspect": "Inspect the compiled transformation and compare input and output rows."
+            },
+            {
+              "node": "model.dt.stg_customers",
+              "path": [
+                "test.dt.fct_invoices__paid_le_invoiced",
+                "model.dt.fct_invoices",
+                "model.dt.stg_customers"
+              ],
+              "inspect": "Inspect the compiled transformation and compare input and output rows."
+            },
+            {
+              "node": "model.dt.stg_invoices",
+              "path": [
+                "test.dt.fct_invoices__paid_le_invoiced",
+                "model.dt.fct_invoices",
+                "model.dt.int_invoice_payments",
+                "model.dt.stg_invoices"
+              ],
+              "inspect": "Inspect the compiled transformation and compare input and output rows."
+            },
+            {
+              "node": "model.dt.stg_payments",
+              "path": [
+                "test.dt.fct_invoices__paid_le_invoiced",
+                "model.dt.fct_invoices",
+                "model.dt.int_invoice_payments",
+                "model.dt.stg_payments"
+              ],
+              "inspect": "Inspect the compiled transformation and compare input and output rows."
+            },
+            {
+              "node": "source.dt.raw_customers",
+              "path": [
+                "test.dt.fct_invoices__paid_le_invoiced",
+                "model.dt.fct_invoices",
+                "model.dt.stg_customers",
+                "source.dt.raw_customers"
+              ],
+              "inspect": "Request a time-aligned source profile for relevant keys and values."
+            },
+            {
+              "node": "source.dt.raw_invoices",
+              "path": [
+                "test.dt.fct_invoices__paid_le_invoiced",
+                "model.dt.fct_invoices",
+                "model.dt.int_invoice_payments",
+                "model.dt.stg_invoices",
+                "source.dt.raw_invoices"
+              ],
+              "inspect": "Request a time-aligned source profile for relevant keys and values."
+            },
+            {
+              "node": "source.dt.raw_payments",
+              "path": [
+                "test.dt.fct_invoices__paid_le_invoiced",
+                "model.dt.fct_invoices",
+                "model.dt.int_invoice_payments",
+                "model.dt.stg_payments",
+                "source.dt.raw_payments"
+              ],
+              "inspect": "Request a time-aligned source profile for relevant keys and values."
+            }
+          ],
+          "purpose": "Find evidence that differs between these hypotheses before attributing a root cause."
+        }
+      ]
+    },
+    {
+      "id": "warehouse::incorrect_join_key",
+      "state": "abstain",
+      "reason": "No available unrun check separates these candidates. Request source-level or join-level evidence.",
+      "targetInCandidates": true,
+      "recommendation": null,
+      "worstRemaining": null,
+      "candidateCount": 8,
+      "indistinguishable": [
+        [
+          "model.dt.fct_invoices",
+          "model.dt.int_invoice_payments",
+          "model.dt.stg_customers",
+          "model.dt.stg_invoices",
+          "model.dt.stg_payments",
+          "source.dt.raw_customers",
+          "source.dt.raw_invoices",
+          "source.dt.raw_payments"
+        ]
+      ],
+      "evidenceRequests": [
+        {
+          "hypotheses": [
+            {
+              "node": "model.dt.fct_invoices",
+              "path": [
+                "test.dt.fct_invoices__paid_le_invoiced",
+                "model.dt.fct_invoices"
+              ],
+              "inspect": "Inspect the compiled transformation and compare input and output rows."
+            },
+            {
+              "node": "model.dt.int_invoice_payments",
+              "path": [
+                "test.dt.fct_invoices__paid_le_invoiced",
+                "model.dt.fct_invoices",
+                "model.dt.int_invoice_payments"
+              ],
+              "inspect": "Inspect the compiled transformation and compare input and output rows."
+            },
+            {
+              "node": "model.dt.stg_customers",
+              "path": [
+                "test.dt.fct_invoices__paid_le_invoiced",
+                "model.dt.fct_invoices",
+                "model.dt.stg_customers"
+              ],
+              "inspect": "Inspect the compiled transformation and compare input and output rows."
+            },
+            {
+              "node": "model.dt.stg_invoices",
+              "path": [
+                "test.dt.fct_invoices__paid_le_invoiced",
+                "model.dt.fct_invoices",
+                "model.dt.int_invoice_payments",
+                "model.dt.stg_invoices"
+              ],
+              "inspect": "Inspect the compiled transformation and compare input and output rows."
+            },
+            {
+              "node": "model.dt.stg_payments",
+              "path": [
+                "test.dt.fct_invoices__paid_le_invoiced",
+                "model.dt.fct_invoices",
+                "model.dt.int_invoice_payments",
+                "model.dt.stg_payments"
+              ],
+              "inspect": "Inspect the compiled transformation and compare input and output rows."
+            },
+            {
+              "node": "source.dt.raw_customers",
+              "path": [
+                "test.dt.fct_invoices__paid_le_invoiced",
+                "model.dt.fct_invoices",
+                "model.dt.stg_customers",
+                "source.dt.raw_customers"
+              ],
+              "inspect": "Request a time-aligned source profile for relevant keys and values."
+            },
+            {
+              "node": "source.dt.raw_invoices",
+              "path": [
+                "test.dt.fct_invoices__paid_le_invoiced",
+                "model.dt.fct_invoices",
+                "model.dt.int_invoice_payments",
+                "model.dt.stg_invoices",
+                "source.dt.raw_invoices"
+              ],
+              "inspect": "Request a time-aligned source profile for relevant keys and values."
+            },
+            {
+              "node": "source.dt.raw_payments",
+              "path": [
+                "test.dt.fct_invoices__paid_le_invoiced",
+                "model.dt.fct_invoices",
+                "model.dt.int_invoice_payments",
+                "model.dt.stg_payments",
+                "source.dt.raw_payments"
+              ],
+              "inspect": "Request a time-aligned source profile for relevant keys and values."
+            }
+          ],
+          "purpose": "Find evidence that differs between these hypotheses before attributing a root cause."
+        }
+      ]
+    },
+    {
+      "id": "warehouse::off_by_one_temporal",
+      "state": "review",
+      "reason": "An unrun check separates candidates under full propagation.",
+      "targetInCandidates": true,
+      "recommendation": "test.dt.fct_invoices__country_not_null",
+      "worstRemaining": 8,
+      "candidateCount": 9,
+      "indistinguishable": [
+        [
+          "model.dt.fct_invoices",
+          "model.dt.stg_customers",
+          "model.dt.int_invoice_payments",
+          "source.dt.raw_customers",
+          "model.dt.stg_invoices",
+          "model.dt.stg_payments",
+          "source.dt.raw_invoices",
+          "source.dt.raw_payments"
+        ]
+      ],
+      "evidenceRequests": [
+        {
+          "hypotheses": [
+            {
+              "node": "model.dt.fct_invoices",
+              "path": [
+                "test.dt.observed_drift__dim_customers",
+                "model.dt.dim_customers",
+                "model.dt.fct_invoices"
+              ],
+              "inspect": "Inspect the compiled transformation and compare input and output rows."
+            },
+            {
+              "node": "model.dt.stg_customers",
+              "path": [
+                "test.dt.observed_drift__dim_customers",
+                "model.dt.dim_customers",
+                "model.dt.stg_customers"
+              ],
+              "inspect": "Inspect the compiled transformation and compare input and output rows."
+            },
+            {
+              "node": "model.dt.int_invoice_payments",
+              "path": [
+                "test.dt.observed_drift__dim_customers",
+                "model.dt.dim_customers",
+                "model.dt.fct_invoices",
+                "model.dt.int_invoice_payments"
+              ],
+              "inspect": "Inspect the compiled transformation and compare input and output rows."
+            },
+            {
+              "node": "source.dt.raw_customers",
+              "path": [
+                "test.dt.observed_drift__dim_customers",
+                "model.dt.dim_customers",
+                "model.dt.stg_customers",
+                "source.dt.raw_customers"
+              ],
+              "inspect": "Request a time-aligned source profile for relevant keys and values."
+            },
+            {
+              "node": "model.dt.stg_invoices",
+              "path": [
+                "test.dt.observed_drift__dim_customers",
+                "model.dt.dim_customers",
+                "model.dt.fct_invoices",
+                "model.dt.int_invoice_payments",
+                "model.dt.stg_invoices"
+              ],
+              "inspect": "Inspect the compiled transformation and compare input and output rows."
+            },
+            {
+              "node": "model.dt.stg_payments",
+              "path": [
+                "test.dt.observed_drift__dim_customers",
+                "model.dt.dim_customers",
+                "model.dt.fct_invoices",
+                "model.dt.int_invoice_payments",
+                "model.dt.stg_payments"
+              ],
+              "inspect": "Inspect the compiled transformation and compare input and output rows."
+            },
+            {
+              "node": "source.dt.raw_invoices",
+              "path": [
+                "test.dt.observed_drift__dim_customers",
+                "model.dt.dim_customers",
+                "model.dt.fct_invoices",
+                "model.dt.int_invoice_payments",
+                "model.dt.stg_invoices",
+                "source.dt.raw_invoices"
+              ],
+              "inspect": "Request a time-aligned source profile for relevant keys and values."
+            },
+            {
+              "node": "source.dt.raw_payments",
+              "path": [
+                "test.dt.observed_drift__dim_customers",
+                "model.dt.dim_customers",
+                "model.dt.fct_invoices",
+                "model.dt.int_invoice_payments",
+                "model.dt.stg_payments",
+                "source.dt.raw_payments"
+              ],
+              "inspect": "Request a time-aligned source profile for relevant keys and values."
+            }
+          ],
+          "purpose": "Find evidence that differs between these hypotheses before attributing a root cause."
+        }
+      ]
+    },
+    {
+      "id": "warehouse::column_rename",
+      "state": "abstain",
+      "reason": "No available unrun check separates these candidates. Request source-level or join-level evidence.",
+      "targetInCandidates": true,
+      "recommendation": null,
+      "worstRemaining": null,
+      "candidateCount": 8,
+      "indistinguishable": [
+        [
+          "model.dt.fct_invoices",
+          "model.dt.int_invoice_payments",
+          "model.dt.stg_customers",
+          "model.dt.stg_invoices",
+          "model.dt.stg_payments",
+          "source.dt.raw_customers",
+          "source.dt.raw_invoices",
+          "source.dt.raw_payments"
+        ]
+      ],
+      "evidenceRequests": [
+        {
+          "hypotheses": [
+            {
+              "node": "model.dt.fct_invoices",
+              "path": [
+                "model.dt.fct_invoices"
+              ],
+              "inspect": "Inspect the compiled transformation and compare input and output rows."
+            },
+            {
+              "node": "model.dt.int_invoice_payments",
+              "path": [
+                "model.dt.fct_invoices",
+                "model.dt.int_invoice_payments"
+              ],
+              "inspect": "Inspect the compiled transformation and compare input and output rows."
+            },
+            {
+              "node": "model.dt.stg_customers",
+              "path": [
+                "model.dt.fct_invoices",
+                "model.dt.stg_customers"
+              ],
+              "inspect": "Inspect the compiled transformation and compare input and output rows."
+            },
+            {
+              "node": "model.dt.stg_invoices",
+              "path": [
+                "model.dt.fct_invoices",
+                "model.dt.int_invoice_payments",
+                "model.dt.stg_invoices"
+              ],
+              "inspect": "Inspect the compiled transformation and compare input and output rows."
+            },
+            {
+              "node": "model.dt.stg_payments",
+              "path": [
+                "model.dt.fct_invoices",
+                "model.dt.int_invoice_payments",
+                "model.dt.stg_payments"
+              ],
+              "inspect": "Inspect the compiled transformation and compare input and output rows."
+            },
+            {
+              "node": "source.dt.raw_customers",
+              "path": [
+                "model.dt.fct_invoices",
+                "model.dt.stg_customers",
+                "source.dt.raw_customers"
+              ],
+              "inspect": "Request a time-aligned source profile for relevant keys and values."
+            },
+            {
+              "node": "source.dt.raw_invoices",
+              "path": [
+                "model.dt.fct_invoices",
+                "model.dt.int_invoice_payments",
+                "model.dt.stg_invoices",
+                "source.dt.raw_invoices"
+              ],
+              "inspect": "Request a time-aligned source profile for relevant keys and values."
+            },
+            {
+              "node": "source.dt.raw_payments",
+              "path": [
+                "model.dt.fct_invoices",
+                "model.dt.int_invoice_payments",
+                "model.dt.stg_payments",
+                "source.dt.raw_payments"
+              ],
+              "inspect": "Request a time-aligned source profile for relevant keys and values."
+            }
+          ],
+          "purpose": "Find evidence that differs between these hypotheses before attributing a root cause."
+        }
+      ]
+    }
+  ]
+}

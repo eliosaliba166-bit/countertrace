@@ -1,0 +1,75 @@
+{
+  "scope": "Frozen V2 model versus robust heuristic on synthetic four-root graphs. Expected information gain uses the known generating likelihood and posterior, conditional on observed tests. All roots are covered; unmodeled causes and real incidents are excluded. Higher bits and lower prior loss are better.",
+  "seed": 904117,
+  "groups": [
+    {
+      "name": "low noise",
+      "scenario": {
+        "propagation": 0.9,
+        "noise": 0.05
+      },
+      "cases": 400,
+      "learnedQueries": 400,
+      "robustQueries": 400,
+      "sameQuery": 172,
+      "learnedBits": 0.20702567729155838,
+      "robustBits": 0.18918259000766421,
+      "oracleBits": 0.2073126919901448,
+      "learnedPriorLoss": 0.6565592107437379,
+      "heuristicPriorLoss": 1.279268685806719,
+      "pairedBitsDifference": {
+        "mean": 0.017843087283894353,
+        "approx95Interval": [
+          0.010305504162682302,
+          0.025380670405106404
+        ]
+      }
+    },
+    {
+      "name": "moderate noise",
+      "scenario": {
+        "propagation": 0.45,
+        "noise": 0.2
+      },
+      "cases": 400,
+      "learnedQueries": 400,
+      "robustQueries": 400,
+      "sameQuery": 217,
+      "learnedBits": 0.2180898589581601,
+      "robustBits": 0.20320179042831582,
+      "oracleBits": 0.21943374974402488,
+      "learnedPriorLoss": 0.9607383305607817,
+      "heuristicPriorLoss": 1.319136161638337,
+      "pairedBitsDifference": {
+        "mean": 0.014888068529844381,
+        "approx95Interval": [
+          0.011866131249924625,
+          0.017910005809764137
+        ]
+      }
+    },
+    {
+      "name": "high noise",
+      "scenario": {
+        "propagation": 0.3,
+        "noise": 0.35
+      },
+      "cases": 400,
+      "learnedQueries": 400,
+      "robustQueries": 400,
+      "sameQuery": 212,
+      "learnedBits": 0.0639171905444905,
+      "robustBits": 0.061531912977019106,
+      "oracleBits": 0.06396698945522511,
+      "learnedPriorLoss": 1.278740011604346,
+      "heuristicPriorLoss": 1.3580324297601387,
+      "pairedBitsDifference": {
+        "mean": 0.002385277567471411,
+        "approx95Interval": [
+          0.0019385799903005852,
+          0.0028319751446422366
+        ]
+      }
+    }
+  ]
+}

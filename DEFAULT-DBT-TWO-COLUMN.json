@@ -1,0 +1,1262 @@
+{
+  "scope": "Actual dbt generic unique/not_null tests on stable IDs versus Countertrace probes on the same synthetic DuckDB model outputs. The tests do not encode the price contract. This comparison does not establish superiority over custom tests or other configurations.",
+  "versions": {
+    "dbt-core": "1.10.0",
+    "dbt-duckdb": "1.9.6",
+    "duckdb": "1.3.2"
+  },
+  "sourceSha256": {
+    "compare-default-dbt-two-column.py": "a5d77af15663f8f5b00a7d0c6d17beb0c690e961e768b0ab4485ae02a8c9b62a",
+    "two-column-probe-bridge.mjs": "7246389c678d39f65bc1f19d232769d38af666a07f954bf8c195fbfb60023aa3",
+    "two-column-sql.mjs": "f7f456aaf4a6ec446644c7506f441c28ab3fcb3eecccb810d97494a3556e88d1",
+    "two-column-investigator.mjs": "9c3351034396d4c013ee2b16758924dc52d72f9963a20f44602c60590bbad32a"
+  },
+  "manifestSha256": "a5741ca15fd0d2e2e75acdf3ddf1a7e0d07045104225b47295b2f6c2c9b7dd45",
+  "resultsSha256": "e32bdc958758648ee7875f3744e8c14fe07015c3f655a15a109a93d2ee48d75e",
+  "rows": [
+    {
+      "case": "clean",
+      "fault": false,
+      "genericTests": [
+        {
+          "name": "not_null",
+          "status": "pass"
+        },
+        {
+          "name": "unique",
+          "status": "pass"
+        }
+      ],
+      "genericDetected": false,
+      "probeDetected": false,
+      "probeCalls": 8,
+      "probeTrace": [
+        {
+          "amount": 5000,
+          "discount": 4999,
+          "output": 2500
+        },
+        {
+          "amount": 1,
+          "discount": 1,
+          "output": 0
+        },
+        {
+          "amount": 0,
+          "discount": 10000,
+          "output": 0
+        },
+        {
+          "amount": 10000,
+          "discount": 10000,
+          "output": 0
+        },
+        {
+          "amount": 10000,
+          "discount": 0,
+          "output": 10000
+        },
+        {
+          "amount": 5000,
+          "discount": 9999,
+          "output": 0
+        },
+        {
+          "amount": 10000,
+          "discount": 5000,
+          "output": 5000
+        },
+        {
+          "amount": 0,
+          "discount": 5000,
+          "output": 0
+        }
+      ],
+      "probeState": "candidate",
+      "candidate": "net",
+      "materializedViolations": 0,
+      "firstWitness": null
+    },
+    {
+      "case": "gross",
+      "fault": true,
+      "genericTests": [
+        {
+          "name": "not_null",
+          "status": "pass"
+        },
+        {
+          "name": "unique",
+          "status": "pass"
+        }
+      ],
+      "genericDetected": false,
+      "probeDetected": true,
+      "probeCalls": 8,
+      "probeTrace": [
+        {
+          "amount": 5000,
+          "discount": 4999,
+          "output": 5000
+        },
+        {
+          "amount": 0,
+          "discount": 10000,
+          "output": 0
+        },
+        {
+          "amount": 10000,
+          "discount": 10000,
+          "output": 10000
+        },
+        {
+          "amount": 0,
+          "discount": 0,
+          "output": 0
+        },
+        {
+          "amount": 10000,
+          "discount": 0,
+          "output": 10000
+        },
+        {
+          "amount": 0,
+          "discount": 5000,
+          "output": 0
+        },
+        {
+          "amount": 5000,
+          "discount": 9999,
+          "output": 5000
+        },
+        {
+          "amount": 10000,
+          "discount": 5000,
+          "output": 10000
+        }
+      ],
+      "probeState": "candidate",
+      "candidate": "gross",
+      "materializedViolations": 149,
+      "firstWitness": [
+        1,
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "case": "discount-only",
+      "fault": true,
+      "genericTests": [
+        {
+          "name": "not_null",
+          "status": "pass"
+        },
+        {
+          "name": "unique",
+          "status": "pass"
+        }
+      ],
+      "genericDetected": false,
+      "probeDetected": true,
+      "probeCalls": 8,
+      "probeTrace": [
+        {
+          "amount": 5000,
+          "discount": 4999,
+          "output": 2499
+        },
+        {
+          "amount": 0,
+          "discount": 10000,
+          "output": 0
+        },
+        {
+          "amount": 10000,
+          "discount": 10000,
+          "output": 10000
+        },
+        {
+          "amount": 0,
+          "discount": 0,
+          "output": 0
+        },
+        {
+          "amount": 10000,
+          "discount": 0,
+          "output": 0
+        },
+        {
+          "amount": 0,
+          "discount": 5000,
+          "output": 0
+        },
+        {
+          "amount": 5000,
+          "discount": 9999,
+          "output": 4999
+        },
+        {
+          "amount": 10000,
+          "discount": 5000,
+          "output": 5000
+        }
+      ],
+      "probeState": "candidate",
+      "candidate": "discount-only",
+      "materializedViolations": 135,
+      "firstWitness": [
+        1,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "case": "round",
+      "fault": true,
+      "genericTests": [
+        {
+          "name": "not_null",
+          "status": "pass"
+        },
+        {
+          "name": "unique",
+          "status": "pass"
+        }
+      ],
+      "genericDetected": false,
+      "probeDetected": true,
+      "probeCalls": 8,
+      "probeTrace": [
+        {
+          "amount": 5000,
+          "discount": 4999,
+          "output": 2501
+        },
+        {
+          "amount": 0,
+          "discount": 10000,
+          "output": 0
+        },
+        {
+          "amount": 10000,
+          "discount": 10000,
+          "output": 0
+        },
+        {
+          "amount": 0,
+          "discount": 0,
+          "output": 0
+        },
+        {
+          "amount": 10000,
+          "discount": 0,
+          "output": 10000
+        },
+        {
+          "amount": 0,
+          "discount": 5000,
+          "output": 0
+        },
+        {
+          "amount": 5000,
+          "discount": 9999,
+          "output": 1
+        },
+        {
+          "amount": 10000,
+          "discount": 5000,
+          "output": 5000
+        }
+      ],
+      "probeState": "candidate",
+      "candidate": "round",
+      "materializedViolations": 62,
+      "firstWitness": [
+        1,
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "case": "reverse",
+      "fault": true,
+      "genericTests": [
+        {
+          "name": "not_null",
+          "status": "pass"
+        },
+        {
+          "name": "unique",
+          "status": "pass"
+        }
+      ],
+      "genericDetected": false,
+      "probeDetected": true,
+      "probeCalls": 8,
+      "probeTrace": [
+        {
+          "amount": 5000,
+          "discount": 4999,
+          "output": 7499
+        },
+        {
+          "amount": 0,
+          "discount": 10000,
+          "output": 0
+        },
+        {
+          "amount": 10000,
+          "discount": 10000,
+          "output": 20000
+        },
+        {
+          "amount": 0,
+          "discount": 0,
+          "output": 0
+        },
+        {
+          "amount": 10000,
+          "discount": 0,
+          "output": 10000
+        },
+        {
+          "amount": 0,
+          "discount": 5000,
+          "output": 0
+        },
+        {
+          "amount": 5000,
+          "discount": 9999,
+          "output": 9999
+        },
+        {
+          "amount": 10000,
+          "discount": 5000,
+          "output": 15000
+        }
+      ],
+      "probeState": "candidate",
+      "candidate": "reverse",
+      "materializedViolations": 149,
+      "firstWitness": [
+        1,
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "case": "cap",
+      "fault": true,
+      "genericTests": [
+        {
+          "name": "not_null",
+          "status": "pass"
+        },
+        {
+          "name": "unique",
+          "status": "pass"
+        }
+      ],
+      "genericDetected": false,
+      "probeDetected": true,
+      "probeCalls": 8,
+      "probeTrace": [
+        {
+          "amount": 5000,
+          "discount": 4999,
+          "output": 4000
+        },
+        {
+          "amount": 0,
+          "discount": 10000,
+          "output": 0
+        },
+        {
+          "amount": 10000,
+          "discount": 10000,
+          "output": 8000
+        },
+        {
+          "amount": 0,
+          "discount": 0,
+          "output": 0
+        },
+        {
+          "amount": 10000,
+          "discount": 0,
+          "output": 10000
+        },
+        {
+          "amount": 0,
+          "discount": 5000,
+          "output": 0
+        },
+        {
+          "amount": 5000,
+          "discount": 9999,
+          "output": 4000
+        },
+        {
+          "amount": 10000,
+          "discount": 5000,
+          "output": 8000
+        }
+      ],
+      "probeState": "candidate",
+      "candidate": "cap",
+      "materializedViolations": 51,
+      "firstWitness": [
+        2,
+        9999,
+        1,
+        0
+      ]
+    },
+    {
+      "case": "threshold",
+      "fault": true,
+      "genericTests": [
+        {
+          "name": "not_null",
+          "status": "pass"
+        },
+        {
+          "name": "unique",
+          "status": "pass"
+        }
+      ],
+      "genericDetected": false,
+      "probeDetected": true,
+      "probeCalls": 8,
+      "probeTrace": [
+        {
+          "amount": 5000,
+          "discount": 4999,
+          "output": 2500
+        },
+        {
+          "amount": 1,
+          "discount": 1,
+          "output": 1
+        },
+        {
+          "amount": 0,
+          "discount": 10000,
+          "output": 0
+        },
+        {
+          "amount": 10000,
+          "discount": 10000,
+          "output": 0
+        },
+        {
+          "amount": 10000,
+          "discount": 0,
+          "output": 10000
+        },
+        {
+          "amount": 5000,
+          "discount": 9999,
+          "output": 0
+        },
+        {
+          "amount": 10000,
+          "discount": 5000,
+          "output": 5000
+        },
+        {
+          "amount": 0,
+          "discount": 5000,
+          "output": 0
+        }
+      ],
+      "probeState": "candidate",
+      "candidate": "threshold",
+      "materializedViolations": 96,
+      "firstWitness": [
+        1,
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "case": "percent",
+      "fault": true,
+      "genericTests": [
+        {
+          "name": "not_null",
+          "status": "pass"
+        },
+        {
+          "name": "unique",
+          "status": "pass"
+        }
+      ],
+      "genericDetected": false,
+      "probeDetected": true,
+      "probeCalls": 8,
+      "probeTrace": [
+        {
+          "amount": 5000,
+          "discount": 4999,
+          "output": -244950
+        },
+        {
+          "amount": 0,
+          "discount": 10000,
+          "output": 0
+        },
+        {
+          "amount": 10000,
+          "discount": 10000,
+          "output": -990000
+        },
+        {
+          "amount": 0,
+          "discount": 0,
+          "output": 0
+        },
+        {
+          "amount": 10000,
+          "discount": 0,
+          "output": 10000
+        },
+        {
+          "amount": 0,
+          "discount": 5000,
+          "output": 0
+        },
+        {
+          "amount": 5000,
+          "discount": 9999,
+          "output": -494950
+        },
+        {
+          "amount": 10000,
+          "discount": 5000,
+          "output": -490000
+        }
+      ],
+      "probeState": "candidate",
+      "candidate": "percent",
+      "materializedViolations": 139,
+      "firstWitness": [
+        1,
+        1999,
+        -18,
+        0
+      ]
+    },
+    {
+      "case": "offset",
+      "fault": true,
+      "genericTests": [
+        {
+          "name": "not_null",
+          "status": "pass"
+        },
+        {
+          "name": "unique",
+          "status": "pass"
+        }
+      ],
+      "genericDetected": false,
+      "probeDetected": true,
+      "probeCalls": 2,
+      "probeTrace": [
+        {
+          "amount": 5000,
+          "discount": 4999,
+          "output": 2501
+        },
+        {
+          "amount": 0,
+          "discount": 10000,
+          "output": 1
+        }
+      ],
+      "probeState": "abstain",
+      "candidate": null,
+      "materializedViolations": 174,
+      "firstWitness": [
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "case": "floor-discount",
+      "fault": true,
+      "genericTests": [
+        {
+          "name": "not_null",
+          "status": "pass"
+        },
+        {
+          "name": "unique",
+          "status": "pass"
+        }
+      ],
+      "genericDetected": false,
+      "probeDetected": true,
+      "probeCalls": 8,
+      "probeTrace": [
+        {
+          "amount": 5000,
+          "discount": 4999,
+          "output": 2501
+        },
+        {
+          "amount": 0,
+          "discount": 10000,
+          "output": 0
+        },
+        {
+          "amount": 10000,
+          "discount": 10000,
+          "output": 0
+        },
+        {
+          "amount": 0,
+          "discount": 0,
+          "output": 0
+        },
+        {
+          "amount": 10000,
+          "discount": 0,
+          "output": 10000
+        },
+        {
+          "amount": 0,
+          "discount": 5000,
+          "output": 0
+        },
+        {
+          "amount": 5000,
+          "discount": 9999,
+          "output": 1
+        },
+        {
+          "amount": 10000,
+          "discount": 5000,
+          "output": 5000
+        }
+      ],
+      "probeState": "candidate",
+      "candidate": "round",
+      "materializedViolations": 110,
+      "firstWitness": [
+        1,
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "case": "exclusive-threshold",
+      "fault": true,
+      "genericTests": [
+        {
+          "name": "not_null",
+          "status": "pass"
+        },
+        {
+          "name": "unique",
+          "status": "pass"
+        }
+      ],
+      "genericDetected": false,
+      "probeDetected": true,
+      "probeCalls": 3,
+      "probeTrace": [
+        {
+          "amount": 5000,
+          "discount": 4999,
+          "output": 5000
+        },
+        {
+          "amount": 0,
+          "discount": 10000,
+          "output": 0
+        },
+        {
+          "amount": 10000,
+          "discount": 10000,
+          "output": 0
+        }
+      ],
+      "probeState": "abstain",
+      "candidate": null,
+      "materializedViolations": 108,
+      "firstWitness": [
+        1,
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "case": "minimum-charge",
+      "fault": true,
+      "genericTests": [
+        {
+          "name": "not_null",
+          "status": "pass"
+        },
+        {
+          "name": "unique",
+          "status": "pass"
+        }
+      ],
+      "genericDetected": false,
+      "probeDetected": true,
+      "probeCalls": 2,
+      "probeTrace": [
+        {
+          "amount": 5000,
+          "discount": 4999,
+          "output": 2500
+        },
+        {
+          "amount": 1,
+          "discount": 1,
+          "output": 100
+        }
+      ],
+      "probeState": "abstain",
+      "candidate": null,
+      "materializedViolations": 86,
+      "firstWitness": [
+        0,
+        0,
+        100,
+        0
+      ]
+    },
+    {
+      "case": "half-discount",
+      "fault": true,
+      "genericTests": [
+        {
+          "name": "not_null",
+          "status": "pass"
+        },
+        {
+          "name": "unique",
+          "status": "pass"
+        }
+      ],
+      "genericDetected": false,
+      "probeDetected": true,
+      "probeCalls": 1,
+      "probeTrace": [
+        {
+          "amount": 5000,
+          "discount": 4999,
+          "output": 3750
+        }
+      ],
+      "probeState": "abstain",
+      "candidate": null,
+      "materializedViolations": 118,
+      "firstWitness": [
+        1,
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "case": "cap-2500",
+      "fault": true,
+      "genericTests": [
+        {
+          "name": "not_null",
+          "status": "pass"
+        },
+        {
+          "name": "unique",
+          "status": "pass"
+        }
+      ],
+      "genericDetected": false,
+      "probeDetected": true,
+      "probeCalls": 1,
+      "probeTrace": [
+        {
+          "amount": 5000,
+          "discount": 4999,
+          "output": 3750
+        }
+      ],
+      "probeState": "abstain",
+      "candidate": null,
+      "materializedViolations": 45,
+      "firstWitness": [
+        2,
+        9999,
+        1,
+        0
+      ]
+    },
+    {
+      "case": "only-large",
+      "fault": true,
+      "genericTests": [
+        {
+          "name": "not_null",
+          "status": "pass"
+        },
+        {
+          "name": "unique",
+          "status": "pass"
+        }
+      ],
+      "genericDetected": false,
+      "probeDetected": true,
+      "probeCalls": 4,
+      "probeTrace": [
+        {
+          "amount": 5000,
+          "discount": 4999,
+          "output": 2500
+        },
+        {
+          "amount": 1,
+          "discount": 1,
+          "output": 0
+        },
+        {
+          "amount": 0,
+          "discount": 10000,
+          "output": 0
+        },
+        {
+          "amount": 10000,
+          "discount": 10000,
+          "output": 10000
+        }
+      ],
+      "probeState": "abstain",
+      "candidate": null,
+      "materializedViolations": 5,
+      "firstWitness": [
+        9999,
+        9999,
+        9999,
+        0
+      ]
+    },
+    {
+      "case": "rare-pair",
+      "fault": true,
+      "genericTests": [
+        {
+          "name": "not_null",
+          "status": "pass"
+        },
+        {
+          "name": "unique",
+          "status": "pass"
+        }
+      ],
+      "genericDetected": false,
+      "probeDetected": false,
+      "probeCalls": 8,
+      "probeTrace": [
+        {
+          "amount": 5000,
+          "discount": 4999,
+          "output": 2500
+        },
+        {
+          "amount": 1,
+          "discount": 1,
+          "output": 0
+        },
+        {
+          "amount": 0,
+          "discount": 10000,
+          "output": 0
+        },
+        {
+          "amount": 10000,
+          "discount": 10000,
+          "output": 0
+        },
+        {
+          "amount": 10000,
+          "discount": 0,
+          "output": 10000
+        },
+        {
+          "amount": 5000,
+          "discount": 9999,
+          "output": 0
+        },
+        {
+          "amount": 10000,
+          "discount": 5000,
+          "output": 5000
+        },
+        {
+          "amount": 0,
+          "discount": 5000,
+          "output": 0
+        }
+      ],
+      "probeState": "candidate",
+      "candidate": "net",
+      "materializedViolations": 1,
+      "firstWitness": [
+        7777,
+        8888,
+        0,
+        864
+      ]
+    },
+    {
+      "case": "discount-basis",
+      "fault": true,
+      "genericTests": [
+        {
+          "name": "not_null",
+          "status": "pass"
+        },
+        {
+          "name": "unique",
+          "status": "pass"
+        }
+      ],
+      "genericDetected": false,
+      "probeDetected": true,
+      "probeCalls": 1,
+      "probeTrace": [
+        {
+          "amount": 5000,
+          "discount": 4999,
+          "output": 4500
+        }
+      ],
+      "probeState": "abstain",
+      "candidate": null,
+      "materializedViolations": 81,
+      "firstWitness": [
+        1,
+        2000,
+        1,
+        0
+      ]
+    },
+    {
+      "case": "zero",
+      "fault": true,
+      "genericTests": [
+        {
+          "name": "not_null",
+          "status": "pass"
+        },
+        {
+          "name": "unique",
+          "status": "pass"
+        }
+      ],
+      "genericDetected": false,
+      "probeDetected": true,
+      "probeCalls": 1,
+      "probeTrace": [
+        {
+          "amount": 5000,
+          "discount": 4999,
+          "output": 0
+        }
+      ],
+      "probeState": "abstain",
+      "candidate": null,
+      "materializedViolations": 128,
+      "firstWitness": [
+        1,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "case": "double-discount",
+      "fault": true,
+      "genericTests": [
+        {
+          "name": "not_null",
+          "status": "pass"
+        },
+        {
+          "name": "unique",
+          "status": "pass"
+        }
+      ],
+      "genericDetected": false,
+      "probeDetected": true,
+      "probeCalls": 1,
+      "probeTrace": [
+        {
+          "amount": 5000,
+          "discount": 4999,
+          "output": 1
+        }
+      ],
+      "probeState": "abstain",
+      "candidate": null,
+      "materializedViolations": 118,
+      "firstWitness": [
+        1,
+        10000,
+        -1,
+        0
+      ]
+    },
+    {
+      "case": "ignore-small",
+      "fault": true,
+      "genericTests": [
+        {
+          "name": "not_null",
+          "status": "pass"
+        },
+        {
+          "name": "unique",
+          "status": "pass"
+        }
+      ],
+      "genericDetected": false,
+      "probeDetected": true,
+      "probeCalls": 8,
+      "probeTrace": [
+        {
+          "amount": 5000,
+          "discount": 4999,
+          "output": 2500
+        },
+        {
+          "amount": 1,
+          "discount": 1,
+          "output": 1
+        },
+        {
+          "amount": 0,
+          "discount": 10000,
+          "output": 0
+        },
+        {
+          "amount": 10000,
+          "discount": 10000,
+          "output": 0
+        },
+        {
+          "amount": 10000,
+          "discount": 0,
+          "output": 10000
+        },
+        {
+          "amount": 5000,
+          "discount": 9999,
+          "output": 0
+        },
+        {
+          "amount": 10000,
+          "discount": 5000,
+          "output": 5000
+        },
+        {
+          "amount": 0,
+          "discount": 5000,
+          "output": 0
+        }
+      ],
+      "probeState": "candidate",
+      "candidate": "threshold",
+      "materializedViolations": 48,
+      "firstWitness": [
+        1,
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "case": "wrong-rounding",
+      "fault": true,
+      "genericTests": [
+        {
+          "name": "not_null",
+          "status": "pass"
+        },
+        {
+          "name": "unique",
+          "status": "pass"
+        }
+      ],
+      "genericDetected": false,
+      "probeDetected": true,
+      "probeCalls": 8,
+      "probeTrace": [
+        {
+          "amount": 5000,
+          "discount": 4999,
+          "output": 2500
+        },
+        {
+          "amount": 1,
+          "discount": 1,
+          "output": 1
+        },
+        {
+          "amount": 0,
+          "discount": 10000,
+          "output": 0
+        },
+        {
+          "amount": 10000,
+          "discount": 10000,
+          "output": 0
+        },
+        {
+          "amount": 10000,
+          "discount": 0,
+          "output": 10000
+        },
+        {
+          "amount": 5000,
+          "discount": 9999,
+          "output": 0
+        },
+        {
+          "amount": 10000,
+          "discount": 5000,
+          "output": 5000
+        },
+        {
+          "amount": 0,
+          "discount": 5000,
+          "output": 0
+        }
+      ],
+      "probeState": "candidate",
+      "candidate": "threshold",
+      "materializedViolations": 47,
+      "firstWitness": [
+        1,
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "case": "fixed-fee",
+      "fault": true,
+      "genericTests": [
+        {
+          "name": "not_null",
+          "status": "pass"
+        },
+        {
+          "name": "unique",
+          "status": "pass"
+        }
+      ],
+      "genericDetected": false,
+      "probeDetected": true,
+      "probeCalls": 1,
+      "probeTrace": [
+        {
+          "amount": 5000,
+          "discount": 4999,
+          "output": 2550
+        }
+      ],
+      "probeState": "abstain",
+      "candidate": null,
+      "materializedViolations": 174,
+      "firstWitness": [
+        0,
+        0,
+        50,
+        0
+      ]
+    },
+    {
+      "case": "wrong-threshold",
+      "fault": true,
+      "genericTests": [
+        {
+          "name": "not_null",
+          "status": "pass"
+        },
+        {
+          "name": "unique",
+          "status": "pass"
+        }
+      ],
+      "genericDetected": false,
+      "probeDetected": true,
+      "probeCalls": 8,
+      "probeTrace": [
+        {
+          "amount": 5000,
+          "discount": 4999,
+          "output": 5000
+        },
+        {
+          "amount": 0,
+          "discount": 10000,
+          "output": 0
+        },
+        {
+          "amount": 10000,
+          "discount": 10000,
+          "output": 10000
+        },
+        {
+          "amount": 0,
+          "discount": 0,
+          "output": 0
+        },
+        {
+          "amount": 10000,
+          "discount": 0,
+          "output": 10000
+        },
+        {
+          "amount": 0,
+          "discount": 5000,
+          "output": 0
+        },
+        {
+          "amount": 5000,
+          "discount": 9999,
+          "output": 5000
+        },
+        {
+          "amount": 10000,
+          "discount": 5000,
+          "output": 10000
+        }
+      ],
+      "probeState": "candidate",
+      "candidate": "gross",
+      "materializedViolations": 89,
+      "firstWitness": [
+        1,
+        1999,
+        1,
+        0
+      ]
+    }
+  ]
+}

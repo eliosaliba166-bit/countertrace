@@ -1,0 +1,49 @@
+{
+  "scope": "One local run of fixed worker fixtures. Elapsed time includes startup and termination and is not a production latency benchmark.",
+  "executionDeadlineMs": 100,
+  "concurrencyLimit": 2,
+  "results": [
+    {
+      "tool": "correct",
+      "worker": "done",
+      "started": true,
+      "agent": "complete",
+      "elapsedMs": 47
+    },
+    {
+      "tool": "missing offset",
+      "worker": "done",
+      "started": true,
+      "agent": "review",
+      "elapsedMs": 41
+    },
+    {
+      "tool": "throw",
+      "worker": "done",
+      "started": true,
+      "agent": "abstain",
+      "elapsedMs": 40
+    },
+    {
+      "tool": "nonfinite",
+      "worker": "done",
+      "started": true,
+      "agent": "abstain",
+      "elapsedMs": 40
+    },
+    {
+      "tool": "hang",
+      "worker": "timeout",
+      "started": true,
+      "agent": null,
+      "elapsedMs": 150
+    },
+    {
+      "tool": "correct",
+      "worker": "done",
+      "started": true,
+      "agent": "complete",
+      "elapsedMs": 40
+    }
+  ]
+}

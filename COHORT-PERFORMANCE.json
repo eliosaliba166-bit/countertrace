@@ -1,0 +1,44 @@
+{
+  "scope": "Local synthetic 10,000-row benchmark. The baseline only counts violations. The full audit also groups rows and fits guarded previews. Timings include allocations and vary by machine.",
+  "rows": 10000,
+  "groups": 500,
+  "violations": 7800,
+  "previewStates": {
+    "review": 200,
+    "abstain": 200,
+    "not needed": 100
+  },
+  "baseline": {
+    "medianMs": 0.1909999999999954,
+    "p95NearestRankMs": 1.1509000000000071,
+    "samplesMs": [
+      0.14509999999999934,
+      0.14560000000000173,
+      0.15390000000000725,
+      0.18779999999999575,
+      0.1898999999999944,
+      0.19209999999999638,
+      0.19249999999999545,
+      0.2254000000000076,
+      0.31570000000000675,
+      1.1509000000000071
+    ]
+  },
+  "groupAudit": {
+    "medianMs": 6.549199999999985,
+    "p95NearestRankMs": 13.256900000000002,
+    "samplesMs": [
+      5.4772000000000105,
+      5.657699999999991,
+      5.923599999999993,
+      6.3537000000000035,
+      6.358499999999992,
+      6.739899999999977,
+      6.797499999999999,
+      6.951000000000008,
+      6.988400000000013,
+      13.256900000000002
+    ]
+  },
+  "repetitions": 10
+}

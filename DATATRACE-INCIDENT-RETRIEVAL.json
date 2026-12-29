@@ -1,0 +1,229 @@
+{
+  "source": "https://github.com/HKUSTDial/datatrace/blob/main/data/incident_tasks.jsonl",
+  "gitBlob": "3356f506e657d155011873ceaf5194eb4b3808f6",
+  "scope": "Cross-database request-to-report retrieval among ten report SQL snippets. Each task contributes one candidate. This measures association with the reported SQL, not fault localization or correctness. Database vocabulary may make retrieval easy. No SQL was executed. Ties receive fractional credit.",
+  "metrics": {
+    "jaccard": {
+      "top1": 9,
+      "top3": 10,
+      "total": 10
+    },
+    "bm25": {
+      "top1": 10,
+      "top3": 10,
+      "total": 10
+    }
+  },
+  "rows": [
+    {
+      "task": "inc_card_games_38",
+      "methods": {
+        "jaccard": {
+          "rankInterval": [
+            1,
+            1
+          ],
+          "expectedTop1": 1,
+          "expectedTop3": 1
+        },
+        "bm25": {
+          "rankInterval": [
+            1,
+            1
+          ],
+          "expectedTop1": 1,
+          "expectedTop3": 1
+        }
+      }
+    },
+    {
+      "task": "inc_codebase_community_6",
+      "methods": {
+        "jaccard": {
+          "rankInterval": [
+            2,
+            2
+          ],
+          "expectedTop1": 0,
+          "expectedTop3": 1
+        },
+        "bm25": {
+          "rankInterval": [
+            1,
+            1
+          ],
+          "expectedTop1": 1,
+          "expectedTop3": 1
+        }
+      }
+    },
+    {
+      "task": "inc_erolp_PostgreSQL_269",
+      "methods": {
+        "jaccard": {
+          "rankInterval": [
+            1,
+            1
+          ],
+          "expectedTop1": 1,
+          "expectedTop3": 1
+        },
+        "bm25": {
+          "rankInterval": [
+            1,
+            1
+          ],
+          "expectedTop1": 1,
+          "expectedTop3": 1
+        }
+      }
+    },
+    {
+      "task": "inc_esophageal_PostgreSQL_282",
+      "methods": {
+        "jaccard": {
+          "rankInterval": [
+            1,
+            1
+          ],
+          "expectedTop1": 1,
+          "expectedTop3": 1
+        },
+        "bm25": {
+          "rankInterval": [
+            1,
+            1
+          ],
+          "expectedTop1": 1,
+          "expectedTop3": 1
+        }
+      }
+    },
+    {
+      "task": "inc_european_football_2_66",
+      "methods": {
+        "jaccard": {
+          "rankInterval": [
+            1,
+            1
+          ],
+          "expectedTop1": 1,
+          "expectedTop3": 1
+        },
+        "bm25": {
+          "rankInterval": [
+            1,
+            1
+          ],
+          "expectedTop1": 1,
+          "expectedTop3": 1
+        }
+      }
+    },
+    {
+      "task": "inc_financial_0",
+      "methods": {
+        "jaccard": {
+          "rankInterval": [
+            1,
+            1
+          ],
+          "expectedTop1": 1,
+          "expectedTop3": 1
+        },
+        "bm25": {
+          "rankInterval": [
+            1,
+            1
+          ],
+          "expectedTop1": 1,
+          "expectedTop3": 1
+        }
+      }
+    },
+    {
+      "task": "inc_formula_1_50",
+      "methods": {
+        "jaccard": {
+          "rankInterval": [
+            1,
+            1
+          ],
+          "expectedTop1": 1,
+          "expectedTop3": 1
+        },
+        "bm25": {
+          "rankInterval": [
+            1,
+            1
+          ],
+          "expectedTop1": 1,
+          "expectedTop3": 1
+        }
+      }
+    },
+    {
+      "task": "inc_student_club_PostgreSQL_245",
+      "methods": {
+        "jaccard": {
+          "rankInterval": [
+            1,
+            1
+          ],
+          "expectedTop1": 1,
+          "expectedTop3": 1
+        },
+        "bm25": {
+          "rankInterval": [
+            1,
+            1
+          ],
+          "expectedTop1": 1,
+          "expectedTop3": 1
+        }
+      }
+    },
+    {
+      "task": "inc_superhero_49",
+      "methods": {
+        "jaccard": {
+          "rankInterval": [
+            1,
+            1
+          ],
+          "expectedTop1": 1,
+          "expectedTop3": 1
+        },
+        "bm25": {
+          "rankInterval": [
+            1,
+            1
+          ],
+          "expectedTop1": 1,
+          "expectedTop3": 1
+        }
+      }
+    },
+    {
+      "task": "inc_toxicology_53",
+      "methods": {
+        "jaccard": {
+          "rankInterval": [
+            1,
+            1
+          ],
+          "expectedTop1": 1,
+          "expectedTop3": 1
+        },
+        "bm25": {
+          "rankInterval": [
+            1,
+            1
+          ],
+          "expectedTop1": 1,
+          "expectedTop3": 1
+        }
+      }
+    }
+  ]
+}

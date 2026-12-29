@@ -1,0 +1,135 @@
+{
+  "source": "https://pandas.pydata.org/docs/reference/api/pandas.merge.html",
+  "scope": "Actual local pandas and SQLite on synthetic records. SQL uses ordinary equality. The declared contract requires non-null unique customer IDs. Filtering null keys and validating many-to-one is a local workaround.",
+  "versions": {
+    "pandas": "3.0.1",
+    "numpy": "2.3.5",
+    "sqlite": "3.49.1"
+  },
+  "hashes": {
+    "pandas-join-observations.py": "6543a72b0ab8416cd94cfd58bdfc1e28a7f52f5618a8c6b91a8a5a50360cfdc7",
+    "pandas-join-check.mjs": "234feee9218a0eee2a30c235ef42d2baa46bb4a0bae7dbf4d4dcebbba4a506ae",
+    "relational-triage.mjs": "f6667927d28a7499c15efde07b7d9d3e70b0a1d147d4133359f68236a807e45f"
+  },
+  "cases": [
+    {
+      "name": "clean",
+      "nativeIds": [
+        "r1",
+        "r2"
+      ],
+      "sqlIds": [
+        "r1",
+        "r2"
+      ],
+      "fixedIds": [
+        "r1",
+        "r2"
+      ],
+      "nativeFindings": [],
+      "fixedFindings": []
+    },
+    {
+      "name": "null-single",
+      "nativeIds": [
+        "r1",
+        "r2"
+      ],
+      "sqlIds": [
+        "r1"
+      ],
+      "fixedIds": [
+        "r1"
+      ],
+      "nativeFindings": [
+        {
+          "kind": "upstream null reference",
+          "count": 1
+        },
+        {
+          "kind": "invalid source included after join",
+          "count": 1
+        }
+      ],
+      "fixedFindings": [
+        {
+          "kind": "upstream null reference",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "null-fanout",
+      "nativeIds": [
+        "r1",
+        "r2",
+        "r2"
+      ],
+      "sqlIds": [
+        "r1"
+      ],
+      "fixedIds": [
+        "r1"
+      ],
+      "nativeFindings": [
+        {
+          "kind": "upstream null reference",
+          "count": 1
+        },
+        {
+          "kind": "duplicate output record",
+          "count": 1
+        },
+        {
+          "kind": "invalid source included after join",
+          "count": 1
+        }
+      ],
+      "fixedFindings": [
+        {
+          "kind": "upstream null reference",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "missing-parent",
+      "nativeIds": [
+        "r1"
+      ],
+      "sqlIds": [
+        "r1"
+      ],
+      "fixedIds": [
+        "r1"
+      ],
+      "nativeFindings": [
+        {
+          "kind": "upstream orphan reference",
+          "count": 1
+        }
+      ],
+      "fixedFindings": [
+        {
+          "kind": "upstream orphan reference",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "duplicate-parent",
+      "nativeIds": [
+        "r1",
+        "r1",
+        "r2"
+      ],
+      "sqlIds": [
+        "r1",
+        "r1",
+        "r2"
+      ],
+      "fixedError": "MergeError",
+      "assessment": "Outside unique-parent contract. Native merge validation rejects duplicate parents."
+    }
+  ]
+}

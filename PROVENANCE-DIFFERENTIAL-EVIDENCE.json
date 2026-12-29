@@ -1,0 +1,59 @@
+{
+  "scope": "Seeded synthetic differential check against independently expressed SQLite counts. No production outcomes.",
+  "seed": 89341,
+  "cases": 600,
+  "results": {
+    "clean": {
+      "cases": 60,
+      "flagged": 0,
+      "totalsMasked": 0
+    },
+    "offset": {
+      "cases": 60,
+      "flagged": 60,
+      "totalsMasked": 60
+    },
+    "duplicate": {
+      "cases": 60,
+      "flagged": 60,
+      "totalsMasked": 60
+    },
+    "misroute": {
+      "cases": 60,
+      "flagged": 60,
+      "totalsMasked": 60
+    },
+    "unknown source": {
+      "cases": 60,
+      "flagged": 60,
+      "totalsMasked": 60
+    },
+    "unknown output": {
+      "cases": 60,
+      "flagged": 60,
+      "totalsMasked": 60
+    },
+    "missing output": {
+      "cases": 60,
+      "flagged": 60,
+      "totalsMasked": 0
+    },
+    "wrong total": {
+      "cases": 60,
+      "flagged": 60,
+      "totalsMasked": 0
+    },
+    "extra output": {
+      "cases": 60,
+      "flagged": 60,
+      "totalsMasked": 0
+    },
+    "omit": {
+      "cases": 60,
+      "flagged": 60,
+      "totalsMasked": 60
+    }
+  },
+  "mismatches": [],
+  "mismatchCount": 0
+}

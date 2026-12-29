@@ -1,0 +1,874 @@
+{
+  "scope": "Exploratory authored SQLite mutations on the declared probe pool. Compare stopping at a contract violation with the previous challenged planner. Cases were already inspected. Calls count tool observations, excluding setup. Receipt replay checks consistency, not source authenticity.",
+  "sources": {
+    "evaluate-auditable-agent.mjs": "e0cee18a0cff0818f33bc185c929cba369c577d0b6494391dbf6d2efbbad91ed",
+    "auditable-probe-agent.mjs": "9c69822cfe35df049c6f8dfcd0721c1bc9944afdc80946e86cc7fae42400fca8",
+    "two-column-investigator.mjs": "9c3351034396d4c013ee2b16758924dc52d72f9963a20f44602c60590bbad32a",
+    "two-column-sql.mjs": "f7f456aaf4a6ec446644c7506f441c28ab3fcb3eecccb810d97494a3556e88d1"
+  },
+  "summary": [
+    {
+      "budget": 4,
+      "faults": 17,
+      "oldDetected": 16,
+      "agentDetected": 16,
+      "oldCalls": 55,
+      "agentCalls": 29,
+      "cleanFalseAlarms": 0
+    },
+    {
+      "budget": 8,
+      "faults": 17,
+      "oldDetected": 16,
+      "agentDetected": 16,
+      "oldCalls": 95,
+      "agentCalls": 37,
+      "cleanFalseAlarms": 0
+    },
+    {
+      "budget": 16,
+      "faults": 17,
+      "oldDetected": 16,
+      "agentDetected": 16,
+      "oldCalls": 170,
+      "agentCalls": 53,
+      "cleanFalseAlarms": 0
+    }
+  ],
+  "rows": [
+    {
+      "id": "clean",
+      "budget": 4,
+      "fault": false,
+      "oldDetected": false,
+      "oldCalls": 4,
+      "agentDetected": false,
+      "agentCalls": 4,
+      "agentState": "sampled-match",
+      "witness": null
+    },
+    {
+      "id": "clean",
+      "budget": 8,
+      "fault": false,
+      "oldDetected": false,
+      "oldCalls": 8,
+      "agentDetected": false,
+      "agentCalls": 8,
+      "agentState": "sampled-match",
+      "witness": null
+    },
+    {
+      "id": "clean",
+      "budget": 16,
+      "fault": false,
+      "oldDetected": false,
+      "oldCalls": 16,
+      "agentDetected": false,
+      "agentCalls": 16,
+      "agentState": "sampled-match",
+      "witness": null
+    },
+    {
+      "id": "gross",
+      "budget": 4,
+      "fault": true,
+      "oldDetected": true,
+      "oldCalls": 4,
+      "agentDetected": true,
+      "agentCalls": 1,
+      "agentState": "violation",
+      "witness": {
+        "amount": 5000,
+        "discount": 4999,
+        "actual": 5000,
+        "expected": 2500
+      }
+    },
+    {
+      "id": "gross",
+      "budget": 8,
+      "fault": true,
+      "oldDetected": true,
+      "oldCalls": 8,
+      "agentDetected": true,
+      "agentCalls": 1,
+      "agentState": "violation",
+      "witness": {
+        "amount": 5000,
+        "discount": 4999,
+        "actual": 5000,
+        "expected": 2500
+      }
+    },
+    {
+      "id": "gross",
+      "budget": 16,
+      "fault": true,
+      "oldDetected": true,
+      "oldCalls": 16,
+      "agentDetected": true,
+      "agentCalls": 1,
+      "agentState": "violation",
+      "witness": {
+        "amount": 5000,
+        "discount": 4999,
+        "actual": 5000,
+        "expected": 2500
+      }
+    },
+    {
+      "id": "discount-only",
+      "budget": 4,
+      "fault": true,
+      "oldDetected": true,
+      "oldCalls": 4,
+      "agentDetected": true,
+      "agentCalls": 1,
+      "agentState": "violation",
+      "witness": {
+        "amount": 5000,
+        "discount": 4999,
+        "actual": 2499,
+        "expected": 2500
+      }
+    },
+    {
+      "id": "discount-only",
+      "budget": 8,
+      "fault": true,
+      "oldDetected": true,
+      "oldCalls": 8,
+      "agentDetected": true,
+      "agentCalls": 1,
+      "agentState": "violation",
+      "witness": {
+        "amount": 5000,
+        "discount": 4999,
+        "actual": 2499,
+        "expected": 2500
+      }
+    },
+    {
+      "id": "discount-only",
+      "budget": 16,
+      "fault": true,
+      "oldDetected": true,
+      "oldCalls": 16,
+      "agentDetected": true,
+      "agentCalls": 1,
+      "agentState": "violation",
+      "witness": {
+        "amount": 5000,
+        "discount": 4999,
+        "actual": 2499,
+        "expected": 2500
+      }
+    },
+    {
+      "id": "round",
+      "budget": 4,
+      "fault": true,
+      "oldDetected": true,
+      "oldCalls": 4,
+      "agentDetected": true,
+      "agentCalls": 1,
+      "agentState": "violation",
+      "witness": {
+        "amount": 5000,
+        "discount": 4999,
+        "actual": 2501,
+        "expected": 2500
+      }
+    },
+    {
+      "id": "round",
+      "budget": 8,
+      "fault": true,
+      "oldDetected": true,
+      "oldCalls": 8,
+      "agentDetected": true,
+      "agentCalls": 1,
+      "agentState": "violation",
+      "witness": {
+        "amount": 5000,
+        "discount": 4999,
+        "actual": 2501,
+        "expected": 2500
+      }
+    },
+    {
+      "id": "round",
+      "budget": 16,
+      "fault": true,
+      "oldDetected": true,
+      "oldCalls": 16,
+      "agentDetected": true,
+      "agentCalls": 1,
+      "agentState": "violation",
+      "witness": {
+        "amount": 5000,
+        "discount": 4999,
+        "actual": 2501,
+        "expected": 2500
+      }
+    },
+    {
+      "id": "reverse",
+      "budget": 4,
+      "fault": true,
+      "oldDetected": true,
+      "oldCalls": 4,
+      "agentDetected": true,
+      "agentCalls": 1,
+      "agentState": "violation",
+      "witness": {
+        "amount": 5000,
+        "discount": 4999,
+        "actual": 7499,
+        "expected": 2500
+      }
+    },
+    {
+      "id": "reverse",
+      "budget": 8,
+      "fault": true,
+      "oldDetected": true,
+      "oldCalls": 8,
+      "agentDetected": true,
+      "agentCalls": 1,
+      "agentState": "violation",
+      "witness": {
+        "amount": 5000,
+        "discount": 4999,
+        "actual": 7499,
+        "expected": 2500
+      }
+    },
+    {
+      "id": "reverse",
+      "budget": 16,
+      "fault": true,
+      "oldDetected": true,
+      "oldCalls": 16,
+      "agentDetected": true,
+      "agentCalls": 1,
+      "agentState": "violation",
+      "witness": {
+        "amount": 5000,
+        "discount": 4999,
+        "actual": 7499,
+        "expected": 2500
+      }
+    },
+    {
+      "id": "cap",
+      "budget": 4,
+      "fault": true,
+      "oldDetected": true,
+      "oldCalls": 4,
+      "agentDetected": true,
+      "agentCalls": 1,
+      "agentState": "violation",
+      "witness": {
+        "amount": 5000,
+        "discount": 4999,
+        "actual": 4000,
+        "expected": 2500
+      }
+    },
+    {
+      "id": "cap",
+      "budget": 8,
+      "fault": true,
+      "oldDetected": true,
+      "oldCalls": 8,
+      "agentDetected": true,
+      "agentCalls": 1,
+      "agentState": "violation",
+      "witness": {
+        "amount": 5000,
+        "discount": 4999,
+        "actual": 4000,
+        "expected": 2500
+      }
+    },
+    {
+      "id": "cap",
+      "budget": 16,
+      "fault": true,
+      "oldDetected": true,
+      "oldCalls": 16,
+      "agentDetected": true,
+      "agentCalls": 1,
+      "agentState": "violation",
+      "witness": {
+        "amount": 5000,
+        "discount": 4999,
+        "actual": 4000,
+        "expected": 2500
+      }
+    },
+    {
+      "id": "threshold",
+      "budget": 4,
+      "fault": true,
+      "oldDetected": true,
+      "oldCalls": 4,
+      "agentDetected": true,
+      "agentCalls": 2,
+      "agentState": "violation",
+      "witness": {
+        "amount": 1,
+        "discount": 1,
+        "actual": 1,
+        "expected": 0
+      }
+    },
+    {
+      "id": "threshold",
+      "budget": 8,
+      "fault": true,
+      "oldDetected": true,
+      "oldCalls": 8,
+      "agentDetected": true,
+      "agentCalls": 2,
+      "agentState": "violation",
+      "witness": {
+        "amount": 1,
+        "discount": 1,
+        "actual": 1,
+        "expected": 0
+      }
+    },
+    {
+      "id": "threshold",
+      "budget": 16,
+      "fault": true,
+      "oldDetected": true,
+      "oldCalls": 16,
+      "agentDetected": true,
+      "agentCalls": 2,
+      "agentState": "violation",
+      "witness": {
+        "amount": 1,
+        "discount": 1,
+        "actual": 1,
+        "expected": 0
+      }
+    },
+    {
+      "id": "percent",
+      "budget": 4,
+      "fault": true,
+      "oldDetected": true,
+      "oldCalls": 4,
+      "agentDetected": true,
+      "agentCalls": 1,
+      "agentState": "violation",
+      "witness": {
+        "amount": 5000,
+        "discount": 4999,
+        "actual": -244950,
+        "expected": 2500
+      }
+    },
+    {
+      "id": "percent",
+      "budget": 8,
+      "fault": true,
+      "oldDetected": true,
+      "oldCalls": 8,
+      "agentDetected": true,
+      "agentCalls": 1,
+      "agentState": "violation",
+      "witness": {
+        "amount": 5000,
+        "discount": 4999,
+        "actual": -244950,
+        "expected": 2500
+      }
+    },
+    {
+      "id": "percent",
+      "budget": 16,
+      "fault": true,
+      "oldDetected": true,
+      "oldCalls": 16,
+      "agentDetected": true,
+      "agentCalls": 1,
+      "agentState": "violation",
+      "witness": {
+        "amount": 5000,
+        "discount": 4999,
+        "actual": -244950,
+        "expected": 2500
+      }
+    },
+    {
+      "id": "offset",
+      "budget": 4,
+      "fault": true,
+      "oldDetected": true,
+      "oldCalls": 2,
+      "agentDetected": true,
+      "agentCalls": 1,
+      "agentState": "violation",
+      "witness": {
+        "amount": 5000,
+        "discount": 4999,
+        "actual": 2501,
+        "expected": 2500
+      }
+    },
+    {
+      "id": "offset",
+      "budget": 8,
+      "fault": true,
+      "oldDetected": true,
+      "oldCalls": 2,
+      "agentDetected": true,
+      "agentCalls": 1,
+      "agentState": "violation",
+      "witness": {
+        "amount": 5000,
+        "discount": 4999,
+        "actual": 2501,
+        "expected": 2500
+      }
+    },
+    {
+      "id": "offset",
+      "budget": 16,
+      "fault": true,
+      "oldDetected": true,
+      "oldCalls": 2,
+      "agentDetected": true,
+      "agentCalls": 1,
+      "agentState": "violation",
+      "witness": {
+        "amount": 5000,
+        "discount": 4999,
+        "actual": 2501,
+        "expected": 2500
+      }
+    },
+    {
+      "id": "floor-discount",
+      "budget": 4,
+      "fault": true,
+      "oldDetected": true,
+      "oldCalls": 4,
+      "agentDetected": true,
+      "agentCalls": 1,
+      "agentState": "violation",
+      "witness": {
+        "amount": 5000,
+        "discount": 4999,
+        "actual": 2501,
+        "expected": 2500
+      }
+    },
+    {
+      "id": "floor-discount",
+      "budget": 8,
+      "fault": true,
+      "oldDetected": true,
+      "oldCalls": 8,
+      "agentDetected": true,
+      "agentCalls": 1,
+      "agentState": "violation",
+      "witness": {
+        "amount": 5000,
+        "discount": 4999,
+        "actual": 2501,
+        "expected": 2500
+      }
+    },
+    {
+      "id": "floor-discount",
+      "budget": 16,
+      "fault": true,
+      "oldDetected": true,
+      "oldCalls": 11,
+      "agentDetected": true,
+      "agentCalls": 1,
+      "agentState": "violation",
+      "witness": {
+        "amount": 5000,
+        "discount": 4999,
+        "actual": 2501,
+        "expected": 2500
+      }
+    },
+    {
+      "id": "exclusive-threshold",
+      "budget": 4,
+      "fault": true,
+      "oldDetected": true,
+      "oldCalls": 3,
+      "agentDetected": true,
+      "agentCalls": 1,
+      "agentState": "violation",
+      "witness": {
+        "amount": 5000,
+        "discount": 4999,
+        "actual": 5000,
+        "expected": 2500
+      }
+    },
+    {
+      "id": "exclusive-threshold",
+      "budget": 8,
+      "fault": true,
+      "oldDetected": true,
+      "oldCalls": 3,
+      "agentDetected": true,
+      "agentCalls": 1,
+      "agentState": "violation",
+      "witness": {
+        "amount": 5000,
+        "discount": 4999,
+        "actual": 5000,
+        "expected": 2500
+      }
+    },
+    {
+      "id": "exclusive-threshold",
+      "budget": 16,
+      "fault": true,
+      "oldDetected": true,
+      "oldCalls": 3,
+      "agentDetected": true,
+      "agentCalls": 1,
+      "agentState": "violation",
+      "witness": {
+        "amount": 5000,
+        "discount": 4999,
+        "actual": 5000,
+        "expected": 2500
+      }
+    },
+    {
+      "id": "minimum-charge",
+      "budget": 4,
+      "fault": true,
+      "oldDetected": true,
+      "oldCalls": 2,
+      "agentDetected": true,
+      "agentCalls": 2,
+      "agentState": "violation",
+      "witness": {
+        "amount": 1,
+        "discount": 1,
+        "actual": 100,
+        "expected": 0
+      }
+    },
+    {
+      "id": "minimum-charge",
+      "budget": 8,
+      "fault": true,
+      "oldDetected": true,
+      "oldCalls": 2,
+      "agentDetected": true,
+      "agentCalls": 2,
+      "agentState": "violation",
+      "witness": {
+        "amount": 1,
+        "discount": 1,
+        "actual": 100,
+        "expected": 0
+      }
+    },
+    {
+      "id": "minimum-charge",
+      "budget": 16,
+      "fault": true,
+      "oldDetected": true,
+      "oldCalls": 2,
+      "agentDetected": true,
+      "agentCalls": 2,
+      "agentState": "violation",
+      "witness": {
+        "amount": 1,
+        "discount": 1,
+        "actual": 100,
+        "expected": 0
+      }
+    },
+    {
+      "id": "half-discount",
+      "budget": 4,
+      "fault": true,
+      "oldDetected": true,
+      "oldCalls": 1,
+      "agentDetected": true,
+      "agentCalls": 1,
+      "agentState": "violation",
+      "witness": {
+        "amount": 5000,
+        "discount": 4999,
+        "actual": 3750,
+        "expected": 2500
+      }
+    },
+    {
+      "id": "half-discount",
+      "budget": 8,
+      "fault": true,
+      "oldDetected": true,
+      "oldCalls": 1,
+      "agentDetected": true,
+      "agentCalls": 1,
+      "agentState": "violation",
+      "witness": {
+        "amount": 5000,
+        "discount": 4999,
+        "actual": 3750,
+        "expected": 2500
+      }
+    },
+    {
+      "id": "half-discount",
+      "budget": 16,
+      "fault": true,
+      "oldDetected": true,
+      "oldCalls": 1,
+      "agentDetected": true,
+      "agentCalls": 1,
+      "agentState": "violation",
+      "witness": {
+        "amount": 5000,
+        "discount": 4999,
+        "actual": 3750,
+        "expected": 2500
+      }
+    },
+    {
+      "id": "cap-2500",
+      "budget": 4,
+      "fault": true,
+      "oldDetected": true,
+      "oldCalls": 1,
+      "agentDetected": true,
+      "agentCalls": 1,
+      "agentState": "violation",
+      "witness": {
+        "amount": 5000,
+        "discount": 4999,
+        "actual": 3750,
+        "expected": 2500
+      }
+    },
+    {
+      "id": "cap-2500",
+      "budget": 8,
+      "fault": true,
+      "oldDetected": true,
+      "oldCalls": 1,
+      "agentDetected": true,
+      "agentCalls": 1,
+      "agentState": "violation",
+      "witness": {
+        "amount": 5000,
+        "discount": 4999,
+        "actual": 3750,
+        "expected": 2500
+      }
+    },
+    {
+      "id": "cap-2500",
+      "budget": 16,
+      "fault": true,
+      "oldDetected": true,
+      "oldCalls": 1,
+      "agentDetected": true,
+      "agentCalls": 1,
+      "agentState": "violation",
+      "witness": {
+        "amount": 5000,
+        "discount": 4999,
+        "actual": 3750,
+        "expected": 2500
+      }
+    },
+    {
+      "id": "only-large",
+      "budget": 4,
+      "fault": true,
+      "oldDetected": true,
+      "oldCalls": 4,
+      "agentDetected": true,
+      "agentCalls": 4,
+      "agentState": "violation",
+      "witness": {
+        "amount": 10000,
+        "discount": 10000,
+        "actual": 10000,
+        "expected": 0
+      }
+    },
+    {
+      "id": "only-large",
+      "budget": 8,
+      "fault": true,
+      "oldDetected": true,
+      "oldCalls": 4,
+      "agentDetected": true,
+      "agentCalls": 4,
+      "agentState": "violation",
+      "witness": {
+        "amount": 10000,
+        "discount": 10000,
+        "actual": 10000,
+        "expected": 0
+      }
+    },
+    {
+      "id": "only-large",
+      "budget": 16,
+      "fault": true,
+      "oldDetected": true,
+      "oldCalls": 4,
+      "agentDetected": true,
+      "agentCalls": 4,
+      "agentState": "violation",
+      "witness": {
+        "amount": 10000,
+        "discount": 10000,
+        "actual": 10000,
+        "expected": 0
+      }
+    },
+    {
+      "id": "rare-pair",
+      "budget": 4,
+      "fault": true,
+      "oldDetected": false,
+      "oldCalls": 4,
+      "agentDetected": false,
+      "agentCalls": 4,
+      "agentState": "sampled-match",
+      "witness": null
+    },
+    {
+      "id": "rare-pair",
+      "budget": 8,
+      "fault": true,
+      "oldDetected": false,
+      "oldCalls": 8,
+      "agentDetected": false,
+      "agentCalls": 8,
+      "agentState": "sampled-match",
+      "witness": null
+    },
+    {
+      "id": "rare-pair",
+      "budget": 16,
+      "fault": true,
+      "oldDetected": false,
+      "oldCalls": 16,
+      "agentDetected": false,
+      "agentCalls": 16,
+      "agentState": "sampled-match",
+      "witness": null
+    },
+    {
+      "id": "discount-basis",
+      "budget": 4,
+      "fault": true,
+      "oldDetected": true,
+      "oldCalls": 1,
+      "agentDetected": true,
+      "agentCalls": 1,
+      "agentState": "violation",
+      "witness": {
+        "amount": 5000,
+        "discount": 4999,
+        "actual": 4500,
+        "expected": 2500
+      }
+    },
+    {
+      "id": "discount-basis",
+      "budget": 8,
+      "fault": true,
+      "oldDetected": true,
+      "oldCalls": 1,
+      "agentDetected": true,
+      "agentCalls": 1,
+      "agentState": "violation",
+      "witness": {
+        "amount": 5000,
+        "discount": 4999,
+        "actual": 4500,
+        "expected": 2500
+      }
+    },
+    {
+      "id": "discount-basis",
+      "budget": 16,
+      "fault": true,
+      "oldDetected": true,
+      "oldCalls": 1,
+      "agentDetected": true,
+      "agentCalls": 1,
+      "agentState": "violation",
+      "witness": {
+        "amount": 5000,
+        "discount": 4999,
+        "actual": 4500,
+        "expected": 2500
+      }
+    },
+    {
+      "id": "zero",
+      "budget": 4,
+      "fault": true,
+      "oldDetected": true,
+      "oldCalls": 1,
+      "agentDetected": true,
+      "agentCalls": 1,
+      "agentState": "violation",
+      "witness": {
+        "amount": 5000,
+        "discount": 4999,
+        "actual": 0,
+        "expected": 2500
+      }
+    },
+    {
+      "id": "zero",
+      "budget": 8,
+      "fault": true,
+      "oldDetected": true,
+      "oldCalls": 1,
+      "agentDetected": true,
+      "agentCalls": 1,
+      "agentState": "violation",
+      "witness": {
+        "amount": 5000,
+        "discount": 4999,
+        "actual": 0,
+        "expected": 2500
+      }
+    },
+    {
+      "id": "zero",
+      "budget": 16,
+      "fault": true,
+      "oldDetected": true,
+      "oldCalls": 1,
+      "agentDetected": true,
+      "agentCalls": 1,
+      "agentState": "violation",
+      "witness": {
+        "amount": 5000,
+        "discount": 4999,
+        "actual": 0,
+        "expected": 2500
+      }
+    }
+  ]
+}

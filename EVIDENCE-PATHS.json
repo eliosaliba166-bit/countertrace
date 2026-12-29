@@ -1,0 +1,38 @@
+{
+  "dimensions": [
+    "architecture",
+    "originality",
+    "utility",
+    "execution"
+  ],
+  "target": 9.5,
+  "currentCeiling": 8,
+  "minimumAdditionalDimensions": 3,
+  "paths": [
+    {
+      "dimensions": [
+        0,
+        1,
+        2
+      ],
+      "maximum": 9.7
+    },
+    {
+      "dimensions": [
+        0,
+        1,
+        3
+      ],
+      "maximum": 9.5
+    },
+    {
+      "dimensions": [
+        0,
+        2,
+        3
+      ],
+      "maximum": 9.5
+    }
+  ],
+  "scope": "Conditional evidence-anchor arithmetic. All other dimensions must reach level 4 and selected dimensions level 5. This does not predict product quality or official scores."
+}

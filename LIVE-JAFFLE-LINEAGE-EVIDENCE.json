@@ -1,0 +1,78 @@
+{
+  "scope": "Vendored Jaffle SQL executed locally in SQLite. Downstream adjustments and faults are simulated. Read-only local adapter, no production validation.",
+  "small": {
+    "calls": 14,
+    "seed": 42,
+    "freshProbes": 4,
+    "decisions": [
+      {
+        "stage": "Upstream staging SQL",
+        "state": "review",
+        "checks": 7,
+        "allPassed": true
+      },
+      {
+        "stage": "Local adjustment",
+        "state": "review",
+        "checks": 7,
+        "allPassed": true
+      },
+      {
+        "stage": "Local export",
+        "state": "not needed",
+        "checks": 0,
+        "allPassed": true
+      }
+    ]
+  },
+  "large": {
+    "calls": 30,
+    "seed": 42,
+    "freshProbes": 12,
+    "decisions": [
+      {
+        "stage": "Upstream staging SQL",
+        "state": "review",
+        "checks": 15,
+        "allPassed": true
+      },
+      {
+        "stage": "Local adjustment",
+        "state": "review",
+        "checks": 15,
+        "allPassed": true
+      },
+      {
+        "stage": "Local export",
+        "state": "not needed",
+        "checks": 0,
+        "allPassed": true
+      }
+    ]
+  },
+  "capped": {
+    "calls": 0,
+    "seed": 42,
+    "freshProbes": 4,
+    "decisions": [
+      {
+        "stage": "Upstream staging SQL",
+        "state": "abstain",
+        "checks": 0,
+        "allPassed": true
+      },
+      {
+        "stage": "Local adjustment",
+        "state": "abstain",
+        "checks": 0,
+        "allPassed": true
+      },
+      {
+        "stage": "Local export",
+        "state": "not needed",
+        "checks": 0,
+        "allPassed": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "scope": "Held-out synthetic DAGs, including a shifted graph and noise regime. Paired comparison against the existing pass-contrast heuristic on identical candidates. Root availability limits both methods. No real incident labels or production utility measured.",
+  "trainingSeed": 672801,
+  "evaluationSeeds": [
+    990001,
+    990194,
+    990387
+  ],
+  "groups": [
+    {
+      "regime": "dense",
+      "cases": 500,
+      "rootAvailable": 497,
+      "abstentions": 0,
+      "heuristicTop1": 260,
+      "learnedTop1": 299,
+      "heuristicTop3": 422,
+      "learnedTop3": 453,
+      "learnedOnlyTop1": 66,
+      "heuristicOnlyTop1": 27,
+      "pairedTop1Difference": {
+        "estimate": 0.078,
+        "approx95Interval": [
+          0.04078305744925234,
+          0.11521694255074766
+        ]
+      }
+    },
+    {
+      "regime": "sparse",
+      "cases": 500,
+      "rootAvailable": 447,
+      "abstentions": 11,
+      "heuristicTop1": 126,
+      "learnedTop1": 156,
+      "heuristicTop3": 268,
+      "learnedTop3": 300,
+      "learnedOnlyTop1": 48,
+      "heuristicOnlyTop1": 18,
+      "pairedTop1Difference": {
+        "estimate": 0.06,
+        "approx95Interval": [
+          0.02855958206767093,
+          0.09144041793232907
+        ]
+      }
+    },
+    {
+      "regime": "shifted",
+      "cases": 500,
+      "rootAvailable": 463,
+      "abstentions": 0,
+      "heuristicTop1": 105,
+      "learnedTop1": 96,
+      "heuristicTop3": 267,
+      "learnedTop3": 266,
+      "learnedOnlyTop1": 27,
+      "heuristicOnlyTop1": 36,
+      "pairedTop1Difference": {
+        "estimate": -0.018,
+        "approx95Interval": [
+          -0.04910512660321453,
+          0.013105126603214532
+        ]
+      }
+    }
+  ]
+}

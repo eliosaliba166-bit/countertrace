@@ -1,0 +1,6 @@
+{
+  "columns": ["a"],
+  "min": 0,
+  "max": 10000,
+  "expected": "floor(a*2)"
+}

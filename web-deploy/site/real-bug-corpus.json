@@ -1,0 +1,331 @@
+{
+  "source": "claude-brief/real-bug-sources/manifest.tsv",
+  "reviewed": 20,
+  "records": [
+    {
+      "id": "fivetran-sage-intacct-48",
+      "repo": "fivetran/dbt_sage_intacct",
+      "pr": 48,
+      "license": "Apache-2.0",
+      "title": "Restrict the liability fallback",
+      "description": "The old OR allowed unrelated credit accounts to be classified as liabilities; the fix requires both exclusions.",
+      "buggySql": "when (normal_balance = 'credit' and account_type = 'balancesheet' and category not in {{ var('sage_intacct_category_liability') }} or category not in ('Partners Equity','Retained Earnings','Dividend Paid')) then 'Liability'",
+      "fixedSql": "when (normal_balance = 'credit' and account_type = 'balancesheet' and category not in {{ var('sage_intacct_category_liability') }} and category not in ('Partners Equity','Retained Earnings','Dividend Paid')) then 'Liability'",
+      "status": "not-runnable",
+      "reason": "Jinja variable list requires dbt configuration; minimal stub could change the three-valued predicate semantics.",
+      "prUrl": "https://github.com/fivetran/dbt_sage_intacct/pull/48"
+    },
+    {
+      "id": "fivetran-dbt-recharge-58",
+      "repo": "fivetran/dbt_recharge",
+      "pr": 58,
+      "license": "Apache-2.0",
+      "title": "Add Recharge order attribute columns",
+      "description": "The large schema and model update accommodates new source columns and resync behavior.",
+      "buggySql": "",
+      "fixedSql": "",
+      "status": "excluded",
+      "reason": "1,326,273-byte multi-file schema and model diff exceeds practical small-case extraction; not a single isolated logic fix.",
+      "prUrl": "https://github.com/fivetran/dbt_recharge/pull/58"
+    },
+    {
+      "id": "fivetran-dbt-mixpanel-78",
+      "repo": "fivetran/dbt_mixpanel",
+      "pr": 78,
+      "license": "Apache-2.0",
+      "title": "Correct user activity periods",
+      "description": "The large change revises incremental event windows and new, repeat, return, and churn user counts.",
+      "buggySql": "",
+      "fixedSql": "",
+      "status": "excluded",
+      "reason": "1,029,488-byte multi-model graph diff; faithful behavior needs incremental warehouse models and history.",
+      "prUrl": "https://github.com/fivetran/dbt_mixpanel/pull/78"
+    },
+    {
+      "id": "fivetran-dbt-twilio-30",
+      "repo": "fivetran/dbt_twilio",
+      "pr": 30,
+      "license": "Apache-2.0",
+      "title": "Correct account overview history",
+      "description": "The large change adjusts account history grain across changing account attributes.",
+      "buggySql": "",
+      "fixedSql": "",
+      "status": "excluded",
+      "reason": "1,121,264-byte multi-model graph diff; no isolated SQLite contract can preserve the model history semantics.",
+      "prUrl": "https://github.com/fivetran/dbt_twilio/pull/30"
+    },
+    {
+      "id": "fivetran-salesforce-92",
+      "repo": "fivetran/dbt_salesforce",
+      "pr": 92,
+      "license": "Apache-2.0",
+      "title": "Scale forecast probability",
+      "description": "Forecast amounts now treat probability as a percentage by dividing by 100.",
+      "buggySql": "round(sum(amount * probability)) as total_pipeline_forecast_amount",
+      "fixedSql": "round(sum(amount * probability / 100.0)) as total_pipeline_forecast_amount",
+      "status": "not-runnable",
+      "reason": "The fragment is SQLite-compatible, but the supplied fix changes a derived multi-model output and is outside the browser's input/output grammar.",
+      "prUrl": "https://github.com/fivetran/dbt_salesforce/pull/92"
+    },
+    {
+      "id": "fivetran-stripe-162",
+      "repo": "fivetran/dbt_stripe",
+      "pr": 162,
+      "license": "Apache-2.0",
+      "title": "Aggregate refund transactions before joining",
+      "description": "Refund and balance transaction rows are aggregated to prevent a fan-out join from multiplying amounts and fees.",
+      "buggySql": "select * from {{ ref('stg_stripe__refund') }}",
+      "fixedSql": "select refund.charge_id, refund.source_relation, sum(refund.amount) as amount, sum(balance_transaction.fee) as fee from {{ ref('stg_stripe__refund') }} as refund left join balance_transaction on refund.balance_transaction_id = balance_transaction.balance_transaction_id and refund.source_relation = balance_transaction.source_relation group by 1, 2",
+      "status": "not-runnable",
+      "reason": "Jinja refs and multi-model join graph; reduction to local SQL would omit source relation and upstream balance transaction model.",
+      "prUrl": "https://github.com/fivetran/dbt_stripe/pull/162"
+    },
+    {
+      "id": "fivetran-zendesk-304",
+      "repo": "fivetran/dbt_zendesk",
+      "pr": 304,
+      "license": "Apache-2.0",
+      "title": "Make first reply ordering deterministic",
+      "description": "The large change resolves ambiguous first public comment timing in ticket metrics.",
+      "buggySql": "",
+      "fixedSql": "",
+      "status": "excluded",
+      "reason": "1,343,555-byte multi-model history diff; faithful case needs warehouse models and source event history.",
+      "prUrl": "https://github.com/fivetran/dbt_zendesk/pull/304"
+    },
+    {
+      "id": "fivetran-hubspot-236",
+      "repo": "fivetran/dbt_hubspot",
+      "pr": 236,
+      "license": "Apache-2.0",
+      "title": "Prevent email event join fan-out",
+      "description": "Rank contacts per source and email so an event joins to one preferred contact.",
+      "buggySql": "left join contacts on events_joined.recipient_email_address = contacts.email and events_joined.source_relation = contacts.source_relation",
+      "fixedSql": "left join contacts_ranked as contacts on events_joined.recipient_email_address = contacts.email and events_joined.source_relation = contacts.source_relation and contacts.email_rank = 1",
+      "status": "not-runnable",
+      "reason": "Jinja ref plus multi-model event/contact graph; ranking CTE depends on upstream contact fields and source relation.",
+      "prUrl": "https://github.com/fivetran/dbt_hubspot/pull/236"
+    },
+    {
+      "id": "fivetran-sage-intacct-54",
+      "repo": "fivetran/dbt_sage_intacct",
+      "pr": 54,
+      "license": "Apache-2.0",
+      "title": "Correct account classification fallback rules",
+      "description": "The large change fixes fallback classification logic in three downstream financial models.",
+      "buggySql": "",
+      "fixedSql": "",
+      "status": "excluded",
+      "reason": "2,416,782-byte multi-model graph diff; three downstream models and Jinja variables prevent a faithful isolated extraction.",
+      "prUrl": "https://github.com/fivetran/dbt_sage_intacct/pull/54"
+    },
+    {
+      "id": "fivetran-salesforce-103",
+      "repo": "fivetran/dbt_salesforce",
+      "pr": 103,
+      "license": "Apache-2.0",
+      "title": "Treat missing win/loss amounts as zero",
+      "description": "Win percentages now coalesce missing won and lost amounts before arithmetic.",
+      "buggySql": "when (bookings_amount_closed_this_month + lost_amount_this_month) > 0 then bookings_amount_closed_this_month / (bookings_amount_closed_this_month + lost_amount_this_month) * 100",
+      "fixedSql": "when (coalesce(bookings_amount_closed_this_month, 0) + coalesce(lost_amount_this_month, 0)) > 0 then coalesce(bookings_amount_closed_this_month, 0) / (coalesce(bookings_amount_closed_this_month, 0) + coalesce(lost_amount_this_month, 0)) * 100",
+      "status": "not-runnable",
+      "reason": "SQLite-compatible expression but the actual PR spans several aggregation models; preserving complete NULL grouping inputs needs the upstream graph.",
+      "prUrl": "https://github.com/fivetran/dbt_salesforce/pull/103"
+    },
+    {
+      "id": "dbt-utils-1065",
+      "repo": "dbt-labs/dbt-utils",
+      "pr": 1065,
+      "license": "Apache-2.0",
+      "title": "Fail recency checks on NULL timestamps",
+      "description": "A missing most-recent timestamp must fail the recency test instead of disappearing through SQL NULL comparison.",
+      "buggySql": "select most_recent from recency where most_recent < threshold",
+      "fixedSql": "select most_recent from recency where most_recent < threshold or most_recent is null",
+      "status": "runnable",
+      "reason": "SQLite scalar filter; threshold is a documented literal stub for the dbt Jinja expression.",
+      "seeds": {
+        "recency": [
+          null
+        ]
+      },
+      "contract": "NULL timestamp is returned as a failing row by fixed SQL; buggy SQL returns no row.",
+      "prUrl": "https://github.com/dbt-labs/dbt-utils/pull/1065"
+    },
+    {
+      "id": "dbt-utils-1152",
+      "repo": "dbt-labs/dbt-utils",
+      "pr": 1152,
+      "license": "Apache-2.0",
+      "title": "Match NULL group keys in fewer-row comparisons",
+      "description": "Grouped row-count comparisons must align NULL group keys instead of losing matches in a full join.",
+      "buggySql": "and a.group_col = b.group_col",
+      "fixedSql": "and (a.group_col = b.group_col or (a.group_col is null and b.group_col is null))",
+      "status": "runnable",
+      "reason": "SQLite join predicate with documented relation stubs.",
+      "seeds": {
+        "a": [
+          [
+            null,
+            1
+          ]
+        ],
+        "b": [
+          [
+            null,
+            1
+          ],
+          [
+            null,
+            2
+          ]
+        ]
+      },
+      "contract": "Fixed join matches the NULL group and reports one count delta; buggy join leaves two unmatched rows.",
+      "prUrl": "https://github.com/dbt-labs/dbt-utils/pull/1152"
+    },
+    {
+      "id": "dbt-utils-1146",
+      "repo": "dbt-labs/dbt-utils",
+      "pr": 1146,
+      "license": "Apache-2.0",
+      "title": "Coalesce absent grouped counts",
+      "description": "A group present on only one side should expose zero for the missing row count.",
+      "buggySql": "count_our_model, count_comparison_model",
+      "fixedSql": "coalesce(count_our_model, 0) as count_our_model, coalesce(count_comparison_model, 0) as count_comparison_model",
+      "status": "runnable",
+      "reason": "SQLite projection over a full outer join with table stubs.",
+      "seeds": {
+        "a": [
+          [
+            "x",
+            1
+          ]
+        ],
+        "b": [
+          [
+            "z",
+            1
+          ]
+        ]
+      },
+      "contract": "Fixed output uses zero for the missing side; buggy output contains NULL.",
+      "prUrl": "https://github.com/dbt-labs/dbt-utils/pull/1146"
+    },
+    {
+      "id": "dbt-utils-1151",
+      "repo": "dbt-labs/dbt-utils",
+      "pr": 1151,
+      "license": "Apache-2.0",
+      "title": "Match NULL group keys in equal-rowcount",
+      "description": "Equal row counts should match NULL group keys so equal groups do not appear unmatched.",
+      "buggySql": "and a.group_col = b.group_col",
+      "fixedSql": "and (a.group_col = b.group_col or (a.group_col is null and b.group_col is null))",
+      "status": "runnable",
+      "reason": "SQLite join predicate with documented relation stubs.",
+      "seeds": {
+        "a": [
+          [
+            null,
+            2
+          ]
+        ],
+        "b": [
+          [
+            null,
+            2
+          ]
+        ]
+      },
+      "contract": "Fixed join yields one matched group; buggy join yields unmatched NULL rows.",
+      "prUrl": "https://github.com/dbt-labs/dbt-utils/pull/1151"
+    },
+    {
+      "id": "dbt-utils-1144",
+      "repo": "dbt-labs/dbt-utils",
+      "pr": 1144,
+      "license": "Apache-2.0",
+      "title": "Fail fewer-row comparison when both inputs are empty",
+      "description": "The aggregate failure calculation now maps an empty sum to one so the empty-equals-empty check fails as intended.",
+      "buggySql": "sum(coalesce(row_count_delta, 0))",
+      "fixedSql": "coalesce(sum(row_count_delta), 1)",
+      "status": "runnable",
+      "reason": "SQLite aggregate expression; empty input directly reproduces the reported NULL sum.",
+      "seeds": {
+        "deltas": []
+      },
+      "contract": "Fixed fail calculation is 1 and buggy calculation is NULL on empty input.",
+      "prUrl": "https://github.com/dbt-labs/dbt-utils/pull/1144"
+    },
+    {
+      "id": "dbt-utils-1090",
+      "repo": "dbt-labs/dbt-utils",
+      "pr": 1090,
+      "license": "Apache-2.0",
+      "title": "Coalesce missing equal-rowcount counts",
+      "description": "Missing grouped counts are normalized to zero before differences are computed.",
+      "buggySql": "count_a, count_b, abs(coalesce(count_a, 0) - coalesce(count_b, 0)) as diff_count",
+      "fixedSql": "coalesce(count_a, 0) as count_a, coalesce(count_b, 0) as count_b, abs(coalesce(count_a, 0) - coalesce(count_b, 0)) as diff_count",
+      "status": "not-runnable",
+      "reason": "The diff contains a dbt test macro and config-driven failure calculation; the query fragment alone does not preserve the macro contract.",
+      "prUrl": "https://github.com/dbt-labs/dbt-utils/pull/1090"
+    },
+    {
+      "id": "dbt-utils-987",
+      "repo": "dbt-labs/dbt-utils",
+      "pr": 987,
+      "license": "Apache-2.0",
+      "title": "Coalesce counts before computing grouped row differences",
+      "description": "When a group is missing from one side, its missing count is treated as zero before the difference is calculated.",
+      "buggySql": "abs(count_a - count_b) as diff_count",
+      "fixedSql": "abs(coalesce(count_a, 0) - coalesce(count_b, 0)) as diff_count",
+      "status": "runnable",
+      "reason": "SQLite arithmetic over the grouped counts produced by the documented full-join relation stub.",
+      "seeds": {"a": [["x", 1]], "b": [["z", 1]]},
+      "contract": "A group present on only one side yields a numeric difference after the fix; buggy arithmetic returns NULL.",
+      "prUrl": "https://github.com/dbt-labs/dbt-utils/pull/987"
+    },
+    {
+      "id": "dbt-utils-974",
+      "repo": "dbt-labs/dbt-utils",
+      "pr": 974,
+      "license": "Apache-2.0",
+      "title": "Handle empty equal-rowcount tables",
+      "description": "The equal-rowcount failure aggregate now returns zero when no groups exist.",
+      "buggySql": "sum(diff_count)",
+      "fixedSql": "coalesce(sum(diff_count), 0)",
+      "status": "runnable",
+      "reason": "SQLite aggregate expressions over empty relations.",
+      "seeds": {
+        "diff_count": []
+      },
+      "contract": "Fixed result is zero while buggy result is NULL.",
+      "prUrl": "https://github.com/dbt-labs/dbt-utils/pull/974"
+    },
+    {
+      "id": "dbt-utils-786",
+      "repo": "dbt-labs/dbt-utils",
+      "pr": 786,
+      "license": "Apache-2.0",
+      "title": "Use QUALIFY for Databricks deduplication",
+      "description": "A Databricks-specific QUALIFY row-number implementation avoids NULL-sensitive default natural join logic.",
+      "buggySql": "",
+      "fixedSql": "select * from relation qualify row_number() over (partition by partition_by order by order_by) = 1",
+      "status": "not-runnable",
+      "reason": "QUALIFY is warehouse-specific and the source PR's bug depends on adapter dispatch and a multi-column deduplication model.",
+      "prUrl": "https://github.com/dbt-labs/dbt-utils/pull/786"
+    },
+    {
+      "id": "dbt-utils-416",
+      "repo": "dbt-labs/dbt-utils",
+      "pr": 416,
+      "license": "Apache-2.0",
+      "title": "Fix adapter dispatch namespace",
+      "description": "The dispatch call names dbt_utils explicitly and the result projection changes from count to rows.",
+      "buggySql": "select count(*) from validation_errors",
+      "fixedSql": "select * from validation_errors",
+      "status": "not-runnable",
+      "reason": "dbt adapter.dispatch and kwargs macros are required; the diff does not specify a standalone SQLite contract.",
+      "prUrl": "https://github.com/dbt-labs/dbt-utils/pull/416"
+    }
+  ]
+}

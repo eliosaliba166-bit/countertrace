@@ -1,0 +1,20 @@
+{
+  "scope": "Local Node permission-mode process and loopback HTTP. No container image or external deployment tested.",
+  "checks": {
+    "health": true,
+    "sourceTrace": true,
+    "unknownHostRejected": true,
+    "crossSiteRejected": true
+  },
+  "sourceHashes": {
+    "agent-container.mjs": "39227c541bef959200b691b5983a8907951db8ec0b22cb946e31cf80b5109d60",
+    "agent-demo-server.mjs": "074a6b908a5507b96ac14a2af6a117afd2c370bdfb18e2370807d5700b06e895",
+    "agent-trace-view.mjs": "797a805b1a3ec7824fdc5ee893578e4a053b0c4e668e5bcc968d32ba2e92268c",
+    "surrogate-key-audit.mjs": "73d6bbdef40287ef11dbdff6bbb161d4cd1f63fbfdedfce30b40a9b18436667c",
+    "surrogate-view.mjs": "39cfee5dc08e6602285bfd6910b88aecac790ebac629a4aedbb97065e83281bb",
+    "example-surrogate-keys.json": "809ae663e958de82feb3d0f80697625818bce9580ea369d14d1217b1d8abd01a",
+    "incremental-agent.mjs": "05732bd383e80872a7cc54977e3399387d8dd360e73db1fce71f90f75af6fddb",
+    "Dockerfile.agent": "f6eeef1786c630ece30a94b76d9470c9ab3c37f325bb5b123c1e16ccad880f3b",
+    "verify-agent-deployment.mjs": "1c4c7744709fd83c802ff12661e9d20cfdb0cac349db1ce1e417580ea760a207"
+  }
+}

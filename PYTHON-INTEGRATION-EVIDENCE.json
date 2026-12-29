@@ -1,0 +1,73 @@
+{
+  "scope": "Actual trusted local Python modules using installed pandas. Native behavior can vary by version. The scalar fallback is a local example, not an upstream change.",
+  "native": {
+    "state": "review",
+    "calls": 5,
+    "observations": 8,
+    "status": "Context-dependent behavior observed",
+    "violations": [
+      {
+        "runIndex": 3,
+        "index": 0,
+        "input": 2,
+        "output": 1.2e-7,
+        "expected": 120
+      }
+    ],
+    "conflicts": 1,
+    "unstableRuns": 0
+  },
+  "scalar": {
+    "state": "complete",
+    "calls": 5,
+    "observations": 8,
+    "status": "Sampled behavior matches contract",
+    "violations": [],
+    "conflicts": 0,
+    "unstableRuns": 0
+  },
+  "reduced": {
+    "state": "review",
+    "calls": 19,
+    "reduction": {
+      "state": "review",
+      "trace": [
+        {
+          "removedIndex": 1,
+          "size": 5,
+          "retained": true
+        },
+        {
+          "removedIndex": 2,
+          "size": 4,
+          "retained": true
+        },
+        {
+          "removedIndex": 3,
+          "size": 3,
+          "retained": true
+        },
+        {
+          "removedIndex": 4,
+          "size": 2,
+          "retained": false
+        },
+        {
+          "removedIndex": 5,
+          "size": 2,
+          "retained": true
+        }
+      ],
+      "witness": {
+        "inputs": [
+          2,
+          3.125
+        ],
+        "target": 2,
+        "batchOutput": 1.2e-7,
+        "singletonOutput": 120,
+        "singleDeletionMinimal": true
+      }
+    }
+  }
+}

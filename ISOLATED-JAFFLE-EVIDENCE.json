@@ -1,0 +1,52 @@
+{
+  "scope": "Actual vendored Jaffle staging SQL executed in an in-memory SQLite worker. Mutations are local. dbt and DuckDB were not run.",
+  "source": "https://github.com/dbt-labs/jaffle_shop_duckdb",
+  "results": {
+    "jaffle upstream": {
+      "worker": "done",
+      "agent": "complete",
+      "model": {
+        "state": "no fault observed",
+        "label": null
+      },
+      "queries": 7,
+      "status": "Contract matches sampled behavior"
+    },
+    "jaffle scale mutation": {
+      "worker": "done",
+      "agent": "review",
+      "model": {
+        "state": "advisory",
+        "label": "scale",
+        "confidence": 0.8628498312151495,
+        "probabilities": {
+          "offset": 0.0000624129056562427,
+          "scale": 0.8628498312151495,
+          "affine": 0.01539474234209798,
+          "nonlinear": 0.12169301353709648
+        },
+        "note": "Synthetic-trained model advice only. Confidence is uncalibrated."
+      },
+      "queries": 13,
+      "status": "Affine deviation inferred"
+    },
+    "jaffle rounding mutation": {
+      "worker": "done",
+      "agent": "abstain",
+      "model": {
+        "state": "advisory",
+        "label": "nonlinear",
+        "confidence": 0.9999648444082021,
+        "probabilities": {
+          "offset": 9.224920974514941e-8,
+          "scale": 2.8131335991817096e-8,
+          "affine": 0.00003503521125207987,
+          "nonlinear": 0.9999648444082021
+        },
+        "note": "Synthetic-trained model advice only. Confidence is uncalibrated."
+      },
+      "queries": 7,
+      "status": "Outside hypothesis set"
+    }
+  }
+}

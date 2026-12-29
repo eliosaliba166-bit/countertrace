@@ -1,0 +1,77 @@
+{
+  "scope": "Generated affine pipelines and injected faults. Counts include stage callback invocations during inspection and preview. Hidden out-of-range faults remain undetected. Baseline observes final outputs only.",
+  "seed": 34921,
+  "cases": 200,
+  "byKind": {
+    "clean": {
+      "cases": 40,
+      "stageDetected": 0,
+      "baselineDetected": 0,
+      "stageContractDetected": 0,
+      "agentExactLocalization": 40,
+      "stageContractExactLocalization": 40,
+      "previewsAvailable": 40,
+      "previewsPassingFreshInputs": 40,
+      "stageContractCalls": 360,
+      "stageCalls": 840,
+      "baselineCalls": 480
+    },
+    "single scale": {
+      "cases": 40,
+      "stageDetected": 40,
+      "baselineDetected": 40,
+      "stageContractDetected": 40,
+      "agentExactLocalization": 40,
+      "stageContractExactLocalization": 40,
+      "previewsAvailable": 40,
+      "previewsPassingFreshInputs": 40,
+      "stageContractCalls": 360,
+      "stageCalls": 1120,
+      "baselineCalls": 480
+    },
+    "cancelled offsets": {
+      "cases": 40,
+      "stageDetected": 40,
+      "baselineDetected": 0,
+      "stageContractDetected": 40,
+      "agentExactLocalization": 40,
+      "stageContractExactLocalization": 40,
+      "previewsAvailable": 40,
+      "previewsPassingFreshInputs": 40,
+      "stageContractCalls": 360,
+      "stageCalls": 920,
+      "baselineCalls": 480
+    },
+    "nonlinear": {
+      "cases": 40,
+      "stageDetected": 40,
+      "baselineDetected": 40,
+      "stageContractDetected": 40,
+      "agentExactLocalization": 40,
+      "stageContractExactLocalization": 40,
+      "previewsAvailable": 0,
+      "previewsPassingFreshInputs": 0,
+      "stageContractCalls": 360,
+      "stageCalls": 800,
+      "baselineCalls": 480
+    },
+    "hidden outside range": {
+      "cases": 40,
+      "stageDetected": 0,
+      "baselineDetected": 0,
+      "stageContractDetected": 0,
+      "agentExactLocalization": 0,
+      "stageContractExactLocalization": 0,
+      "previewsAvailable": 40,
+      "previewsPassingFreshInputs": 40,
+      "stageContractCalls": 360,
+      "stageCalls": 840,
+      "baselineCalls": 480
+    }
+  },
+  "totals": {
+    "stageCalls": 4520,
+    "baselineCalls": 2400,
+    "stageContractCalls": 1800
+  }
+}

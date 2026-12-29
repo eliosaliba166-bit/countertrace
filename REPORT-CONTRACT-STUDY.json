@@ -1,0 +1,129 @@
+{
+  "scope": "Fixed synthetic SQLite fixture. Matching outputs on this data do not prove equivalence. The structural audit may flag equivalent SQL or miss other faults.",
+  "rows": [
+    {
+      "case": "control",
+      "matches_control_on_fixture": true,
+      "state": "observed",
+      "failed_checks": []
+    },
+    {
+      "case": "wrong_join",
+      "matches_control_on_fixture": false,
+      "state": "review",
+      "failed_checks": [
+        "exact inner joins",
+        "join"
+      ]
+    },
+    {
+      "case": "wrong_relation",
+      "matches_control_on_fixture": false,
+      "state": "review",
+      "failed_checks": [
+        "relations"
+      ]
+    },
+    {
+      "case": "wrong_aggregate",
+      "matches_control_on_fixture": false,
+      "state": "review",
+      "failed_checks": [
+        "select shape",
+        "aggregate"
+      ]
+    },
+    {
+      "case": "wrong_boundary",
+      "matches_control_on_fixture": false,
+      "state": "review",
+      "failed_checks": [
+        "exact filters",
+        "filter"
+      ]
+    },
+    {
+      "case": "wrong_grain",
+      "matches_control_on_fixture": false,
+      "state": "review",
+      "failed_checks": [
+        "groupBy"
+      ]
+    },
+    {
+      "case": "contradiction",
+      "matches_control_on_fixture": false,
+      "state": "review",
+      "failed_checks": [
+        "exact filters",
+        "conflicting bounds"
+      ]
+    },
+    {
+      "case": "equivalent_reversed",
+      "matches_control_on_fixture": true,
+      "state": "observed",
+      "failed_checks": []
+    },
+    {
+      "case": "extra_filter",
+      "matches_control_on_fixture": false,
+      "state": "review",
+      "failed_checks": [
+        "exact filters"
+      ]
+    },
+    {
+      "case": "outer_join",
+      "matches_control_on_fixture": true,
+      "state": "review",
+      "failed_checks": [
+        "exact inner joins"
+      ]
+    },
+    {
+      "case": "changed_projection",
+      "matches_control_on_fixture": false,
+      "state": "review",
+      "failed_checks": [
+        "select shape"
+      ]
+    },
+    {
+      "case": "changed_order",
+      "matches_control_on_fixture": false,
+      "state": "review",
+      "failed_checks": [
+        "order shape"
+      ]
+    },
+    {
+      "case": "extra_group_expression",
+      "matches_control_on_fixture": false,
+      "state": "review",
+      "failed_checks": [
+        "simple grouping"
+      ]
+    },
+    {
+      "case": "distinct_projection",
+      "matches_control_on_fixture": true,
+      "state": "review",
+      "failed_checks": [
+        "select modifiers"
+      ]
+    },
+    {
+      "case": "unsupported_or",
+      "matches_control_on_fixture": true,
+      "state": "abstain",
+      "failed_checks": []
+    },
+    {
+      "case": "unsupported_subquery",
+      "matches_control_on_fixture": true,
+      "state": "abstain",
+      "failed_checks": []
+    }
+  ]
+}

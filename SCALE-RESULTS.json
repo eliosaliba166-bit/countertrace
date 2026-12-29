@@ -1,0 +1,464 @@
+{
+  "schemaVersion": 1,
+  "generatedUtc": "2026-12-28T09:35:21.013Z",
+  "environment": {
+    "cpu": "Intel(R) Core(TM) i7-10510U CPU @ 1.80GHz",
+    "cpuCount": 8,
+    "ramBytes": 21300563968,
+    "os": "Windows_NT 10.0.26300 x64",
+    "node": "v24.16.0"
+  },
+  "settings": {
+    "engines": [
+      "SQLite",
+      "PGlite"
+    ],
+    "candidateCounts": [
+      100,
+      1000,
+      10000,
+      100000
+    ],
+    "trialsPerCase": 5,
+    "timeoutMs": 30000,
+    "fixture": "integer identity candidates 0..N-1",
+    "operation": "exhaustively count candidates and evaluate n = n for every candidate; return mismatch count",
+    "cache": "fresh child process and fresh in-memory database per trial; no application result cache",
+    "sampling": "all candidates; no sampling",
+    "memory": "peak sampled child-process RSS delta, sampled every 2 ms and at completion; process-level and approximate"
+  },
+  "results": [
+    {
+      "engine": "SQLite",
+      "candidates": 100,
+      "runs": [
+        {
+          "trial": 1,
+          "outcome": "completed",
+          "elapsedMs": 0.745,
+          "candidates": 100,
+          "mismatches": 0,
+          "memoryDeltaBytes": 778240
+        },
+        {
+          "trial": 2,
+          "outcome": "completed",
+          "elapsedMs": 0.602,
+          "candidates": 100,
+          "mismatches": 0,
+          "memoryDeltaBytes": 851968
+        },
+        {
+          "trial": 3,
+          "outcome": "completed",
+          "elapsedMs": 0.815,
+          "candidates": 100,
+          "mismatches": 0,
+          "memoryDeltaBytes": 811008
+        },
+        {
+          "trial": 4,
+          "outcome": "completed",
+          "elapsedMs": 0.683,
+          "candidates": 100,
+          "mismatches": 0,
+          "memoryDeltaBytes": 868352
+        },
+        {
+          "trial": 5,
+          "outcome": "completed",
+          "elapsedMs": 0.597,
+          "candidates": 100,
+          "mismatches": 0,
+          "memoryDeltaBytes": 847872
+        }
+      ],
+      "summary": {
+        "completed": 5,
+        "abstentions": 0,
+        "p50Ms": 0.683,
+        "p95Ms": 0.815,
+        "maxMs": 0.815,
+        "maxMemoryDeltaBytes": 868352
+      }
+    },
+    {
+      "engine": "SQLite",
+      "candidates": 1000,
+      "runs": [
+        {
+          "trial": 1,
+          "outcome": "completed",
+          "elapsedMs": 1.276,
+          "candidates": 1000,
+          "mismatches": 0,
+          "memoryDeltaBytes": 925696
+        },
+        {
+          "trial": 2,
+          "outcome": "completed",
+          "elapsedMs": 1.376,
+          "candidates": 1000,
+          "mismatches": 0,
+          "memoryDeltaBytes": 782336
+        },
+        {
+          "trial": 3,
+          "outcome": "completed",
+          "elapsedMs": 1.342,
+          "candidates": 1000,
+          "mismatches": 0,
+          "memoryDeltaBytes": 864256
+        },
+        {
+          "trial": 4,
+          "outcome": "completed",
+          "elapsedMs": 1.294,
+          "candidates": 1000,
+          "mismatches": 0,
+          "memoryDeltaBytes": 847872
+        },
+        {
+          "trial": 5,
+          "outcome": "completed",
+          "elapsedMs": 1.009,
+          "candidates": 1000,
+          "mismatches": 0,
+          "memoryDeltaBytes": 909312
+        }
+      ],
+      "summary": {
+        "completed": 5,
+        "abstentions": 0,
+        "p50Ms": 1.294,
+        "p95Ms": 1.376,
+        "maxMs": 1.376,
+        "maxMemoryDeltaBytes": 925696
+      }
+    },
+    {
+      "engine": "SQLite",
+      "candidates": 10000,
+      "runs": [
+        {
+          "trial": 1,
+          "outcome": "completed",
+          "elapsedMs": 4.742,
+          "candidates": 10000,
+          "mismatches": 0,
+          "memoryDeltaBytes": 839680
+        },
+        {
+          "trial": 2,
+          "outcome": "completed",
+          "elapsedMs": 6.654,
+          "candidates": 10000,
+          "mismatches": 0,
+          "memoryDeltaBytes": 856064
+        },
+        {
+          "trial": 3,
+          "outcome": "completed",
+          "elapsedMs": 3.319,
+          "candidates": 10000,
+          "mismatches": 0,
+          "memoryDeltaBytes": 790528
+        },
+        {
+          "trial": 4,
+          "outcome": "completed",
+          "elapsedMs": 4.325,
+          "candidates": 10000,
+          "mismatches": 0,
+          "memoryDeltaBytes": 794624
+        },
+        {
+          "trial": 5,
+          "outcome": "completed",
+          "elapsedMs": 5.019,
+          "candidates": 10000,
+          "mismatches": 0,
+          "memoryDeltaBytes": 847872
+        }
+      ],
+      "summary": {
+        "completed": 5,
+        "abstentions": 0,
+        "p50Ms": 4.742,
+        "p95Ms": 6.654,
+        "maxMs": 6.654,
+        "maxMemoryDeltaBytes": 856064
+      }
+    },
+    {
+      "engine": "SQLite",
+      "candidates": 100000,
+      "runs": [
+        {
+          "trial": 1,
+          "outcome": "completed",
+          "elapsedMs": 26.234,
+          "candidates": 100000,
+          "mismatches": 0,
+          "memoryDeltaBytes": 782336
+        },
+        {
+          "trial": 2,
+          "outcome": "completed",
+          "elapsedMs": 25.565,
+          "candidates": 100000,
+          "mismatches": 0,
+          "memoryDeltaBytes": 876544
+        },
+        {
+          "trial": 3,
+          "outcome": "completed",
+          "elapsedMs": 45.516,
+          "candidates": 100000,
+          "mismatches": 0,
+          "memoryDeltaBytes": 802816
+        },
+        {
+          "trial": 4,
+          "outcome": "completed",
+          "elapsedMs": 33.087,
+          "candidates": 100000,
+          "mismatches": 0,
+          "memoryDeltaBytes": 774144
+        },
+        {
+          "trial": 5,
+          "outcome": "completed",
+          "elapsedMs": 25.354,
+          "candidates": 100000,
+          "mismatches": 0,
+          "memoryDeltaBytes": 901120
+        }
+      ],
+      "summary": {
+        "completed": 5,
+        "abstentions": 0,
+        "p50Ms": 26.234,
+        "p95Ms": 45.516,
+        "maxMs": 45.516,
+        "maxMemoryDeltaBytes": 901120
+      }
+    },
+    {
+      "engine": "PGlite",
+      "candidates": 100,
+      "runs": [
+        {
+          "trial": 1,
+          "outcome": "completed",
+          "elapsedMs": 3071.302,
+          "candidates": 100,
+          "mismatches": 0,
+          "memoryDeltaBytes": 317960192
+        },
+        {
+          "trial": 2,
+          "outcome": "completed",
+          "elapsedMs": 3145.343,
+          "candidates": 100,
+          "mismatches": 0,
+          "memoryDeltaBytes": 317853696
+        },
+        {
+          "trial": 3,
+          "outcome": "completed",
+          "elapsedMs": 2814.015,
+          "candidates": 100,
+          "mismatches": 0,
+          "memoryDeltaBytes": 317792256
+        },
+        {
+          "trial": 4,
+          "outcome": "completed",
+          "elapsedMs": 2835.129,
+          "candidates": 100,
+          "mismatches": 0,
+          "memoryDeltaBytes": 317149184
+        },
+        {
+          "trial": 5,
+          "outcome": "completed",
+          "elapsedMs": 2895.39,
+          "candidates": 100,
+          "mismatches": 0,
+          "memoryDeltaBytes": 318136320
+        }
+      ],
+      "summary": {
+        "completed": 5,
+        "abstentions": 0,
+        "p50Ms": 2895.39,
+        "p95Ms": 3145.343,
+        "maxMs": 3145.343,
+        "maxMemoryDeltaBytes": 318136320
+      }
+    },
+    {
+      "engine": "PGlite",
+      "candidates": 1000,
+      "runs": [
+        {
+          "trial": 1,
+          "outcome": "completed",
+          "elapsedMs": 2918.593,
+          "candidates": 1000,
+          "mismatches": 0,
+          "memoryDeltaBytes": 318132224
+        },
+        {
+          "trial": 2,
+          "outcome": "completed",
+          "elapsedMs": 2861.818,
+          "candidates": 1000,
+          "mismatches": 0,
+          "memoryDeltaBytes": 318365696
+        },
+        {
+          "trial": 3,
+          "outcome": "completed",
+          "elapsedMs": 2863.467,
+          "candidates": 1000,
+          "mismatches": 0,
+          "memoryDeltaBytes": 317206528
+        },
+        {
+          "trial": 4,
+          "outcome": "completed",
+          "elapsedMs": 2950.888,
+          "candidates": 1000,
+          "mismatches": 0,
+          "memoryDeltaBytes": 318144512
+        },
+        {
+          "trial": 5,
+          "outcome": "completed",
+          "elapsedMs": 2876.39,
+          "candidates": 1000,
+          "mismatches": 0,
+          "memoryDeltaBytes": 317710336
+        }
+      ],
+      "summary": {
+        "completed": 5,
+        "abstentions": 0,
+        "p50Ms": 2876.39,
+        "p95Ms": 2950.888,
+        "maxMs": 2950.888,
+        "maxMemoryDeltaBytes": 318365696
+      }
+    },
+    {
+      "engine": "PGlite",
+      "candidates": 10000,
+      "runs": [
+        {
+          "trial": 1,
+          "outcome": "completed",
+          "elapsedMs": 2895.061,
+          "candidates": 10000,
+          "mismatches": 0,
+          "memoryDeltaBytes": 317325312
+        },
+        {
+          "trial": 2,
+          "outcome": "completed",
+          "elapsedMs": 2810.436,
+          "candidates": 10000,
+          "mismatches": 0,
+          "memoryDeltaBytes": 316997632
+        },
+        {
+          "trial": 3,
+          "outcome": "completed",
+          "elapsedMs": 3251.409,
+          "candidates": 10000,
+          "mismatches": 0,
+          "memoryDeltaBytes": 317456384
+        },
+        {
+          "trial": 4,
+          "outcome": "completed",
+          "elapsedMs": 3058.421,
+          "candidates": 10000,
+          "mismatches": 0,
+          "memoryDeltaBytes": 317984768
+        },
+        {
+          "trial": 5,
+          "outcome": "completed",
+          "elapsedMs": 2932.376,
+          "candidates": 10000,
+          "mismatches": 0,
+          "memoryDeltaBytes": 317333504
+        }
+      ],
+      "summary": {
+        "completed": 5,
+        "abstentions": 0,
+        "p50Ms": 2932.376,
+        "p95Ms": 3251.409,
+        "maxMs": 3251.409,
+        "maxMemoryDeltaBytes": 317984768
+      }
+    },
+    {
+      "engine": "PGlite",
+      "candidates": 100000,
+      "runs": [
+        {
+          "trial": 1,
+          "outcome": "completed",
+          "elapsedMs": 2933.251,
+          "candidates": 100000,
+          "mismatches": 0,
+          "memoryDeltaBytes": 318070784
+        },
+        {
+          "trial": 2,
+          "outcome": "completed",
+          "elapsedMs": 2907.17,
+          "candidates": 100000,
+          "mismatches": 0,
+          "memoryDeltaBytes": 317845504
+        },
+        {
+          "trial": 3,
+          "outcome": "completed",
+          "elapsedMs": 2836.942,
+          "candidates": 100000,
+          "mismatches": 0,
+          "memoryDeltaBytes": 317726720
+        },
+        {
+          "trial": 4,
+          "outcome": "completed",
+          "elapsedMs": 3015.659,
+          "candidates": 100000,
+          "mismatches": 0,
+          "memoryDeltaBytes": 317423616
+        },
+        {
+          "trial": 5,
+          "outcome": "completed",
+          "elapsedMs": 2886.238,
+          "candidates": 100000,
+          "mismatches": 0,
+          "memoryDeltaBytes": 317665280
+        }
+      ],
+      "summary": {
+        "completed": 5,
+        "abstentions": 0,
+        "p50Ms": 2907.17,
+        "p95Ms": 3015.659,
+        "maxMs": 3015.659,
+        "maxMemoryDeltaBytes": 318070784
+      }
+    }
+  ]
+}

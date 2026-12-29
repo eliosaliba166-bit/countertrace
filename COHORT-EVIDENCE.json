@@ -1,0 +1,257 @@
+{
+  "scope": "Vendored Jaffle seed and upstream SQL executed in SQLite. Group offsets are synthetic local mutations.",
+  "source": "https://github.com/dbt-labs/jaffle_shop_duckdb",
+  "baseline": {
+    "scope": "Pointwise affine contract. Aggregate agreement can hide cancelling row errors.",
+    "global": {
+      "count": 113,
+      "violations": 0,
+      "maxAbsoluteError": 0,
+      "meanAbsoluteError": 0,
+      "signedError": 0,
+      "firstViolation": null,
+      "worstViolation": null,
+      "expectedSum": 1672,
+      "observedSum": 1672,
+      "aggregateMatches": true,
+      "cancellationRatio": null
+    },
+    "groups": [
+      {
+        "group": "bank_transfer",
+        "count": 33,
+        "violations": 0,
+        "maxAbsoluteError": 0,
+        "meanAbsoluteError": 0,
+        "signedError": 0,
+        "firstViolation": null,
+        "worstViolation": null,
+        "expectedSum": 411,
+        "observedSum": 411,
+        "aggregateMatches": true,
+        "cancellationRatio": null,
+        "repairPreview": {
+          "state": "not needed"
+        }
+      },
+      {
+        "group": "coupon",
+        "count": 13,
+        "violations": 0,
+        "maxAbsoluteError": 0,
+        "meanAbsoluteError": 0,
+        "signedError": 0,
+        "firstViolation": null,
+        "worstViolation": null,
+        "expectedSum": 185,
+        "observedSum": 185,
+        "aggregateMatches": true,
+        "cancellationRatio": null,
+        "repairPreview": {
+          "state": "not needed"
+        }
+      },
+      {
+        "group": "credit_card",
+        "count": 55,
+        "violations": 0,
+        "maxAbsoluteError": 0,
+        "meanAbsoluteError": 0,
+        "signedError": 0,
+        "firstViolation": null,
+        "worstViolation": null,
+        "expectedSum": 871,
+        "observedSum": 871,
+        "aggregateMatches": true,
+        "cancellationRatio": null,
+        "repairPreview": {
+          "state": "not needed"
+        }
+      },
+      {
+        "group": "gift_card",
+        "count": 12,
+        "violations": 0,
+        "maxAbsoluteError": 0,
+        "meanAbsoluteError": 0,
+        "signedError": 0,
+        "firstViolation": null,
+        "worstViolation": null,
+        "expectedSum": 205,
+        "observedSum": 205,
+        "aggregateMatches": true,
+        "cancellationRatio": null,
+        "repairPreview": {
+          "state": "not needed"
+        }
+      }
+    ],
+    "aggregateMasksViolations": false
+  },
+  "result": {
+    "scope": "Pointwise affine contract. Aggregate agreement can hide cancelling row errors.",
+    "global": {
+      "count": 113,
+      "violations": 68,
+      "maxAbsoluteError": 0.5500000000000007,
+      "meanAbsoluteError": 0.12654867256637153,
+      "signedError": -2.8199664825478976e-14,
+      "firstViolation": {
+        "row": 1,
+        "input": 1000,
+        "observed": 10.13,
+        "expected": 10
+      },
+      "worstViolation": {
+        "row": 4,
+        "input": 2500,
+        "observed": 24.45,
+        "expected": 25
+      },
+      "expectedSum": 1672,
+      "observedSum": 1672,
+      "aggregateMatches": true,
+      "cancellationRatio": 1.9720045332502805e-15
+    },
+    "groups": [
+      {
+        "group": "credit_card",
+        "count": 55,
+        "violations": 55,
+        "maxAbsoluteError": 0.13000000000000078,
+        "meanAbsoluteError": 0.1299999999999996,
+        "signedError": 7.149999999999977,
+        "firstViolation": {
+          "row": 1,
+          "input": 1000,
+          "observed": 10.13,
+          "expected": 10
+        },
+        "worstViolation": {
+          "row": 1,
+          "input": 1000,
+          "observed": 10.13,
+          "expected": 10
+        },
+        "expectedSum": 871,
+        "observedSum": 878.15,
+        "aggregateMatches": false,
+        "cancellationRatio": 1,
+        "repairPreview": {
+          "state": "review",
+          "requiresHumanApproval": true,
+          "trainingRows": 32,
+          "holdoutRows": 23,
+          "trainingMatches": 32,
+          "fitMatches": 23,
+          "corrected": 23,
+          "validInputRange": [
+            0,
+            3000
+          ],
+          "observedReference": 30.13,
+          "targetContract": {
+            "scale": 0.01,
+            "offset": 0,
+            "reference": 30
+          },
+          "observedFit": {
+            "slope": 0.01,
+            "intercept": 0.12999999999999723
+          },
+          "correction": {
+            "scale": 1,
+            "offset": -0.12999999999999723
+          }
+        }
+      },
+      {
+        "group": "coupon",
+        "count": 13,
+        "violations": 13,
+        "maxAbsoluteError": 0.5500000000000007,
+        "meanAbsoluteError": 0.5500000000000005,
+        "signedError": -7.150000000000006,
+        "firstViolation": {
+          "row": 3,
+          "input": 100,
+          "observed": 0.45,
+          "expected": 1
+        },
+        "worstViolation": {
+          "row": 4,
+          "input": 2500,
+          "observed": 24.45,
+          "expected": 25
+        },
+        "expectedSum": 185,
+        "observedSum": 177.85,
+        "aggregateMatches": false,
+        "cancellationRatio": 1,
+        "repairPreview": {
+          "state": "review",
+          "requiresHumanApproval": true,
+          "trainingRows": 9,
+          "holdoutRows": 4,
+          "trainingMatches": 9,
+          "fitMatches": 4,
+          "corrected": 4,
+          "validInputRange": [
+            100,
+            2600
+          ],
+          "observedReference": 25.45,
+          "targetContract": {
+            "scale": 0.01,
+            "offset": 0,
+            "reference": 26
+          },
+          "observedFit": {
+            "slope": 0.01,
+            "intercept": -0.5499999999999972
+          },
+          "correction": {
+            "scale": 1,
+            "offset": 0.5499999999999972
+          }
+        }
+      },
+      {
+        "group": "bank_transfer",
+        "count": 33,
+        "violations": 0,
+        "maxAbsoluteError": 0,
+        "meanAbsoluteError": 0,
+        "signedError": 0,
+        "firstViolation": null,
+        "worstViolation": null,
+        "expectedSum": 411,
+        "observedSum": 411,
+        "aggregateMatches": true,
+        "cancellationRatio": null,
+        "repairPreview": {
+          "state": "not needed"
+        }
+      },
+      {
+        "group": "gift_card",
+        "count": 12,
+        "violations": 0,
+        "maxAbsoluteError": 0,
+        "meanAbsoluteError": 0,
+        "signedError": 0,
+        "firstViolation": null,
+        "worstViolation": null,
+        "expectedSum": 205,
+        "observedSum": 205,
+        "aggregateMatches": true,
+        "cancellationRatio": null,
+        "repairPreview": {
+          "state": "not needed"
+        }
+      }
+    ],
+    "aggregateMasksViolations": true
+  },
+  "comparison": "A global sum check passes. A pointwise check detects violations. Group summaries localize them."
+}

@@ -1,0 +1,419 @@
+{
+  "scope": "Actual local dbt Core/SQLite test outcomes on seven authored scenarios. Policies replay the same complete test snapshot with equal check budgets and stop on supported localization. Target is earliest failing declared boundary, not causal ground truth. Correct counts only supported localizations, excluding clean cases. No independent incidents or operator study.",
+  "source": {
+    "evaluate-dbt-static-baseline.mjs": "9fec3a05d401a6692ab1710f3f937689d7467c178ee41803e62eefc508975bea",
+    "boundary-investigator.mjs": "20235a7b14a54f744d4146cfd8a2fa524914e7e646fc1fc0b523dbb5f710e2c2",
+    "contract-coverage-planner.mjs": "86545040194517945bdc8000519f920ee797a27322521271883c07a060fa2b09",
+    "dbt-feedback.mjs": "763d00843deeee6df56cf72c998679d74b503e41f8763027938d62e0169afe4a",
+    "run-dbt-lab.mjs": "371e097537c15206742be8be6de327b34082f9d9f9a643681b51c4452d44e151",
+    "example-boundary-contract.json": "c5dd112dfaf9f0b2d9e731b3b653e6996e43f3539c9950d5f0d581b38ed1ab1f"
+  },
+  "rows": [
+    {
+      "scenario": "clean",
+      "invocationId": "75affb67-0082-452d-89b7-2cb0d1ae2931",
+      "dbtVersion": "1.10.0",
+      "manifestSha256": "66f775e5a9830b9b4e12b36134d949073afbce8768744762550579ebf8ab430c",
+      "resultsSha256": "3f8415b52ba6a7fdb4e993e86cecb11e90b9891a087ab52822b8d8c577008482",
+      "statuses": {
+        "up": "pass",
+        "down": "pass",
+        "incident": "pass",
+        "precondition": "pass"
+      },
+      "target": null,
+      "budgets": [
+        {
+          "budget": 1,
+          "planner": {
+            "localized": null,
+            "checks": 1,
+            "correct": false
+          },
+          "upstreamFirst": {
+            "localized": null,
+            "checks": 1,
+            "correct": false
+          },
+          "downstreamFirst": {
+            "localized": null,
+            "checks": 1,
+            "correct": false
+          }
+        },
+        {
+          "budget": 2,
+          "planner": {
+            "localized": null,
+            "checks": 2,
+            "correct": false
+          },
+          "upstreamFirst": {
+            "localized": null,
+            "checks": 2,
+            "correct": false
+          },
+          "downstreamFirst": {
+            "localized": null,
+            "checks": 2,
+            "correct": false
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "staging-scale",
+      "invocationId": "bdafe922-9308-4bbc-aeea-df5f603c877b",
+      "dbtVersion": "1.10.0",
+      "manifestSha256": "0e459aadb772849795e0496cdde7d01f32aeaa8ab79ac82451256ee2dfbd8d20",
+      "resultsSha256": "32a268206c6f32641c188f38851bb6bf74c80e7a0012fc27abeaa4c2fb17ac4c",
+      "statuses": {
+        "up": "fail",
+        "down": "pass",
+        "incident": "fail",
+        "precondition": "pass"
+      },
+      "target": "test.shop.staging_matches_raw",
+      "budgets": [
+        {
+          "budget": 1,
+          "planner": {
+            "localized": "test.shop.staging_matches_raw",
+            "checks": 1,
+            "correct": true
+          },
+          "upstreamFirst": {
+            "localized": "test.shop.staging_matches_raw",
+            "checks": 1,
+            "correct": true
+          },
+          "downstreamFirst": {
+            "localized": null,
+            "checks": 1,
+            "correct": false
+          }
+        },
+        {
+          "budget": 2,
+          "planner": {
+            "localized": "test.shop.staging_matches_raw",
+            "checks": 1,
+            "correct": true
+          },
+          "upstreamFirst": {
+            "localized": "test.shop.staging_matches_raw",
+            "checks": 1,
+            "correct": true
+          },
+          "downstreamFirst": {
+            "localized": "test.shop.staging_matches_raw",
+            "checks": 2,
+            "correct": true
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "orders-scale",
+      "invocationId": "9da852a6-8194-4d5a-bf9a-2fb2852453a6",
+      "dbtVersion": "1.10.0",
+      "manifestSha256": "d0109367283529d67b2403a013841d59e925cde4533bff4711a8ceec75537eb8",
+      "resultsSha256": "429474b29ba1edddb1fae26f6311ae61676ddf7a19dcfb4e6bd1fb33543a7271",
+      "statuses": {
+        "up": "pass",
+        "down": "fail",
+        "incident": "fail",
+        "precondition": "pass"
+      },
+      "target": "test.shop.orders_match_stage",
+      "budgets": [
+        {
+          "budget": 1,
+          "planner": {
+            "localized": null,
+            "checks": 1,
+            "correct": false
+          },
+          "upstreamFirst": {
+            "localized": null,
+            "checks": 1,
+            "correct": false
+          },
+          "downstreamFirst": {
+            "localized": null,
+            "checks": 1,
+            "correct": false
+          }
+        },
+        {
+          "budget": 2,
+          "planner": {
+            "localized": "test.shop.orders_match_stage",
+            "checks": 2,
+            "correct": true
+          },
+          "upstreamFirst": {
+            "localized": "test.shop.orders_match_stage",
+            "checks": 2,
+            "correct": true
+          },
+          "downstreamFirst": {
+            "localized": "test.shop.orders_match_stage",
+            "checks": 2,
+            "correct": true
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "duplicate-orders",
+      "invocationId": "d41a4999-7bb1-46c6-83ee-c80ce74dfb01",
+      "dbtVersion": "1.10.0",
+      "manifestSha256": "69f760e64433958050787d6c440f00599cbff41685d27d7765dee606ddb27350",
+      "resultsSha256": "fcfa10fe344aa3ba8047ee4228736a95abb6894001b9bae2c5dd1a38f785a93a",
+      "statuses": {
+        "up": "pass",
+        "down": "fail",
+        "incident": "fail",
+        "precondition": "pass"
+      },
+      "target": "test.shop.orders_match_stage",
+      "budgets": [
+        {
+          "budget": 1,
+          "planner": {
+            "localized": null,
+            "checks": 1,
+            "correct": false
+          },
+          "upstreamFirst": {
+            "localized": null,
+            "checks": 1,
+            "correct": false
+          },
+          "downstreamFirst": {
+            "localized": null,
+            "checks": 1,
+            "correct": false
+          }
+        },
+        {
+          "budget": 2,
+          "planner": {
+            "localized": "test.shop.orders_match_stage",
+            "checks": 2,
+            "correct": true
+          },
+          "upstreamFirst": {
+            "localized": "test.shop.orders_match_stage",
+            "checks": 2,
+            "correct": true
+          },
+          "downstreamFirst": {
+            "localized": "test.shop.orders_match_stage",
+            "checks": 2,
+            "correct": true
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "dual-scale",
+      "invocationId": "47184b1a-b5b9-41ae-bd8b-b9fe5be05d8d",
+      "dbtVersion": "1.10.0",
+      "manifestSha256": "2b04b346a09ded8630ae4aee5cf03eaaf345bb9ae3882679e43368b6999af436",
+      "resultsSha256": "de2fb3fa128ce0b7204232e34a08deda3d6c5af73395ab9699048b36259aa31b",
+      "statuses": {
+        "up": "fail",
+        "down": "fail",
+        "incident": "fail",
+        "precondition": "pass"
+      },
+      "target": "test.shop.staging_matches_raw",
+      "budgets": [
+        {
+          "budget": 1,
+          "planner": {
+            "localized": "test.shop.staging_matches_raw",
+            "checks": 1,
+            "correct": true
+          },
+          "upstreamFirst": {
+            "localized": "test.shop.staging_matches_raw",
+            "checks": 1,
+            "correct": true
+          },
+          "downstreamFirst": {
+            "localized": null,
+            "checks": 1,
+            "correct": false
+          }
+        },
+        {
+          "budget": 2,
+          "planner": {
+            "localized": "test.shop.staging_matches_raw",
+            "checks": 1,
+            "correct": true
+          },
+          "upstreamFirst": {
+            "localized": "test.shop.staging_matches_raw",
+            "checks": 1,
+            "correct": true
+          },
+          "downstreamFirst": {
+            "localized": "test.shop.staging_matches_raw",
+            "checks": 2,
+            "correct": true
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "missing-order",
+      "invocationId": "9867d750-082a-447b-8eb4-06ad22c5f112",
+      "dbtVersion": "1.10.0",
+      "manifestSha256": "182ec76a4ce712c00eb2372574d439caff850336319df95535534a21f4f4541e",
+      "resultsSha256": "c5acbe3ceb0a2b0161677ee018bf42d1d2fe933b6301a8875bc6a7863cdda6ed",
+      "statuses": {
+        "up": "pass",
+        "down": "fail",
+        "incident": "fail",
+        "precondition": "pass"
+      },
+      "target": "test.shop.orders_match_stage",
+      "budgets": [
+        {
+          "budget": 1,
+          "planner": {
+            "localized": null,
+            "checks": 1,
+            "correct": false
+          },
+          "upstreamFirst": {
+            "localized": null,
+            "checks": 1,
+            "correct": false
+          },
+          "downstreamFirst": {
+            "localized": null,
+            "checks": 1,
+            "correct": false
+          }
+        },
+        {
+          "budget": 2,
+          "planner": {
+            "localized": "test.shop.orders_match_stage",
+            "checks": 2,
+            "correct": true
+          },
+          "upstreamFirst": {
+            "localized": "test.shop.orders_match_stage",
+            "checks": 2,
+            "correct": true
+          },
+          "downstreamFirst": {
+            "localized": "test.shop.orders_match_stage",
+            "checks": 2,
+            "correct": true
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "compensating",
+      "invocationId": "df87b1ad-4d58-44f8-afb9-056bb52c2c9d",
+      "dbtVersion": "1.10.0",
+      "manifestSha256": "1c162b1d115642fa522e4151795893cf09b7ca39235105807e5c7477a26e0ca8",
+      "resultsSha256": "4ff9e191e8109db3f8f19e1c81ea153b21fa94a16d7a12aa1fd930677abcdc7a",
+      "statuses": {
+        "up": "fail",
+        "down": "fail",
+        "incident": "pass",
+        "precondition": "pass"
+      },
+      "target": "test.shop.staging_matches_raw",
+      "budgets": [
+        {
+          "budget": 1,
+          "planner": {
+            "localized": "test.shop.staging_matches_raw",
+            "checks": 1,
+            "correct": true
+          },
+          "upstreamFirst": {
+            "localized": "test.shop.staging_matches_raw",
+            "checks": 1,
+            "correct": true
+          },
+          "downstreamFirst": {
+            "localized": null,
+            "checks": 1,
+            "correct": false
+          }
+        },
+        {
+          "budget": 2,
+          "planner": {
+            "localized": "test.shop.staging_matches_raw",
+            "checks": 1,
+            "correct": true
+          },
+          "upstreamFirst": {
+            "localized": "test.shop.staging_matches_raw",
+            "checks": 1,
+            "correct": true
+          },
+          "downstreamFirst": {
+            "localized": "test.shop.staging_matches_raw",
+            "checks": 2,
+            "correct": true
+          }
+        }
+      ]
+    }
+  ],
+  "aggregate": [
+    {
+      "budget": 1,
+      "policies": {
+        "planner": {
+          "correct": 3,
+          "localized": 3,
+          "checks": 7
+        },
+        "upstreamFirst": {
+          "correct": 3,
+          "localized": 3,
+          "checks": 7
+        },
+        "downstreamFirst": {
+          "correct": 0,
+          "localized": 0,
+          "checks": 7
+        }
+      }
+    },
+    {
+      "budget": 2,
+      "policies": {
+        "planner": {
+          "correct": 6,
+          "localized": 6,
+          "checks": 11
+        },
+        "upstreamFirst": {
+          "correct": 6,
+          "localized": 6,
+          "checks": 11
+        },
+        "downstreamFirst": {
+          "correct": 6,
+          "localized": 6,
+          "checks": 14
+        }
+      }
+    }
+  ]
+}

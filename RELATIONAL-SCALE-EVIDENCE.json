@@ -1,0 +1,398 @@
+{
+  "scope": "Local synthetic benchmark. Each method runs in a fresh process, with one warmup and three timed runs. Snapshot checks receive parsed records. Both CSV adapters include parsing and fingerprints. SQLite includes loading, indexing and queries. Peak RSS includes process startup and fixture generation. No production capacity claim.",
+  "node": "v24.16.0",
+  "platform": "win32",
+  "arch": "x64",
+  "sizes": [
+    1000,
+    10000,
+    50000
+  ],
+  "sourceSha256": {
+    "benchmark-relational-scale.mjs": "0fb32e8dca584f99942f40272ae7431a0fbc5277b8f0da52eb2c4727659642ec",
+    "relational-triage.mjs": "f6667927d28a7499c15efde07b7d9d3e70b0a1d147d4133359f68236a807e45f",
+    "relational-csv.mjs": "7f5ab578a2cd565a57b8da5abe95fe90cf3df6e30b3599029b7fd4349b3d0426",
+    "relational-csv-buffered.mjs": "388216d1a2697bbeb3ac2d96a3dbbcad35b48de0c8fc3e1ecb3ef749fb3478dd",
+    "csv-records.mjs": "c5d53d3a7c0f2e55e4ea0866c2c9028028c8db3b193a629f1bdf66c0015af585",
+    "blind-study.mjs": "e28c246c1d2223abdfde88a179073fbe9349fd71ded8238df9e940b1caaad15e",
+    "cohort-audit.mjs": "dca14c319a3acbcf169d0dbcecfe495a739b67c8a6ef640d730e442eb50c6045",
+    "audit-csv.mjs": "1f7a5688de0b04ace8b33c1b2ac6e69be42a52862b79d562144c30070917a516",
+    "aggregate-audit.mjs": "f85c313ade0a3c93cc75b22640b9ac8dc7e00a95a6cfa83c7d515acf0d25e574",
+    "core.mjs": "d80b00c745d5aafc55a114a8d62d50eb606c026f6c3388f10c0556c17c4a289b",
+    "probe-planner.mjs": "00ffeeb25af70f363503dc1567696279a8fbde69a5d224b6e720ca5e95596be1"
+  },
+  "runs": [
+    {
+      "method": "snapshot",
+      "size": 1000,
+      "digest": "3f67000d9444902dae9366435ad62c10544216a9566616f27e1b24644b6bb09c",
+      "findings": [
+        {
+          "kind": "upstream null reference",
+          "count": 1
+        },
+        {
+          "kind": "upstream orphan reference",
+          "count": 1
+        },
+        {
+          "kind": "duplicate business key",
+          "count": 1
+        },
+        {
+          "kind": "valid source absent after join",
+          "count": 11
+        }
+      ],
+      "milliseconds": [
+        1.990400000000001,
+        1.3293999999999997,
+        1.073999999999998
+      ],
+      "medianMs": 1.3293999999999997,
+      "peakRssKiB": 62584,
+      "csvBytes": null
+    },
+    {
+      "method": "csv-buffered",
+      "size": 1000,
+      "digest": "3f67000d9444902dae9366435ad62c10544216a9566616f27e1b24644b6bb09c",
+      "findings": [
+        {
+          "kind": "upstream null reference",
+          "count": 1
+        },
+        {
+          "kind": "upstream orphan reference",
+          "count": 1
+        },
+        {
+          "kind": "duplicate business key",
+          "count": 1
+        },
+        {
+          "kind": "valid source absent after join",
+          "count": 11
+        }
+      ],
+      "milliseconds": [
+        4.8354,
+        4.093699999999998,
+        3.9499999999999886
+      ],
+      "medianMs": 4.093699999999998,
+      "peakRssKiB": 68640,
+      "csvBytes": 39921
+    },
+    {
+      "method": "csv",
+      "size": 1000,
+      "digest": "3f67000d9444902dae9366435ad62c10544216a9566616f27e1b24644b6bb09c",
+      "findings": [
+        {
+          "kind": "upstream null reference",
+          "count": 1
+        },
+        {
+          "kind": "upstream orphan reference",
+          "count": 1
+        },
+        {
+          "kind": "duplicate business key",
+          "count": 1
+        },
+        {
+          "kind": "valid source absent after join",
+          "count": 11
+        }
+      ],
+      "milliseconds": [
+        4.689699999999995,
+        3.0579000000000036,
+        2.673000000000002
+      ],
+      "medianMs": 3.0579000000000036,
+      "peakRssKiB": 63496,
+      "csvBytes": 39921
+    },
+    {
+      "method": "sqlite",
+      "size": 1000,
+      "digest": "3f67000d9444902dae9366435ad62c10544216a9566616f27e1b24644b6bb09c",
+      "findings": [
+        {
+          "kind": "upstream null reference",
+          "count": 1
+        },
+        {
+          "kind": "upstream orphan reference",
+          "count": 1
+        },
+        {
+          "kind": "duplicate business key",
+          "count": 1
+        },
+        {
+          "kind": "valid source absent after join",
+          "count": 11
+        }
+      ],
+      "milliseconds": [
+        5.187399999999997,
+        5.241800000000005,
+        5.5053999999999945
+      ],
+      "medianMs": 5.241800000000005,
+      "peakRssKiB": 60824,
+      "csvBytes": null
+    },
+    {
+      "method": "snapshot",
+      "size": 10000,
+      "digest": "30f42ce98af14050485edb01b92f391af15d716fd466632b8a35923ce1bd8306",
+      "findings": [
+        {
+          "kind": "upstream null reference",
+          "count": 10
+        },
+        {
+          "kind": "upstream orphan reference",
+          "count": 10
+        },
+        {
+          "kind": "duplicate business key",
+          "count": 1
+        },
+        {
+          "kind": "valid source absent after join",
+          "count": 104
+        }
+      ],
+      "milliseconds": [
+        12.742500000000007,
+        13.318699999999993,
+        7.4791000000000025
+      ],
+      "medianMs": 12.742500000000007,
+      "peakRssKiB": 89908,
+      "csvBytes": null
+    },
+    {
+      "method": "csv-buffered",
+      "size": 10000,
+      "digest": "30f42ce98af14050485edb01b92f391af15d716fd466632b8a35923ce1bd8306",
+      "findings": [
+        {
+          "kind": "upstream null reference",
+          "count": 10
+        },
+        {
+          "kind": "upstream orphan reference",
+          "count": 10
+        },
+        {
+          "kind": "duplicate business key",
+          "count": 1
+        },
+        {
+          "kind": "valid source absent after join",
+          "count": 104
+        }
+      ],
+      "milliseconds": [
+        40.59599999999999,
+        34.41239999999999,
+        32.03790000000001
+      ],
+      "medianMs": 34.41239999999999,
+      "peakRssKiB": 118532,
+      "csvBytes": 358970
+    },
+    {
+      "method": "csv",
+      "size": 10000,
+      "digest": "30f42ce98af14050485edb01b92f391af15d716fd466632b8a35923ce1bd8306",
+      "findings": [
+        {
+          "kind": "upstream null reference",
+          "count": 10
+        },
+        {
+          "kind": "upstream orphan reference",
+          "count": 10
+        },
+        {
+          "kind": "duplicate business key",
+          "count": 1
+        },
+        {
+          "kind": "valid source absent after join",
+          "count": 104
+        }
+      ],
+      "milliseconds": [
+        25.690700000000007,
+        22.666299999999993,
+        25.927099999999996
+      ],
+      "medianMs": 25.690700000000007,
+      "peakRssKiB": 106304,
+      "csvBytes": 358970
+    },
+    {
+      "method": "sqlite",
+      "size": 10000,
+      "digest": "30f42ce98af14050485edb01b92f391af15d716fd466632b8a35923ce1bd8306",
+      "findings": [
+        {
+          "kind": "upstream null reference",
+          "count": 10
+        },
+        {
+          "kind": "upstream orphan reference",
+          "count": 10
+        },
+        {
+          "kind": "duplicate business key",
+          "count": 1
+        },
+        {
+          "kind": "valid source absent after join",
+          "count": 104
+        }
+      ],
+      "milliseconds": [
+        44.3253,
+        43.40020000000001,
+        42.004999999999995
+      ],
+      "medianMs": 43.40020000000001,
+      "peakRssKiB": 70484,
+      "csvBytes": null
+    },
+    {
+      "method": "snapshot",
+      "size": 50000,
+      "digest": "e1f1c98d5376d4bf8c1ed82729280769eeea98f0d3fd1c7183653af5bdeeec29",
+      "findings": [
+        {
+          "kind": "upstream null reference",
+          "count": 50
+        },
+        {
+          "kind": "upstream orphan reference",
+          "count": 50
+        },
+        {
+          "kind": "duplicate business key",
+          "count": 1
+        },
+        {
+          "kind": "valid source absent after join",
+          "count": 516
+        }
+      ],
+      "milliseconds": [
+        58.6797,
+        50.20320000000001,
+        50.98890000000003
+      ],
+      "medianMs": 50.98890000000003,
+      "peakRssKiB": 195992,
+      "csvBytes": null
+    },
+    {
+      "method": "csv-buffered",
+      "size": 50000,
+      "digest": "e1f1c98d5376d4bf8c1ed82729280769eeea98f0d3fd1c7183653af5bdeeec29",
+      "findings": [
+        {
+          "kind": "upstream null reference",
+          "count": 50
+        },
+        {
+          "kind": "upstream orphan reference",
+          "count": 50
+        },
+        {
+          "kind": "duplicate business key",
+          "count": 1
+        },
+        {
+          "kind": "valid source absent after join",
+          "count": 516
+        }
+      ],
+      "milliseconds": [
+        169.42249999999999,
+        161.5854,
+        143.1291
+      ],
+      "medianMs": 161.5854,
+      "peakRssKiB": 303636,
+      "csvBytes": 1634754
+    },
+    {
+      "method": "csv",
+      "size": 50000,
+      "digest": "e1f1c98d5376d4bf8c1ed82729280769eeea98f0d3fd1c7183653af5bdeeec29",
+      "findings": [
+        {
+          "kind": "upstream null reference",
+          "count": 50
+        },
+        {
+          "kind": "upstream orphan reference",
+          "count": 50
+        },
+        {
+          "kind": "duplicate business key",
+          "count": 1
+        },
+        {
+          "kind": "valid source absent after join",
+          "count": 516
+        }
+      ],
+      "milliseconds": [
+        118.95679999999999,
+        107.01210000000003,
+        123.73740000000004
+      ],
+      "medianMs": 118.95679999999999,
+      "peakRssKiB": 276468,
+      "csvBytes": 1634754
+    },
+    {
+      "method": "sqlite",
+      "size": 50000,
+      "digest": "e1f1c98d5376d4bf8c1ed82729280769eeea98f0d3fd1c7183653af5bdeeec29",
+      "findings": [
+        {
+          "kind": "upstream null reference",
+          "count": 50
+        },
+        {
+          "kind": "upstream orphan reference",
+          "count": 50
+        },
+        {
+          "kind": "duplicate business key",
+          "count": 1
+        },
+        {
+          "kind": "valid source absent after join",
+          "count": 516
+        }
+      ],
+      "milliseconds": [
+        198.1692,
+        195.35700000000003,
+        195.20220000000006
+      ],
+      "medianMs": 195.35700000000003,
+      "peakRssKiB": 92172,
+      "csvBytes": null
+    }
+  ]
+}

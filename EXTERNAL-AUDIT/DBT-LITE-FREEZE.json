@@ -1,0 +1,308 @@
+{
+  "schemaVersion": 1,
+  "selection": "All SQL files under external-sources/jaffle-shop and external-sources/dbt-utils/integration_tests/models at freeze time; fixture SQL is labelled as fixture, not production model.",
+  "sourceState": {
+    "jaffleShopSqlFiles": 0,
+    "dbtUtilsIntegrationModelSqlFiles": 58,
+    "jaffleShopNote": "Checkout contains only .git metadata; no SQL model files are present."
+  },
+  "contracts": "Authored expected behavior is unavailable for these dbt-utils fixture queries; no inferred contract is treated as truth.",
+  "limits": [
+    "No network access used.",
+    "This freeze predates rendering or execution.",
+    "No production dbt model is claimed from integration test fixtures."
+  ],
+  "records": [
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/datetime/test_date_spine.sql",
+      "sha256": "sha256:10d6df5f73948454abc6564e2508e83f0153bd342bed560967cb2034e636dd5b"
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/generic_tests/equality_less_columns.sql",
+      "sha256": "sha256:0f58128aa5c2f703747e85cf1481c27ace6e0470f1422d06e6ce52a37a261b99"
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/generic_tests/recency_time_excluded.sql",
+      "sha256": "sha256:d7e30679ec13e2807675fe51ab04e09ab91a0225272644659dcf1708a1cacbc6"
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/generic_tests/recency_time_included.sql",
+      "sha256": "sha256:81cd2f147f9741ce2d39abea2e3906d133fadc457024498655a5831db6ae0c47"
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/generic_tests/test_equal_column_subset.sql",
+      "sha256": "sha256:b1978d42d09c77bb8676acf5a802e30f10ac1cce2d31b76fad7bc53c11192096"
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/generic_tests/test_equal_rowcount_empty_a.sql",
+      "sha256": "sha256:218e6ba531723bd0ca9b9dcd08630a1d421e26f798a8d68cb30a9141343bc029"
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/generic_tests/test_equal_rowcount_empty_b.sql",
+      "sha256": "sha256:218e6ba531723bd0ca9b9dcd08630a1d421e26f798a8d68cb30a9141343bc029"
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/generic_tests/test_equal_rowcount_groups.sql",
+      "sha256": "sha256:e62ac5d296ae28129a171f8febc0bd88e8f0f798d12cc95cdadf255fac031908"
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/generic_tests/test_equal_rowcount.sql",
+      "sha256": "sha256:39a0bfae8a876d28e99c797d18631e78219065604edb1de1548c301ea77c2ea3"
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/generic_tests/test_fewer_rows_than_empty_a.sql",
+      "sha256": "sha256:ad309cd4283ff04e8a39cfd2ff33af1b55fe12dc02e352f8130e7568dd6ab702"
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/generic_tests/test_fewer_rows_than_empty_b.sql",
+      "sha256": "sha256:ad309cd4283ff04e8a39cfd2ff33af1b55fe12dc02e352f8130e7568dd6ab702"
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/generic_tests/test_fewer_rows_than.sql",
+      "sha256": "sha256:0259212254560dca46ac3bce6daa229a3b89c7d42c5f412c62074f32b6821e75"
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/geo/test_haversine_distance_km.sql",
+      "sha256": "sha256:33903a63294eaeecb0d7f662b4cb5513e2e1f8cf6168b2a5e3ba524bebc87277"
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/geo/test_haversine_distance_mi.sql",
+      "sha256": "sha256:b908ffd580d7eeb99bda8bc77b9e698c4419c93d2270bd46b0e914418b7da86d"
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/sql/test_deduplicate_after_cte.sql",
+      "sha256": "sha256:5298f4eac0cb0f28112eeb5844496d24215c702632177f887ef45b253dfa33ba"
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/sql/test_deduplicate_nulls.sql",
+      "sha256": "sha256:c2d67053aa5f99079c21b136c2b382cf924af2a9f2260c0b678cab43eb69d495"
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/sql/test_deduplicate.sql",
+      "sha256": "sha256:c1c0b5135a142fa3affb5d027817d97f45bc1976e0d607f18b501a818545a1a0"
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/sql/test_generate_series.sql",
+      "sha256": "sha256:af5c18708f351a2ab617ed5a1110a1cba2186e63c99122c0bb5fe61a6c9e3878"
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/sql/test_generate_surrogate_key.sql",
+      "sha256": "sha256:a7620370960de728aeccc767f53ea56d7e2b87e4ef16371b9eda2102efdf1739"
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/sql/test_get_column_values_where.sql",
+      "sha256": "sha256:1e3bff9f6c6f08228ccbfdf4e59472566f94324b532d8ea89e866d4586a9ab62"
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/sql/test_get_column_values.sql",
+      "sha256": "sha256:17f6f74640d9904e400499c0fbfa46db07d3c25634195c9d113b394178cce804"
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/sql/test_get_filtered_columns_in_relation.sql",
+      "sha256": "sha256:73dbc7b40efd092da33481b447f056052624d059b4388bd4a5ceefc999dc1604"
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/sql/test_get_relations_by_pattern.sql",
+      "sha256": "sha256:6317eae735426a1853fa6caf4f25467a736044cebfbf93109cb38567d7823cb5"
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/sql/test_get_relations_by_prefix_and_union.sql",
+      "sha256": "sha256:95b4687d5cf9a5d64712a697c47dac508cdb414e086475338536b96df163ec9a"
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/sql/test_get_single_value_default.sql",
+      "sha256": "sha256:a577b70ec13f80fcb5ebf89372756f9220dbf771cbb4e4e424971c133f1cadad"
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/sql/test_get_single_value.sql",
+      "sha256": "sha256:96b8fb89bf0e6d473b3e896b339076eb66b7ef1fff6e7ddd43f84b42a6903000"
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/sql/test_groupby.sql",
+      "sha256": "sha256:7911c627229838b3d46cad127549b61a8425e11cca2912cc9be147a3a5b47c9f"
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/sql/test_not_empty_string_failing.sql",
+      "sha256": "sha256:a8e5026facbef51908c3481354b786d3c8c95755b65dc8c2247a3a000dcceadc"
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/sql/test_not_empty_string_passing.sql",
+      "sha256": "sha256:7ac7eed641d5e080d422e8b3e2208f1c7c4662bd4c815723e5c8a64d56b140a0"
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/sql/test_nullcheck_table.sql",
+      "sha256": "sha256:f4e3dc05974995c5b2a09bc0c628ba0a104a535c7372eaf5482fabab423a8e57"
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/sql/test_pivot_apostrophe.sql",
+      "sha256": "sha256:3874d2bb75bf1e73177b2ae421ae50642dd8f516a762f2a7c942d7651cda6acd"
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/sql/test_pivot.sql",
+      "sha256": "sha256:151853378fc5535c7fab1883357b620e086e7313f377dd93ad45650fdbd4e8d1"
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/sql/test_safe_add.sql",
+      "sha256": "sha256:f19f8e410506f79d88c466043834fe0949b814067ec478c9705be85ddddd8d36"
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/sql/test_safe_divide.sql",
+      "sha256": "sha256:07687b5536efcc2c3275a76b5bc76e348ef0388a297c46301be15913974536d5"
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/sql/test_safe_subtract.sql",
+      "sha256": "sha256:fb2b8fe5e57ef49c8f1623d241969af4aac7b34c67595b70a83923bdbf2c9665"
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/sql/test_star_aggregate.sql",
+      "sha256": "sha256:3c0dfab8493bbeb3d46f3cf265d0957e170c2cdc9612609899197012ca7cbb5c"
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/sql/test_star_no_columns.sql",
+      "sha256": "sha256:17c65da12d515f4866ca4306294758732ee25b880038727027251d48cb1eac69"
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/sql/test_star_prefix_suffix.sql",
+      "sha256": "sha256:53db33507cd75e7d94fb7f77dea1515a9005c4b623d6d541bbfb666145134046"
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/sql/test_star_quote_identifiers.sql",
+      "sha256": "sha256:8f9124e11869d1817f07711396ed3da693c7c5c2cc6f197ac8b51d90c0732857"
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/sql/test_star_unquote_aliases.sql",
+      "sha256": "sha256:5608d33833de3c900ba70da26afc0fc59f9704d7ca7ada2e3fcbe6aab4dd40bf"
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/sql/test_star_uppercase.sql",
+      "sha256": "sha256:85c6b13c036fae3c53c288d1a76babca5cc18267e33a9dfffc012709384fa94a"
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/sql/test_star.sql",
+      "sha256": "sha256:d6d9a2368fe55100559e5eae71f630aef9425c5bccc084d975183ae25b00ade3"
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/sql/test_union_base.sql",
+      "sha256": "sha256:fe15629f49235bcc2d280e07b56be3d65a92e01c7a9e911f4653d7fa31e60c07"
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/sql/test_union_exclude_base_lowercase.sql",
+      "sha256": "sha256:0094cf246729c6cec941528b633adc8e971bf03a139e65918c447c21ef9f958c"
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/sql/test_union_exclude_base_uppercase.sql",
+      "sha256": "sha256:fc6798d58a7366ce8dde46681876bac58245f61dce3e1368d1be91b22dda6615"
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/sql/test_union_exclude_lowercase.sql",
+      "sha256": "sha256:978fa42b630e1f03324fafbb1a0c2f2cbe0596531ea84c21fa16d1b0a64b9278"
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/sql/test_union_exclude_uppercase.sql",
+      "sha256": "sha256:f1869e743eb8748ad2540a8f5841a8bd06fa73cd539314a77be045669edebd93"
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/sql/test_union_no_source_column.sql",
+      "sha256": "sha256:3cb496bcbe9e5c06562d83ad0e0b2c578ee063d94ce56f428a260268c4fa3414"
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/sql/test_union_where_base.sql",
+      "sha256": "sha256:4b790683f3825d65d5a657d796380c05794559bfd02a5909cbf237f4d8a5a3f2"
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/sql/test_union_where.sql",
+      "sha256": "sha256:e6b4eb6c2498fa6b2e3787797aeb81e0cb935ab8c707745ae2760354250d8576"
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/sql/test_union.sql",
+      "sha256": "sha256:3f77ebfe4fa0918b2b5367801867ea29441c96c2b6d8135debe19f0cc7c6a6f3"
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/sql/test_unpivot_bool.sql",
+      "sha256": "sha256:49273da810b06128abbcb814e40fa911c51c2d725383b52176eb54ec677e28c9"
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/sql/test_unpivot_quote.sql",
+      "sha256": "sha256:15c3780077a7fa252e78edb54a052a5eef8e407449bbeae52bb30336288542ff"
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/sql/test_unpivot.sql",
+      "sha256": "sha256:3ab32ff559630f77873fecd369ea118a71aeb75b99616f7afe712d813d058e20"
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/sql/test_width_bucket.sql",
+      "sha256": "sha256:bb9a5c5c4431b721c6aebe8a39187f3f3048491d37cbd03ef5f8e9bd8ddc16ed"
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/web/test_url_host.sql",
+      "sha256": "sha256:1c5b749e4273529090368cb09c900c7e0e9f24859d47ccf6057d980e445b0f56"
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/web/test_url_path.sql",
+      "sha256": "sha256:e1feac9337ec88dea6293679ad709fba61b4024d34297e2ffbd7e6af10cae9ab"
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/web/test_urls.sql",
+      "sha256": "sha256:f023b41b2d7a15175c62791eff5e5e8f8208cd22f9b8d388cf382be9792cc7df"
+    }
+  ],
+  "hash": "sha256:176f86fb2382a036e77e94f9902e8f6b6ac66c806e8654001b52d76047a887a8"
+}

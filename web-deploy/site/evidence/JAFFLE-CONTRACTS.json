@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "source": "external-sources/jaffle_shop (Apache-2.0; see THIRD-PARTY.md)",
+  "models": [
+    "stg_customers",
+    "stg_orders",
+    "stg_payments",
+    "orders",
+    "customers"
+  ],
+  "contracts": [
+    {
+      "id": "payments_decimal",
+      "statement": "stg_payments.amount = raw_payments.amount cents / 100.0 as a decimal amount",
+      "scope": "all input payment rows"
+    },
+    {
+      "id": "order_payment_sum",
+      "statement": "orders.amount = sum(stg_payments.amount) per order_id; absent payment groups remain NULL through the left join",
+      "scope": "all order rows"
+    },
+    {
+      "id": "customer_lifetime_value",
+      "statement": "customers.customer_lifetime_value = sum of that customer's payment amounts through orders",
+      "scope": "all customers"
+    },
+    {
+      "id": "distinct_order_count",
+      "statement": "customers.number_of_orders = count of distinct stg_orders.order_id per customer",
+      "scope": "all customers"
+    },
+    {
+      "id": "no_join_duplication",
+      "statement": "each payment_id, order_id, and customer_id occurs at most once in its corresponding model; joins preserve the parent grain",
+      "scope": "all output rows"
+    }
+  ],
+  "sha256": "c7ca6fdab451a434c77f77c76e67064f1c2aec0c1bbd2560fd56be83d8076144"
+}

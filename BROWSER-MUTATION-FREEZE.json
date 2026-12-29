@@ -1,0 +1,15 @@
+{
+  "scope": "Authored guard mutations. Not independent or production incidents.",
+  "sources": {
+    "evaluate-browser-mutations.mjs": "4125361a10a411c521cc603d3f96b452d94dcf404663583565090fc3efab2e74",
+    "browser-mutation-corpus.mjs": "b95a38b8782531d4d49c46f6824d2a7791b7fa0a838184a2227e532b1bca0bfc",
+    "browser/engine.mjs": "c7c362d473c89eba7e95f6dea7b07806c42c623984c0911604837430b08960d4",
+    "browser/expression.mjs": "b0b1bd2ef511eca412720f436380071ffe31a7f61c91dcab7d38acc600eeb0b0",
+    "browser/branch-planner.mjs": "271803da3111b8c0269fbce9deae9b1b97d18238ad5e3f01c07dcc4be9571c60",
+    "browser/planner-v2.mjs": "cea06819f8d7c92be650f142c2c7e76f673eb041698b3c2451ce5d3214b343e1",
+    "browser/BROWSER-ASSETS.json": "1d6d2c2e3147b26afb0ee2e4c236ba82c0f586ce4cfaed749a2e6e7e92b8f563"
+  },
+  "casesSha256": "c63faa1e39452b499106e35f42c024d08bd341b6335cc7cd176c9a5d269416da",
+  "budget": 8,
+  "randomTrials": 32
+}

@@ -1,0 +1,147 @@
+{
+  "createdUtc": "2026-12-27T12:17:04.964Z",
+  "revision": 2,
+  "correction": "Corrected dbt-utils #987 SQL extraction to match the source diff before the replacement comparison.",
+  "records": [
+    {
+      "id": "fivetran-sage-intacct-48",
+      "sourceDiff": "dbt_sage_intacct-48.diff",
+      "sourceDiffSha256": "6510a734548a008b4c105914a25ea8c0df828cc5f96ef682a0ec160c7fc889e1",
+      "buggySqlSha256": "80ccc81417aba4c09d1e164e7de7b7519b50015e3226bd8ebcbf5a2bbdbc8d76",
+      "fixedSqlSha256": "c0fc7d4675fefd3ed4bbb1e999feb4ea10dc2ea24e39f3ea1939f50850990124"
+    },
+    {
+      "id": "fivetran-dbt-recharge-58",
+      "sourceDiff": "dbt_recharge-58.diff",
+      "sourceDiffSha256": "b86717b17c21a7b56ad8e5e9ee15c58d30bd87b97f0e443559281b23195c021c",
+      "buggySqlSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "fixedSqlSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "fivetran-dbt-mixpanel-78",
+      "sourceDiff": "dbt_mixpanel-78.diff",
+      "sourceDiffSha256": "b5cd3acc5081c4aff6ef6b10bf39423e681768926bb374ef4df8de9ff031b874",
+      "buggySqlSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "fixedSqlSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "fivetran-dbt-twilio-30",
+      "sourceDiff": "dbt_twilio-30.diff",
+      "sourceDiffSha256": "cd34529aacf2bfc965763cd2c6c29783c41b16a8d423097c7eb9bdf03ccda0ca",
+      "buggySqlSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "fixedSqlSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "fivetran-salesforce-92",
+      "sourceDiff": "dbt_salesforce-92.diff",
+      "sourceDiffSha256": "fcdf9a0a56771468b214e86470656269b8916ea21b780c0bae8c26fd9b05935b",
+      "buggySqlSha256": "41c2930dd6d27e6eea4d0899be10c7ea4342cf42dd2c55ed2a709dfa08956ba7",
+      "fixedSqlSha256": "2135cb658b9cdcf6d4b317715e3882e6a84fb77f6408b533905a5ca6a3416e01"
+    },
+    {
+      "id": "fivetran-stripe-162",
+      "sourceDiff": "dbt_stripe-162.diff",
+      "sourceDiffSha256": "2c76836e432fc3963c3dc556027430a004fa3102fe0d713ed3621ae28e6d2c7d",
+      "buggySqlSha256": "777a6ac157dffa49441e4ee7c74a49b3cc6fb4955f2257001fab141921e3a41a",
+      "fixedSqlSha256": "08deeb24c8d02dfddec2587282e12429de0bb3aa69cb09409edd16fd6a0b14cc"
+    },
+    {
+      "id": "fivetran-zendesk-304",
+      "sourceDiff": "dbt_zendesk-304.diff",
+      "sourceDiffSha256": "8d8e6f54c8e56316fc1ffa9758378d685fe82b10f49f3686e646580ff85e7d14",
+      "buggySqlSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "fixedSqlSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "fivetran-hubspot-236",
+      "sourceDiff": "dbt_hubspot-236.diff",
+      "sourceDiffSha256": "82986e129c83e3cb3066a45d61710bd228e7a24eeb76735a8d336e0bfbe425e3",
+      "buggySqlSha256": "4cbe11cda8e2e1e5896df79c2fdaef0cd8b4f9324678db20f099185c85f3009e",
+      "fixedSqlSha256": "6a8e5dee4d9bc653f9e71f47244cafdeed3ac2a328a9f6aadcc308e631b7a096"
+    },
+    {
+      "id": "fivetran-sage-intacct-54",
+      "sourceDiff": "dbt_sage_intacct-54.diff",
+      "sourceDiffSha256": "bdfc52c278e6faee59b08f7fe98d58a20414965a8605f96732dbf4e4ee4a7912",
+      "buggySqlSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "fixedSqlSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "fivetran-salesforce-103",
+      "sourceDiff": "dbt_salesforce-103.diff",
+      "sourceDiffSha256": "05441e4a2c0d8c1394d97c173b6404d423e0e1bff66b05cf17b1e1dfb5e9da27",
+      "buggySqlSha256": "d771841dc66135997c1e6ed9262ea880ee0adf15fb3f9e85df5598e28b8601a4",
+      "fixedSqlSha256": "eca99f44f20897328bdbab4df7404e3137e1f3f968d4232ed7ae398076a6d460"
+    },
+    {
+      "id": "dbt-utils-1065",
+      "sourceDiff": "dbt-utils-1065.diff",
+      "sourceDiffSha256": "28f827e3764164c6cad2e23bc6d20f355958d6c9bbe6a04be933bb7bae78c0dc",
+      "buggySqlSha256": "3f87aec71b76f0685a54aecae6a24c000b13ef38e0b523cab5c86e7c91be43ed",
+      "fixedSqlSha256": "7d654fd7beb50f42022f4dfd92ff24b0bc2428f7e7616cea6a5199a83a6cd247"
+    },
+    {
+      "id": "dbt-utils-1152",
+      "sourceDiff": "dbt-utils-1152.diff",
+      "sourceDiffSha256": "4f190ec997387a7e4903f594652e5cc1dd844b8662f59c778f5302494de937bb",
+      "buggySqlSha256": "f06219e79497359984d9a9105dc977b42b777ba22e7e6fe5bf057074ebac34a2",
+      "fixedSqlSha256": "3efb072e1cf549eb44f78e6f8c6a166b05e80819a2c8f4855e62a340d066bec8"
+    },
+    {
+      "id": "dbt-utils-1146",
+      "sourceDiff": "dbt-utils-1146.diff",
+      "sourceDiffSha256": "2370605191ca5e1200027445279ff801bce27b250e802b9b3769f2062fc2a876",
+      "buggySqlSha256": "2c73155efd29edd8e747fd54649687bf0f3ca130f5b4d34eb0fdf8f45e6125b1",
+      "fixedSqlSha256": "c38603749bc6e86be1ef4a3b9bf75222388f2b662e590a4529f738ab1fb1d9b0"
+    },
+    {
+      "id": "dbt-utils-1151",
+      "sourceDiff": "dbt-utils-1151.diff",
+      "sourceDiffSha256": "c28bd308b723b051ce52cfde645429722b1a35f165aca3379c5d8f2a9317a3ea",
+      "buggySqlSha256": "f06219e79497359984d9a9105dc977b42b777ba22e7e6fe5bf057074ebac34a2",
+      "fixedSqlSha256": "3efb072e1cf549eb44f78e6f8c6a166b05e80819a2c8f4855e62a340d066bec8"
+    },
+    {
+      "id": "dbt-utils-1144",
+      "sourceDiff": "dbt-utils-1144.diff",
+      "sourceDiffSha256": "86b231541d05f0b0cc67ccad3dccd4c7b8e784a3b180b9043ffc86415ca2bbc1",
+      "buggySqlSha256": "a1a00b178cb66f16ec2cd3d8d1dc45197cdf9bf336b30c64f75d852c129dd098",
+      "fixedSqlSha256": "274562a2983c5f35473d2919fdb8ad28a45e08519097a08dde1caa5ddcf37e3b"
+    },
+    {
+      "id": "dbt-utils-1090",
+      "sourceDiff": "dbt-utils-1090.diff",
+      "sourceDiffSha256": "c4580fa8edb19f48ae5af2fd2773bf2e83c9723549d92aed097f5a94cf8dc358",
+      "buggySqlSha256": "54b9ace2f28c32af402186a820d5e42b369e004c8913e2892fe863a0cd95681e",
+      "fixedSqlSha256": "37efd0ec1cda281fd803b69dd456122aaa79cc53f17e4a087f91ee9fb38fd8a2"
+    },
+    {
+      "id": "dbt-utils-987",
+      "sourceDiff": "dbt-utils-987.diff",
+      "sourceDiffSha256": "440d749f3abd65765a651b2bc3b2b52d1aad65b1c6a6053fbcb18dc346b9e2d7",
+      "buggySqlSha256": "ff29284aee3918e32b5c1bbfe3b137c54e0df9e2260020edf5837326c72fdf10",
+      "fixedSqlSha256": "8537d94da9dc8712facf93d8e0a852fd94d29f96bf3a8703c026a093fb898892"
+    },
+    {
+      "id": "dbt-utils-974",
+      "sourceDiff": "dbt-utils-974.diff",
+      "sourceDiffSha256": "702f392cc4b6e9c9a16540b3871e96349cdd2e64108f10a2faab9c45aa166b38",
+      "buggySqlSha256": "b939ca4058c92e576ef4a801dac42a3ccbe8fed0db90302f69fee9043f20c0b9",
+      "fixedSqlSha256": "9e5010227aebabc7086b0399bca3f183cbee2e058ba5ff10ed194f722912d8bb"
+    },
+    {
+      "id": "dbt-utils-786",
+      "sourceDiff": "dbt-utils-786.diff",
+      "sourceDiffSha256": "b7124c2cfa0dcf33e66ece75b1fbf45344649e38bb63db970ac2a8b6b814eb16",
+      "buggySqlSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "fixedSqlSha256": "cfc7f63a40b62a8c4bda357bfe381a9afcfe7f008337e8bff6dadc985518b724"
+    },
+    {
+      "id": "dbt-utils-416",
+      "sourceDiff": "dbt-utils-416.diff",
+      "sourceDiffSha256": "ec6149cae2133641b02e06621d50e88d8cc8045410cb3360c124a2f986c1076f",
+      "buggySqlSha256": "015731c0c7bf89dedbc4aa23809430724a4b7ff882acc8b657885873cfcf30a7",
+      "fixedSqlSha256": "a76f1cbc01121b6be79c391f260e34d76dd07a62da8ce77c1909f2f93081c69e"
+    }
+  ]
+}

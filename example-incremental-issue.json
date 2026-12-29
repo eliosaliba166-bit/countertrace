@@ -1,0 +1,5 @@
+{
+  "initial":[{"kind":null,"name":"onion","count":5},{"kind":"fruit","name":"apple","count":10}],
+  "incoming":[{"kind":null,"name":"onion","count":7}],
+  "observed":[{"kind":null,"name":"onion","count":5},{"kind":"fruit","name":"apple","count":10},{"kind":null,"name":"onion","count":7}]
+}

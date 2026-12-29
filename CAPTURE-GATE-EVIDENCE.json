@@ -1,0 +1,48 @@
+{
+  "scope": "Synthetic consistency and tampering checks. A forged manifest can pass the gate. No authenticity or completeness is established.",
+  "rounds": 100,
+  "results": {
+    "clean": {
+      "cases": 100,
+      "abstain": 0,
+      "consistentClean": 100,
+      "consistentReview": 0
+    },
+    "altered bytes": {
+      "cases": 100,
+      "abstain": 100,
+      "consistentClean": 0,
+      "consistentReview": 0
+    },
+    "truncated rehashed": {
+      "cases": 100,
+      "abstain": 100,
+      "consistentClean": 0,
+      "consistentReview": 0
+    },
+    "mixed capture rehashed": {
+      "cases": 100,
+      "abstain": 100,
+      "consistentClean": 0,
+      "consistentReview": 0
+    },
+    "extra partition rehashed": {
+      "cases": 100,
+      "abstain": 100,
+      "consistentClean": 0,
+      "consistentReview": 0
+    },
+    "payload discrepancy": {
+      "cases": 100,
+      "abstain": 0,
+      "consistentClean": 0,
+      "consistentReview": 100
+    },
+    "forged manifest": {
+      "cases": 100,
+      "abstain": 0,
+      "consistentClean": 100,
+      "consistentReview": 0
+    }
+  }
+}

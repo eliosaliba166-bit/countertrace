@@ -1,0 +1,10 @@
+{
+  "scope": "Synthetic mixed snapshots, same declared contracts and explicit policy. SQL has the same evidence and policy. Agreement measures redundancy, not real incident accuracy or operator benefit.",
+  "seeds": "814771 + index",
+  "cases": 400,
+  "matches": 400,
+  "clean": 4,
+  "leads": 12,
+  "reviewWithoutLead": 384,
+  "mismatches": []
+}

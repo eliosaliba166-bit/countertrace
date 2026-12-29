@@ -1,0 +1,1093 @@
+{
+  "schemaVersion": 3,
+  "scope": "Local source-file evidence only. Source jaffle_shop models are unmodified public code; all mutations below are authored for this evaluation. No adoption or production claim.",
+  "sourceLicense": "Apache-2.0 (recorded in THIRD-PARTY.md)",
+  "contractFreeze": {
+    "file": "EXTERNAL-AUDIT/JAFFLE-CONTRACTS.json",
+    "sha256": "c7ca6fdab451a434c77f77c76e67064f1c2aec0c1bbd2560fd56be83d8076144",
+    "verifiedBeforeMutationRun": true
+  },
+  "models": {
+    "real": 5,
+    "built": 5,
+    "order": [
+      "stg_customers",
+      "stg_orders",
+      "stg_payments",
+      "orders",
+      "customers"
+    ],
+    "sqliteRowCounts": {
+      "stg_customers": 100,
+      "stg_orders": 99,
+      "stg_payments": 113,
+      "orders": 99,
+      "customers": 100
+    },
+    "pgliteRowCounts": {
+      "stg_customers": 100,
+      "stg_orders": 99,
+      "stg_payments": 113,
+      "orders": 99,
+      "customers": 100
+    },
+    "checksums": {
+      "stg_customers": {
+        "sqlite": "71af0740c0207f76c4109cdfaffa093211dd5e50ddfae1f1f58b01515670b6c3",
+        "pglite": "71af0740c0207f76c4109cdfaffa093211dd5e50ddfae1f1f58b01515670b6c3",
+        "semanticMatch": true,
+        "rows": 100
+      },
+      "stg_orders": {
+        "sqlite": "d03842551e4b55436fc9308c561f0cc259a638ecd567219c440e1e927f7c681b",
+        "pglite": "d03842551e4b55436fc9308c561f0cc259a638ecd567219c440e1e927f7c681b",
+        "semanticMatch": true,
+        "rows": 99
+      },
+      "stg_payments": {
+        "sqlite": "c361a67064f436f36cbdd8ddc364dee11261fe326a79210505264dd47bc5f432",
+        "pglite": "c361a67064f436f36cbdd8ddc364dee11261fe326a79210505264dd47bc5f432",
+        "semanticMatch": true,
+        "rows": 113
+      },
+      "orders": {
+        "sqlite": "a574901bb724e45473353266be4bbb69672686f36cfec933c245f710c6508e15",
+        "pglite": "a574901bb724e45473353266be4bbb69672686f36cfec933c245f710c6508e15",
+        "semanticMatch": true,
+        "rows": 99
+      },
+      "customers": {
+        "sqlite": "37b5582cd5856fb68d70887c481e1cdf9b83381273c19d4a921a2287064f015d",
+        "pglite": "37b5582cd5856fb68d70887c481e1cdf9b83381273c19d4a921a2287064f015d",
+        "semanticMatch": true,
+        "rows": 100
+      }
+    },
+    "semanticDifferences": []
+  },
+  "contracts": [
+    {
+      "id": "payments_decimal",
+      "statement": "stg_payments.amount = raw_payments.amount cents / 100.0 as a decimal amount",
+      "scope": "all input payment rows"
+    },
+    {
+      "id": "order_payment_sum",
+      "statement": "orders.amount = sum(stg_payments.amount) per order_id; absent payment groups remain NULL through the left join",
+      "scope": "all order rows"
+    },
+    {
+      "id": "customer_lifetime_value",
+      "statement": "customers.customer_lifetime_value = sum of that customer's payment amounts through orders",
+      "scope": "all customers"
+    },
+    {
+      "id": "distinct_order_count",
+      "statement": "customers.number_of_orders = count of distinct stg_orders.order_id per customer",
+      "scope": "all customers"
+    },
+    {
+      "id": "no_join_duplication",
+      "statement": "each payment_id, order_id, and customer_id occurs at most once in its corresponding model; joins preserve the parent grain",
+      "scope": "all output rows"
+    }
+  ],
+  "contractResults": [
+    {
+      "fixture": "seed",
+      "checks": {
+        "paymentsDecimal": true,
+        "orderPaymentSum": true,
+        "customerLifetimeValue": true,
+        "distinctOrderCount": true,
+        "noJoinDuplication": true
+      },
+      "paymentDecimalFailures": []
+    },
+    {
+      "fixture": "generated-domain",
+      "checks": {
+        "paymentsDecimal": false,
+        "orderPaymentSum": true,
+        "customerLifetimeValue": true,
+        "distinctOrderCount": true,
+        "noJoinDuplication": true
+      },
+      "paymentDecimalFailures": [
+        {
+          "paymentId": 114,
+          "actual": 17,
+          "expected": 17.77
+        },
+        {
+          "paymentId": 115,
+          "actual": 25,
+          "expected": 25.55
+        },
+        {
+          "paymentId": 116,
+          "actual": 25,
+          "expected": 25.55
+        },
+        {
+          "paymentId": 117,
+          "actual": 10,
+          "expected": 10.01
+        }
+      ]
+    }
+  ],
+  "probeDomains": {
+    "paymentCents": [
+      0,
+      1,
+      99,
+      100,
+      101,
+      1777,
+      2555
+    ],
+    "status": [
+      "completed",
+      "returned"
+    ],
+    "orderDateBoundary": "2018-01-01",
+    "joinCases": [
+      "multiple payments per order",
+      "order without payment",
+      "orphan payment",
+      "NULL customer name"
+    ]
+  },
+  "engineFindings": {
+    "differences": [],
+    "crossEngineModelDifferences": 0,
+    "integerDivisionVsDecimalContract": {
+      "seedFailures": 0,
+      "generatedFailures": 4,
+      "pgliteGeneratedFailures": 4,
+      "generatedEngineDifferences": 0,
+      "sqliteIntegerVsDecimalRows": 4,
+      "pgliteIntegerVsDecimalRows": 4,
+      "examples": [
+        {
+          "paymentId": 114,
+          "actual": 17,
+          "expected": 17.77
+        },
+        {
+          "paymentId": 115,
+          "actual": 25,
+          "expected": 25.55
+        },
+        {
+          "paymentId": 116,
+          "actual": 25,
+          "expected": 25.55
+        },
+        {
+          "paymentId": 117,
+          "actual": 10,
+          "expected": 10.01
+        }
+      ]
+    },
+    "classification": "known semantic gap against decimal contract: both tested engines truncate INTEGER / INTEGER; cross-engine model outputs match on the seed fixture, while generated cents expose loss in both engines"
+  },
+  "mutations": {
+    "authored": 24,
+    "caught": 24,
+    "budgetPerMutationPerRunner": 2,
+    "results": [
+      {
+        "id": "M01",
+        "model": "stg_payments",
+        "label": "authored: integer division instead of decimal dollars",
+        "runs": [
+          {
+            "fixture": "seed",
+            "verdict": "VERIFIED_WITHIN_BOUNDS",
+            "probes": 1,
+            "witness": false,
+            "explanation": "Observed result rows match the declared reference query.",
+            "actualRows": 113,
+            "expectedRows": 113
+          },
+          {
+            "fixture": "generated-domain",
+            "verdict": "COUNTEREXAMPLE_FOUND",
+            "probes": 1,
+            "witness": true,
+            "explanation": "Observed result rows differ from the declared reference query.",
+            "actualRows": 117,
+            "expectedRows": 117
+          }
+        ],
+        "caught": true,
+        "firstWitness": 2,
+        "abstentions": 0,
+        "explanation": "Observed result rows match the declared reference query. | Observed result rows differ from the declared reference query."
+      },
+      {
+        "id": "M02",
+        "model": "stg_payments",
+        "label": "authored: dollar amount off by one cent",
+        "runs": [
+          {
+            "fixture": "seed",
+            "verdict": "COUNTEREXAMPLE_FOUND",
+            "probes": 1,
+            "witness": true,
+            "explanation": "Observed result rows differ from the declared reference query.",
+            "actualRows": 113,
+            "expectedRows": 113
+          },
+          {
+            "fixture": "generated-domain",
+            "verdict": "COUNTEREXAMPLE_FOUND",
+            "probes": 1,
+            "witness": true,
+            "explanation": "Observed result rows differ from the declared reference query.",
+            "actualRows": 117,
+            "expectedRows": 117
+          }
+        ],
+        "caught": true,
+        "firstWitness": 1,
+        "abstentions": 0,
+        "explanation": "Observed result rows differ from the declared reference query. | Observed result rows differ from the declared reference query."
+      },
+      {
+        "id": "M03",
+        "model": "stg_payments",
+        "label": "authored: payment method swapped",
+        "runs": [
+          {
+            "fixture": "seed",
+            "verdict": "COUNTEREXAMPLE_FOUND",
+            "probes": 1,
+            "witness": true,
+            "explanation": "Observed result rows differ from the declared reference query.",
+            "actualRows": 113,
+            "expectedRows": 113
+          },
+          {
+            "fixture": "generated-domain",
+            "verdict": "COUNTEREXAMPLE_FOUND",
+            "probes": 1,
+            "witness": true,
+            "explanation": "Observed result rows differ from the declared reference query.",
+            "actualRows": 117,
+            "expectedRows": 117
+          }
+        ],
+        "caught": true,
+        "firstWitness": 1,
+        "abstentions": 0,
+        "explanation": "Observed result rows differ from the declared reference query. | Observed result rows differ from the declared reference query."
+      },
+      {
+        "id": "M04",
+        "model": "stg_payments",
+        "label": "authored: drop zero-cent rows with strict boundary",
+        "runs": [
+          {
+            "fixture": "seed",
+            "verdict": "COUNTEREXAMPLE_FOUND",
+            "probes": 1,
+            "witness": true,
+            "explanation": "Observed result rows differ from the declared reference query.",
+            "actualRows": 110,
+            "expectedRows": 113
+          },
+          {
+            "fixture": "generated-domain",
+            "verdict": "COUNTEREXAMPLE_FOUND",
+            "probes": 1,
+            "witness": true,
+            "explanation": "Observed result rows differ from the declared reference query.",
+            "actualRows": 114,
+            "expectedRows": 117
+          }
+        ],
+        "caught": true,
+        "firstWitness": 1,
+        "abstentions": 0,
+        "explanation": "Observed result rows differ from the declared reference query. | Observed result rows differ from the declared reference query."
+      },
+      {
+        "id": "M05",
+        "model": "stg_payments",
+        "label": "authored: duplicate payment rows via UNION ALL",
+        "runs": [
+          {
+            "fixture": "seed",
+            "verdict": "COUNTEREXAMPLE_FOUND",
+            "probes": 1,
+            "witness": true,
+            "explanation": "Observed result rows differ from the declared reference query.",
+            "actualRows": 114,
+            "expectedRows": 113
+          },
+          {
+            "fixture": "generated-domain",
+            "verdict": "COUNTEREXAMPLE_FOUND",
+            "probes": 1,
+            "witness": true,
+            "explanation": "Observed result rows differ from the declared reference query.",
+            "actualRows": 118,
+            "expectedRows": 117
+          }
+        ],
+        "caught": true,
+        "firstWitness": 1,
+        "abstentions": 0,
+        "explanation": "Observed result rows differ from the declared reference query. | Observed result rows differ from the declared reference query."
+      },
+      {
+        "id": "M06",
+        "model": "stg_orders",
+        "label": "authored: customer key sourced from order key",
+        "runs": [
+          {
+            "fixture": "seed",
+            "verdict": "COUNTEREXAMPLE_FOUND",
+            "probes": 1,
+            "witness": true,
+            "explanation": "Observed result rows differ from the declared reference query.",
+            "actualRows": 99,
+            "expectedRows": 99
+          },
+          {
+            "fixture": "generated-domain",
+            "verdict": "COUNTEREXAMPLE_FOUND",
+            "probes": 1,
+            "witness": true,
+            "explanation": "Observed result rows differ from the declared reference query.",
+            "actualRows": 101,
+            "expectedRows": 101
+          }
+        ],
+        "caught": true,
+        "firstWitness": 1,
+        "abstentions": 0,
+        "explanation": "Observed result rows differ from the declared reference query. | Observed result rows differ from the declared reference query."
+      },
+      {
+        "id": "M07",
+        "model": "stg_orders",
+        "label": "authored: swap completed and returned statuses",
+        "runs": [
+          {
+            "fixture": "seed",
+            "verdict": "COUNTEREXAMPLE_FOUND",
+            "probes": 1,
+            "witness": true,
+            "explanation": "Observed result rows differ from the declared reference query.",
+            "actualRows": 99,
+            "expectedRows": 99
+          },
+          {
+            "fixture": "generated-domain",
+            "verdict": "COUNTEREXAMPLE_FOUND",
+            "probes": 1,
+            "witness": true,
+            "explanation": "Observed result rows differ from the declared reference query.",
+            "actualRows": 101,
+            "expectedRows": 101
+          }
+        ],
+        "caught": true,
+        "firstWitness": 1,
+        "abstentions": 0,
+        "explanation": "Observed result rows differ from the declared reference query. | Observed result rows differ from the declared reference query."
+      },
+      {
+        "id": "M08",
+        "model": "stg_orders",
+        "label": "authored: off-by-one date boundary",
+        "runs": [
+          {
+            "fixture": "seed",
+            "verdict": "COUNTEREXAMPLE_FOUND",
+            "probes": 1,
+            "witness": true,
+            "explanation": "Observed result rows differ from the declared reference query.",
+            "actualRows": 98,
+            "expectedRows": 99
+          },
+          {
+            "fixture": "generated-domain",
+            "verdict": "COUNTEREXAMPLE_FOUND",
+            "probes": 1,
+            "witness": true,
+            "explanation": "Observed result rows differ from the declared reference query.",
+            "actualRows": 99,
+            "expectedRows": 101
+          }
+        ],
+        "caught": true,
+        "firstWitness": 1,
+        "abstentions": 0,
+        "explanation": "Observed result rows differ from the declared reference query. | Observed result rows differ from the declared reference query."
+      },
+      {
+        "id": "M09",
+        "model": "stg_orders",
+        "label": "authored: remove distinct order rows",
+        "runs": [
+          {
+            "fixture": "seed",
+            "verdict": "COUNTEREXAMPLE_FOUND",
+            "probes": 1,
+            "witness": true,
+            "explanation": "Observed result rows differ from the declared reference query.",
+            "actualRows": 100,
+            "expectedRows": 99
+          },
+          {
+            "fixture": "generated-domain",
+            "verdict": "COUNTEREXAMPLE_FOUND",
+            "probes": 1,
+            "witness": true,
+            "explanation": "Observed result rows differ from the declared reference query.",
+            "actualRows": 102,
+            "expectedRows": 101
+          }
+        ],
+        "caught": true,
+        "firstWitness": 1,
+        "abstentions": 0,
+        "explanation": "Observed result rows differ from the declared reference query. | Observed result rows differ from the declared reference query."
+      },
+      {
+        "id": "M10",
+        "model": "stg_customers",
+        "label": "authored: duplicate a customer name column",
+        "runs": [
+          {
+            "fixture": "seed",
+            "verdict": "COUNTEREXAMPLE_FOUND",
+            "probes": 1,
+            "witness": true,
+            "explanation": "Observed result rows differ from the declared reference query.",
+            "actualRows": 100,
+            "expectedRows": 100
+          },
+          {
+            "fixture": "generated-domain",
+            "verdict": "COUNTEREXAMPLE_FOUND",
+            "probes": 1,
+            "witness": true,
+            "explanation": "Observed result rows differ from the declared reference query.",
+            "actualRows": 101,
+            "expectedRows": 101
+          }
+        ],
+        "caught": true,
+        "firstWitness": 1,
+        "abstentions": 0,
+        "explanation": "Observed result rows differ from the declared reference query. | Observed result rows differ from the declared reference query."
+      },
+      {
+        "id": "M11",
+        "model": "stg_customers",
+        "label": "authored: drop NULL last-name customers",
+        "runs": [
+          {
+            "fixture": "seed",
+            "verdict": "VERIFIED_WITHIN_BOUNDS",
+            "probes": 1,
+            "witness": false,
+            "explanation": "Observed result rows match the declared reference query.",
+            "actualRows": 100,
+            "expectedRows": 100
+          },
+          {
+            "fixture": "generated-domain",
+            "verdict": "COUNTEREXAMPLE_FOUND",
+            "probes": 1,
+            "witness": true,
+            "explanation": "Observed result rows differ from the declared reference query.",
+            "actualRows": 100,
+            "expectedRows": 101
+          }
+        ],
+        "caught": true,
+        "firstWitness": 2,
+        "abstentions": 0,
+        "explanation": "Observed result rows match the declared reference query. | Observed result rows differ from the declared reference query."
+      },
+      {
+        "id": "M12",
+        "model": "orders",
+        "label": "authored: sum distinct payments instead of all payments",
+        "runs": [
+          {
+            "fixture": "seed",
+            "verdict": "VERIFIED_WITHIN_BOUNDS",
+            "probes": 1,
+            "witness": false,
+            "explanation": "Observed result rows match the declared reference query.",
+            "actualRows": 99,
+            "expectedRows": 99
+          },
+          {
+            "fixture": "generated-domain",
+            "verdict": "COUNTEREXAMPLE_FOUND",
+            "probes": 1,
+            "witness": true,
+            "explanation": "Observed result rows differ from the declared reference query.",
+            "actualRows": 101,
+            "expectedRows": 101
+          }
+        ],
+        "caught": true,
+        "firstWitness": 2,
+        "abstentions": 0,
+        "explanation": "Observed result rows match the declared reference query. | Observed result rows differ from the declared reference query."
+      },
+      {
+        "id": "M13",
+        "model": "orders",
+        "label": "authored: join detail rows and fan out aggregate",
+        "runs": [
+          {
+            "fixture": "seed",
+            "verdict": "COUNTEREXAMPLE_FOUND",
+            "probes": 1,
+            "witness": true,
+            "explanation": "Observed result rows differ from the declared reference query.",
+            "actualRows": 113,
+            "expectedRows": 99
+          },
+          {
+            "fixture": "generated-domain",
+            "verdict": "COUNTEREXAMPLE_FOUND",
+            "probes": 1,
+            "witness": true,
+            "explanation": "Observed result rows differ from the declared reference query.",
+            "actualRows": 117,
+            "expectedRows": 101
+          }
+        ],
+        "caught": true,
+        "firstWitness": 1,
+        "abstentions": 0,
+        "explanation": "Observed result rows differ from the declared reference query. | Observed result rows differ from the declared reference query."
+      },
+      {
+        "id": "M14",
+        "model": "orders",
+        "label": "authored: remove gift-card amount from aggregation",
+        "runs": [
+          {
+            "fixture": "seed",
+            "verdict": "COUNTEREXAMPLE_FOUND",
+            "probes": 1,
+            "witness": true,
+            "explanation": "Observed result rows differ from the declared reference query.",
+            "actualRows": 99,
+            "expectedRows": 99
+          },
+          {
+            "fixture": "generated-domain",
+            "verdict": "COUNTEREXAMPLE_FOUND",
+            "probes": 1,
+            "witness": true,
+            "explanation": "Observed result rows differ from the declared reference query.",
+            "actualRows": 101,
+            "expectedRows": 101
+          }
+        ],
+        "caught": true,
+        "firstWitness": 1,
+        "abstentions": 0,
+        "explanation": "Observed result rows differ from the declared reference query. | Observed result rows differ from the declared reference query."
+      },
+      {
+        "id": "M15",
+        "model": "orders",
+        "label": "authored: inner join drops orders without payment totals",
+        "runs": [
+          {
+            "fixture": "seed",
+            "verdict": "VERIFIED_WITHIN_BOUNDS",
+            "probes": 1,
+            "witness": false,
+            "explanation": "Observed result rows match the declared reference query.",
+            "actualRows": 99,
+            "expectedRows": 99
+          },
+          {
+            "fixture": "generated-domain",
+            "verdict": "COUNTEREXAMPLE_FOUND",
+            "probes": 1,
+            "witness": true,
+            "explanation": "Observed result rows differ from the declared reference query.",
+            "actualRows": 100,
+            "expectedRows": 101
+          }
+        ],
+        "caught": true,
+        "firstWitness": 2,
+        "abstentions": 0,
+        "explanation": "Observed result rows match the declared reference query. | Observed result rows differ from the declared reference query."
+      },
+      {
+        "id": "M16",
+        "model": "orders",
+        "label": "authored: sum changed to count",
+        "runs": [
+          {
+            "fixture": "seed",
+            "verdict": "COUNTEREXAMPLE_FOUND",
+            "probes": 1,
+            "witness": true,
+            "explanation": "Observed result rows differ from the declared reference query.",
+            "actualRows": 99,
+            "expectedRows": 99
+          },
+          {
+            "fixture": "generated-domain",
+            "verdict": "COUNTEREXAMPLE_FOUND",
+            "probes": 1,
+            "witness": true,
+            "explanation": "Observed result rows differ from the declared reference query.",
+            "actualRows": 101,
+            "expectedRows": 101
+          }
+        ],
+        "caught": true,
+        "firstWitness": 1,
+        "abstentions": 0,
+        "explanation": "Observed result rows differ from the declared reference query. | Observed result rows differ from the declared reference query."
+      },
+      {
+        "id": "M17",
+        "model": "customers",
+        "label": "authored: lost distinctness under payment join fanout",
+        "runs": [
+          {
+            "fixture": "seed",
+            "verdict": "COUNTEREXAMPLE_FOUND",
+            "probes": 1,
+            "witness": true,
+            "explanation": "Observed result rows differ from the declared reference query.",
+            "actualRows": 100,
+            "expectedRows": 100
+          },
+          {
+            "fixture": "generated-domain",
+            "verdict": "COUNTEREXAMPLE_FOUND",
+            "probes": 1,
+            "witness": true,
+            "explanation": "Observed result rows differ from the declared reference query.",
+            "actualRows": 101,
+            "expectedRows": 101
+          }
+        ],
+        "caught": true,
+        "firstWitness": 1,
+        "abstentions": 0,
+        "explanation": "Observed result rows differ from the declared reference query. | Observed result rows differ from the declared reference query."
+      },
+      {
+        "id": "M18",
+        "model": "customers",
+        "label": "authored: customer payment join fans out",
+        "runs": [
+          {
+            "fixture": "seed",
+            "verdict": "COUNTEREXAMPLE_FOUND",
+            "probes": 1,
+            "witness": true,
+            "explanation": "Observed result rows differ from the declared reference query.",
+            "actualRows": 100,
+            "expectedRows": 100
+          },
+          {
+            "fixture": "generated-domain",
+            "verdict": "COUNTEREXAMPLE_FOUND",
+            "probes": 1,
+            "witness": true,
+            "explanation": "Observed result rows differ from the declared reference query.",
+            "actualRows": 101,
+            "expectedRows": 101
+          }
+        ],
+        "caught": true,
+        "firstWitness": 1,
+        "abstentions": 0,
+        "explanation": "Observed result rows differ from the declared reference query. | Observed result rows differ from the declared reference query."
+      },
+      {
+        "id": "M19",
+        "model": "customers",
+        "label": "authored: most recent date uses minimum",
+        "runs": [
+          {
+            "fixture": "seed",
+            "verdict": "COUNTEREXAMPLE_FOUND",
+            "probes": 1,
+            "witness": true,
+            "explanation": "Observed result rows differ from the declared reference query.",
+            "actualRows": 100,
+            "expectedRows": 100
+          },
+          {
+            "fixture": "generated-domain",
+            "verdict": "COUNTEREXAMPLE_FOUND",
+            "probes": 1,
+            "witness": true,
+            "explanation": "Observed result rows differ from the declared reference query.",
+            "actualRows": 101,
+            "expectedRows": 101
+          }
+        ],
+        "caught": true,
+        "firstWitness": 1,
+        "abstentions": 0,
+        "explanation": "Observed result rows differ from the declared reference query. | Observed result rows differ from the declared reference query."
+      },
+      {
+        "id": "M20",
+        "model": "customers",
+        "label": "authored: inner join loses customers without orders",
+        "runs": [
+          {
+            "fixture": "seed",
+            "verdict": "COUNTEREXAMPLE_FOUND",
+            "probes": 1,
+            "witness": true,
+            "explanation": "Observed result rows differ from the declared reference query.",
+            "actualRows": 62,
+            "expectedRows": 100
+          },
+          {
+            "fixture": "generated-domain",
+            "verdict": "COUNTEREXAMPLE_FOUND",
+            "probes": 1,
+            "witness": true,
+            "explanation": "Observed result rows differ from the declared reference query.",
+            "actualRows": 63,
+            "expectedRows": 101
+          }
+        ],
+        "caught": true,
+        "firstWitness": 1,
+        "abstentions": 0,
+        "explanation": "Observed result rows differ from the declared reference query. | Observed result rows differ from the declared reference query."
+      },
+      {
+        "id": "M21",
+        "model": "customers",
+        "label": "authored: NULL-unsafe lifetime coalesce",
+        "runs": [
+          {
+            "fixture": "seed",
+            "verdict": "COUNTEREXAMPLE_FOUND",
+            "probes": 1,
+            "witness": true,
+            "explanation": "Observed result rows differ from the declared reference query.",
+            "actualRows": 100,
+            "expectedRows": 100
+          },
+          {
+            "fixture": "generated-domain",
+            "verdict": "COUNTEREXAMPLE_FOUND",
+            "probes": 1,
+            "witness": true,
+            "explanation": "Observed result rows differ from the declared reference query.",
+            "actualRows": 101,
+            "expectedRows": 101
+          }
+        ],
+        "caught": true,
+        "firstWitness": 1,
+        "abstentions": 0,
+        "explanation": "Observed result rows differ from the declared reference query. | Observed result rows differ from the declared reference query."
+      },
+      {
+        "id": "M22",
+        "model": "orders",
+        "label": "authored: swapped status filter inserted at final query",
+        "runs": [
+          {
+            "fixture": "seed",
+            "verdict": "COUNTEREXAMPLE_FOUND",
+            "probes": 1,
+            "witness": true,
+            "explanation": "Observed result rows differ from the declared reference query.",
+            "actualRows": 4,
+            "expectedRows": 99
+          },
+          {
+            "fixture": "generated-domain",
+            "verdict": "COUNTEREXAMPLE_FOUND",
+            "probes": 1,
+            "witness": true,
+            "explanation": "Observed result rows differ from the declared reference query.",
+            "actualRows": 5,
+            "expectedRows": 101
+          }
+        ],
+        "caught": true,
+        "firstWitness": 1,
+        "abstentions": 0,
+        "explanation": "Observed result rows differ from the declared reference query. | Observed result rows differ from the declared reference query."
+      },
+      {
+        "id": "M23",
+        "model": "stg_orders",
+        "label": "authored: strict greater than drops date boundary",
+        "runs": [
+          {
+            "fixture": "seed",
+            "verdict": "COUNTEREXAMPLE_FOUND",
+            "probes": 1,
+            "witness": true,
+            "explanation": "Observed result rows differ from the declared reference query.",
+            "actualRows": 98,
+            "expectedRows": 99
+          },
+          {
+            "fixture": "generated-domain",
+            "verdict": "COUNTEREXAMPLE_FOUND",
+            "probes": 1,
+            "witness": true,
+            "explanation": "Observed result rows differ from the declared reference query.",
+            "actualRows": 99,
+            "expectedRows": 101
+          }
+        ],
+        "caught": true,
+        "firstWitness": 1,
+        "abstentions": 0,
+        "explanation": "Observed result rows differ from the declared reference query. | Observed result rows differ from the declared reference query."
+      },
+      {
+        "id": "M24",
+        "model": "stg_payments",
+        "label": "authored: lost distinctness on repeated payment identifier",
+        "runs": [
+          {
+            "fixture": "seed",
+            "verdict": "COUNTEREXAMPLE_FOUND",
+            "probes": 1,
+            "witness": true,
+            "explanation": "Observed result rows differ from the declared reference query.",
+            "actualRows": 114,
+            "expectedRows": 113
+          },
+          {
+            "fixture": "generated-domain",
+            "verdict": "COUNTEREXAMPLE_FOUND",
+            "probes": 1,
+            "witness": true,
+            "explanation": "Observed result rows differ from the declared reference query.",
+            "actualRows": 118,
+            "expectedRows": 117
+          }
+        ],
+        "caught": true,
+        "firstWitness": 1,
+        "abstentions": 0,
+        "explanation": "Observed result rows differ from the declared reference query. | Observed result rows differ from the declared reference query."
+      }
+    ],
+    "baselines": {
+      "countertrace": {
+        "caught": 24,
+        "total": 24,
+        "budgetPerMutation": 2,
+        "probesToFirstWitness": [
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          2,
+          1,
+          1,
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "abstentions": 0
+      },
+      "boundaryValue": {
+        "caught": 23,
+        "total": 24,
+        "budgetPerMutation": 2,
+        "probesToFirstWitness": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "abstentions": 0,
+        "misses": [
+          "M15"
+        ],
+        "fixtureHashes": [
+          "3dab6868c8d7fef0c48230199f5f274b97b0ab973c81babec62123725bbebb77",
+          "0c4148816bdd37c6b992f239272cf40a4e62d42261b834fb52c9611324c072af"
+        ]
+      },
+      "constantSeeding": {
+        "caught": 23,
+        "total": 24,
+        "budgetPerMutation": 2,
+        "probesToFirstWitness": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "abstentions": 0,
+        "misses": [
+          "M15"
+        ],
+        "fixtureHashes": [
+          "a7db30ace6112ba198cb3f1b08b94f2b307cfd25e31f12a98617f42ab10a2a64",
+          "cc505ee8e29a5b3828307a8680b437633c90ac7af084db913e08833757629d11"
+        ]
+      },
+      "random": {
+        "caught": 22,
+        "total": 24,
+        "budgetPerMutation": 2,
+        "probesToFirstWitness": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "abstentions": 0,
+        "misses": [
+          "M12",
+          "M15"
+        ],
+        "fixtureHashes": [
+          "a6b20625cb2d606707a8c6a5b4de0f8f0be47df047b2691cc24b75ce053ad82f",
+          "666b3b9c65aa15d097b5b3fe0b25b32bd826a38ee188c8a5a56cb84caf2793e3"
+        ]
+      }
+    },
+    "tiesAndLosses": "All runners used two fixture executions per mutation. Countertrace and each baseline have their own explicitly declared fixtures; the deterministic random fixture is one fixed sample. Surviving mutations and abstentions are retained and reported per case."
+  },
+  "supportGaps": {
+    "readOnlySources": [
+      "external-sources/mrr-playbook",
+      "external-sources/attribution-playbook"
+    ],
+    "modelFiles": 5,
+    "windowFunctions": 6,
+    "lateralJoins": 0,
+    "dialectFunctionInvocations": 7,
+    "unsupportedConstructs": [
+      {
+        "construct": "window functions / OVER",
+        "count": 6,
+        "examples": [
+          "min/max OVER",
+          "lag OVER",
+          "count(*) OVER",
+          "row_number() OVER"
+        ]
+      },
+      {
+        "construct": "lateral joins",
+        "count": 0,
+        "examples": []
+      },
+      {
+        "construct": "dialect-specific functions/macros",
+        "count": 7,
+        "examples": [
+          "dateadd (2)",
+          "date_trunc (2)",
+          "dbt_utils.surrogate_key",
+          "least",
+          "dbt_utils.date_spine"
+        ]
+      }
+    ],
+    "note": "Counts are occurrences in the five requested model files (four mrr-playbook models and attribution_touches); the attribution analysis file is excluded."
+  },
+  "limitations": [
+    "Contracts are authored checks over finite seed and generated fixtures; they are not a full dbt test suite.",
+    "Mutations are authored and are not claimed to be upstream defects.",
+    "PGlite comparison is bounded to these local seed rows and model subset."
+  ]
+}

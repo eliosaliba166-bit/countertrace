@@ -1,0 +1,160 @@
+{
+  "scope": "Actual local SQLite tool calls on synthetic canaries. The simulated behavior is known to the demo only. A matching behavior is not a proven production cause.",
+  "snapshot": {
+    "orders": [
+      {
+        "rid": "r1",
+        "orderId": "o1",
+        "customerId": "c1"
+      },
+      {
+        "rid": "r2",
+        "orderId": "o2",
+        "customerId": "c2"
+      }
+    ],
+    "customers": [
+      {
+        "id": "c1"
+      },
+      {
+        "id": "c2"
+      }
+    ],
+    "joined": [
+      {
+        "rid": "r1"
+      },
+      {
+        "rid": "r2"
+      }
+    ]
+  },
+  "outcome": {
+    "caseHash": "c81fbc8cf3226915d749e349851f4091fb2247dc2d5e29f86befda7695e21830",
+    "compatible": [
+      "inner-first"
+    ],
+    "trace": [
+      {
+        "stage": "initial",
+        "compatible": [
+          "inner",
+          "left",
+          "inner-first",
+          "inner-last",
+          "left-first",
+          "left-last"
+        ]
+      },
+      {
+        "stage": "observation",
+        "checkId": "57c0a1d2be96f3e65e511be3b40949e7e16ddb47532f9298a3ba9d03563309a6",
+        "ids": [
+          "a"
+        ],
+        "compatible": [
+          "inner-first"
+        ]
+      },
+      {
+        "stage": "confirmation",
+        "checkId": "12050227f2722ef268cda5a42970d412d7b3e6b1eb6bc3cadf0610aebaa51de3",
+        "ids": [
+          "a"
+        ],
+        "compatible": [
+          "inner-first"
+        ]
+      }
+    ],
+    "remaining": 1,
+    "scope": "Finite behavioral hypotheses over record IDs. Matching observations do not prove the production cause.",
+    "state": "candidate",
+    "reason": "One listed behavior matched a fresh confirmation. Other behaviors may match.",
+    "next": null,
+    "observations": [
+      {
+        "caseHash": "c81fbc8cf3226915d749e349851f4091fb2247dc2d5e29f86befda7695e21830",
+        "checkId": "57c0a1d2be96f3e65e511be3b40949e7e16ddb47532f9298a3ba9d03563309a6",
+        "ids": [
+          "a"
+        ]
+      },
+      {
+        "caseHash": "c81fbc8cf3226915d749e349851f4091fb2247dc2d5e29f86befda7695e21830",
+        "checkId": "12050227f2722ef268cda5a42970d412d7b3e6b1eb6bc3cadf0610aebaa51de3",
+        "ids": [
+          "a"
+        ]
+      }
+    ]
+  },
+  "events": [
+    {
+      "purpose": "disambiguation",
+      "checkId": "57c0a1d2be96f3e65e511be3b40949e7e16ddb47532f9298a3ba9d03563309a6",
+      "inputRows": 3,
+      "orders": [
+        {
+          "rid": "a",
+          "orderId": "one",
+          "customerId": "known"
+        },
+        {
+          "rid": "b",
+          "orderId": "one",
+          "customerId": "known"
+        },
+        {
+          "rid": "c",
+          "orderId": "two",
+          "customerId": null
+        }
+      ],
+      "customers": [
+        {
+          "id": "known"
+        }
+      ],
+      "observedIds": [
+        "a"
+      ]
+    },
+    {
+      "purpose": "confirmation",
+      "checkId": "12050227f2722ef268cda5a42970d412d7b3e6b1eb6bc3cadf0610aebaa51de3",
+      "inputRows": 4,
+      "orders": [
+        {
+          "rid": "a",
+          "orderId": "one",
+          "customerId": "known"
+        },
+        {
+          "rid": "b",
+          "orderId": "one",
+          "customerId": "known"
+        },
+        {
+          "rid": "c",
+          "orderId": "two",
+          "customerId": null
+        },
+        {
+          "rid": "d",
+          "orderId": "three",
+          "customerId": "absent"
+        }
+      ],
+      "customers": [
+        {
+          "id": "known"
+        }
+      ],
+      "observedIds": [
+        "a"
+      ]
+    }
+  ]
+}

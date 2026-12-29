@@ -1,0 +1,15 @@
+{
+  "models/revenue.sql": {
+    "expectedSql": "select p.customer_id, sum(p.amount) as revenue from payments p left join (select distinct customer_id from customers) c on p.customer_id = c.customer_id group by p.customer_id",
+    "fixtures": {
+      "payments": {
+        "columns": [{"name":"payment_id","type":"TEXT"},{"name":"customer_id","type":"TEXT"},{"name":"amount","type":"INTEGER"}],
+        "rows": [["p1","c1",100],["p2","c1",50]]
+      },
+      "customers": {
+        "columns": [{"name":"customer_id","type":"TEXT"},{"name":"name","type":"TEXT"}],
+        "rows": [["c1","Ada"],["c1","Ada duplicate"]]
+      }
+    }
+  }
+}

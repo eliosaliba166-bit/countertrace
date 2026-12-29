@@ -1,0 +1,129 @@
+{
+  "scope": "Synthetic DAG stress test with missing observations, variable test costs and an unknown-cause state. Conditional independent failures use the declared likelihood. Expected bits use the full generating posterior. Cost-aware selectors receive identical declared costs. Unknown causes count as top-one misses. No real incident outcomes.",
+  "seed": 7013921,
+  "groups": [
+    {
+      "regime": "Branching",
+      "parameters": {
+        "name": "Branching",
+        "propagation": 0.8,
+        "noise": 0.08,
+        "unknown": 0.1,
+        "missing": 0.2,
+        "chain": 0.3
+      },
+      "cases": 300,
+      "unknownRoots": 19,
+      "rootInContext": 239,
+      "learnedTop1": 171,
+      "heuristicTop1": 136,
+      "learnedQueries": 269,
+      "robustQueries": 269,
+      "unknownWithRecommendation": 8,
+      "learnedBits": 0.21089242144049924,
+      "robustBits": 0.12946774937436065,
+      "oracleBits": 0.3605152544768693,
+      "learnedBitsPerCost": 0.10096610707471138,
+      "robustBitsPerCost": 0.058168407046793776,
+      "costAwareLearned": 0.12473472285877475,
+      "costAwareHeuristic": 0.10392354081906262,
+      "oracleBitsPerCost": 0.2246765477222935,
+      "pairedBitsDifference": {
+        "mean": 0.08142467206613853,
+        "approx95Interval": [
+          0.06212264544823047,
+          0.10072669868404659
+        ]
+      },
+      "pairedCostDifference": {
+        "mean": 0.020811182039712214,
+        "approx95Interval": [
+          0.011778677684018479,
+          0.02984368639540595
+        ]
+      }
+    },
+    {
+      "regime": "Long chains",
+      "parameters": {
+        "name": "Long chains",
+        "propagation": 0.5,
+        "noise": 0.18,
+        "unknown": 0.2,
+        "missing": 0.35,
+        "chain": 0.9
+      },
+      "cases": 300,
+      "unknownRoots": 57,
+      "rootInContext": 186,
+      "learnedTop1": 89,
+      "heuristicTop1": 81,
+      "learnedQueries": 254,
+      "robustQueries": 254,
+      "unknownWithRecommendation": 39,
+      "learnedBits": 0.15876323673480844,
+      "robustBits": 0.1269437272323562,
+      "oracleBits": 0.22845501009717978,
+      "learnedBitsPerCost": 0.07224676949903652,
+      "robustBitsPerCost": 0.05780401385086569,
+      "costAwareLearned": 0.10887590271507357,
+      "costAwareHeuristic": 0.10020331231046892,
+      "oracleBitsPerCost": 0.1539760090186922,
+      "pairedBitsDifference": {
+        "mean": 0.031819509502452305,
+        "approx95Interval": [
+          0.024451700348102394,
+          0.039187318656802216
+        ]
+      },
+      "pairedCostDifference": {
+        "mean": 0.008672590404604661,
+        "approx95Interval": [
+          0.0050764049784114695,
+          0.012268775830797853
+        ]
+      }
+    },
+    {
+      "regime": "Sparse and noisy",
+      "parameters": {
+        "name": "Sparse and noisy",
+        "propagation": 0.3,
+        "noise": 0.35,
+        "unknown": 0.35,
+        "missing": 0.5,
+        "chain": 0.5
+      },
+      "cases": 300,
+      "unknownRoots": 99,
+      "rootInContext": 113,
+      "learnedTop1": 38,
+      "heuristicTop1": 36,
+      "learnedQueries": 249,
+      "robustQueries": 249,
+      "unknownWithRecommendation": 77,
+      "learnedBits": 0.024527362227376535,
+      "robustBits": 0.02380603301214963,
+      "oracleBits": 0.03878030685722999,
+      "learnedBitsPerCost": 0.011231217393227699,
+      "robustBitsPerCost": 0.01131540429597931,
+      "costAwareLearned": 0.018948645654475786,
+      "costAwareHeuristic": 0.018600798776994668,
+      "oracleBitsPerCost": 0.02914952412601606,
+      "pairedBitsDifference": {
+        "mean": 0.0007213292152269001,
+        "approx95Interval": [
+          -0.00019460703164751844,
+          0.0016372654621013187
+        ]
+      },
+      "pairedCostDifference": {
+        "mean": 0.0003478468774811226,
+        "approx95Interval": [
+          -0.00005511459545317997,
+          0.0007508083504154251
+        ]
+      }
+    }
+  ]
+}

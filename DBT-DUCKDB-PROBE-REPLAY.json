@@ -1,0 +1,73 @@
+{
+  "scope": "Planner replay on actual dbt/DuckDB materialized synthetic domain outputs. Cached observations avoid rerunning dbt per probe. A match covers only the declared integer domain.",
+  "sources": {
+    "replay-dbt-duckdb-probes.mjs": "c4b3b1c9db2bd65bc0f580145e4b75fb6107b2a3a4618d9556e5863bcd013582",
+    "declared-probe-planner.mjs": "9ed9b108b5205a6deb03e67467bf8553131e8284706e1030836f231ae087d54f",
+    "jaffle-declared-workflow.mjs": "5c872e2f92829beda481476c477842a569e9f24c159cda3a4292a1f097698990",
+    "DBT-DUCKDB-JAFFLE-EVIDENCE.json": "ac78e7f283e80db8c0fd8fdf383b9fdc8fc6357f0de0b613eaa1899282ab3efb"
+  },
+  "rows": [
+    {
+      "case": "identity",
+      "planState": "candidate",
+      "candidate": "identity",
+      "selectionObservations": [
+        {
+          "input": 0,
+          "output": 0
+        },
+        {
+          "input": 1,
+          "output": 1
+        },
+        {
+          "input": 1500,
+          "output": 1500
+        }
+      ],
+      "fullDomainCounterexample": null,
+      "domainSha256": "b4a57d6e4a1fef49fc2f9a402024d1280e8cfad08a64f76f82ed7e758bed42a9"
+    },
+    {
+      "case": "tenfold",
+      "planState": "candidate",
+      "candidate": "tenfold",
+      "selectionObservations": [
+        {
+          "input": 0,
+          "output": 0
+        },
+        {
+          "input": 1,
+          "output": 10
+        }
+      ],
+      "fullDomainCounterexample": null,
+      "domainSha256": "1dc643dc746fbf95182100ac6941d337a302ae8a005cc0baaf5eba909e9f8706"
+    },
+    {
+      "case": "unknown_holdout",
+      "planState": "candidate",
+      "candidate": "identity",
+      "selectionObservations": [
+        {
+          "input": 0,
+          "output": 0
+        },
+        {
+          "input": 1,
+          "output": 1
+        },
+        {
+          "input": 1500,
+          "output": 1500
+        }
+      ],
+      "fullDomainCounterexample": [
+        1234,
+        0
+      ],
+      "domainSha256": "f4955cfdff80484ddcea4972c6b562f281fab66339ca7b2fcbc5c56f7af3d868"
+    }
+  ]
+}

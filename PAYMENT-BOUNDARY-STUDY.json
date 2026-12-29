@@ -1,0 +1,37 @@
+{
+  "scope": "Seeded synthetic closed-snapshot comparison against SQLite. Does not measure real incident accuracy or reference authenticity.",
+  "cases": 600,
+  "seed": 93821,
+  "counts": {
+    "clean": {
+      "cases": 86,
+      "matchingSql": 86
+    },
+    "source value": {
+      "cases": 86,
+      "matchingSql": 86
+    },
+    "output value": {
+      "cases": 86,
+      "matchingSql": 86
+    },
+    "both": {
+      "cases": 86,
+      "matchingSql": 86
+    },
+    "source missing": {
+      "cases": 86,
+      "matchingSql": 86
+    },
+    "output extra": {
+      "cases": 85,
+      "matchingSql": 85
+    },
+    "no reference": {
+      "cases": 85,
+      "matchingSql": 85
+    }
+  },
+  "mismatchCount": 0,
+  "mismatches": []
+}

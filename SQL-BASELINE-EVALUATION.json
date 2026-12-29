@@ -1,0 +1,44 @@
+{
+  "scope": "Custom SQLite grouped data test on synthetic rows. SQL and JS agree on group counts, maximum errors and first failing row. SQL excludes correction fitting. Timings exclude database setup and data loading; neither dbt nor Great Expectations was executed.",
+  "rows": 10000,
+  "groups": 500,
+  "violations": 7800,
+  "comparedFields": [
+    "count",
+    "violations",
+    "max error",
+    "first failing row and values"
+  ],
+  "sqlGroupedTest": {
+    "medianMs": 8.666799999999995,
+    "p95NearestRankMs": 11.167699999999996,
+    "samplesMs": [
+      8.228999999999985,
+      8.2346,
+      8.352599999999995,
+      8.427000000000007,
+      8.566900000000004,
+      8.766699999999986,
+      8.78200000000001,
+      9.117499999999978,
+      9.30080000000001,
+      11.167699999999996
+    ]
+  },
+  "countertraceAuditWithPreviews": {
+    "medianMs": 5.821700000000021,
+    "p95NearestRankMs": 7.1447,
+    "samplesMs": [
+      5.051099999999991,
+      5.150099999999981,
+      5.253299999999996,
+      5.306799999999981,
+      5.434700000000021,
+      6.208700000000022,
+      6.252399999999994,
+      6.278400000000033,
+      6.83359999999999,
+      7.1447
+    ]
+  }
+}

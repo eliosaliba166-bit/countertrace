@@ -1,0 +1,18 @@
+{
+  "version": "1.13.0",
+  "license": "MIT",
+  "source": "https://github.com/vkmrishad/pagelite/tree/main/assets/js/sql-wasm/1.13.0",
+  "licenseSource": "https://github.com/sql-js/sql.js/blob/v1.13.0/LICENSE",
+  "packageSource": "https://github.com/sql-js/sql.js/blob/v1.13.0/package.json",
+  "note": "Compiled JS and WASM obtained from the public mirror. Git blob hashes verified at import. Runtime reports SQLite 3.49.1.",
+  "mirrorGitBlobs": {
+    "sql-wasm.js": "51fdbabb2b3894e34c345ecafa8ff23feeafb389",
+    "sql-wasm.wasm": "f2497a7bff9462c3282784d798eb38f4405d0d6e"
+  },
+  "sha256": {
+    "vendor/sqljs/sql-wasm.js": "d00134ec27b443124e09e045c7b2fc3f5531ca39efcae9ee189c3b3e3983a058",
+    "vendor/sqljs/sql-wasm.wasm": "0734155c83e493983d1f2ff5b09a4fab6e35a32e9449c7e4e545756439f62d73",
+    "vendor/sqljs/LICENSE": "60a3f6e4d7b29b4321359e683b36cf198d24f58e24582070f56e6fa89d5ee2be",
+    "vendor/sqljs/package.json": "493da09bac22907be040c97533f951250f1c2fa8d64dae67c43cc264e3d63b2d"
+  }
+}

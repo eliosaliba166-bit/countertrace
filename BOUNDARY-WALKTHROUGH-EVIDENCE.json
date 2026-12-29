@@ -1,0 +1,49 @@
+{
+  "scope": "Silent captioned holds of local browser states. Captions are recording-only. No public deployment.",
+  "sourceHashes": {
+    "showcase-server.mjs": "aa687fbc8cfff758cf8b98505317c5958e2eceb9e3114a396082595468b48768",
+    "showcase.html": "f97a27135d62c07745e309683c26bb2c8ffd8b0769113ee852c59f82aabd2589",
+    "boundary-lab-server.mjs": "2774ca67068db3eeaaa22834298f678f91f592e5c9dab7c6316d4dd4e15a1738",
+    "boundary-investigation-lab.mjs": "28576b5d89ba0f6c7d0881beeb03bbaba94baded370f0d4a8413a96d186fddab",
+    "boundary-investigator.mjs": "20235a7b14a54f744d4146cfd8a2fa524914e7e646fc1fc0b523dbb5f710e2c2",
+    "capture-boundary-walkthrough.mjs": "643dd6131c541af36e9fb146961d4b36756f563c076fb12668be03ab27dce299"
+  },
+  "images": [
+    {
+      "name": "frame-01.png",
+      "caption": "Countertrace · Local data incident review",
+      "sha256": "1c8ce6ea493f1502898298655bd3f363383a7725f9aae299b893b85a82a71881"
+    },
+    {
+      "name": "frame-02.png",
+      "caption": "Open the branching investigation from the showcase.",
+      "sha256": "d0a402a02e70f745c1ebc513b12b177f20d6fc3c6472de127671fde4760ae223"
+    },
+    {
+      "name": "frame-03.png",
+      "caption": "A passing final check can conceal a failed upstream boundary.",
+      "sha256": "c2d78f9c579e12ee7183071963aa82015b11dbf066b7e8dc1a17dc28dc5d8112"
+    },
+    {
+      "name": "frame-04.png",
+      "caption": "Stopping after one discrepancy leaves other branches unverified.",
+      "sha256": "9fcef965fd0cb57438a32dccee9d29cf1a0d07527edfea2a2f380016bbce0def"
+    },
+    {
+      "name": "frame-05.png",
+      "caption": "A zero-check budget leaves the discrepancy unlocalized.",
+      "sha256": "2785138f6b42fdf1f1193edc242617abde1bdab1522b1cfe514274eff7ed3a00"
+    },
+    {
+      "name": "frame-06.png",
+      "caption": "The declared boundaries pass on the clean fixture.",
+      "sha256": "f3e8ea9c2ca68ba1de06e30f6075ae14e2aba8748fce02cbb4c2887f32007963"
+    }
+  ],
+  "video": {
+    "file": "boundary-walkthrough.mp4",
+    "sha256": "60318a8a6e768456074beee4ac53501faa542e7044acfa34fd9cba3fb2a86c11",
+    "bytes": 434040,
+    "seconds": 30
+  }
+}

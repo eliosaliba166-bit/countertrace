@@ -1,0 +1,389 @@
+{
+  "generatedUtc": "2026-12-27T19:21:30.232Z",
+  "status": "COMPLETE_RECONSTRUCTIONS",
+  "requested": 8,
+  "replayed": 8,
+  "counts": {
+    "counterexamples": 8,
+    "noDifference": 0,
+    "abstentions": 0,
+    "unsupportedConstructs": 0
+  },
+  "engineVersions": {
+    "sqlite": "sql.js 1.13.0 / SQLite 3.49.1",
+    "postgres": "PGlite 0.6.4 / PostgreSQL WASM"
+  },
+  "records": [
+    {
+      "id": "integer-division",
+      "title": "Integer division dropped fractional dollars",
+      "classification": "Reconstruction of a public failure class, not the original code.",
+      "sourceUrls": [
+        "https://www.sqlite.org/lang_expr.html",
+        "https://www.sqlite.org/datatype3.html"
+      ],
+      "status": "COUNTEREXAMPLE_FOUND",
+      "replay": {
+        "state": "COUNTEREXAMPLE_FOUND",
+        "sqlite": {
+          "actual": [
+            {
+              "dollars": 1
+            }
+          ],
+          "expected": [
+            {
+              "dollars": 1.99
+            }
+          ],
+          "match": false
+        },
+        "postgres": {
+          "actual": [
+            {
+              "dollars": 1
+            }
+          ],
+          "expected": [
+            {
+              "dollars": "1.9900000000000000"
+            }
+          ],
+          "match": false
+        },
+        "crossEngineActualsMatch": true,
+        "crossEngineExpectedMatch": false,
+        "engines": [
+          "SQLite WASM",
+          "PostgreSQL WASM (PGlite)"
+        ],
+        "scope": "One declared finite fixture in two local engines. This is a semantic comparison, not proof over unseen data."
+      },
+      "actualSql": "select amount_cents / 100 as dollars from charges",
+      "expectedSql": "select amount_cents / 100.0 as dollars from charges"
+    },
+    {
+      "id": "currency-rounding",
+      "title": "Binary floating point rounded a half-cent differently",
+      "classification": "Reconstruction of a public failure class, not the original code.",
+      "sourceUrls": [
+        "https://www.postgresql.org/docs/current/datatype-numeric.html"
+      ],
+      "status": "COUNTEREXAMPLE_FOUND",
+      "replay": {
+        "state": "COUNTEREXAMPLE_FOUND",
+        "postgres": {
+          "actual": [
+            {
+              "cents": 2
+            }
+          ],
+          "expected": [
+            {
+              "cents": "3"
+            }
+          ],
+          "match": false
+        },
+        "engines": [
+          "PostgreSQL WASM (PGlite)"
+        ],
+        "scope": "One authored finite fixture in a local PostgreSQL WASM instance."
+      },
+      "actualSql": "select round(x::double precision) as cents from amounts",
+      "expectedSql": "select round(x) as cents from amounts"
+    },
+    {
+      "id": "join-fanout",
+      "title": "Duplicate dimension keys multiplied revenue",
+      "classification": "Reconstruction of a public failure class, not the original code.",
+      "sourceUrls": [
+        "https://www.postgresql.org/docs/current/queries-table-expressions.html"
+      ],
+      "status": "COUNTEREXAMPLE_FOUND",
+      "replay": {
+        "state": "COUNTEREXAMPLE_FOUND",
+        "sqlite": {
+          "actual": [
+            {
+              "revenue": 200
+            }
+          ],
+          "expected": [
+            {
+              "revenue": 100
+            }
+          ],
+          "match": false
+        },
+        "postgres": {
+          "actual": [
+            {
+              "revenue": 200
+            }
+          ],
+          "expected": [
+            {
+              "revenue": 100
+            }
+          ],
+          "match": false
+        },
+        "crossEngineActualsMatch": true,
+        "crossEngineExpectedMatch": true,
+        "engines": [
+          "SQLite WASM",
+          "PostgreSQL WASM (PGlite)"
+        ],
+        "scope": "One declared finite fixture in two local engines. This is a semantic comparison, not proof over unseen data."
+      },
+      "actualSql": "select sum(p.amount) as revenue from payments p join customers c on p.customer_id=c.customer_id",
+      "expectedSql": "select sum(p.amount) as revenue from payments p join (select distinct customer_id from customers) c on p.customer_id=c.customer_id"
+    },
+    {
+      "id": "null-case",
+      "title": "NULL fell through a comparison and CASE branch",
+      "classification": "Reconstruction of a public failure class, not the original code.",
+      "sourceUrls": [
+        "https://www.postgresql.org/docs/current/functions-comparison.html"
+      ],
+      "status": "COUNTEREXAMPLE_FOUND",
+      "replay": {
+        "state": "COUNTEREXAMPLE_FOUND",
+        "sqlite": {
+          "actual": [
+            {
+              "n": 1
+            }
+          ],
+          "expected": [
+            {
+              "n": 2
+            }
+          ],
+          "match": false
+        },
+        "postgres": {
+          "actual": [
+            {
+              "n": 1
+            }
+          ],
+          "expected": [
+            {
+              "n": 2
+            }
+          ],
+          "match": false
+        },
+        "crossEngineActualsMatch": true,
+        "crossEngineExpectedMatch": true,
+        "engines": [
+          "SQLite WASM",
+          "PostgreSQL WASM (PGlite)"
+        ],
+        "scope": "One declared finite fixture in two local engines. This is a semantic comparison, not proof over unseen data."
+      },
+      "actualSql": "select count(*) as n from events where status <> 'closed'",
+      "expectedSql": "select count(*) as n from events where status <> 'closed' or status is null"
+    },
+    {
+      "id": "timezone-boundary",
+      "title": "UTC date bucketing crossed a local-day boundary",
+      "classification": "Reconstruction of a public failure class, not the original code.",
+      "sourceUrls": [
+        "https://www.postgresql.org/docs/current/datatype-datetime.html"
+      ],
+      "status": "COUNTEREXAMPLE_FOUND",
+      "replay": {
+        "state": "COUNTEREXAMPLE_FOUND",
+        "postgres": {
+          "actual": [
+            {
+              "n": 0
+            }
+          ],
+          "expected": [
+            {
+              "n": 1
+            }
+          ],
+          "match": false
+        },
+        "engines": [
+          "PostgreSQL WASM (PGlite)"
+        ],
+        "scope": "One authored finite fixture in a local PostgreSQL WASM instance."
+      },
+      "actualSql": "select count(*) as n from events where ts::date='2025-03-09'",
+      "expectedSql": "select count(*) as n from events where (ts at time zone 'America/New_York')::date='2025-03-08'"
+    },
+    {
+      "id": "count-distinct",
+      "title": "Join rows were mistaken for unique payments",
+      "classification": "Reconstruction of a public failure class, not the original code.",
+      "sourceUrls": [
+        "https://www.postgresql.org/docs/current/functions-aggregate.html"
+      ],
+      "status": "COUNTEREXAMPLE_FOUND",
+      "replay": {
+        "state": "COUNTEREXAMPLE_FOUND",
+        "sqlite": {
+          "actual": [
+            {
+              "payments": 3
+            }
+          ],
+          "expected": [
+            {
+              "payments": 2
+            }
+          ],
+          "match": false
+        },
+        "postgres": {
+          "actual": [
+            {
+              "payments": 3
+            }
+          ],
+          "expected": [
+            {
+              "payments": 2
+            }
+          ],
+          "match": false
+        },
+        "crossEngineActualsMatch": true,
+        "crossEngineExpectedMatch": true,
+        "engines": [
+          "SQLite WASM",
+          "PostgreSQL WASM (PGlite)"
+        ],
+        "scope": "One declared finite fixture in two local engines. This is a semantic comparison, not proof over unseen data."
+      },
+      "actualSql": "select count(*) as payments from lines",
+      "expectedSql": "select count(distinct payment_id) as payments from lines"
+    },
+    {
+      "id": "window-frame",
+      "title": "Peer rows shared the default RANGE frame",
+      "classification": "Reconstruction of a public failure class, not the original code.",
+      "sourceUrls": [
+        "https://www.postgresql.org/docs/current/sql-select.html"
+      ],
+      "status": "COUNTEREXAMPLE_FOUND",
+      "replay": {
+        "state": "COUNTEREXAMPLE_FOUND",
+        "sqlite": {
+          "actual": [
+            {
+              "id": 1,
+              "total": 30
+            },
+            {
+              "id": 2,
+              "total": 30
+            }
+          ],
+          "expected": [
+            {
+              "id": 1,
+              "total": 10
+            },
+            {
+              "id": 2,
+              "total": 30
+            }
+          ],
+          "match": false
+        },
+        "postgres": {
+          "actual": [
+            {
+              "id": 1,
+              "total": 30
+            },
+            {
+              "id": 2,
+              "total": 30
+            }
+          ],
+          "expected": [
+            {
+              "id": 1,
+              "total": 10
+            },
+            {
+              "id": 2,
+              "total": 30
+            }
+          ],
+          "match": false
+        },
+        "crossEngineActualsMatch": true,
+        "crossEngineExpectedMatch": true,
+        "engines": [
+          "SQLite WASM",
+          "PostgreSQL WASM (PGlite)"
+        ],
+        "scope": "One declared finite fixture in two local engines. This is a semantic comparison, not proof over unseen data."
+      },
+      "actualSql": "select id, sum(amount) over (order by day) as total from ledger order by id",
+      "expectedSql": "select id, sum(amount) over (order by day rows between unbounded preceding and current row) as total from ledger order by id"
+    },
+    {
+      "id": "case-sensitive-match",
+      "title": "Case variants failed an identity join",
+      "classification": "Reconstruction of a public failure class, not the original code.",
+      "sourceUrls": [
+        "https://www.postgresql.org/docs/current/collation.html"
+      ],
+      "status": "COUNTEREXAMPLE_FOUND",
+      "replay": {
+        "state": "COUNTEREXAMPLE_FOUND",
+        "sqlite": {
+          "actual": [
+            {
+              "matched": 0
+            }
+          ],
+          "expected": [
+            {
+              "matched": 1
+            }
+          ],
+          "match": false
+        },
+        "postgres": {
+          "actual": [
+            {
+              "matched": 0
+            }
+          ],
+          "expected": [
+            {
+              "matched": 1
+            }
+          ],
+          "match": false
+        },
+        "crossEngineActualsMatch": true,
+        "crossEngineExpectedMatch": true,
+        "engines": [
+          "SQLite WASM",
+          "PostgreSQL WASM (PGlite)"
+        ],
+        "scope": "One declared finite fixture in two local engines. This is a semantic comparison, not proof over unseen data."
+      },
+      "actualSql": "select count(*) as matched from incoming i join accounts a on i.email=a.email",
+      "expectedSql": "select count(*) as matched from incoming i join accounts a on lower(i.email)=lower(a.email)"
+    }
+  ],
+  "limitations": [
+    "Fixtures are small reconstructions based on public SQL semantics, not original incident data or source code.",
+    "No real production incident was accessed; these runs do not establish incidence rates or detection coverage.",
+    "PostgreSQL-only rounding and timezone cases are not cross-engine Countertrace checks.",
+    "Collation case handling uses explicit lower() normalization, not deployment-specific locale settings."
+  ]
+}

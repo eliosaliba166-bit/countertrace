@@ -1,0 +1,14 @@
+{
+  "scope": "Synthetic unique-input trigger rules. No production latency or general minimality guarantee.",
+  "seed": 73191,
+  "cases": 100,
+  "valid": 100,
+  "singleDeletionMinimal": 100,
+  "exactKnownMinimum": 100,
+  "originalInputs": 886,
+  "reducedInputs": 305,
+  "toolCalls": 1462,
+  "greedyCalls": 2564,
+  "greedyValid": 100,
+  "note": "Default uses chunk deletion followed by single deletions. Validation calls are excluded. Arbitrary transforms can have multiple local minima."
+}

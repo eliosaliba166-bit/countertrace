@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "count": 24,
+  "mutations": [
+    {
+      "id": "M01",
+      "model": "stg_payments",
+      "label": "authored: integer division instead of decimal dollars"
+    },
+    {
+      "id": "M02",
+      "model": "stg_payments",
+      "label": "authored: dollar amount off by one cent"
+    },
+    {
+      "id": "M03",
+      "model": "stg_payments",
+      "label": "authored: payment method swapped"
+    },
+    {
+      "id": "M04",
+      "model": "stg_payments",
+      "label": "authored: drop zero-cent rows with strict boundary"
+    },
+    {
+      "id": "M05",
+      "model": "stg_payments",
+      "label": "authored: duplicate payment rows via UNION ALL"
+    },
+    {
+      "id": "M06",
+      "model": "stg_orders",
+      "label": "authored: customer key sourced from order key"
+    },
+    {
+      "id": "M07",
+      "model": "stg_orders",
+      "label": "authored: swap completed and returned statuses"
+    },
+    {
+      "id": "M08",
+      "model": "stg_orders",
+      "label": "authored: off-by-one date boundary"
+    },
+    {
+      "id": "M09",
+      "model": "stg_orders",
+      "label": "authored: remove distinct order rows"
+    },
+    {
+      "id": "M10",
+      "model": "stg_customers",
+      "label": "authored: duplicate a customer name column"
+    },
+    {
+      "id": "M11",
+      "model": "stg_customers",
+      "label": "authored: drop NULL last-name customers"
+    },
+    {
+      "id": "M12",
+      "model": "orders",
+      "label": "authored: sum distinct payments instead of all payments"
+    },
+    {
+      "id": "M13",
+      "model": "orders",
+      "label": "authored: join detail rows and fan out aggregate"
+    },
+    {
+      "id": "M14",
+      "model": "orders",
+      "label": "authored: remove gift-card amount from aggregation"
+    },
+    {
+      "id": "M15",
+      "model": "orders",
+      "label": "authored: inner join drops orders without payment totals"
+    },
+    {
+      "id": "M16",
+      "model": "orders",
+      "label": "authored: sum changed to count"
+    },
+    {
+      "id": "M17",
+      "model": "customers",
+      "label": "authored: lost distinctness under payment join fanout"
+    },
+    {
+      "id": "M18",
+      "model": "customers",
+      "label": "authored: customer payment join fans out"
+    },
+    {
+      "id": "M19",
+      "model": "customers",
+      "label": "authored: most recent date uses minimum"
+    },
+    {
+      "id": "M20",
+      "model": "customers",
+      "label": "authored: inner join loses customers without orders"
+    },
+    {
+      "id": "M21",
+      "model": "customers",
+      "label": "authored: NULL-unsafe lifetime coalesce"
+    },
+    {
+      "id": "M22",
+      "model": "orders",
+      "label": "authored: swapped status filter inserted at final query"
+    },
+    {
+      "id": "M23",
+      "model": "stg_orders",
+      "label": "authored: strict greater than drops date boundary"
+    },
+    {
+      "id": "M24",
+      "model": "stg_payments",
+      "label": "authored: lost distinctness on repeated payment identifier"
+    }
+  ],
+  "sha256": "d236eb6e8d061df36d8e6071f67f178130c5d6185845fd88abee4c4d3a152fad"
+}

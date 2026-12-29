@@ -1,0 +1,14 @@
+{
+  "scope": "Authored integer expressions. Prior corpus is retrospective; v2 cases are synthetic and source-frozen before the run.",
+  "sources": {
+    "evaluate-whitebox-v2.mjs": "8f9d221c51a3ec3b10ed832467b2d33192bb4822e9c857d839eb41992be47d7f",
+    "whitebox-v2-corpus.mjs": "e546a9d648c54f6e0319ba1f7276d81dd18e9b2d131195317ec25ee51ffd17ad",
+    "whitebox-probe-corpus.mjs": "aaade8eef8c1cbb2dc6d18b08d9739807cb481cf60ce9dcbd5063898d2d7e2a7",
+    "sql-boundary-candidates.py": "8419caea379e4200a3ce3a89a11c64ed0774ff3d88f33ed7b31f503f8e661b69",
+    "sql-boundary-candidates-v2.py": "166777c6b5d7791deccde1f3947dbde03754761752537e031d22af8c825103b4",
+    "generated-probe-sql.mjs": "914473fb8f3d3a160f67bf3c1fb519b80b2d0de4e7cbab85d6c7ee367a603bd7",
+    "two-column-investigator.mjs": "9c3351034396d4c013ee2b16758924dc52d72f9963a20f44602c60590bbad32a",
+    "auditable-probe-agent.mjs": "9c69822cfe35df049c6f8dfcd0721c1bc9944afdc80946e86cc7fae42400fca8"
+  },
+  "casesSha256": "684f9e5b6c63f0dfb4e7b9cce6d5ee983803aeaa7bfc26f50ce97c16e3cbbce3"
+}

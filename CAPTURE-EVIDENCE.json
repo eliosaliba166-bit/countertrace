@@ -1,0 +1,12 @@
+{
+  "scope": "Continuous headless Chromium screencast of automated local interactions. Captions are recording-only annotations. No external deployment or narration.",
+  "captureFrames": 13,
+  "captureElapsedSeconds": 23.5758913,
+  "encodedDurationSeconds": 27.6,
+  "width": 1440,
+  "height": 900,
+  "codec": "h264",
+  "frameRate": 30,
+  "sha256": "369f733361ff35bb24c5232de528bf64ba9cf963d71b2bd348de18e10f2f41d5",
+  "note": "The SQL scale fault is injected locally. Candidate SQL is selected from a bounded divisor search. The trusted-template guard and model advisory display were added after this recording. The candidate executes in an in-memory SQLite savepoint and is rolled back. The separate cancellation trace is synthetic. Frame-rate rounding lengthens playback."
+}

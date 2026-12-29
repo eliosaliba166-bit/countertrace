@@ -1,0 +1,136 @@
+{
+  "scope": "Behavioral reconstructions of merged public fixes. Synthetic rows, not production data.",
+  "freezeSha256": "0397fb6131c5421b1dfb52035e277ce8411d6c23315e7fd4e9d5577bc599e8ea",
+  "rows": [
+    {
+      "id": "invoice-source",
+      "pr": 171,
+      "path": "models/stripe__subscription_details.sql",
+      "source": "https://github.com/fivetran/dbt_stripe/pull/171",
+      "before": [
+        {
+          "src": "A",
+          "total": 30
+        },
+        {
+          "src": "B",
+          "total": 30
+        }
+      ],
+      "after": [
+        {
+          "src": "A",
+          "total": 10
+        },
+        {
+          "src": "B",
+          "total": 20
+        }
+      ],
+      "expected": [
+        {
+          "src": "A",
+          "total": 10
+        },
+        {
+          "src": "B",
+          "total": 20
+        }
+      ],
+      "beforeMatches": false,
+      "afterMatches": true
+    },
+    {
+      "id": "card-source",
+      "pr": 171,
+      "path": "models/stripe__balance_transactions.sql",
+      "source": "https://github.com/fivetran/dbt_stripe/pull/171",
+      "before": [
+        {
+          "brand": "alpha"
+        },
+        {
+          "brand": "beta"
+        }
+      ],
+      "after": [
+        {
+          "brand": "alpha"
+        }
+      ],
+      "expected": [
+        {
+          "brand": "alpha"
+        }
+      ],
+      "beforeMatches": false,
+      "afterMatches": true
+    },
+    {
+      "id": "fractional-unit",
+      "pr": 164,
+      "path": "models/standardized_models/stripe__line_item_enhanced.sql",
+      "source": "https://github.com/fivetran/dbt_stripe/pull/164",
+      "before": [
+        {
+          "unit": 33
+        }
+      ],
+      "after": [
+        {
+          "unit": 33.333333333333336
+        }
+      ],
+      "expected": [
+        {
+          "unit": 33.333333333333336
+        }
+      ],
+      "beforeMatches": false,
+      "afterMatches": true
+    },
+    {
+      "id": "unassociated-rollup",
+      "pr": 174,
+      "path": "models/stripe__customer_overview.sql",
+      "source": "https://github.com/fivetran/dbt_stripe/pull/174",
+      "before": [
+        {
+          "src": "A",
+          "total": 10
+        },
+        {
+          "src": "A",
+          "total": 20
+        },
+        {
+          "src": "B",
+          "total": 5
+        }
+      ],
+      "after": [
+        {
+          "src": "A",
+          "total": 30
+        },
+        {
+          "src": "B",
+          "total": 5
+        }
+      ],
+      "expected": [
+        {
+          "src": "A",
+          "total": 30
+        },
+        {
+          "src": "B",
+          "total": 5
+        }
+      ],
+      "beforeMatches": false,
+      "afterMatches": true
+    }
+  ],
+  "limits": "Two cases share PR 171. These tests do not run the full dbt models or establish real operator benefit."
+}

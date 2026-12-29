@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "boundaries": [
+    {
+      "test": "test.shop.staging_matches_raw",
+      "upstream": "seed.shop.raw_payments",
+      "downstream": "model.shop.stg_payments",
+      "priority": 5,
+      "cost": 2
+    },
+    {
+      "test": "test.shop.orders_match_stage",
+      "upstream": "model.shop.stg_payments",
+      "downstream": "model.shop.orders",
+      "priority": 4,
+      "cost": 2
+    }
+  ]
+}

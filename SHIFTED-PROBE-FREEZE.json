@@ -1,0 +1,15 @@
+{
+  "scope": "Authored shifted-power cases and mixed controls; not independent or production data.",
+  "sources": {
+    "evaluate-shifted-probes.mjs": "0fc7743d048addb5595b6b52f766f838f1789cbc44a68a58eb4ff41ff006dd65",
+    "shifted-probe-corpus.mjs": "9675969225659a074deece919a5f5fc8c028a49f5e021ccce8bad5c4514a98f4",
+    "sql-boundary-candidates-v7.py": "2b01d2d979c473a182a915fe9172a89614cb8b47c69106538acf4e8c3798c774",
+    "sql-boundary-candidates-v8.py": "e3b40ca1d82bf523e68fcddb0b93a42cf3b9f955c96d68ac1d61d8eb5cdfc28f",
+    "generated-probe-sql.mjs": "914473fb8f3d3a160f67bf3c1fb519b80b2d0de4e7cbab85d6c7ee367a603bd7",
+    "two-column-investigator.mjs": "9c3351034396d4c013ee2b16758924dc52d72f9963a20f44602c60590bbad32a",
+    "whitebox-v2-corpus.mjs": "e546a9d648c54f6e0319ba1f7276d81dd18e9b2d131195317ec25ee51ffd17ad",
+    "browser/expression.mjs": "b0b1bd2ef511eca412720f436380071ffe31a7f61c91dcab7d38acc600eeb0b0",
+    "browser/planner-v2.mjs": "cea06819f8d7c92be650f142c2c7e76f673eb041698b3c2451ce5d3214b343e1"
+  },
+  "casesSha256": "06272202e9b573ec46ee37a193797084fa27eb1ccef88831d8cd1e758465b8c2"
+}

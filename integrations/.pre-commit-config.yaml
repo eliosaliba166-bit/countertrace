@@ -1,0 +1,8 @@
+repos:
+  - repo: local
+    hooks:
+      - id: countertrace-scan
+        name: Countertrace local scan
+        entry: node countertrace-cli.mjs scan . --all
+        language: system
+        pass_filenames: false

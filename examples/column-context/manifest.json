@@ -1,0 +1,91 @@
+{
+  "metadata": {
+    "invocation_id": "24d4ccb0-1b86-47eb-842e-bd86ce2e5561"
+  },
+  "nodes": {
+    "model.shop.orders": {
+      "resource_type": "model",
+      "name": "orders",
+      "alias": "orders",
+      "relation_name": "main.\"orders\"",
+      "depends_on": {
+        "nodes": [
+          "model.shop.stg_payments"
+        ]
+      },
+      "compiled_code": "select\n    order_id,\n     cents  as cents\nfrom main.\"stg_payments\"\n\n"
+    },
+    "model.shop.stg_payments": {
+      "resource_type": "model",
+      "name": "stg_payments",
+      "alias": "stg_payments",
+      "relation_name": "main.\"stg_payments\"",
+      "depends_on": {
+        "nodes": [
+          "seed.shop.raw_payments"
+        ]
+      },
+      "compiled_code": "select\n    order_id,\n    cents * 10 as cents\nfrom main.\"raw_payments\""
+    },
+    "test.shop.orders_match_raw": {
+      "resource_type": "test",
+      "name": "orders_match_raw",
+      "alias": "orders_match_raw",
+      "relation_name": null,
+      "depends_on": {
+        "nodes": [
+          "model.shop.orders",
+          "seed.shop.raw_payments"
+        ]
+      },
+      "compiled_code": "\nwith lhs as (\n    select order_id, cents, count(*) as multiplicity\n    from main.\"orders\" group by order_id, cents\n), rhs as (\n    select order_id, cents, count(*) as multiplicity\n    from main.\"raw_payments\" group by order_id, cents\n), missing as (\n    select * from lhs except select * from rhs\n), extra as (\n    select * from rhs except select * from lhs\n)\nselect * from missing\nunion all\nselect * from extra\n"
+    },
+    "test.shop.orders_match_stage": {
+      "resource_type": "test",
+      "name": "orders_match_stage",
+      "alias": "orders_match_stage",
+      "relation_name": null,
+      "depends_on": {
+        "nodes": [
+          "model.shop.orders",
+          "model.shop.stg_payments"
+        ]
+      }
+    },
+    "test.shop.raw_valid": {
+      "resource_type": "test",
+      "name": "raw_valid",
+      "alias": "raw_valid",
+      "relation_name": null,
+      "depends_on": {
+        "nodes": [
+          "seed.shop.raw_payments"
+        ]
+      },
+      "compiled_code": "select * from main.\"raw_payments\"\nwhere order_id is null or cents is null or cents < 0"
+    },
+    "test.shop.staging_matches_raw": {
+      "resource_type": "test",
+      "name": "staging_matches_raw",
+      "alias": "staging_matches_raw",
+      "relation_name": null,
+      "depends_on": {
+        "nodes": [
+          "model.shop.stg_payments",
+          "seed.shop.raw_payments"
+        ]
+      },
+      "compiled_code": "\nwith lhs as (\n    select order_id, cents, count(*) as multiplicity\n    from main.\"stg_payments\" group by order_id, cents\n), rhs as (\n    select order_id, cents, count(*) as multiplicity\n    from main.\"raw_payments\" group by order_id, cents\n), missing as (\n    select * from lhs except select * from rhs\n), extra as (\n    select * from rhs except select * from lhs\n)\nselect * from missing\nunion all\nselect * from extra\n"
+    },
+    "seed.shop.raw_payments": {
+      "resource_type": "seed",
+      "name": "raw_payments",
+      "alias": "raw_payments",
+      "relation_name": "main.\"raw_payments\"",
+      "depends_on": {
+        "nodes": []
+      }
+    }
+  },
+  "sources": {}
+}

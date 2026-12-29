@@ -1,0 +1,113 @@
+{
+  "scope": "Headless loopback service render and upload checks.",
+  "htmlSha256": "b2fca9041a991cf03e4b0b2cf611489539a4f7d9c8d36cf9fa670c364416cbc1",
+  "checks": [
+    {
+      "width": 1440,
+      "index": 0,
+      "state": "Test proposed",
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "index": 1,
+      "state": "Abstained",
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "index": 2,
+      "state": "Abstained",
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "index": 3,
+      "state": "Test proposed",
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "index": 4,
+      "state": "Abstained",
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "index": 0,
+      "state": "Test proposed",
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "index": 1,
+      "state": "Abstained",
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "index": 2,
+      "state": "Abstained",
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "index": 3,
+      "state": "Test proposed",
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "index": 4,
+      "state": "Abstained",
+      "overflow": false
+    }
+  ],
+  "images": [
+    {
+      "name": "join-server-1440.png",
+      "width": 1440,
+      "height": 1000,
+      "sha256": "f5a334939bae7acae032b2a4676eebab2f08c89d9ed1e7b7f5820e0daa4fc839"
+    },
+    {
+      "name": "join-server-390.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "fc43aa083045f36e06cc7043ce22c30f70e0a5145d220ac5add997bf4f89bf81"
+    }
+  ],
+  "uploads": [
+    {
+      "width": 1440,
+      "title": "Imported snapshot",
+      "state": "Test proposed",
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "title": "Imported snapshot",
+      "state": "Test proposed",
+      "overflow": false
+    }
+  ],
+  "sourceHashes": [
+    {
+      "name": "join-review-server.mjs",
+      "sha256": "5f7cf1aeea8d59f9c55d97fd109a3d3801e8616cf1863408a97ca45fd7faa1d0"
+    },
+    {
+      "name": "export-join-review.mjs",
+      "sha256": "18c4bfb8cd1365052f4424b96076ae86967d850c18a6ad668f113cf27c5b79aa"
+    },
+    {
+      "name": "join-canary.mjs",
+      "sha256": "91d2dbb70b90ad791c6077ce45061a8b3c30ca486ee40945829e918700d473f5"
+    },
+    {
+      "name": "examples/relational-duplicate.json",
+      "sha256": "505494aa14e1644d931cab02871d78e35eb331374debaae2f537e06283bb3563"
+    }
+  ],
+  "sealingNote": "Source hashes attached after the successful local browser run."
+}

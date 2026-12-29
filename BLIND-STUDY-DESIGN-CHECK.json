@@ -1,0 +1,32 @@
+{
+  "scope": "Automated design checks with answers copied from the key. No human sessions or benefit measured.",
+  "checks": [
+    {
+      "seed": 492731,
+      "packets": 3,
+      "tasksPerPacket": 18,
+      "syntheticSessions": 6,
+      "balanced": true,
+      "sqlParity": true,
+      "scoringChecked": true
+    },
+    {
+      "seed": 17,
+      "packets": 3,
+      "tasksPerPacket": 18,
+      "syntheticSessions": 6,
+      "balanced": true,
+      "sqlParity": true,
+      "scoringChecked": true
+    },
+    {
+      "seed": 4294967295,
+      "packets": 3,
+      "tasksPerPacket": 18,
+      "syntheticSessions": 6,
+      "balanced": true,
+      "sqlParity": true,
+      "scoringChecked": true
+    }
+  ]
+}

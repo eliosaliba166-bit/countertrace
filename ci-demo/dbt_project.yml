@@ -1,0 +1,9 @@
+name: countertrace_ci_demo
+version: '1.0.0'
+config-version: 2
+profile: countertrace_ci_demo
+model-paths: ['models']
+seed-paths: ['seeds']
+models:
+  countertrace_ci_demo:
+    +materialized: table

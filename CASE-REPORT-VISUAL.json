@@ -1,0 +1,38 @@
+{
+  "scope": "Headless Chromium screenshots of the local synthetic report. No human usability evaluation.",
+  "images": [
+    {
+      "name": "case-report-1440.png",
+      "width": 1440,
+      "height": 900,
+      "sha256": "6ad784c8c0c0198900ab458ea358896b022c476f8ef1a9dbefd59c994142a21f"
+    },
+    {
+      "name": "case-report-390.png",
+      "width": 390,
+      "height": 900,
+      "sha256": "bed06e5f7e8fe3277a53d32fff854f71b86af1d190202a7fa9a3d5c7a500213e"
+    }
+  ],
+  "checks": [
+    {
+      "width": 1440,
+      "overflow": false,
+      "witnesses": 2,
+      "metrics": 3,
+      "columns": "638.391px 425.609px"
+    },
+    {
+      "width": 390,
+      "overflow": false,
+      "witnesses": 2,
+      "metrics": 3,
+      "columns": "351px"
+    }
+  ],
+  "sourceHashes": {
+    "case-report.mjs": "ce188c61905c030eecee024fe5a25231237c3d43e3778484c07cd6baa3f754af",
+    "capture-case-report.mjs": "c45d2bca676f67d7ec6254dc203829a693a305d9fd57873d2c8c9b7399c03477",
+    "example-case-report/report.html": "5215f16e546eea0893797baa03748afa81c51c113406bd324d560dd5e26d95c2"
+  }
+}

@@ -1,0 +1,2348 @@
+{
+  "formatVersion": 1,
+  "scope": "Actual local dbt runs on synthetic fixtures. Original hashes are unauthenticated receipts; projections are replayable.",
+  "source": {
+    "dbt-boundary-study.mjs": "d3e610f1cf85a166f14b7d1c7a82f11b2b32524413bd937a9ce3313b6dfdf8c0",
+    "dbt-coverage-agent.mjs": "b1f702585c8eb8f840bb8bebe7a1e73fa22e40a22ac1d802ffa72e92f672bd17",
+    "run-dbt-lab.mjs": "371e097537c15206742be8be6de327b34082f9d9f9a643681b51c4452d44e151",
+    "dbt-sqlite-agent.mjs": "b2f253f130a5c5c4a43f3dd3de636098c06757bb2f88ef614e6ce1e064e8d33a",
+    "dbt-feedback.mjs": "763d00843deeee6df56cf72c998679d74b503e41f8763027938d62e0169afe4a",
+    "dbt-open-set-guard.mjs": "3ebd08eeb00bbe4a4669ed66f74e4937df4345ccd0187efd341ece0c0d9044a2",
+    "dbt-learned-probe.mjs": "d5244ddd454c154af1334b36982846b78f92671d10ba5dd5805ffe48f1c33262",
+    "dbt-learned-rank.mjs": "386a660c5efb2745291488b017ea31203ae37f0205904a0861f4d351183bb423",
+    "dbt-robust-probe.mjs": "740528636b95a7e927db8397f96a8a6b4608480b8e0b824306ffb46b75b0a190",
+    "dbt-context.mjs": "a10dee557716726d47f98208d834a2efefb795c442df501918dd1759dc0f3b58",
+    "dbt-triage.mjs": "a7b736b348a2e253fce18cac2bb3214f1e0fcbc99b7b6e84034cfbf7e2bca726",
+    "DBT-RANK-MODEL-V2.json": "9155e50ee4fe270d8528ab01a1240c1adcb645e1ac8c77652a51708d7fd8a99a",
+    "dbt-lab/dbt_project.yml": "9eb716abbad3bc86d3ed94d5f0861aa178caf57e582085ce1344d09e9e7f3ae8",
+    "dbt-lab/profiles.yml": "4bf5057744d25f03ad45c72872553c65d06109078a156be34e807da648803727",
+    "dbt-lab/tests/orders_match_raw.sql": "78c65dafba6dd064ac98206e28e3cecca456e8642d2d96ef1a8760b08f4fab86",
+    "dbt-lab/tests/orders_match_stage.sql": "36b7f3b63a2b3bbd0a63a4ac325486e3b8aacc6c179b69de2da566466c01216d",
+    "dbt-lab/tests/raw_valid.sql": "454ac87d76cdc42138b4e70c50f5d18f4fcbdf0eaaa1d5dbe1f3264a098eec1b",
+    "dbt-lab/tests/staging_matches_raw.sql": "2e92be195d32db66b224f0bd41a3041af2ea1250b8b592b09c679cfaf50d90d5",
+    "dbt-lab/seeds/raw_payments.csv": "7918ac36e1f74bf952d2fb67650a4d2fde4e2b99691ad50be618cfd3e86e0de6",
+    "dbt-lab/models/orders.sql": "8376841cf8a6cd767a6c48aaccbe98c877578dd2045cf5f8eb155d4319e95cb8",
+    "dbt-lab/models/stg_payments.sql": "7f91ff4e93fb233a9922c047ac72e4acbdde4175743bd9400f57065b813d5331",
+    "dbt-lab/macros/multiset_diff.sql": "96838972021bc03aedae5e9a59cd24d823b2d4b9ce7f0c6c1bf6b81a9ef09aea"
+  },
+  "cases": [
+    {
+      "scenario": "clean",
+      "initial": {
+        "manifest": {
+          "metadata": {
+            "invocation_id": "03276149-92d8-4ddd-a589-0ed9925012d9"
+          },
+          "nodes": {
+            "model.shop.orders": {
+              "resource_type": "model",
+              "depends_on": {
+                "nodes": [
+                  "model.shop.stg_payments"
+                ]
+              }
+            },
+            "model.shop.stg_payments": {
+              "resource_type": "model",
+              "depends_on": {
+                "nodes": [
+                  "seed.shop.raw_payments"
+                ]
+              }
+            },
+            "test.shop.orders_match_raw": {
+              "resource_type": "test",
+              "depends_on": {
+                "nodes": [
+                  "model.shop.orders",
+                  "seed.shop.raw_payments"
+                ]
+              }
+            },
+            "test.shop.orders_match_stage": {
+              "resource_type": "test",
+              "depends_on": {
+                "nodes": [
+                  "model.shop.orders",
+                  "model.shop.stg_payments"
+                ]
+              }
+            },
+            "test.shop.raw_valid": {
+              "resource_type": "test",
+              "depends_on": {
+                "nodes": [
+                  "seed.shop.raw_payments"
+                ]
+              }
+            },
+            "test.shop.staging_matches_raw": {
+              "resource_type": "test",
+              "depends_on": {
+                "nodes": [
+                  "model.shop.stg_payments",
+                  "seed.shop.raw_payments"
+                ]
+              }
+            },
+            "seed.shop.raw_payments": {
+              "resource_type": "seed",
+              "depends_on": {
+                "nodes": []
+              }
+            }
+          },
+          "sources": {}
+        },
+        "results": {
+          "metadata": {
+            "invocation_id": "03276149-92d8-4ddd-a589-0ed9925012d9"
+          },
+          "results": [
+            {
+              "unique_id": "test.shop.orders_match_raw",
+              "status": "pass"
+            },
+            {
+              "unique_id": "test.shop.raw_valid",
+              "status": "pass"
+            }
+          ]
+        },
+        "compiled": [
+          {
+            "id": "test.shop.orders_match_raw",
+            "failures": 0,
+            "sql": "\nwith lhs as (\n    select order_id, cents, count(*) as multiplicity\n    from main.\"orders\" group by order_id, cents\n), rhs as (\n    select order_id, cents, count(*) as multiplicity\n    from main.\"raw_payments\" group by order_id, cents\n), missing as (\n    select * from lhs except select * from rhs\n), extra as (\n    select * from rhs except select * from lhs\n)\nselect * from missing\nunion all\nselect * from extra\n"
+          },
+          {
+            "id": "test.shop.raw_valid",
+            "failures": 0,
+            "sql": "select * from main.\"raw_payments\"\nwhere order_id is null or cents is null or cents < 0"
+          }
+        ],
+        "receipt": {
+          "invocationId": "03276149-92d8-4ddd-a589-0ed9925012d9",
+          "dbtVersion": "1.10.0",
+          "adapter": "sqlite",
+          "originalManifestSha256": "41d171b895638a289a995f3ccb1ccafd951b13e52f8cf37e993a263e9fd09a50",
+          "originalResultsSha256": "4559080e02f8a455cc1f94675267ae20b91b8c4b751f9e931b13cd5ecdd64c09",
+          "projectionSha256": "2ac604f7b95a2a07dd8731770e37b434e07c4d8c9aed3e75130f4290fb3f7f07"
+        }
+      },
+      "checks": {
+        "test.shop.staging_matches_raw": {
+          "manifest": {
+            "metadata": {
+              "invocation_id": "38bf6be0-78df-4c69-8cc5-8e2841759734"
+            },
+            "nodes": {
+              "model.shop.orders": {
+                "resource_type": "model",
+                "depends_on": {
+                  "nodes": [
+                    "model.shop.stg_payments"
+                  ]
+                }
+              },
+              "model.shop.stg_payments": {
+                "resource_type": "model",
+                "depends_on": {
+                  "nodes": [
+                    "seed.shop.raw_payments"
+                  ]
+                }
+              },
+              "test.shop.orders_match_raw": {
+                "resource_type": "test",
+                "depends_on": {
+                  "nodes": [
+                    "model.shop.orders",
+                    "seed.shop.raw_payments"
+                  ]
+                }
+              },
+              "test.shop.orders_match_stage": {
+                "resource_type": "test",
+                "depends_on": {
+                  "nodes": [
+                    "model.shop.orders",
+                    "model.shop.stg_payments"
+                  ]
+                }
+              },
+              "test.shop.raw_valid": {
+                "resource_type": "test",
+                "depends_on": {
+                  "nodes": [
+                    "seed.shop.raw_payments"
+                  ]
+                }
+              },
+              "test.shop.staging_matches_raw": {
+                "resource_type": "test",
+                "depends_on": {
+                  "nodes": [
+                    "model.shop.stg_payments",
+                    "seed.shop.raw_payments"
+                  ]
+                }
+              },
+              "seed.shop.raw_payments": {
+                "resource_type": "seed",
+                "depends_on": {
+                  "nodes": []
+                }
+              }
+            },
+            "sources": {}
+          },
+          "results": {
+            "metadata": {
+              "invocation_id": "38bf6be0-78df-4c69-8cc5-8e2841759734"
+            },
+            "results": [
+              {
+                "unique_id": "test.shop.staging_matches_raw",
+                "status": "pass"
+              }
+            ]
+          },
+          "compiled": [
+            {
+              "id": "test.shop.staging_matches_raw",
+              "failures": 0,
+              "sql": "\nwith lhs as (\n    select order_id, cents, count(*) as multiplicity\n    from main.\"stg_payments\" group by order_id, cents\n), rhs as (\n    select order_id, cents, count(*) as multiplicity\n    from main.\"raw_payments\" group by order_id, cents\n), missing as (\n    select * from lhs except select * from rhs\n), extra as (\n    select * from rhs except select * from lhs\n)\nselect * from missing\nunion all\nselect * from extra\n"
+            }
+          ],
+          "receipt": {
+            "invocationId": "38bf6be0-78df-4c69-8cc5-8e2841759734",
+            "dbtVersion": "1.10.0",
+            "adapter": "sqlite",
+            "originalManifestSha256": "12afc2d69c939736409460153ec010373ad06f2621bd302c0cababed9fcaa0ed",
+            "originalResultsSha256": "91b7751799aaad0eeb7225ddb90913dc82f48104002c576c03c579723a1dddb4",
+            "projectionSha256": "770a339ae1c972926a0b756ce00965816a9c2824811ef3f3d0d2795c205ae672"
+          }
+        },
+        "test.shop.orders_match_stage": {
+          "manifest": {
+            "metadata": {
+              "invocation_id": "a94a7039-2aca-459b-be98-b2bbaf900ef2"
+            },
+            "nodes": {
+              "model.shop.orders": {
+                "resource_type": "model",
+                "depends_on": {
+                  "nodes": [
+                    "model.shop.stg_payments"
+                  ]
+                }
+              },
+              "model.shop.stg_payments": {
+                "resource_type": "model",
+                "depends_on": {
+                  "nodes": [
+                    "seed.shop.raw_payments"
+                  ]
+                }
+              },
+              "test.shop.orders_match_raw": {
+                "resource_type": "test",
+                "depends_on": {
+                  "nodes": [
+                    "model.shop.orders",
+                    "seed.shop.raw_payments"
+                  ]
+                }
+              },
+              "test.shop.orders_match_stage": {
+                "resource_type": "test",
+                "depends_on": {
+                  "nodes": [
+                    "model.shop.orders",
+                    "model.shop.stg_payments"
+                  ]
+                }
+              },
+              "test.shop.raw_valid": {
+                "resource_type": "test",
+                "depends_on": {
+                  "nodes": [
+                    "seed.shop.raw_payments"
+                  ]
+                }
+              },
+              "test.shop.staging_matches_raw": {
+                "resource_type": "test",
+                "depends_on": {
+                  "nodes": [
+                    "model.shop.stg_payments",
+                    "seed.shop.raw_payments"
+                  ]
+                }
+              },
+              "seed.shop.raw_payments": {
+                "resource_type": "seed",
+                "depends_on": {
+                  "nodes": []
+                }
+              }
+            },
+            "sources": {}
+          },
+          "results": {
+            "metadata": {
+              "invocation_id": "a94a7039-2aca-459b-be98-b2bbaf900ef2"
+            },
+            "results": [
+              {
+                "unique_id": "test.shop.orders_match_stage",
+                "status": "pass"
+              }
+            ]
+          },
+          "compiled": [
+            {
+              "id": "test.shop.orders_match_stage",
+              "failures": 0,
+              "sql": "\nwith lhs as (\n    select order_id, cents, count(*) as multiplicity\n    from main.\"orders\" group by order_id, cents\n), rhs as (\n    select order_id, cents, count(*) as multiplicity\n    from main.\"stg_payments\" group by order_id, cents\n), missing as (\n    select * from lhs except select * from rhs\n), extra as (\n    select * from rhs except select * from lhs\n)\nselect * from missing\nunion all\nselect * from extra\n"
+            }
+          ],
+          "receipt": {
+            "invocationId": "a94a7039-2aca-459b-be98-b2bbaf900ef2",
+            "dbtVersion": "1.10.0",
+            "adapter": "sqlite",
+            "originalManifestSha256": "c515a288446deb531b9108f54f77f2d96fdfda2afa7c964e6092fc77818d9270",
+            "originalResultsSha256": "454bc86a06271efd9e7bf0bae6c3b9ad40b74efe24edbc55dec7e1785442ac02",
+            "projectionSha256": "6c3a832c9dff89bfb35a77722830e1c79efc04c5737f4c17ead3cbd04cc6c90e"
+          }
+        }
+      }
+    },
+    {
+      "scenario": "staging-scale",
+      "initial": {
+        "manifest": {
+          "metadata": {
+            "invocation_id": "5c0955b7-517f-4547-b660-aaf77932f431"
+          },
+          "nodes": {
+            "model.shop.orders": {
+              "resource_type": "model",
+              "depends_on": {
+                "nodes": [
+                  "model.shop.stg_payments"
+                ]
+              }
+            },
+            "model.shop.stg_payments": {
+              "resource_type": "model",
+              "depends_on": {
+                "nodes": [
+                  "seed.shop.raw_payments"
+                ]
+              }
+            },
+            "test.shop.orders_match_raw": {
+              "resource_type": "test",
+              "depends_on": {
+                "nodes": [
+                  "model.shop.orders",
+                  "seed.shop.raw_payments"
+                ]
+              }
+            },
+            "test.shop.orders_match_stage": {
+              "resource_type": "test",
+              "depends_on": {
+                "nodes": [
+                  "model.shop.orders",
+                  "model.shop.stg_payments"
+                ]
+              }
+            },
+            "test.shop.raw_valid": {
+              "resource_type": "test",
+              "depends_on": {
+                "nodes": [
+                  "seed.shop.raw_payments"
+                ]
+              }
+            },
+            "test.shop.staging_matches_raw": {
+              "resource_type": "test",
+              "depends_on": {
+                "nodes": [
+                  "model.shop.stg_payments",
+                  "seed.shop.raw_payments"
+                ]
+              }
+            },
+            "seed.shop.raw_payments": {
+              "resource_type": "seed",
+              "depends_on": {
+                "nodes": []
+              }
+            }
+          },
+          "sources": {}
+        },
+        "results": {
+          "metadata": {
+            "invocation_id": "5c0955b7-517f-4547-b660-aaf77932f431"
+          },
+          "results": [
+            {
+              "unique_id": "test.shop.orders_match_raw",
+              "status": "fail"
+            },
+            {
+              "unique_id": "test.shop.raw_valid",
+              "status": "pass"
+            }
+          ]
+        },
+        "compiled": [
+          {
+            "id": "test.shop.orders_match_raw",
+            "failures": 16,
+            "sql": "\nwith lhs as (\n    select order_id, cents, count(*) as multiplicity\n    from main.\"orders\" group by order_id, cents\n), rhs as (\n    select order_id, cents, count(*) as multiplicity\n    from main.\"raw_payments\" group by order_id, cents\n), missing as (\n    select * from lhs except select * from rhs\n), extra as (\n    select * from rhs except select * from lhs\n)\nselect * from missing\nunion all\nselect * from extra\n"
+          },
+          {
+            "id": "test.shop.raw_valid",
+            "failures": 0,
+            "sql": "select * from main.\"raw_payments\"\nwhere order_id is null or cents is null or cents < 0"
+          }
+        ],
+        "receipt": {
+          "invocationId": "5c0955b7-517f-4547-b660-aaf77932f431",
+          "dbtVersion": "1.10.0",
+          "adapter": "sqlite",
+          "originalManifestSha256": "d12f420b552782c2a8dbbd8285379b77153f14264f7002252ac3dc6b9bd59354",
+          "originalResultsSha256": "b16d639a6185c0bcaae6f83b724e09483971a97f8ff1b17eda5ac2c391e4ff6e",
+          "projectionSha256": "c87d505cae6e8225e0c14eae387cb09ac9925fd8c1c3c598b2649cb865b219c4"
+        }
+      },
+      "checks": {
+        "test.shop.staging_matches_raw": {
+          "manifest": {
+            "metadata": {
+              "invocation_id": "d97c151a-0015-4343-818a-b4023444f6fd"
+            },
+            "nodes": {
+              "model.shop.orders": {
+                "resource_type": "model",
+                "depends_on": {
+                  "nodes": [
+                    "model.shop.stg_payments"
+                  ]
+                }
+              },
+              "model.shop.stg_payments": {
+                "resource_type": "model",
+                "depends_on": {
+                  "nodes": [
+                    "seed.shop.raw_payments"
+                  ]
+                }
+              },
+              "test.shop.orders_match_raw": {
+                "resource_type": "test",
+                "depends_on": {
+                  "nodes": [
+                    "model.shop.orders",
+                    "seed.shop.raw_payments"
+                  ]
+                }
+              },
+              "test.shop.orders_match_stage": {
+                "resource_type": "test",
+                "depends_on": {
+                  "nodes": [
+                    "model.shop.orders",
+                    "model.shop.stg_payments"
+                  ]
+                }
+              },
+              "test.shop.raw_valid": {
+                "resource_type": "test",
+                "depends_on": {
+                  "nodes": [
+                    "seed.shop.raw_payments"
+                  ]
+                }
+              },
+              "test.shop.staging_matches_raw": {
+                "resource_type": "test",
+                "depends_on": {
+                  "nodes": [
+                    "model.shop.stg_payments",
+                    "seed.shop.raw_payments"
+                  ]
+                }
+              },
+              "seed.shop.raw_payments": {
+                "resource_type": "seed",
+                "depends_on": {
+                  "nodes": []
+                }
+              }
+            },
+            "sources": {}
+          },
+          "results": {
+            "metadata": {
+              "invocation_id": "d97c151a-0015-4343-818a-b4023444f6fd"
+            },
+            "results": [
+              {
+                "unique_id": "test.shop.staging_matches_raw",
+                "status": "fail"
+              }
+            ]
+          },
+          "compiled": [
+            {
+              "id": "test.shop.staging_matches_raw",
+              "failures": 16,
+              "sql": "\nwith lhs as (\n    select order_id, cents, count(*) as multiplicity\n    from main.\"stg_payments\" group by order_id, cents\n), rhs as (\n    select order_id, cents, count(*) as multiplicity\n    from main.\"raw_payments\" group by order_id, cents\n), missing as (\n    select * from lhs except select * from rhs\n), extra as (\n    select * from rhs except select * from lhs\n)\nselect * from missing\nunion all\nselect * from extra\n"
+            }
+          ],
+          "receipt": {
+            "invocationId": "d97c151a-0015-4343-818a-b4023444f6fd",
+            "dbtVersion": "1.10.0",
+            "adapter": "sqlite",
+            "originalManifestSha256": "99d3e6673384e06e7338c2308b38bebf7f6846c9b98f9aebbd1743e2bdcbbe4c",
+            "originalResultsSha256": "144d0870d3783061518564b2159ee837caea69e711abd9a6bff2a897e5d9ab34",
+            "projectionSha256": "532aa9c37b6b3501f3de9f9034a83b9bf9716d3247a6b799da2fd8d14a40e6e2"
+          }
+        },
+        "test.shop.orders_match_stage": {
+          "manifest": {
+            "metadata": {
+              "invocation_id": "c1b5c30f-1c91-42cd-9203-58e868de664e"
+            },
+            "nodes": {
+              "model.shop.orders": {
+                "resource_type": "model",
+                "depends_on": {
+                  "nodes": [
+                    "model.shop.stg_payments"
+                  ]
+                }
+              },
+              "model.shop.stg_payments": {
+                "resource_type": "model",
+                "depends_on": {
+                  "nodes": [
+                    "seed.shop.raw_payments"
+                  ]
+                }
+              },
+              "test.shop.orders_match_raw": {
+                "resource_type": "test",
+                "depends_on": {
+                  "nodes": [
+                    "model.shop.orders",
+                    "seed.shop.raw_payments"
+                  ]
+                }
+              },
+              "test.shop.orders_match_stage": {
+                "resource_type": "test",
+                "depends_on": {
+                  "nodes": [
+                    "model.shop.orders",
+                    "model.shop.stg_payments"
+                  ]
+                }
+              },
+              "test.shop.raw_valid": {
+                "resource_type": "test",
+                "depends_on": {
+                  "nodes": [
+                    "seed.shop.raw_payments"
+                  ]
+                }
+              },
+              "test.shop.staging_matches_raw": {
+                "resource_type": "test",
+                "depends_on": {
+                  "nodes": [
+                    "model.shop.stg_payments",
+                    "seed.shop.raw_payments"
+                  ]
+                }
+              },
+              "seed.shop.raw_payments": {
+                "resource_type": "seed",
+                "depends_on": {
+                  "nodes": []
+                }
+              }
+            },
+            "sources": {}
+          },
+          "results": {
+            "metadata": {
+              "invocation_id": "c1b5c30f-1c91-42cd-9203-58e868de664e"
+            },
+            "results": [
+              {
+                "unique_id": "test.shop.orders_match_stage",
+                "status": "pass"
+              }
+            ]
+          },
+          "compiled": [
+            {
+              "id": "test.shop.orders_match_stage",
+              "failures": 0,
+              "sql": "\nwith lhs as (\n    select order_id, cents, count(*) as multiplicity\n    from main.\"orders\" group by order_id, cents\n), rhs as (\n    select order_id, cents, count(*) as multiplicity\n    from main.\"stg_payments\" group by order_id, cents\n), missing as (\n    select * from lhs except select * from rhs\n), extra as (\n    select * from rhs except select * from lhs\n)\nselect * from missing\nunion all\nselect * from extra\n"
+            }
+          ],
+          "receipt": {
+            "invocationId": "c1b5c30f-1c91-42cd-9203-58e868de664e",
+            "dbtVersion": "1.10.0",
+            "adapter": "sqlite",
+            "originalManifestSha256": "2a6ce2f6ee11a945f93f21e04a8dc6ebd0a9c7201015f2f540133dba0d9c6081",
+            "originalResultsSha256": "63ce04b6372cf4982256b25c50499ff8b4912c810aca6994d162661b8adec56c",
+            "projectionSha256": "54af9fafe588fee540bea52ec458542be41160f7ca810e57ffa818cc1df83e40"
+          }
+        }
+      }
+    },
+    {
+      "scenario": "orders-scale",
+      "initial": {
+        "manifest": {
+          "metadata": {
+            "invocation_id": "7357817b-14d1-4afe-9129-c25b444cbdd3"
+          },
+          "nodes": {
+            "model.shop.orders": {
+              "resource_type": "model",
+              "depends_on": {
+                "nodes": [
+                  "model.shop.stg_payments"
+                ]
+              }
+            },
+            "model.shop.stg_payments": {
+              "resource_type": "model",
+              "depends_on": {
+                "nodes": [
+                  "seed.shop.raw_payments"
+                ]
+              }
+            },
+            "test.shop.orders_match_raw": {
+              "resource_type": "test",
+              "depends_on": {
+                "nodes": [
+                  "model.shop.orders",
+                  "seed.shop.raw_payments"
+                ]
+              }
+            },
+            "test.shop.orders_match_stage": {
+              "resource_type": "test",
+              "depends_on": {
+                "nodes": [
+                  "model.shop.orders",
+                  "model.shop.stg_payments"
+                ]
+              }
+            },
+            "test.shop.raw_valid": {
+              "resource_type": "test",
+              "depends_on": {
+                "nodes": [
+                  "seed.shop.raw_payments"
+                ]
+              }
+            },
+            "test.shop.staging_matches_raw": {
+              "resource_type": "test",
+              "depends_on": {
+                "nodes": [
+                  "model.shop.stg_payments",
+                  "seed.shop.raw_payments"
+                ]
+              }
+            },
+            "seed.shop.raw_payments": {
+              "resource_type": "seed",
+              "depends_on": {
+                "nodes": []
+              }
+            }
+          },
+          "sources": {}
+        },
+        "results": {
+          "metadata": {
+            "invocation_id": "7357817b-14d1-4afe-9129-c25b444cbdd3"
+          },
+          "results": [
+            {
+              "unique_id": "test.shop.orders_match_raw",
+              "status": "fail"
+            },
+            {
+              "unique_id": "test.shop.raw_valid",
+              "status": "pass"
+            }
+          ]
+        },
+        "compiled": [
+          {
+            "id": "test.shop.orders_match_raw",
+            "failures": 16,
+            "sql": "\nwith lhs as (\n    select order_id, cents, count(*) as multiplicity\n    from main.\"orders\" group by order_id, cents\n), rhs as (\n    select order_id, cents, count(*) as multiplicity\n    from main.\"raw_payments\" group by order_id, cents\n), missing as (\n    select * from lhs except select * from rhs\n), extra as (\n    select * from rhs except select * from lhs\n)\nselect * from missing\nunion all\nselect * from extra\n"
+          },
+          {
+            "id": "test.shop.raw_valid",
+            "failures": 0,
+            "sql": "select * from main.\"raw_payments\"\nwhere order_id is null or cents is null or cents < 0"
+          }
+        ],
+        "receipt": {
+          "invocationId": "7357817b-14d1-4afe-9129-c25b444cbdd3",
+          "dbtVersion": "1.10.0",
+          "adapter": "sqlite",
+          "originalManifestSha256": "dd6b3a95dc43c4ba62e9f3b762f70c3d291536ac26ec5ad13d283c7e2eb2bb7f",
+          "originalResultsSha256": "7e3def563455b91932a87bac886a215dd9d966679307d9714d0cd51fd77f47e2",
+          "projectionSha256": "7ff73d240b1a96a911b06579daf3e04d0b854c7729944fab5efbae941cc96c5b"
+        }
+      },
+      "checks": {
+        "test.shop.staging_matches_raw": {
+          "manifest": {
+            "metadata": {
+              "invocation_id": "6d247d12-2444-44af-9e0b-cf30f2de20fc"
+            },
+            "nodes": {
+              "model.shop.orders": {
+                "resource_type": "model",
+                "depends_on": {
+                  "nodes": [
+                    "model.shop.stg_payments"
+                  ]
+                }
+              },
+              "model.shop.stg_payments": {
+                "resource_type": "model",
+                "depends_on": {
+                  "nodes": [
+                    "seed.shop.raw_payments"
+                  ]
+                }
+              },
+              "test.shop.orders_match_raw": {
+                "resource_type": "test",
+                "depends_on": {
+                  "nodes": [
+                    "model.shop.orders",
+                    "seed.shop.raw_payments"
+                  ]
+                }
+              },
+              "test.shop.orders_match_stage": {
+                "resource_type": "test",
+                "depends_on": {
+                  "nodes": [
+                    "model.shop.orders",
+                    "model.shop.stg_payments"
+                  ]
+                }
+              },
+              "test.shop.raw_valid": {
+                "resource_type": "test",
+                "depends_on": {
+                  "nodes": [
+                    "seed.shop.raw_payments"
+                  ]
+                }
+              },
+              "test.shop.staging_matches_raw": {
+                "resource_type": "test",
+                "depends_on": {
+                  "nodes": [
+                    "model.shop.stg_payments",
+                    "seed.shop.raw_payments"
+                  ]
+                }
+              },
+              "seed.shop.raw_payments": {
+                "resource_type": "seed",
+                "depends_on": {
+                  "nodes": []
+                }
+              }
+            },
+            "sources": {}
+          },
+          "results": {
+            "metadata": {
+              "invocation_id": "6d247d12-2444-44af-9e0b-cf30f2de20fc"
+            },
+            "results": [
+              {
+                "unique_id": "test.shop.staging_matches_raw",
+                "status": "pass"
+              }
+            ]
+          },
+          "compiled": [
+            {
+              "id": "test.shop.staging_matches_raw",
+              "failures": 0,
+              "sql": "\nwith lhs as (\n    select order_id, cents, count(*) as multiplicity\n    from main.\"stg_payments\" group by order_id, cents\n), rhs as (\n    select order_id, cents, count(*) as multiplicity\n    from main.\"raw_payments\" group by order_id, cents\n), missing as (\n    select * from lhs except select * from rhs\n), extra as (\n    select * from rhs except select * from lhs\n)\nselect * from missing\nunion all\nselect * from extra\n"
+            }
+          ],
+          "receipt": {
+            "invocationId": "6d247d12-2444-44af-9e0b-cf30f2de20fc",
+            "dbtVersion": "1.10.0",
+            "adapter": "sqlite",
+            "originalManifestSha256": "a93ee542c55b9908eec7d5cf6688f13935ff2f7ff0543fea189309c89ef5dadc",
+            "originalResultsSha256": "86520aa7459df4ed63529d05f93e3357e9999b5d1c9b06278fadc4fd6722db98",
+            "projectionSha256": "3a42ac5eb95073185c8669270587ad9b4d923c0b83adf69238858e672cab8a82"
+          }
+        },
+        "test.shop.orders_match_stage": {
+          "manifest": {
+            "metadata": {
+              "invocation_id": "e71f90ed-100f-4eb2-aed7-17d13db87f68"
+            },
+            "nodes": {
+              "model.shop.orders": {
+                "resource_type": "model",
+                "depends_on": {
+                  "nodes": [
+                    "model.shop.stg_payments"
+                  ]
+                }
+              },
+              "model.shop.stg_payments": {
+                "resource_type": "model",
+                "depends_on": {
+                  "nodes": [
+                    "seed.shop.raw_payments"
+                  ]
+                }
+              },
+              "test.shop.orders_match_raw": {
+                "resource_type": "test",
+                "depends_on": {
+                  "nodes": [
+                    "model.shop.orders",
+                    "seed.shop.raw_payments"
+                  ]
+                }
+              },
+              "test.shop.orders_match_stage": {
+                "resource_type": "test",
+                "depends_on": {
+                  "nodes": [
+                    "model.shop.orders",
+                    "model.shop.stg_payments"
+                  ]
+                }
+              },
+              "test.shop.raw_valid": {
+                "resource_type": "test",
+                "depends_on": {
+                  "nodes": [
+                    "seed.shop.raw_payments"
+                  ]
+                }
+              },
+              "test.shop.staging_matches_raw": {
+                "resource_type": "test",
+                "depends_on": {
+                  "nodes": [
+                    "model.shop.stg_payments",
+                    "seed.shop.raw_payments"
+                  ]
+                }
+              },
+              "seed.shop.raw_payments": {
+                "resource_type": "seed",
+                "depends_on": {
+                  "nodes": []
+                }
+              }
+            },
+            "sources": {}
+          },
+          "results": {
+            "metadata": {
+              "invocation_id": "e71f90ed-100f-4eb2-aed7-17d13db87f68"
+            },
+            "results": [
+              {
+                "unique_id": "test.shop.orders_match_stage",
+                "status": "fail"
+              }
+            ]
+          },
+          "compiled": [
+            {
+              "id": "test.shop.orders_match_stage",
+              "failures": 16,
+              "sql": "\nwith lhs as (\n    select order_id, cents, count(*) as multiplicity\n    from main.\"orders\" group by order_id, cents\n), rhs as (\n    select order_id, cents, count(*) as multiplicity\n    from main.\"stg_payments\" group by order_id, cents\n), missing as (\n    select * from lhs except select * from rhs\n), extra as (\n    select * from rhs except select * from lhs\n)\nselect * from missing\nunion all\nselect * from extra\n"
+            }
+          ],
+          "receipt": {
+            "invocationId": "e71f90ed-100f-4eb2-aed7-17d13db87f68",
+            "dbtVersion": "1.10.0",
+            "adapter": "sqlite",
+            "originalManifestSha256": "21ef800ce6b09cc0da0135fcd9d048ebebe9109ca03596b35dee78dbefc92118",
+            "originalResultsSha256": "52cd8915ec1f421964d721b557b2c563bd0e27cb9a1e4915512433014f09a21a",
+            "projectionSha256": "2edd65a9e24a5184a57e4df65b7857780f0ce7b61e5d36ea84120aa10cd9cc0e"
+          }
+        }
+      }
+    },
+    {
+      "scenario": "duplicate-orders",
+      "initial": {
+        "manifest": {
+          "metadata": {
+            "invocation_id": "3a23355d-63e1-44d1-9905-26c1bab4e644"
+          },
+          "nodes": {
+            "model.shop.orders": {
+              "resource_type": "model",
+              "depends_on": {
+                "nodes": [
+                  "model.shop.stg_payments"
+                ]
+              }
+            },
+            "model.shop.stg_payments": {
+              "resource_type": "model",
+              "depends_on": {
+                "nodes": [
+                  "seed.shop.raw_payments"
+                ]
+              }
+            },
+            "test.shop.orders_match_raw": {
+              "resource_type": "test",
+              "depends_on": {
+                "nodes": [
+                  "model.shop.orders",
+                  "seed.shop.raw_payments"
+                ]
+              }
+            },
+            "test.shop.orders_match_stage": {
+              "resource_type": "test",
+              "depends_on": {
+                "nodes": [
+                  "model.shop.orders",
+                  "model.shop.stg_payments"
+                ]
+              }
+            },
+            "test.shop.raw_valid": {
+              "resource_type": "test",
+              "depends_on": {
+                "nodes": [
+                  "seed.shop.raw_payments"
+                ]
+              }
+            },
+            "test.shop.staging_matches_raw": {
+              "resource_type": "test",
+              "depends_on": {
+                "nodes": [
+                  "model.shop.stg_payments",
+                  "seed.shop.raw_payments"
+                ]
+              }
+            },
+            "seed.shop.raw_payments": {
+              "resource_type": "seed",
+              "depends_on": {
+                "nodes": []
+              }
+            }
+          },
+          "sources": {}
+        },
+        "results": {
+          "metadata": {
+            "invocation_id": "3a23355d-63e1-44d1-9905-26c1bab4e644"
+          },
+          "results": [
+            {
+              "unique_id": "test.shop.orders_match_raw",
+              "status": "fail"
+            },
+            {
+              "unique_id": "test.shop.raw_valid",
+              "status": "pass"
+            }
+          ]
+        },
+        "compiled": [
+          {
+            "id": "test.shop.orders_match_raw",
+            "failures": 4,
+            "sql": "\nwith lhs as (\n    select order_id, cents, count(*) as multiplicity\n    from main.\"orders\" group by order_id, cents\n), rhs as (\n    select order_id, cents, count(*) as multiplicity\n    from main.\"raw_payments\" group by order_id, cents\n), missing as (\n    select * from lhs except select * from rhs\n), extra as (\n    select * from rhs except select * from lhs\n)\nselect * from missing\nunion all\nselect * from extra\n"
+          },
+          {
+            "id": "test.shop.raw_valid",
+            "failures": 0,
+            "sql": "select * from main.\"raw_payments\"\nwhere order_id is null or cents is null or cents < 0"
+          }
+        ],
+        "receipt": {
+          "invocationId": "3a23355d-63e1-44d1-9905-26c1bab4e644",
+          "dbtVersion": "1.10.0",
+          "adapter": "sqlite",
+          "originalManifestSha256": "c8eae3aa0f20e60f5f4aed96af30f5ddc3b880f6e830f98589d0746d5fddcf41",
+          "originalResultsSha256": "7ab5e50c696a5a7e3800c87ad3015ad5c9fc6f486cb13bbc7c0a34f5240b1d97",
+          "projectionSha256": "83ec2592abf2bdd807398dc76fda57a17f525e5e0069e09e1b0597f152ba1180"
+        }
+      },
+      "checks": {
+        "test.shop.staging_matches_raw": {
+          "manifest": {
+            "metadata": {
+              "invocation_id": "38c1dae3-d0ec-4911-bcbd-4717ee6d06e0"
+            },
+            "nodes": {
+              "model.shop.orders": {
+                "resource_type": "model",
+                "depends_on": {
+                  "nodes": [
+                    "model.shop.stg_payments"
+                  ]
+                }
+              },
+              "model.shop.stg_payments": {
+                "resource_type": "model",
+                "depends_on": {
+                  "nodes": [
+                    "seed.shop.raw_payments"
+                  ]
+                }
+              },
+              "test.shop.orders_match_raw": {
+                "resource_type": "test",
+                "depends_on": {
+                  "nodes": [
+                    "model.shop.orders",
+                    "seed.shop.raw_payments"
+                  ]
+                }
+              },
+              "test.shop.orders_match_stage": {
+                "resource_type": "test",
+                "depends_on": {
+                  "nodes": [
+                    "model.shop.orders",
+                    "model.shop.stg_payments"
+                  ]
+                }
+              },
+              "test.shop.raw_valid": {
+                "resource_type": "test",
+                "depends_on": {
+                  "nodes": [
+                    "seed.shop.raw_payments"
+                  ]
+                }
+              },
+              "test.shop.staging_matches_raw": {
+                "resource_type": "test",
+                "depends_on": {
+                  "nodes": [
+                    "model.shop.stg_payments",
+                    "seed.shop.raw_payments"
+                  ]
+                }
+              },
+              "seed.shop.raw_payments": {
+                "resource_type": "seed",
+                "depends_on": {
+                  "nodes": []
+                }
+              }
+            },
+            "sources": {}
+          },
+          "results": {
+            "metadata": {
+              "invocation_id": "38c1dae3-d0ec-4911-bcbd-4717ee6d06e0"
+            },
+            "results": [
+              {
+                "unique_id": "test.shop.staging_matches_raw",
+                "status": "pass"
+              }
+            ]
+          },
+          "compiled": [
+            {
+              "id": "test.shop.staging_matches_raw",
+              "failures": 0,
+              "sql": "\nwith lhs as (\n    select order_id, cents, count(*) as multiplicity\n    from main.\"stg_payments\" group by order_id, cents\n), rhs as (\n    select order_id, cents, count(*) as multiplicity\n    from main.\"raw_payments\" group by order_id, cents\n), missing as (\n    select * from lhs except select * from rhs\n), extra as (\n    select * from rhs except select * from lhs\n)\nselect * from missing\nunion all\nselect * from extra\n"
+            }
+          ],
+          "receipt": {
+            "invocationId": "38c1dae3-d0ec-4911-bcbd-4717ee6d06e0",
+            "dbtVersion": "1.10.0",
+            "adapter": "sqlite",
+            "originalManifestSha256": "245832257d3b017f20c2d3cdd5faf6202248c35fb7781932f7f2c62747e2bb98",
+            "originalResultsSha256": "e41b6a66b7a304a5f527e5c76131c4fee1a34cef4ad591fd2ea799f2af3e7ff5",
+            "projectionSha256": "8ca768f631a87411e3d96f411cbc35d4be11333f59faa1ba6ae146c0aa9e2123"
+          }
+        },
+        "test.shop.orders_match_stage": {
+          "manifest": {
+            "metadata": {
+              "invocation_id": "2528aca5-c829-4b57-8dae-05d6ccb77b64"
+            },
+            "nodes": {
+              "model.shop.orders": {
+                "resource_type": "model",
+                "depends_on": {
+                  "nodes": [
+                    "model.shop.stg_payments"
+                  ]
+                }
+              },
+              "model.shop.stg_payments": {
+                "resource_type": "model",
+                "depends_on": {
+                  "nodes": [
+                    "seed.shop.raw_payments"
+                  ]
+                }
+              },
+              "test.shop.orders_match_raw": {
+                "resource_type": "test",
+                "depends_on": {
+                  "nodes": [
+                    "model.shop.orders",
+                    "seed.shop.raw_payments"
+                  ]
+                }
+              },
+              "test.shop.orders_match_stage": {
+                "resource_type": "test",
+                "depends_on": {
+                  "nodes": [
+                    "model.shop.orders",
+                    "model.shop.stg_payments"
+                  ]
+                }
+              },
+              "test.shop.raw_valid": {
+                "resource_type": "test",
+                "depends_on": {
+                  "nodes": [
+                    "seed.shop.raw_payments"
+                  ]
+                }
+              },
+              "test.shop.staging_matches_raw": {
+                "resource_type": "test",
+                "depends_on": {
+                  "nodes": [
+                    "model.shop.stg_payments",
+                    "seed.shop.raw_payments"
+                  ]
+                }
+              },
+              "seed.shop.raw_payments": {
+                "resource_type": "seed",
+                "depends_on": {
+                  "nodes": []
+                }
+              }
+            },
+            "sources": {}
+          },
+          "results": {
+            "metadata": {
+              "invocation_id": "2528aca5-c829-4b57-8dae-05d6ccb77b64"
+            },
+            "results": [
+              {
+                "unique_id": "test.shop.orders_match_stage",
+                "status": "fail"
+              }
+            ]
+          },
+          "compiled": [
+            {
+              "id": "test.shop.orders_match_stage",
+              "failures": 4,
+              "sql": "\nwith lhs as (\n    select order_id, cents, count(*) as multiplicity\n    from main.\"orders\" group by order_id, cents\n), rhs as (\n    select order_id, cents, count(*) as multiplicity\n    from main.\"stg_payments\" group by order_id, cents\n), missing as (\n    select * from lhs except select * from rhs\n), extra as (\n    select * from rhs except select * from lhs\n)\nselect * from missing\nunion all\nselect * from extra\n"
+            }
+          ],
+          "receipt": {
+            "invocationId": "2528aca5-c829-4b57-8dae-05d6ccb77b64",
+            "dbtVersion": "1.10.0",
+            "adapter": "sqlite",
+            "originalManifestSha256": "10487c89767b10a204be8b39c5f773c1b2216cceccaf89d7e907d4f0abbb05f5",
+            "originalResultsSha256": "49861cd15f99db61fb8450517a4bae0392bd709ccec8bdb0d197dba12e34f049",
+            "projectionSha256": "e6472e27d8e9cba8d05990c03164effdc47ccb22b89e5ef1e315464e5b295ed2"
+          }
+        }
+      }
+    },
+    {
+      "scenario": "dual-scale",
+      "initial": {
+        "manifest": {
+          "metadata": {
+            "invocation_id": "73913d67-a7c0-4ea3-94cc-651abf9aec56"
+          },
+          "nodes": {
+            "model.shop.orders": {
+              "resource_type": "model",
+              "depends_on": {
+                "nodes": [
+                  "model.shop.stg_payments"
+                ]
+              }
+            },
+            "model.shop.stg_payments": {
+              "resource_type": "model",
+              "depends_on": {
+                "nodes": [
+                  "seed.shop.raw_payments"
+                ]
+              }
+            },
+            "test.shop.orders_match_raw": {
+              "resource_type": "test",
+              "depends_on": {
+                "nodes": [
+                  "model.shop.orders",
+                  "seed.shop.raw_payments"
+                ]
+              }
+            },
+            "test.shop.orders_match_stage": {
+              "resource_type": "test",
+              "depends_on": {
+                "nodes": [
+                  "model.shop.orders",
+                  "model.shop.stg_payments"
+                ]
+              }
+            },
+            "test.shop.raw_valid": {
+              "resource_type": "test",
+              "depends_on": {
+                "nodes": [
+                  "seed.shop.raw_payments"
+                ]
+              }
+            },
+            "test.shop.staging_matches_raw": {
+              "resource_type": "test",
+              "depends_on": {
+                "nodes": [
+                  "model.shop.stg_payments",
+                  "seed.shop.raw_payments"
+                ]
+              }
+            },
+            "seed.shop.raw_payments": {
+              "resource_type": "seed",
+              "depends_on": {
+                "nodes": []
+              }
+            }
+          },
+          "sources": {}
+        },
+        "results": {
+          "metadata": {
+            "invocation_id": "73913d67-a7c0-4ea3-94cc-651abf9aec56"
+          },
+          "results": [
+            {
+              "unique_id": "test.shop.orders_match_raw",
+              "status": "fail"
+            },
+            {
+              "unique_id": "test.shop.raw_valid",
+              "status": "pass"
+            }
+          ]
+        },
+        "compiled": [
+          {
+            "id": "test.shop.orders_match_raw",
+            "failures": 16,
+            "sql": "\nwith lhs as (\n    select order_id, cents, count(*) as multiplicity\n    from main.\"orders\" group by order_id, cents\n), rhs as (\n    select order_id, cents, count(*) as multiplicity\n    from main.\"raw_payments\" group by order_id, cents\n), missing as (\n    select * from lhs except select * from rhs\n), extra as (\n    select * from rhs except select * from lhs\n)\nselect * from missing\nunion all\nselect * from extra\n"
+          },
+          {
+            "id": "test.shop.raw_valid",
+            "failures": 0,
+            "sql": "select * from main.\"raw_payments\"\nwhere order_id is null or cents is null or cents < 0"
+          }
+        ],
+        "receipt": {
+          "invocationId": "73913d67-a7c0-4ea3-94cc-651abf9aec56",
+          "dbtVersion": "1.10.0",
+          "adapter": "sqlite",
+          "originalManifestSha256": "a061c7f4f1dc05e5380cba4c867c003954ad35f833920c99c5ed8b17436a5994",
+          "originalResultsSha256": "9f49407fbb1aa5080298bec11201d6c327f04f3d8f4271f1751ae20d38bd9e49",
+          "projectionSha256": "905c936468decd97bc578a76c085d7384b9efb407ac98ca2de9370bb6b9e8899"
+        }
+      },
+      "checks": {
+        "test.shop.staging_matches_raw": {
+          "manifest": {
+            "metadata": {
+              "invocation_id": "5a8af4f8-c162-45c1-a73b-c8291f57b43c"
+            },
+            "nodes": {
+              "model.shop.orders": {
+                "resource_type": "model",
+                "depends_on": {
+                  "nodes": [
+                    "model.shop.stg_payments"
+                  ]
+                }
+              },
+              "model.shop.stg_payments": {
+                "resource_type": "model",
+                "depends_on": {
+                  "nodes": [
+                    "seed.shop.raw_payments"
+                  ]
+                }
+              },
+              "test.shop.orders_match_raw": {
+                "resource_type": "test",
+                "depends_on": {
+                  "nodes": [
+                    "model.shop.orders",
+                    "seed.shop.raw_payments"
+                  ]
+                }
+              },
+              "test.shop.orders_match_stage": {
+                "resource_type": "test",
+                "depends_on": {
+                  "nodes": [
+                    "model.shop.orders",
+                    "model.shop.stg_payments"
+                  ]
+                }
+              },
+              "test.shop.raw_valid": {
+                "resource_type": "test",
+                "depends_on": {
+                  "nodes": [
+                    "seed.shop.raw_payments"
+                  ]
+                }
+              },
+              "test.shop.staging_matches_raw": {
+                "resource_type": "test",
+                "depends_on": {
+                  "nodes": [
+                    "model.shop.stg_payments",
+                    "seed.shop.raw_payments"
+                  ]
+                }
+              },
+              "seed.shop.raw_payments": {
+                "resource_type": "seed",
+                "depends_on": {
+                  "nodes": []
+                }
+              }
+            },
+            "sources": {}
+          },
+          "results": {
+            "metadata": {
+              "invocation_id": "5a8af4f8-c162-45c1-a73b-c8291f57b43c"
+            },
+            "results": [
+              {
+                "unique_id": "test.shop.staging_matches_raw",
+                "status": "fail"
+              }
+            ]
+          },
+          "compiled": [
+            {
+              "id": "test.shop.staging_matches_raw",
+              "failures": 16,
+              "sql": "\nwith lhs as (\n    select order_id, cents, count(*) as multiplicity\n    from main.\"stg_payments\" group by order_id, cents\n), rhs as (\n    select order_id, cents, count(*) as multiplicity\n    from main.\"raw_payments\" group by order_id, cents\n), missing as (\n    select * from lhs except select * from rhs\n), extra as (\n    select * from rhs except select * from lhs\n)\nselect * from missing\nunion all\nselect * from extra\n"
+            }
+          ],
+          "receipt": {
+            "invocationId": "5a8af4f8-c162-45c1-a73b-c8291f57b43c",
+            "dbtVersion": "1.10.0",
+            "adapter": "sqlite",
+            "originalManifestSha256": "2fc7e595b38e910ebb6bf7c383cfeef87ea78fe0c96af2e351f5c37489c77fd6",
+            "originalResultsSha256": "e7f062fb40dc250a16458d5ac7d8319c34ebdf7446ab472eefee871b87efb239",
+            "projectionSha256": "261a1fd04ceca59e049c46323cbcf8a737b0b34b3498731f016bb92bf407b4ef"
+          }
+        },
+        "test.shop.orders_match_stage": {
+          "manifest": {
+            "metadata": {
+              "invocation_id": "6151816a-8e0e-45fc-9575-435232c0a86e"
+            },
+            "nodes": {
+              "model.shop.orders": {
+                "resource_type": "model",
+                "depends_on": {
+                  "nodes": [
+                    "model.shop.stg_payments"
+                  ]
+                }
+              },
+              "model.shop.stg_payments": {
+                "resource_type": "model",
+                "depends_on": {
+                  "nodes": [
+                    "seed.shop.raw_payments"
+                  ]
+                }
+              },
+              "test.shop.orders_match_raw": {
+                "resource_type": "test",
+                "depends_on": {
+                  "nodes": [
+                    "model.shop.orders",
+                    "seed.shop.raw_payments"
+                  ]
+                }
+              },
+              "test.shop.orders_match_stage": {
+                "resource_type": "test",
+                "depends_on": {
+                  "nodes": [
+                    "model.shop.orders",
+                    "model.shop.stg_payments"
+                  ]
+                }
+              },
+              "test.shop.raw_valid": {
+                "resource_type": "test",
+                "depends_on": {
+                  "nodes": [
+                    "seed.shop.raw_payments"
+                  ]
+                }
+              },
+              "test.shop.staging_matches_raw": {
+                "resource_type": "test",
+                "depends_on": {
+                  "nodes": [
+                    "model.shop.stg_payments",
+                    "seed.shop.raw_payments"
+                  ]
+                }
+              },
+              "seed.shop.raw_payments": {
+                "resource_type": "seed",
+                "depends_on": {
+                  "nodes": []
+                }
+              }
+            },
+            "sources": {}
+          },
+          "results": {
+            "metadata": {
+              "invocation_id": "6151816a-8e0e-45fc-9575-435232c0a86e"
+            },
+            "results": [
+              {
+                "unique_id": "test.shop.orders_match_stage",
+                "status": "fail"
+              }
+            ]
+          },
+          "compiled": [
+            {
+              "id": "test.shop.orders_match_stage",
+              "failures": 16,
+              "sql": "\nwith lhs as (\n    select order_id, cents, count(*) as multiplicity\n    from main.\"orders\" group by order_id, cents\n), rhs as (\n    select order_id, cents, count(*) as multiplicity\n    from main.\"stg_payments\" group by order_id, cents\n), missing as (\n    select * from lhs except select * from rhs\n), extra as (\n    select * from rhs except select * from lhs\n)\nselect * from missing\nunion all\nselect * from extra\n"
+            }
+          ],
+          "receipt": {
+            "invocationId": "6151816a-8e0e-45fc-9575-435232c0a86e",
+            "dbtVersion": "1.10.0",
+            "adapter": "sqlite",
+            "originalManifestSha256": "d7ea9ee06cb9ed038ecdd99699bcfd80a00b5f691ba6f4ca433ac9fca30b6450",
+            "originalResultsSha256": "e8543d2738fd1daf9d88255ecb58afba25a1195ee509b5fa20b019219f9d8f76",
+            "projectionSha256": "0fa15ff3091827c06876eae553770643783c1ba0cc0a9ed33f374f103511e978"
+          }
+        }
+      }
+    },
+    {
+      "scenario": "missing-order",
+      "initial": {
+        "manifest": {
+          "metadata": {
+            "invocation_id": "9bf26189-a442-4196-bab1-f68beba3b43e"
+          },
+          "nodes": {
+            "model.shop.orders": {
+              "resource_type": "model",
+              "depends_on": {
+                "nodes": [
+                  "model.shop.stg_payments"
+                ]
+              }
+            },
+            "model.shop.stg_payments": {
+              "resource_type": "model",
+              "depends_on": {
+                "nodes": [
+                  "seed.shop.raw_payments"
+                ]
+              }
+            },
+            "test.shop.orders_match_raw": {
+              "resource_type": "test",
+              "depends_on": {
+                "nodes": [
+                  "model.shop.orders",
+                  "seed.shop.raw_payments"
+                ]
+              }
+            },
+            "test.shop.orders_match_stage": {
+              "resource_type": "test",
+              "depends_on": {
+                "nodes": [
+                  "model.shop.orders",
+                  "model.shop.stg_payments"
+                ]
+              }
+            },
+            "test.shop.raw_valid": {
+              "resource_type": "test",
+              "depends_on": {
+                "nodes": [
+                  "seed.shop.raw_payments"
+                ]
+              }
+            },
+            "test.shop.staging_matches_raw": {
+              "resource_type": "test",
+              "depends_on": {
+                "nodes": [
+                  "model.shop.stg_payments",
+                  "seed.shop.raw_payments"
+                ]
+              }
+            },
+            "seed.shop.raw_payments": {
+              "resource_type": "seed",
+              "depends_on": {
+                "nodes": []
+              }
+            }
+          },
+          "sources": {}
+        },
+        "results": {
+          "metadata": {
+            "invocation_id": "9bf26189-a442-4196-bab1-f68beba3b43e"
+          },
+          "results": [
+            {
+              "unique_id": "test.shop.orders_match_raw",
+              "status": "fail"
+            },
+            {
+              "unique_id": "test.shop.raw_valid",
+              "status": "pass"
+            }
+          ]
+        },
+        "compiled": [
+          {
+            "id": "test.shop.orders_match_raw",
+            "failures": 1,
+            "sql": "\nwith lhs as (\n    select order_id, cents, count(*) as multiplicity\n    from main.\"orders\" group by order_id, cents\n), rhs as (\n    select order_id, cents, count(*) as multiplicity\n    from main.\"raw_payments\" group by order_id, cents\n), missing as (\n    select * from lhs except select * from rhs\n), extra as (\n    select * from rhs except select * from lhs\n)\nselect * from missing\nunion all\nselect * from extra\n"
+          },
+          {
+            "id": "test.shop.raw_valid",
+            "failures": 0,
+            "sql": "select * from main.\"raw_payments\"\nwhere order_id is null or cents is null or cents < 0"
+          }
+        ],
+        "receipt": {
+          "invocationId": "9bf26189-a442-4196-bab1-f68beba3b43e",
+          "dbtVersion": "1.10.0",
+          "adapter": "sqlite",
+          "originalManifestSha256": "acd670456147f0c1f810d9b31a58bc73a5b1a26d3d0038355011415945d76b2b",
+          "originalResultsSha256": "9f5953bda5737e398dd784f29e60d72da8e6bac98f1d466d44483c62ba2a0c11",
+          "projectionSha256": "a49118e048e9684ce26348b933a510df7b9692a4f7b5d12a38bcbf3f4b72537b"
+        }
+      },
+      "checks": {
+        "test.shop.staging_matches_raw": {
+          "manifest": {
+            "metadata": {
+              "invocation_id": "cb1dddff-2ae0-4acf-abb0-f87a16417761"
+            },
+            "nodes": {
+              "model.shop.orders": {
+                "resource_type": "model",
+                "depends_on": {
+                  "nodes": [
+                    "model.shop.stg_payments"
+                  ]
+                }
+              },
+              "model.shop.stg_payments": {
+                "resource_type": "model",
+                "depends_on": {
+                  "nodes": [
+                    "seed.shop.raw_payments"
+                  ]
+                }
+              },
+              "test.shop.orders_match_raw": {
+                "resource_type": "test",
+                "depends_on": {
+                  "nodes": [
+                    "model.shop.orders",
+                    "seed.shop.raw_payments"
+                  ]
+                }
+              },
+              "test.shop.orders_match_stage": {
+                "resource_type": "test",
+                "depends_on": {
+                  "nodes": [
+                    "model.shop.orders",
+                    "model.shop.stg_payments"
+                  ]
+                }
+              },
+              "test.shop.raw_valid": {
+                "resource_type": "test",
+                "depends_on": {
+                  "nodes": [
+                    "seed.shop.raw_payments"
+                  ]
+                }
+              },
+              "test.shop.staging_matches_raw": {
+                "resource_type": "test",
+                "depends_on": {
+                  "nodes": [
+                    "model.shop.stg_payments",
+                    "seed.shop.raw_payments"
+                  ]
+                }
+              },
+              "seed.shop.raw_payments": {
+                "resource_type": "seed",
+                "depends_on": {
+                  "nodes": []
+                }
+              }
+            },
+            "sources": {}
+          },
+          "results": {
+            "metadata": {
+              "invocation_id": "cb1dddff-2ae0-4acf-abb0-f87a16417761"
+            },
+            "results": [
+              {
+                "unique_id": "test.shop.staging_matches_raw",
+                "status": "pass"
+              }
+            ]
+          },
+          "compiled": [
+            {
+              "id": "test.shop.staging_matches_raw",
+              "failures": 0,
+              "sql": "\nwith lhs as (\n    select order_id, cents, count(*) as multiplicity\n    from main.\"stg_payments\" group by order_id, cents\n), rhs as (\n    select order_id, cents, count(*) as multiplicity\n    from main.\"raw_payments\" group by order_id, cents\n), missing as (\n    select * from lhs except select * from rhs\n), extra as (\n    select * from rhs except select * from lhs\n)\nselect * from missing\nunion all\nselect * from extra\n"
+            }
+          ],
+          "receipt": {
+            "invocationId": "cb1dddff-2ae0-4acf-abb0-f87a16417761",
+            "dbtVersion": "1.10.0",
+            "adapter": "sqlite",
+            "originalManifestSha256": "d1ed826079f4959282bdb749ff61306fc16d6f56ffd84b630110b1cf1a8dd6c3",
+            "originalResultsSha256": "21428906ae5d031ad890ffb18d349ee96050ba32b0c368a12d3c4f0cd6e46898",
+            "projectionSha256": "a5b2fa9acdb9bdb8b7ab21727e74c18c9d572f30bdb389697c667ad7e51b2682"
+          }
+        },
+        "test.shop.orders_match_stage": {
+          "manifest": {
+            "metadata": {
+              "invocation_id": "8469f5eb-cb86-4b44-b0d5-58ceac6447c8"
+            },
+            "nodes": {
+              "model.shop.orders": {
+                "resource_type": "model",
+                "depends_on": {
+                  "nodes": [
+                    "model.shop.stg_payments"
+                  ]
+                }
+              },
+              "model.shop.stg_payments": {
+                "resource_type": "model",
+                "depends_on": {
+                  "nodes": [
+                    "seed.shop.raw_payments"
+                  ]
+                }
+              },
+              "test.shop.orders_match_raw": {
+                "resource_type": "test",
+                "depends_on": {
+                  "nodes": [
+                    "model.shop.orders",
+                    "seed.shop.raw_payments"
+                  ]
+                }
+              },
+              "test.shop.orders_match_stage": {
+                "resource_type": "test",
+                "depends_on": {
+                  "nodes": [
+                    "model.shop.orders",
+                    "model.shop.stg_payments"
+                  ]
+                }
+              },
+              "test.shop.raw_valid": {
+                "resource_type": "test",
+                "depends_on": {
+                  "nodes": [
+                    "seed.shop.raw_payments"
+                  ]
+                }
+              },
+              "test.shop.staging_matches_raw": {
+                "resource_type": "test",
+                "depends_on": {
+                  "nodes": [
+                    "model.shop.stg_payments",
+                    "seed.shop.raw_payments"
+                  ]
+                }
+              },
+              "seed.shop.raw_payments": {
+                "resource_type": "seed",
+                "depends_on": {
+                  "nodes": []
+                }
+              }
+            },
+            "sources": {}
+          },
+          "results": {
+            "metadata": {
+              "invocation_id": "8469f5eb-cb86-4b44-b0d5-58ceac6447c8"
+            },
+            "results": [
+              {
+                "unique_id": "test.shop.orders_match_stage",
+                "status": "fail"
+              }
+            ]
+          },
+          "compiled": [
+            {
+              "id": "test.shop.orders_match_stage",
+              "failures": 1,
+              "sql": "\nwith lhs as (\n    select order_id, cents, count(*) as multiplicity\n    from main.\"orders\" group by order_id, cents\n), rhs as (\n    select order_id, cents, count(*) as multiplicity\n    from main.\"stg_payments\" group by order_id, cents\n), missing as (\n    select * from lhs except select * from rhs\n), extra as (\n    select * from rhs except select * from lhs\n)\nselect * from missing\nunion all\nselect * from extra\n"
+            }
+          ],
+          "receipt": {
+            "invocationId": "8469f5eb-cb86-4b44-b0d5-58ceac6447c8",
+            "dbtVersion": "1.10.0",
+            "adapter": "sqlite",
+            "originalManifestSha256": "f9ff635d8ee935323f00cac1f8a6da740d66abf07f86b59776be8aa909808eab",
+            "originalResultsSha256": "0bfcc6e63d6bad6c1536c3005ee351a443573edb5d09bf7af488ab6ec864cbfa",
+            "projectionSha256": "e1dbdbe76ef36bfb8d12c5916e212261b63ca753a65b9404fdefb3c231185bcb"
+          }
+        }
+      }
+    },
+    {
+      "scenario": "compensating",
+      "initial": {
+        "manifest": {
+          "metadata": {
+            "invocation_id": "d89244f5-cb3a-4bd7-a917-723c43c81a87"
+          },
+          "nodes": {
+            "model.shop.orders": {
+              "resource_type": "model",
+              "depends_on": {
+                "nodes": [
+                  "model.shop.stg_payments"
+                ]
+              }
+            },
+            "model.shop.stg_payments": {
+              "resource_type": "model",
+              "depends_on": {
+                "nodes": [
+                  "seed.shop.raw_payments"
+                ]
+              }
+            },
+            "test.shop.orders_match_raw": {
+              "resource_type": "test",
+              "depends_on": {
+                "nodes": [
+                  "model.shop.orders",
+                  "seed.shop.raw_payments"
+                ]
+              }
+            },
+            "test.shop.orders_match_stage": {
+              "resource_type": "test",
+              "depends_on": {
+                "nodes": [
+                  "model.shop.orders",
+                  "model.shop.stg_payments"
+                ]
+              }
+            },
+            "test.shop.raw_valid": {
+              "resource_type": "test",
+              "depends_on": {
+                "nodes": [
+                  "seed.shop.raw_payments"
+                ]
+              }
+            },
+            "test.shop.staging_matches_raw": {
+              "resource_type": "test",
+              "depends_on": {
+                "nodes": [
+                  "model.shop.stg_payments",
+                  "seed.shop.raw_payments"
+                ]
+              }
+            },
+            "seed.shop.raw_payments": {
+              "resource_type": "seed",
+              "depends_on": {
+                "nodes": []
+              }
+            }
+          },
+          "sources": {}
+        },
+        "results": {
+          "metadata": {
+            "invocation_id": "d89244f5-cb3a-4bd7-a917-723c43c81a87"
+          },
+          "results": [
+            {
+              "unique_id": "test.shop.orders_match_raw",
+              "status": "pass"
+            },
+            {
+              "unique_id": "test.shop.raw_valid",
+              "status": "pass"
+            }
+          ]
+        },
+        "compiled": [
+          {
+            "id": "test.shop.orders_match_raw",
+            "failures": 0,
+            "sql": "\nwith lhs as (\n    select order_id, cents, count(*) as multiplicity\n    from main.\"orders\" group by order_id, cents\n), rhs as (\n    select order_id, cents, count(*) as multiplicity\n    from main.\"raw_payments\" group by order_id, cents\n), missing as (\n    select * from lhs except select * from rhs\n), extra as (\n    select * from rhs except select * from lhs\n)\nselect * from missing\nunion all\nselect * from extra\n"
+          },
+          {
+            "id": "test.shop.raw_valid",
+            "failures": 0,
+            "sql": "select * from main.\"raw_payments\"\nwhere order_id is null or cents is null or cents < 0"
+          }
+        ],
+        "receipt": {
+          "invocationId": "d89244f5-cb3a-4bd7-a917-723c43c81a87",
+          "dbtVersion": "1.10.0",
+          "adapter": "sqlite",
+          "originalManifestSha256": "2ba6d3b59e0dd3fe2186cf8589ee150c652bd52362a678213737e8d8f0045cf5",
+          "originalResultsSha256": "65ea0771994049d078a67fc4624fe3b3c5c5623747a457220e94191b98faa5d5",
+          "projectionSha256": "8180c559359eba5668b03ed220f195eaf8559ef7ebe7e1997173e016bc1ba524"
+        }
+      },
+      "checks": {
+        "test.shop.staging_matches_raw": {
+          "manifest": {
+            "metadata": {
+              "invocation_id": "310bf911-a2af-4c2f-b801-4a16ce58be11"
+            },
+            "nodes": {
+              "model.shop.orders": {
+                "resource_type": "model",
+                "depends_on": {
+                  "nodes": [
+                    "model.shop.stg_payments"
+                  ]
+                }
+              },
+              "model.shop.stg_payments": {
+                "resource_type": "model",
+                "depends_on": {
+                  "nodes": [
+                    "seed.shop.raw_payments"
+                  ]
+                }
+              },
+              "test.shop.orders_match_raw": {
+                "resource_type": "test",
+                "depends_on": {
+                  "nodes": [
+                    "model.shop.orders",
+                    "seed.shop.raw_payments"
+                  ]
+                }
+              },
+              "test.shop.orders_match_stage": {
+                "resource_type": "test",
+                "depends_on": {
+                  "nodes": [
+                    "model.shop.orders",
+                    "model.shop.stg_payments"
+                  ]
+                }
+              },
+              "test.shop.raw_valid": {
+                "resource_type": "test",
+                "depends_on": {
+                  "nodes": [
+                    "seed.shop.raw_payments"
+                  ]
+                }
+              },
+              "test.shop.staging_matches_raw": {
+                "resource_type": "test",
+                "depends_on": {
+                  "nodes": [
+                    "model.shop.stg_payments",
+                    "seed.shop.raw_payments"
+                  ]
+                }
+              },
+              "seed.shop.raw_payments": {
+                "resource_type": "seed",
+                "depends_on": {
+                  "nodes": []
+                }
+              }
+            },
+            "sources": {}
+          },
+          "results": {
+            "metadata": {
+              "invocation_id": "310bf911-a2af-4c2f-b801-4a16ce58be11"
+            },
+            "results": [
+              {
+                "unique_id": "test.shop.staging_matches_raw",
+                "status": "fail"
+              }
+            ]
+          },
+          "compiled": [
+            {
+              "id": "test.shop.staging_matches_raw",
+              "failures": 16,
+              "sql": "\nwith lhs as (\n    select order_id, cents, count(*) as multiplicity\n    from main.\"stg_payments\" group by order_id, cents\n), rhs as (\n    select order_id, cents, count(*) as multiplicity\n    from main.\"raw_payments\" group by order_id, cents\n), missing as (\n    select * from lhs except select * from rhs\n), extra as (\n    select * from rhs except select * from lhs\n)\nselect * from missing\nunion all\nselect * from extra\n"
+            }
+          ],
+          "receipt": {
+            "invocationId": "310bf911-a2af-4c2f-b801-4a16ce58be11",
+            "dbtVersion": "1.10.0",
+            "adapter": "sqlite",
+            "originalManifestSha256": "81a561fb9735c2372ef2a89b3197fc92fb6e3c57eefd4c5f792a59500426193f",
+            "originalResultsSha256": "1365c7e39a024fa2d527b600a0a40283fb2df59e5c6ec500a51cb4aaa682f42e",
+            "projectionSha256": "df8ed89268fbd33400508a8607e1a30ca88da8943a330d10c7d0587943a4aec8"
+          }
+        },
+        "test.shop.orders_match_stage": {
+          "manifest": {
+            "metadata": {
+              "invocation_id": "b3428ddc-6b9e-444a-a6f5-9df172c3ca78"
+            },
+            "nodes": {
+              "model.shop.orders": {
+                "resource_type": "model",
+                "depends_on": {
+                  "nodes": [
+                    "model.shop.stg_payments"
+                  ]
+                }
+              },
+              "model.shop.stg_payments": {
+                "resource_type": "model",
+                "depends_on": {
+                  "nodes": [
+                    "seed.shop.raw_payments"
+                  ]
+                }
+              },
+              "test.shop.orders_match_raw": {
+                "resource_type": "test",
+                "depends_on": {
+                  "nodes": [
+                    "model.shop.orders",
+                    "seed.shop.raw_payments"
+                  ]
+                }
+              },
+              "test.shop.orders_match_stage": {
+                "resource_type": "test",
+                "depends_on": {
+                  "nodes": [
+                    "model.shop.orders",
+                    "model.shop.stg_payments"
+                  ]
+                }
+              },
+              "test.shop.raw_valid": {
+                "resource_type": "test",
+                "depends_on": {
+                  "nodes": [
+                    "seed.shop.raw_payments"
+                  ]
+                }
+              },
+              "test.shop.staging_matches_raw": {
+                "resource_type": "test",
+                "depends_on": {
+                  "nodes": [
+                    "model.shop.stg_payments",
+                    "seed.shop.raw_payments"
+                  ]
+                }
+              },
+              "seed.shop.raw_payments": {
+                "resource_type": "seed",
+                "depends_on": {
+                  "nodes": []
+                }
+              }
+            },
+            "sources": {}
+          },
+          "results": {
+            "metadata": {
+              "invocation_id": "b3428ddc-6b9e-444a-a6f5-9df172c3ca78"
+            },
+            "results": [
+              {
+                "unique_id": "test.shop.orders_match_stage",
+                "status": "fail"
+              }
+            ]
+          },
+          "compiled": [
+            {
+              "id": "test.shop.orders_match_stage",
+              "failures": 16,
+              "sql": "\nwith lhs as (\n    select order_id, cents, count(*) as multiplicity\n    from main.\"orders\" group by order_id, cents\n), rhs as (\n    select order_id, cents, count(*) as multiplicity\n    from main.\"stg_payments\" group by order_id, cents\n), missing as (\n    select * from lhs except select * from rhs\n), extra as (\n    select * from rhs except select * from lhs\n)\nselect * from missing\nunion all\nselect * from extra\n"
+            }
+          ],
+          "receipt": {
+            "invocationId": "b3428ddc-6b9e-444a-a6f5-9df172c3ca78",
+            "dbtVersion": "1.10.0",
+            "adapter": "sqlite",
+            "originalManifestSha256": "77f70f52a8ba2e9ab150395f9a311754516366a4b6464a78c9ad633779e93fdb",
+            "originalResultsSha256": "ad3952ef95e804207f4424e693f1ebfdf628c0150515ffc3a908cb1ef1121121",
+            "projectionSha256": "192e4eb28caa2b5af3f30a84f2bbc3af65ec47a4f675a09392f41058f19c84cc"
+          }
+        }
+      }
+    }
+  ],
+  "replay": {
+    "scope": "Counterfactual policy replay over actual dbt observations. Fixed policy runs both checks. Counts exclude the shared initial invocation. Reference is the two checked boundaries, not causal ground truth. Clean cases count as vacuously covered.",
+    "metrics": {
+      "reactive": {
+        "followupChecks": 10,
+        "observedFailedBoundaries": 6,
+        "referenceFailedBoundaries": 8,
+        "casesWithAllFailedBoundariesObserved": 6
+      },
+      "coverage": {
+        "followupChecks": 13,
+        "observedFailedBoundaries": 8,
+        "referenceFailedBoundaries": 8,
+        "casesWithAllFailedBoundariesObserved": 7
+      },
+      "fixed": {
+        "followupChecks": 14,
+        "observedFailedBoundaries": 8,
+        "referenceFailedBoundaries": 8,
+        "casesWithAllFailedBoundariesObserved": 7
+      }
+    },
+    "rows": [
+      {
+        "scenario": "clean",
+        "referenceFailures": [],
+        "reactive": {
+          "state": "abstain",
+          "checks": [],
+          "detected": []
+        },
+        "coverage": {
+          "state": "abstain",
+          "checks": [
+            "test.shop.staging_matches_raw"
+          ],
+          "detected": []
+        },
+        "fixed": {
+          "state": "abstain",
+          "checks": [
+            "test.shop.staging_matches_raw",
+            "test.shop.orders_match_stage"
+          ],
+          "detected": []
+        }
+      },
+      {
+        "scenario": "staging-scale",
+        "referenceFailures": [
+          "test.shop.staging_matches_raw"
+        ],
+        "reactive": {
+          "state": "review",
+          "checks": [
+            "test.shop.staging_matches_raw",
+            "test.shop.orders_match_stage"
+          ],
+          "detected": [
+            "test.shop.staging_matches_raw"
+          ]
+        },
+        "coverage": {
+          "state": "review",
+          "checks": [
+            "test.shop.staging_matches_raw",
+            "test.shop.orders_match_stage"
+          ],
+          "detected": [
+            "test.shop.staging_matches_raw"
+          ]
+        },
+        "fixed": {
+          "state": "review",
+          "checks": [
+            "test.shop.staging_matches_raw",
+            "test.shop.orders_match_stage"
+          ],
+          "detected": [
+            "test.shop.staging_matches_raw"
+          ]
+        }
+      },
+      {
+        "scenario": "orders-scale",
+        "referenceFailures": [
+          "test.shop.orders_match_stage"
+        ],
+        "reactive": {
+          "state": "review",
+          "checks": [
+            "test.shop.staging_matches_raw",
+            "test.shop.orders_match_stage"
+          ],
+          "detected": [
+            "test.shop.orders_match_stage"
+          ]
+        },
+        "coverage": {
+          "state": "review",
+          "checks": [
+            "test.shop.staging_matches_raw",
+            "test.shop.orders_match_stage"
+          ],
+          "detected": [
+            "test.shop.orders_match_stage"
+          ]
+        },
+        "fixed": {
+          "state": "review",
+          "checks": [
+            "test.shop.staging_matches_raw",
+            "test.shop.orders_match_stage"
+          ],
+          "detected": [
+            "test.shop.orders_match_stage"
+          ]
+        }
+      },
+      {
+        "scenario": "duplicate-orders",
+        "referenceFailures": [
+          "test.shop.orders_match_stage"
+        ],
+        "reactive": {
+          "state": "review",
+          "checks": [
+            "test.shop.staging_matches_raw",
+            "test.shop.orders_match_stage"
+          ],
+          "detected": [
+            "test.shop.orders_match_stage"
+          ]
+        },
+        "coverage": {
+          "state": "review",
+          "checks": [
+            "test.shop.staging_matches_raw",
+            "test.shop.orders_match_stage"
+          ],
+          "detected": [
+            "test.shop.orders_match_stage"
+          ]
+        },
+        "fixed": {
+          "state": "review",
+          "checks": [
+            "test.shop.staging_matches_raw",
+            "test.shop.orders_match_stage"
+          ],
+          "detected": [
+            "test.shop.orders_match_stage"
+          ]
+        }
+      },
+      {
+        "scenario": "dual-scale",
+        "referenceFailures": [
+          "test.shop.staging_matches_raw",
+          "test.shop.orders_match_stage"
+        ],
+        "reactive": {
+          "state": "review",
+          "checks": [
+            "test.shop.staging_matches_raw",
+            "test.shop.orders_match_stage"
+          ],
+          "detected": [
+            "test.shop.staging_matches_raw",
+            "test.shop.orders_match_stage"
+          ]
+        },
+        "coverage": {
+          "state": "review",
+          "checks": [
+            "test.shop.staging_matches_raw",
+            "test.shop.orders_match_stage"
+          ],
+          "detected": [
+            "test.shop.staging_matches_raw",
+            "test.shop.orders_match_stage"
+          ]
+        },
+        "fixed": {
+          "state": "review",
+          "checks": [
+            "test.shop.staging_matches_raw",
+            "test.shop.orders_match_stage"
+          ],
+          "detected": [
+            "test.shop.staging_matches_raw",
+            "test.shop.orders_match_stage"
+          ]
+        }
+      },
+      {
+        "scenario": "missing-order",
+        "referenceFailures": [
+          "test.shop.orders_match_stage"
+        ],
+        "reactive": {
+          "state": "review",
+          "checks": [
+            "test.shop.staging_matches_raw",
+            "test.shop.orders_match_stage"
+          ],
+          "detected": [
+            "test.shop.orders_match_stage"
+          ]
+        },
+        "coverage": {
+          "state": "review",
+          "checks": [
+            "test.shop.staging_matches_raw",
+            "test.shop.orders_match_stage"
+          ],
+          "detected": [
+            "test.shop.orders_match_stage"
+          ]
+        },
+        "fixed": {
+          "state": "review",
+          "checks": [
+            "test.shop.staging_matches_raw",
+            "test.shop.orders_match_stage"
+          ],
+          "detected": [
+            "test.shop.orders_match_stage"
+          ]
+        }
+      },
+      {
+        "scenario": "compensating",
+        "referenceFailures": [
+          "test.shop.staging_matches_raw",
+          "test.shop.orders_match_stage"
+        ],
+        "reactive": {
+          "state": "abstain",
+          "checks": [],
+          "detected": []
+        },
+        "coverage": {
+          "state": "review",
+          "checks": [
+            "test.shop.staging_matches_raw",
+            "test.shop.orders_match_stage"
+          ],
+          "detected": [
+            "test.shop.staging_matches_raw",
+            "test.shop.orders_match_stage"
+          ]
+        },
+        "fixed": {
+          "state": "review",
+          "checks": [
+            "test.shop.staging_matches_raw",
+            "test.shop.orders_match_stage"
+          ],
+          "detected": [
+            "test.shop.staging_matches_raw",
+            "test.shop.orders_match_stage"
+          ]
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,177 @@
+{
+  "scope": "Synthetic stage records with known generating functions. Compare the local model veto against the same held-out affine check without model advice. Fresh probes are independent of recorded integer inputs. Hidden between-sample faults intentionally evade both. No production validation.",
+  "seed": 239771,
+  "counts": {
+    "clean": {
+      "cases": 100,
+      "modelReview": 0,
+      "plainReview": 0,
+      "modelAbstain": 0,
+      "plainAbstain": 0,
+      "modelFreshFailures": 0,
+      "plainFreshFailures": 0,
+      "modelVetoes": 0,
+      "modelVetoReasons": {}
+    },
+    "offset": {
+      "cases": 100,
+      "modelReview": 100,
+      "plainReview": 100,
+      "modelAbstain": 0,
+      "plainAbstain": 0,
+      "modelFreshFailures": 0,
+      "plainFreshFailures": 0,
+      "modelVetoes": 0,
+      "modelVetoReasons": {}
+    },
+    "scale": {
+      "cases": 100,
+      "modelReview": 100,
+      "plainReview": 100,
+      "modelAbstain": 0,
+      "plainAbstain": 0,
+      "modelFreshFailures": 0,
+      "plainFreshFailures": 0,
+      "modelVetoes": 0,
+      "modelVetoReasons": {}
+    },
+    "affine": {
+      "cases": 100,
+      "modelReview": 100,
+      "plainReview": 100,
+      "modelAbstain": 0,
+      "plainAbstain": 0,
+      "modelFreshFailures": 0,
+      "plainFreshFailures": 0,
+      "modelVetoes": 0,
+      "modelVetoReasons": {}
+    },
+    "nonlinear": {
+      "cases": 100,
+      "modelReview": 0,
+      "plainReview": 0,
+      "modelAbstain": 100,
+      "plainAbstain": 100,
+      "modelFreshFailures": 0,
+      "plainFreshFailures": 0,
+      "modelVetoes": 0,
+      "modelVetoReasons": {}
+    },
+    "holdout fault": {
+      "cases": 100,
+      "modelReview": 0,
+      "plainReview": 0,
+      "modelAbstain": 100,
+      "plainAbstain": 100,
+      "modelFreshFailures": 0,
+      "plainFreshFailures": 0,
+      "modelVetoes": 0,
+      "modelVetoReasons": {}
+    },
+    "broken link": {
+      "cases": 100,
+      "modelReview": 0,
+      "plainReview": 0,
+      "modelAbstain": 0,
+      "plainAbstain": 0,
+      "modelFreshFailures": 0,
+      "plainFreshFailures": 0,
+      "modelVetoes": 0,
+      "modelVetoReasons": {}
+    },
+    "constant": {
+      "cases": 100,
+      "modelReview": 0,
+      "plainReview": 0,
+      "modelAbstain": 100,
+      "plainAbstain": 100,
+      "modelFreshFailures": 0,
+      "plainFreshFailures": 0,
+      "modelVetoes": 0,
+      "modelVetoReasons": {}
+    },
+    "hidden between samples": {
+      "cases": 100,
+      "modelReview": 100,
+      "plainReview": 100,
+      "modelAbstain": 0,
+      "plainAbstain": 0,
+      "modelFreshFailures": 100,
+      "plainFreshFailures": 100,
+      "modelVetoes": 0,
+      "modelVetoReasons": {}
+    }
+  },
+  "jaffle": [
+    {
+      "stage": "Upstream staging SQL",
+      "state": "review",
+      "validation": {
+        "trainingRows": 76,
+        "holdoutRows": 37,
+        "trainingMatches": 76,
+        "holdoutMatches": 37,
+        "correctionMatches": 37
+      },
+      "model": {
+        "state": "advisory",
+        "label": "offset",
+        "confidence": 0.9619703232417073,
+        "probabilities": {
+          "offset": 0.9619703232417073,
+          "scale": 0.0000016949883672741447,
+          "affine": 0.035951720899798555,
+          "nonlinear": 0.0020762608701269656
+        },
+        "note": "Synthetic-trained model advice only. Confidence is uncalibrated."
+      },
+      "proposal": {
+        "scale": 0.9999999999999998,
+        "offset": -0.49999999999999634,
+        "requiresHumanApproval": true,
+        "validInputRange": [
+          0,
+          3000
+        ]
+      }
+    },
+    {
+      "stage": "Local adjustment",
+      "state": "review",
+      "validation": {
+        "trainingRows": 76,
+        "holdoutRows": 37,
+        "trainingMatches": 76,
+        "holdoutMatches": 37,
+        "correctionMatches": 37
+      },
+      "model": {
+        "state": "advisory",
+        "label": "offset",
+        "confidence": 0.9619703232417073,
+        "probabilities": {
+          "offset": 0.9619703232417073,
+          "scale": 0.0000016949883672741447,
+          "affine": 0.035951720899798555,
+          "nonlinear": 0.0020762608701269656
+        },
+        "note": "Synthetic-trained model advice only. Confidence is uncalibrated."
+      },
+      "proposal": {
+        "scale": 1,
+        "offset": 0.4999999999999982,
+        "requiresHumanApproval": true,
+        "validInputRange": [
+          0.5,
+          30.5
+        ]
+      }
+    },
+    {
+      "stage": "Local export",
+      "state": "not needed",
+      "model": null,
+      "proposal": null
+    }
+  ]
+}

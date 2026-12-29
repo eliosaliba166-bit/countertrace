@@ -1,0 +1,8 @@
+{
+  "contract": { "columns": ["a"], "min": 0, "max": 100, "expected": "a*10" },
+  "stages": [
+    { "name": "staging_cast", "expression": "floor(a/10)", "expectedExpression": "a" },
+    { "name": "mart_sum", "expression": "a*10", "expectedExpression": "a*10" }
+  ],
+  "inputs": [{ "a": 15 }]
+}

@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","title":"Probe trace","type":"object","required":["schemaVersion","events"],"properties":{"schemaVersion":{"const":1},"events":{"type":"array","items":{"type":"object"}}},"additionalProperties":true}

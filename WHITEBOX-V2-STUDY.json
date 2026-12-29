@@ -1,0 +1,4418 @@
+{
+  "scope": "Controlled authored SQL expressions. The retrospective set informed v2. New cases are synthetic and share the same author. Nonlinear predicates may be missed. Calls exclude static parsing cost.",
+  "freezeSha256": "5d40ee1720300afe1a93e9d8a4c24ac8c4b8fc85b7d90e2d2d397d53a5e55208",
+  "summary": [
+    {
+      "cohort": "retrospective",
+      "budget": 4,
+      "faults": 30,
+      "v1": {
+        "detected": 12,
+        "calls": 88
+      },
+      "v2": {
+        "detected": 30,
+        "calls": 34
+      },
+      "blackBox": {
+        "detected": 6,
+        "calls": 115
+      },
+      "falseAlarms": 0
+    },
+    {
+      "cohort": "retrospective",
+      "budget": 8,
+      "faults": 30,
+      "v1": {
+        "detected": 19,
+        "calls": 143
+      },
+      "v2": {
+        "detected": 30,
+        "calls": 38
+      },
+      "blackBox": {
+        "detected": 6,
+        "calls": 215
+      },
+      "falseAlarms": 0
+    },
+    {
+      "cohort": "retrospective",
+      "budget": 16,
+      "faults": 30,
+      "v1": {
+        "detected": 19,
+        "calls": 239
+      },
+      "v2": {
+        "detected": 30,
+        "calls": 46
+      },
+      "blackBox": {
+        "detected": 6,
+        "calls": 415
+      },
+      "falseAlarms": 0
+    },
+    {
+      "cohort": "new-authored",
+      "budget": 4,
+      "faults": 30,
+      "v1": {
+        "detected": 0,
+        "calls": 124
+      },
+      "v2": {
+        "detected": 18,
+        "calls": 70
+      },
+      "blackBox": {
+        "detected": 0,
+        "calls": 124
+      },
+      "falseAlarms": 0
+    },
+    {
+      "cohort": "new-authored",
+      "budget": 8,
+      "faults": 30,
+      "v1": {
+        "detected": 0,
+        "calls": 248
+      },
+      "v2": {
+        "detected": 18,
+        "calls": 122
+      },
+      "blackBox": {
+        "detected": 0,
+        "calls": 248
+      },
+      "falseAlarms": 0
+    },
+    {
+      "cohort": "new-authored",
+      "budget": 16,
+      "faults": 30,
+      "v1": {
+        "detected": 0,
+        "calls": 496
+      },
+      "v2": {
+        "detected": 18,
+        "calls": 226
+      },
+      "blackBox": {
+        "detected": 0,
+        "calls": 496
+      },
+      "falseAlarms": 0
+    }
+  ],
+  "rows": [
+    {
+      "cohort": "retrospective",
+      "id": "clean",
+      "fault": false,
+      "budget": 4,
+      "v1": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v2": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 4
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "clean",
+      "fault": false,
+      "budget": 8,
+      "v1": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 8
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "clean",
+      "fault": false,
+      "budget": 16,
+      "v1": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 16
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "range-1",
+      "fault": true,
+      "budget": 4,
+      "v1": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2831,
+          1911
+        ]
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2851,
+          1911
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 4
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "range-1",
+      "fault": true,
+      "budget": 8,
+      "v1": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2831,
+          1911
+        ]
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2851,
+          1911
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 8
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "range-1",
+      "fault": true,
+      "budget": 16,
+      "v1": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2831,
+          1911
+        ]
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2851,
+          1911
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 16
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "point-1",
+      "fault": true,
+      "budget": 4,
+      "v1": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2831,
+          1911
+        ]
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2831,
+          1911
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 4
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "point-1",
+      "fault": true,
+      "budget": 8,
+      "v1": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2831,
+          1911
+        ]
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2831,
+          1911
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 8
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "point-1",
+      "fault": true,
+      "budget": 16,
+      "v1": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2831,
+          1911
+        ]
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2831,
+          1911
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 16
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "threshold-1",
+      "fault": true,
+      "budget": 4,
+      "v1": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          10000,
+          1911
+        ]
+      },
+      "blackBox": {
+        "detected": true,
+        "calls": 1
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "threshold-1",
+      "fault": true,
+      "budget": 8,
+      "v1": {
+        "detected": true,
+        "calls": 5,
+        "witness": [
+          2832,
+          1911
+        ]
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          10000,
+          1911
+        ]
+      },
+      "blackBox": {
+        "detected": true,
+        "calls": 1
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "threshold-1",
+      "fault": true,
+      "budget": 16,
+      "v1": {
+        "detected": true,
+        "calls": 5,
+        "witness": [
+          2832,
+          1911
+        ]
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          10000,
+          1911
+        ]
+      },
+      "blackBox": {
+        "detected": true,
+        "calls": 1
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "sum-gate-1",
+      "fault": true,
+      "budget": 4,
+      "v1": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4742,
+          0
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 4
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "sum-gate-1",
+      "fault": true,
+      "budget": 8,
+      "v1": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4742,
+          0
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 8
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "sum-gate-1",
+      "fault": true,
+      "budget": 16,
+      "v1": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4742,
+          0
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 16
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "mod-gate-1",
+      "fault": true,
+      "budget": 4,
+      "v1": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          5000,
+          1911
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 4
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "mod-gate-1",
+      "fault": true,
+      "budget": 8,
+      "v1": {
+        "detected": true,
+        "calls": 5,
+        "witness": [
+          5000,
+          1911
+        ]
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          5000,
+          1911
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 8
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "mod-gate-1",
+      "fault": true,
+      "budget": 16,
+      "v1": {
+        "detected": true,
+        "calls": 5,
+        "witness": [
+          5000,
+          1911
+        ]
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          5000,
+          1911
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 16
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "range-2",
+      "fault": true,
+      "budget": 4,
+      "v1": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3562,
+          2722
+        ]
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3582,
+          2722
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 4
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "range-2",
+      "fault": true,
+      "budget": 8,
+      "v1": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3562,
+          2722
+        ]
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3582,
+          2722
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 8
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "range-2",
+      "fault": true,
+      "budget": 16,
+      "v1": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3562,
+          2722
+        ]
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3582,
+          2722
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 16
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "point-2",
+      "fault": true,
+      "budget": 4,
+      "v1": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3562,
+          2722
+        ]
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3562,
+          2722
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 4
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "point-2",
+      "fault": true,
+      "budget": 8,
+      "v1": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3562,
+          2722
+        ]
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3562,
+          2722
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 8
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "point-2",
+      "fault": true,
+      "budget": 16,
+      "v1": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3562,
+          2722
+        ]
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3562,
+          2722
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 16
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "threshold-2",
+      "fault": true,
+      "budget": 4,
+      "v1": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          10000,
+          2722
+        ]
+      },
+      "blackBox": {
+        "detected": true,
+        "calls": 1
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "threshold-2",
+      "fault": true,
+      "budget": 8,
+      "v1": {
+        "detected": true,
+        "calls": 5,
+        "witness": [
+          3563,
+          2722
+        ]
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          10000,
+          2722
+        ]
+      },
+      "blackBox": {
+        "detected": true,
+        "calls": 1
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "threshold-2",
+      "fault": true,
+      "budget": 16,
+      "v1": {
+        "detected": true,
+        "calls": 5,
+        "witness": [
+          3563,
+          2722
+        ]
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          10000,
+          2722
+        ]
+      },
+      "blackBox": {
+        "detected": true,
+        "calls": 1
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "sum-gate-2",
+      "fault": true,
+      "budget": 4,
+      "v1": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6284,
+          0
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 4
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "sum-gate-2",
+      "fault": true,
+      "budget": 8,
+      "v1": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6284,
+          0
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 8
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "sum-gate-2",
+      "fault": true,
+      "budget": 16,
+      "v1": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6284,
+          0
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 16
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "mod-gate-2",
+      "fault": true,
+      "budget": 4,
+      "v1": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          209,
+          2722
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 4
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "mod-gate-2",
+      "fault": true,
+      "budget": 8,
+      "v1": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          209,
+          2722
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 8
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "mod-gate-2",
+      "fault": true,
+      "budget": 16,
+      "v1": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          209,
+          2722
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 16
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "range-3",
+      "fault": true,
+      "budget": 4,
+      "v1": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4293,
+          3533
+        ]
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4313,
+          3533
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 4
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "range-3",
+      "fault": true,
+      "budget": 8,
+      "v1": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4293,
+          3533
+        ]
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4313,
+          3533
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 8
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "range-3",
+      "fault": true,
+      "budget": 16,
+      "v1": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4293,
+          3533
+        ]
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4313,
+          3533
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 16
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "point-3",
+      "fault": true,
+      "budget": 4,
+      "v1": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4293,
+          3533
+        ]
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4293,
+          3533
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 4
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "point-3",
+      "fault": true,
+      "budget": 8,
+      "v1": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4293,
+          3533
+        ]
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4293,
+          3533
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 8
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "point-3",
+      "fault": true,
+      "budget": 16,
+      "v1": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4293,
+          3533
+        ]
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4293,
+          3533
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 16
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "threshold-3",
+      "fault": true,
+      "budget": 4,
+      "v1": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          10000,
+          3533
+        ]
+      },
+      "blackBox": {
+        "detected": true,
+        "calls": 1
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "threshold-3",
+      "fault": true,
+      "budget": 8,
+      "v1": {
+        "detected": true,
+        "calls": 5,
+        "witness": [
+          4294,
+          3533
+        ]
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          10000,
+          3533
+        ]
+      },
+      "blackBox": {
+        "detected": true,
+        "calls": 1
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "threshold-3",
+      "fault": true,
+      "budget": 16,
+      "v1": {
+        "detected": true,
+        "calls": 5,
+        "witness": [
+          4294,
+          3533
+        ]
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          10000,
+          3533
+        ]
+      },
+      "blackBox": {
+        "detected": true,
+        "calls": 1
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "sum-gate-3",
+      "fault": true,
+      "budget": 4,
+      "v1": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7826,
+          0
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 4
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "sum-gate-3",
+      "fault": true,
+      "budget": 8,
+      "v1": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7826,
+          0
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 8
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "sum-gate-3",
+      "fault": true,
+      "budget": 16,
+      "v1": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7826,
+          0
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 16
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "mod-gate-3",
+      "fault": true,
+      "budget": 4,
+      "v1": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          212,
+          3533
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 4
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "mod-gate-3",
+      "fault": true,
+      "budget": 8,
+      "v1": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          212,
+          3533
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 8
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "mod-gate-3",
+      "fault": true,
+      "budget": 16,
+      "v1": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          212,
+          3533
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 16
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "range-4",
+      "fault": true,
+      "budget": 4,
+      "v1": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          5024,
+          4344
+        ]
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          5044,
+          4344
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 4
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "range-4",
+      "fault": true,
+      "budget": 8,
+      "v1": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          5024,
+          4344
+        ]
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          5044,
+          4344
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 8
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "range-4",
+      "fault": true,
+      "budget": 16,
+      "v1": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          5024,
+          4344
+        ]
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          5044,
+          4344
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 16
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "point-4",
+      "fault": true,
+      "budget": 4,
+      "v1": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          5024,
+          4344
+        ]
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          5024,
+          4344
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 4
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "point-4",
+      "fault": true,
+      "budget": 8,
+      "v1": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          5024,
+          4344
+        ]
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          5024,
+          4344
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 8
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "point-4",
+      "fault": true,
+      "budget": 16,
+      "v1": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          5024,
+          4344
+        ]
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          5024,
+          4344
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 16
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "threshold-4",
+      "fault": true,
+      "budget": 4,
+      "v1": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          10000,
+          4344
+        ]
+      },
+      "blackBox": {
+        "detected": true,
+        "calls": 4
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "threshold-4",
+      "fault": true,
+      "budget": 8,
+      "v1": {
+        "detected": true,
+        "calls": 5,
+        "witness": [
+          5025,
+          4344
+        ]
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          10000,
+          4344
+        ]
+      },
+      "blackBox": {
+        "detected": true,
+        "calls": 4
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "threshold-4",
+      "fault": true,
+      "budget": 16,
+      "v1": {
+        "detected": true,
+        "calls": 5,
+        "witness": [
+          5025,
+          4344
+        ]
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          10000,
+          4344
+        ]
+      },
+      "blackBox": {
+        "detected": true,
+        "calls": 4
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "sum-gate-4",
+      "fault": true,
+      "budget": 4,
+      "v1": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          9368,
+          0
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 4
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "sum-gate-4",
+      "fault": true,
+      "budget": 8,
+      "v1": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          9368,
+          0
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 8
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "sum-gate-4",
+      "fault": true,
+      "budget": 16,
+      "v1": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          9368,
+          0
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 16
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "mod-gate-4",
+      "fault": true,
+      "budget": 4,
+      "v1": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          215,
+          4344
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 4
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "mod-gate-4",
+      "fault": true,
+      "budget": 8,
+      "v1": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          215,
+          4344
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 8
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "mod-gate-4",
+      "fault": true,
+      "budget": 16,
+      "v1": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          215,
+          4344
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 16
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "range-5",
+      "fault": true,
+      "budget": 4,
+      "v1": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          5755,
+          5155
+        ]
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          5775,
+          5155
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 4
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "range-5",
+      "fault": true,
+      "budget": 8,
+      "v1": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          5755,
+          5155
+        ]
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          5775,
+          5155
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 8
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "range-5",
+      "fault": true,
+      "budget": 16,
+      "v1": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          5755,
+          5155
+        ]
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          5775,
+          5155
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 16
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "point-5",
+      "fault": true,
+      "budget": 4,
+      "v1": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          5755,
+          5155
+        ]
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          5755,
+          5155
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 4
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "point-5",
+      "fault": true,
+      "budget": 8,
+      "v1": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          5755,
+          5155
+        ]
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          5755,
+          5155
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 8
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "point-5",
+      "fault": true,
+      "budget": 16,
+      "v1": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          5755,
+          5155
+        ]
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          5755,
+          5155
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 16
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "threshold-5",
+      "fault": true,
+      "budget": 4,
+      "v1": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          10000,
+          5155
+        ]
+      },
+      "blackBox": {
+        "detected": true,
+        "calls": 4
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "threshold-5",
+      "fault": true,
+      "budget": 8,
+      "v1": {
+        "detected": true,
+        "calls": 5,
+        "witness": [
+          5756,
+          5155
+        ]
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          10000,
+          5155
+        ]
+      },
+      "blackBox": {
+        "detected": true,
+        "calls": 4
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "threshold-5",
+      "fault": true,
+      "budget": 16,
+      "v1": {
+        "detected": true,
+        "calls": 5,
+        "witness": [
+          5756,
+          5155
+        ]
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          10000,
+          5155
+        ]
+      },
+      "blackBox": {
+        "detected": true,
+        "calls": 4
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "sum-gate-5",
+      "fault": true,
+      "budget": 4,
+      "v1": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          10000,
+          910
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 4
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "sum-gate-5",
+      "fault": true,
+      "budget": 8,
+      "v1": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          10000,
+          910
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 8
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "sum-gate-5",
+      "fault": true,
+      "budget": 16,
+      "v1": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          10000,
+          910
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 16
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "mod-gate-5",
+      "fault": true,
+      "budget": 4,
+      "v1": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          218,
+          5155
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 4
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "mod-gate-5",
+      "fault": true,
+      "budget": 8,
+      "v1": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          218,
+          5155
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 8
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "mod-gate-5",
+      "fault": true,
+      "budget": 16,
+      "v1": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          218,
+          5155
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 16
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "range-6",
+      "fault": true,
+      "budget": 4,
+      "v1": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6486,
+          5966
+        ]
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6506,
+          5966
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 4
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "range-6",
+      "fault": true,
+      "budget": 8,
+      "v1": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6486,
+          5966
+        ]
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6506,
+          5966
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 8
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "range-6",
+      "fault": true,
+      "budget": 16,
+      "v1": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6486,
+          5966
+        ]
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6506,
+          5966
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 16
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "point-6",
+      "fault": true,
+      "budget": 4,
+      "v1": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6486,
+          5966
+        ]
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6486,
+          5966
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 4
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "point-6",
+      "fault": true,
+      "budget": 8,
+      "v1": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6486,
+          5966
+        ]
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6486,
+          5966
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 8
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "point-6",
+      "fault": true,
+      "budget": 16,
+      "v1": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6486,
+          5966
+        ]
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6486,
+          5966
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 16
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "threshold-6",
+      "fault": true,
+      "budget": 4,
+      "v1": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          10000,
+          5966
+        ]
+      },
+      "blackBox": {
+        "detected": true,
+        "calls": 4
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "threshold-6",
+      "fault": true,
+      "budget": 8,
+      "v1": {
+        "detected": true,
+        "calls": 5,
+        "witness": [
+          6487,
+          5966
+        ]
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          10000,
+          5966
+        ]
+      },
+      "blackBox": {
+        "detected": true,
+        "calls": 4
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "threshold-6",
+      "fault": true,
+      "budget": 16,
+      "v1": {
+        "detected": true,
+        "calls": 5,
+        "witness": [
+          6487,
+          5966
+        ]
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          10000,
+          5966
+        ]
+      },
+      "blackBox": {
+        "detected": true,
+        "calls": 4
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "sum-gate-6",
+      "fault": true,
+      "budget": 4,
+      "v1": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          10000,
+          2452
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 4
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "sum-gate-6",
+      "fault": true,
+      "budget": 8,
+      "v1": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          10000,
+          2452
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 8
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "sum-gate-6",
+      "fault": true,
+      "budget": 16,
+      "v1": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          10000,
+          2452
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 16
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "mod-gate-6",
+      "fault": true,
+      "budget": 4,
+      "v1": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          221,
+          5966
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 4
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "mod-gate-6",
+      "fault": true,
+      "budget": 8,
+      "v1": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          221,
+          5966
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 8
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "mod-gate-6",
+      "fault": true,
+      "budget": 16,
+      "v1": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          221,
+          5966
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 16
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "clean",
+      "fault": false,
+      "budget": 4,
+      "v1": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v2": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 4
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "clean",
+      "fault": false,
+      "budget": 8,
+      "v1": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 8
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "clean",
+      "fault": false,
+      "budget": 16,
+      "v1": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 16
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "weighted-sum-1",
+      "fault": true,
+      "budget": 4,
+      "v1": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4610,
+          1
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 4
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "weighted-sum-1",
+      "fault": true,
+      "budget": 8,
+      "v1": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4610,
+          1
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 8
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "weighted-sum-1",
+      "fault": true,
+      "budget": 16,
+      "v1": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4610,
+          1
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 16
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "difference-1",
+      "fault": true,
+      "budget": 4,
+      "v1": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          10000,
+          8100
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 4
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "difference-1",
+      "fault": true,
+      "budget": 8,
+      "v1": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          10000,
+          8100
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 8
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "difference-1",
+      "fault": true,
+      "budget": 16,
+      "v1": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          10000,
+          8100
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 16
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "modulo-1",
+      "fault": true,
+      "budget": 4,
+      "v1": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          207,
+          1807
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 4
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "modulo-1",
+      "fault": true,
+      "budget": 8,
+      "v1": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          207,
+          1807
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 8
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "modulo-1",
+      "fault": true,
+      "budget": 16,
+      "v1": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          207,
+          1807
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 16
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "linear-range-1",
+      "fault": true,
+      "budget": 4,
+      "v1": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v2": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 4
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "linear-range-1",
+      "fault": true,
+      "budget": 8,
+      "v1": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 8
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "linear-range-1",
+      "fault": true,
+      "budget": 16,
+      "v1": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 16
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "nonlinear-control-1",
+      "fault": true,
+      "budget": 4,
+      "v1": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v2": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 4
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "nonlinear-control-1",
+      "fault": true,
+      "budget": 8,
+      "v1": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 8
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "nonlinear-control-1",
+      "fault": true,
+      "budget": 16,
+      "v1": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 16
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "weighted-sum-2",
+      "fault": true,
+      "budget": 4,
+      "v1": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          5671,
+          0
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 4
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "weighted-sum-2",
+      "fault": true,
+      "budget": 8,
+      "v1": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          5671,
+          0
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 8
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "weighted-sum-2",
+      "fault": true,
+      "budget": 16,
+      "v1": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          5671,
+          0
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 16
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "difference-2",
+      "fault": true,
+      "budget": 4,
+      "v1": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          10000,
+          8400
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 4
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "difference-2",
+      "fault": true,
+      "budget": 8,
+      "v1": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          10000,
+          8400
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 8
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "difference-2",
+      "fault": true,
+      "budget": 16,
+      "v1": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          10000,
+          8400
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 16
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "modulo-2",
+      "fault": true,
+      "budget": 4,
+      "v1": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          210,
+          2714
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 4
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "modulo-2",
+      "fault": true,
+      "budget": 8,
+      "v1": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          210,
+          2714
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 8
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "modulo-2",
+      "fault": true,
+      "budget": 16,
+      "v1": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          210,
+          2714
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 16
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "linear-range-2",
+      "fault": true,
+      "budget": 4,
+      "v1": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v2": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 4
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "linear-range-2",
+      "fault": true,
+      "budget": 8,
+      "v1": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 8
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "linear-range-2",
+      "fault": true,
+      "budget": 16,
+      "v1": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 16
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "nonlinear-control-2",
+      "fault": true,
+      "budget": 4,
+      "v1": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v2": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 4
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "nonlinear-control-2",
+      "fault": true,
+      "budget": 8,
+      "v1": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 8
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "nonlinear-control-2",
+      "fault": true,
+      "budget": 16,
+      "v1": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 16
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "weighted-sum-3",
+      "fault": true,
+      "budget": 4,
+      "v1": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6731,
+          1
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 4
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "weighted-sum-3",
+      "fault": true,
+      "budget": 8,
+      "v1": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6731,
+          1
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 8
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "weighted-sum-3",
+      "fault": true,
+      "budget": 16,
+      "v1": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6731,
+          1
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 16
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "difference-3",
+      "fault": true,
+      "budget": 4,
+      "v1": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          10000,
+          8700
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 4
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "difference-3",
+      "fault": true,
+      "budget": 8,
+      "v1": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          10000,
+          8700
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 8
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "difference-3",
+      "fault": true,
+      "budget": 16,
+      "v1": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          10000,
+          8700
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 16
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "modulo-3",
+      "fault": true,
+      "budget": 4,
+      "v1": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          213,
+          3621
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 4
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "modulo-3",
+      "fault": true,
+      "budget": 8,
+      "v1": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          213,
+          3621
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 8
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "modulo-3",
+      "fault": true,
+      "budget": 16,
+      "v1": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          213,
+          3621
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 16
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "linear-range-3",
+      "fault": true,
+      "budget": 4,
+      "v1": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v2": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 4
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "linear-range-3",
+      "fault": true,
+      "budget": 8,
+      "v1": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 8
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "linear-range-3",
+      "fault": true,
+      "budget": 16,
+      "v1": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 16
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "nonlinear-control-3",
+      "fault": true,
+      "budget": 4,
+      "v1": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v2": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 4
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "nonlinear-control-3",
+      "fault": true,
+      "budget": 8,
+      "v1": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 8
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "nonlinear-control-3",
+      "fault": true,
+      "budget": 16,
+      "v1": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 16
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "weighted-sum-4",
+      "fault": true,
+      "budget": 4,
+      "v1": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7792,
+          0
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 4
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "weighted-sum-4",
+      "fault": true,
+      "budget": 8,
+      "v1": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7792,
+          0
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 8
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "weighted-sum-4",
+      "fault": true,
+      "budget": 16,
+      "v1": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7792,
+          0
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 16
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "difference-4",
+      "fault": true,
+      "budget": 4,
+      "v1": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          10000,
+          9000
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 4
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "difference-4",
+      "fault": true,
+      "budget": 8,
+      "v1": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          10000,
+          9000
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 8
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "difference-4",
+      "fault": true,
+      "budget": 16,
+      "v1": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          10000,
+          9000
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 16
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "modulo-4",
+      "fault": true,
+      "budget": 4,
+      "v1": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          216,
+          4528
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 4
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "modulo-4",
+      "fault": true,
+      "budget": 8,
+      "v1": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          216,
+          4528
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 8
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "modulo-4",
+      "fault": true,
+      "budget": 16,
+      "v1": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          216,
+          4528
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 16
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "linear-range-4",
+      "fault": true,
+      "budget": 4,
+      "v1": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v2": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 4
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "linear-range-4",
+      "fault": true,
+      "budget": 8,
+      "v1": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 8
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "linear-range-4",
+      "fault": true,
+      "budget": 16,
+      "v1": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 16
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "nonlinear-control-4",
+      "fault": true,
+      "budget": 4,
+      "v1": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v2": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 4
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "nonlinear-control-4",
+      "fault": true,
+      "budget": 8,
+      "v1": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 8
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "nonlinear-control-4",
+      "fault": true,
+      "budget": 16,
+      "v1": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 16
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "weighted-sum-5",
+      "fault": true,
+      "budget": 4,
+      "v1": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          8852,
+          1
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 4
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "weighted-sum-5",
+      "fault": true,
+      "budget": 8,
+      "v1": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          8852,
+          1
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 8
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "weighted-sum-5",
+      "fault": true,
+      "budget": 16,
+      "v1": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          8852,
+          1
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 16
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "difference-5",
+      "fault": true,
+      "budget": 4,
+      "v1": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          10000,
+          9300
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 4
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "difference-5",
+      "fault": true,
+      "budget": 8,
+      "v1": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          10000,
+          9300
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 8
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "difference-5",
+      "fault": true,
+      "budget": 16,
+      "v1": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          10000,
+          9300
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 16
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "modulo-5",
+      "fault": true,
+      "budget": 4,
+      "v1": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          219,
+          5435
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 4
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "modulo-5",
+      "fault": true,
+      "budget": 8,
+      "v1": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          219,
+          5435
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 8
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "modulo-5",
+      "fault": true,
+      "budget": 16,
+      "v1": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          219,
+          5435
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 16
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "linear-range-5",
+      "fault": true,
+      "budget": 4,
+      "v1": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v2": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 4
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "linear-range-5",
+      "fault": true,
+      "budget": 8,
+      "v1": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 8
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "linear-range-5",
+      "fault": true,
+      "budget": 16,
+      "v1": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 16
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "nonlinear-control-5",
+      "fault": true,
+      "budget": 4,
+      "v1": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v2": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 4
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "nonlinear-control-5",
+      "fault": true,
+      "budget": 8,
+      "v1": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 8
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "nonlinear-control-5",
+      "fault": true,
+      "budget": 16,
+      "v1": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 16
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "weighted-sum-6",
+      "fault": true,
+      "budget": 4,
+      "v1": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          9913,
+          0
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 4
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "weighted-sum-6",
+      "fault": true,
+      "budget": 8,
+      "v1": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          9913,
+          0
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 8
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "weighted-sum-6",
+      "fault": true,
+      "budget": 16,
+      "v1": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          9913,
+          0
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 16
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "difference-6",
+      "fault": true,
+      "budget": 4,
+      "v1": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          10000,
+          9600
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 4
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "difference-6",
+      "fault": true,
+      "budget": 8,
+      "v1": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          10000,
+          9600
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 8
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "difference-6",
+      "fault": true,
+      "budget": 16,
+      "v1": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          10000,
+          9600
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 16
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "modulo-6",
+      "fault": true,
+      "budget": 4,
+      "v1": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          222,
+          6342
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 4
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "modulo-6",
+      "fault": true,
+      "budget": 8,
+      "v1": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          222,
+          6342
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 8
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "modulo-6",
+      "fault": true,
+      "budget": 16,
+      "v1": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          222,
+          6342
+        ]
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 16
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "linear-range-6",
+      "fault": true,
+      "budget": 4,
+      "v1": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v2": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 4
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "linear-range-6",
+      "fault": true,
+      "budget": 8,
+      "v1": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 8
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "linear-range-6",
+      "fault": true,
+      "budget": 16,
+      "v1": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 16
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "nonlinear-control-6",
+      "fault": true,
+      "budget": 4,
+      "v1": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v2": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 4
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "nonlinear-control-6",
+      "fault": true,
+      "budget": 8,
+      "v1": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 8
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "nonlinear-control-6",
+      "fault": true,
+      "budget": 16,
+      "v1": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "blackBox": {
+        "detected": false,
+        "calls": 16
+      }
+    }
+  ]
+}

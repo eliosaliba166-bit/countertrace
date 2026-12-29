@@ -1,0 +1,309 @@
+{
+  "schemaVersion": 1,
+  "generatedUtc": "2026-12-27T23:29:39.709Z",
+  "environment": {
+    "platform": "win32",
+    "arch": "x64",
+    "node": "v24.16.0",
+    "cpu": "Intel(R) Core(TM) i7-10510U CPU @ 1.80GHz",
+    "cpuCount": 8,
+    "totalMemoryBytes": 21300563968,
+    "runner": "Node.js / PGlite WASM"
+  },
+  "method": {
+    "sizes": [
+      100,
+      1000,
+      10000,
+      100000
+    ],
+    "trialsPerSize": 5,
+    "timeoutMs": 30000,
+    "workload": "SELECT count(*) and mismatch count for actual=a versus expected=a over generate_series(0,N-1)",
+    "timing": "Query latency, excluding PGlite startup and including full candidate evaluation; throughput is N / query latency.",
+    "memory": "Maximum observed Node RSS minus trial starting RSS; 2 ms sampler plus pre/post samples. This is process-level memory, not isolated WASM heap."
+  },
+  "rows": [
+    {
+      "engine": "PGlite (PostgreSQL WASM)",
+      "runner": "Node.js",
+      "candidateCount": 100,
+      "trialsRequested": 5,
+      "trialsCompleted": 5,
+      "latencyMs": {
+        "p50": 1.356,
+        "p95": 2.059,
+        "samples": [
+          2.059,
+          1.314,
+          1.565,
+          1.349,
+          1.356
+        ]
+      },
+      "throughputPerSecond": {
+        "median": 73746.31,
+        "samples": [
+          48567.27,
+          76103.5,
+          63897.76,
+          74128.98,
+          73746.31
+        ]
+      },
+      "peakRssDeltaBytes": 279150592,
+      "peakRssDeltaMiB": 266.22,
+      "failures": [],
+      "samples": [
+        {
+          "trial": 1,
+          "latencyMs": 2.059,
+          "throughputPerSecond": 48567.27,
+          "candidates": 100,
+          "mismatches": 0
+        },
+        {
+          "trial": 2,
+          "latencyMs": 1.314,
+          "throughputPerSecond": 76103.5,
+          "candidates": 100,
+          "mismatches": 0
+        },
+        {
+          "trial": 3,
+          "latencyMs": 1.565,
+          "throughputPerSecond": 63897.76,
+          "candidates": 100,
+          "mismatches": 0
+        },
+        {
+          "trial": 4,
+          "latencyMs": 1.349,
+          "throughputPerSecond": 74128.98,
+          "candidates": 100,
+          "mismatches": 0
+        },
+        {
+          "trial": 5,
+          "latencyMs": 1.356,
+          "throughputPerSecond": 73746.31,
+          "candidates": 100,
+          "mismatches": 0
+        }
+      ],
+      "scope": "End-to-end single PGlite query evaluates the identity contract over generate_series candidates; one fresh in-process PGlite instance per trial."
+    },
+    {
+      "engine": "PGlite (PostgreSQL WASM)",
+      "runner": "Node.js",
+      "candidateCount": 1000,
+      "trialsRequested": 5,
+      "trialsCompleted": 5,
+      "latencyMs": {
+        "p50": 1.563,
+        "p95": 1.893,
+        "samples": [
+          1.505,
+          1.563,
+          1.893,
+          1.707,
+          1.423
+        ]
+      },
+      "throughputPerSecond": {
+        "median": 639795.27,
+        "samples": [
+          664451.83,
+          639795.27,
+          528262.02,
+          585823.08,
+          702740.69
+        ]
+      },
+      "peakRssDeltaBytes": 71077888,
+      "peakRssDeltaMiB": 67.79,
+      "failures": [],
+      "samples": [
+        {
+          "trial": 1,
+          "latencyMs": 1.505,
+          "throughputPerSecond": 664451.83,
+          "candidates": 1000,
+          "mismatches": 0
+        },
+        {
+          "trial": 2,
+          "latencyMs": 1.563,
+          "throughputPerSecond": 639795.27,
+          "candidates": 1000,
+          "mismatches": 0
+        },
+        {
+          "trial": 3,
+          "latencyMs": 1.893,
+          "throughputPerSecond": 528262.02,
+          "candidates": 1000,
+          "mismatches": 0
+        },
+        {
+          "trial": 4,
+          "latencyMs": 1.707,
+          "throughputPerSecond": 585823.08,
+          "candidates": 1000,
+          "mismatches": 0
+        },
+        {
+          "trial": 5,
+          "latencyMs": 1.423,
+          "throughputPerSecond": 702740.69,
+          "candidates": 1000,
+          "mismatches": 0
+        }
+      ],
+      "scope": "End-to-end single PGlite query evaluates the identity contract over generate_series candidates; one fresh in-process PGlite instance per trial."
+    },
+    {
+      "engine": "PGlite (PostgreSQL WASM)",
+      "runner": "Node.js",
+      "candidateCount": 10000,
+      "trialsRequested": 5,
+      "trialsCompleted": 5,
+      "latencyMs": {
+        "p50": 3.475,
+        "p95": 3.947,
+        "samples": [
+          3.722,
+          3.947,
+          3.463,
+          3.125,
+          3.475
+        ]
+      },
+      "throughputPerSecond": {
+        "median": 2877697.84,
+        "samples": [
+          2686727.57,
+          2533569.8,
+          2887669.65,
+          3200000,
+          2877697.84
+        ]
+      },
+      "peakRssDeltaBytes": 446464,
+      "peakRssDeltaMiB": 0.43,
+      "failures": [],
+      "samples": [
+        {
+          "trial": 1,
+          "latencyMs": 3.722,
+          "throughputPerSecond": 2686727.57,
+          "candidates": 10000,
+          "mismatches": 0
+        },
+        {
+          "trial": 2,
+          "latencyMs": 3.947,
+          "throughputPerSecond": 2533569.8,
+          "candidates": 10000,
+          "mismatches": 0
+        },
+        {
+          "trial": 3,
+          "latencyMs": 3.463,
+          "throughputPerSecond": 2887669.65,
+          "candidates": 10000,
+          "mismatches": 0
+        },
+        {
+          "trial": 4,
+          "latencyMs": 3.125,
+          "throughputPerSecond": 3200000,
+          "candidates": 10000,
+          "mismatches": 0
+        },
+        {
+          "trial": 5,
+          "latencyMs": 3.475,
+          "throughputPerSecond": 2877697.84,
+          "candidates": 10000,
+          "mismatches": 0
+        }
+      ],
+      "scope": "End-to-end single PGlite query evaluates the identity contract over generate_series candidates; one fresh in-process PGlite instance per trial."
+    },
+    {
+      "engine": "PGlite (PostgreSQL WASM)",
+      "runner": "Node.js",
+      "candidateCount": 100000,
+      "trialsRequested": 5,
+      "trialsCompleted": 5,
+      "latencyMs": {
+        "p50": 18.12,
+        "p95": 19.028,
+        "samples": [
+          18.036,
+          18.12,
+          17.957,
+          18.722,
+          19.028
+        ]
+      },
+      "throughputPerSecond": {
+        "median": 5518763.8,
+        "samples": [
+          5544466.62,
+          5518763.8,
+          5568858.94,
+          5341309.69,
+          5255413.08
+        ]
+      },
+      "peakRssDeltaBytes": 3526656,
+      "peakRssDeltaMiB": 3.36,
+      "failures": [],
+      "samples": [
+        {
+          "trial": 1,
+          "latencyMs": 18.036,
+          "throughputPerSecond": 5544466.62,
+          "candidates": 100000,
+          "mismatches": 0
+        },
+        {
+          "trial": 2,
+          "latencyMs": 18.12,
+          "throughputPerSecond": 5518763.8,
+          "candidates": 100000,
+          "mismatches": 0
+        },
+        {
+          "trial": 3,
+          "latencyMs": 17.957,
+          "throughputPerSecond": 5568858.94,
+          "candidates": 100000,
+          "mismatches": 0
+        },
+        {
+          "trial": 4,
+          "latencyMs": 18.722,
+          "throughputPerSecond": 5341309.69,
+          "candidates": 100000,
+          "mismatches": 0
+        },
+        {
+          "trial": 5,
+          "latencyMs": 19.028,
+          "throughputPerSecond": 5255413.08,
+          "candidates": 100000,
+          "mismatches": 0
+        }
+      ],
+      "scope": "End-to-end single PGlite query evaluates the identity contract over generate_series candidates; one fresh in-process PGlite instance per trial."
+    }
+  ],
+  "limitations": [
+    "Synthetic identity contract, not relational dbt model execution.",
+    "One machine and process-level RSS; Node baseline and PGlite startup are not included in latency.",
+    "p95 is nearest-rank maximum of five samples."
+  ]
+}

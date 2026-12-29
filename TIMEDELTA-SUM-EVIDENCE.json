@@ -1,0 +1,50 @@
+{
+  "source": "https://github.com/pandas-dev/pandas/issues/66551",
+  "scope": "Local nanosecond Series replay and seeded constructed cases. Overflow cases abstain before running native sum. No upstream fix or production outcome is claimed.",
+  "pandas": "3.0.1",
+  "numpy": "2.3.5",
+  "seed": 824319,
+  "example": {
+    "state": "review",
+    "nativeTicks": "9007199254740992",
+    "guardedTicks": "9007199254740993",
+    "requiresHumanApproval": true
+  },
+  "counts": {
+    "small": {
+      "cases": 100,
+      "nativeMatches": 100,
+      "nativeDiscrepancies": 0,
+      "guardMatches": 100,
+      "guardAbstentions": 0
+    },
+    "large": {
+      "cases": 100,
+      "nativeMatches": 3,
+      "nativeDiscrepancies": 97,
+      "guardMatches": 100,
+      "guardAbstentions": 0
+    },
+    "cancellation": {
+      "cases": 100,
+      "nativeMatches": 2,
+      "nativeDiscrepancies": 98,
+      "guardMatches": 100,
+      "guardAbstentions": 0
+    },
+    "missing": {
+      "cases": 100,
+      "nativeMatches": 100,
+      "nativeDiscrepancies": 0,
+      "guardMatches": 100,
+      "guardAbstentions": 0
+    },
+    "overflow": {
+      "cases": 100,
+      "nativeMatches": 0,
+      "nativeDiscrepancies": 0,
+      "guardMatches": 0,
+      "guardAbstentions": 100
+    }
+  }
+}

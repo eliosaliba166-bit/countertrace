@@ -1,0 +1,188 @@
+{
+  "scope": "Seven locally authored SQLite expressions. The hidden-fault case differs at one unprobed input. This is a controlled study, not independent accuracy evidence.",
+  "declared": 5,
+  "rows": [
+    {
+      "id": "identity",
+      "declared": true,
+      "selection": "candidate",
+      "candidate": "identity",
+      "afterValidation": "candidate",
+      "trace": [
+        {
+          "input": -1501,
+          "output": -1501
+        }
+      ],
+      "validations": [
+        {
+          "input": -101,
+          "output": -101
+        },
+        {
+          "input": -50,
+          "output": -50
+        }
+      ],
+      "hiddenWitness": {
+        "input": 1234,
+        "output": 1234,
+        "stateAfterWitness": "candidate"
+      }
+    },
+    {
+      "id": "scale_tenth",
+      "declared": true,
+      "selection": "candidate",
+      "candidate": "scale_tenth",
+      "afterValidation": "candidate",
+      "trace": [
+        {
+          "input": -1501,
+          "output": -150
+        }
+      ],
+      "validations": [
+        {
+          "input": -101,
+          "output": -10
+        },
+        {
+          "input": -50,
+          "output": -5
+        }
+      ],
+      "hiddenWitness": {
+        "input": 1234,
+        "output": 123,
+        "stateAfterWitness": "candidate"
+      }
+    },
+    {
+      "id": "rounded_dollar",
+      "declared": true,
+      "selection": "candidate",
+      "candidate": "rounded_dollar",
+      "afterValidation": "candidate",
+      "trace": [
+        {
+          "input": -1501,
+          "output": -15
+        }
+      ],
+      "validations": [
+        {
+          "input": -101,
+          "output": -1
+        },
+        {
+          "input": -50,
+          "output": -1
+        }
+      ],
+      "hiddenWitness": {
+        "input": 1234,
+        "output": 10,
+        "stateAfterWitness": "candidate"
+      }
+    },
+    {
+      "id": "offset",
+      "declared": true,
+      "selection": "candidate",
+      "candidate": "offset",
+      "afterValidation": "candidate",
+      "trace": [],
+      "validations": [
+        {
+          "input": -1501,
+          "output": -1401
+        },
+        {
+          "input": -101,
+          "output": -1
+        }
+      ],
+      "hiddenWitness": {
+        "input": 1234,
+        "output": 1334,
+        "stateAfterWitness": "candidate"
+      }
+    },
+    {
+      "id": "threshold",
+      "declared": true,
+      "selection": "candidate",
+      "candidate": "threshold",
+      "afterValidation": "candidate",
+      "trace": [
+        {
+          "input": -1501,
+          "output": 0
+        }
+      ],
+      "validations": [
+        {
+          "input": -101,
+          "output": 0
+        },
+        {
+          "input": -50,
+          "output": 0
+        }
+      ],
+      "hiddenWitness": {
+        "input": 1234,
+        "output": 1234,
+        "stateAfterWitness": "candidate"
+      }
+    },
+    {
+      "id": "unknown_offset",
+      "declared": false,
+      "selection": "abstain",
+      "candidate": null,
+      "afterValidation": "abstain",
+      "trace": [],
+      "validations": [],
+      "hiddenWitness": {
+        "input": 1234,
+        "output": 1371,
+        "stateAfterWitness": null
+      }
+    },
+    {
+      "id": "unknown_hidden",
+      "declared": false,
+      "selection": "candidate",
+      "candidate": "identity",
+      "afterValidation": "candidate",
+      "trace": [
+        {
+          "input": -1501,
+          "output": -1501
+        }
+      ],
+      "validations": [
+        {
+          "input": -101,
+          "output": -101
+        },
+        {
+          "input": -50,
+          "output": -50
+        }
+      ],
+      "hiddenWitness": {
+        "input": 1234,
+        "output": 0,
+        "stateAfterWitness": "abstain"
+      }
+    }
+  ],
+  "dependencies": {
+    "evaluate-declared-probes.mjs": "0372fa4c7e40a1bb9d11f18876bdb4615e0f788424e9b39bcf3dc5b2e27b5c77",
+    "declared-probe-planner.mjs": "9ed9b108b5205a6deb03e67467bf8553131e8284706e1030836f231ae087d54f",
+    "example-declared-probes.json": "b103080094e73e47d7e7e749b398ee9360525b170037eaa35f2ea9625dba1b85"
+  }
+}

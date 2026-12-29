@@ -1,0 +1,9 @@
+{
+  "default": "deny",
+  "readOnlyByDefault": true,
+  "allowedTools": ["verify_sql_transform", "explain_trace", "gate_sql_change", "diff_sql_expressions", "measure_detection_power", "check_change_intent", "check_metamorphic_relations", "verify_sql_pipeline", "inspect_assumptions", "analyze_edit_interactions", "analyze_wave7", "recheck_approval_data", "verify_relational_contract", "propagate_counterexample", "suggest_smallest_fix", "sensitivity_curve", "apply_contract_template"],
+  "allowedSqlForms": ["expression", "select"],
+  "maxDomainSize": 10001,
+  "budgetCaps": { "default": 16 },
+  "humanReviewRisk": 0.8
+}

@@ -1,0 +1,10 @@
+import {readFile} from 'node:fs/promises';
+import assert from 'node:assert/strict';
+import {evaluateAutonomousJoin} from './evaluate-autonomous-join.mjs';
+import {runJoinDemo,renderJoinDemo} from './demo-autonomous-join.mjs';
+const read=n=>readFile(new URL(n,import.meta.url),'utf8');
+assert.deepEqual(JSON.parse(await read('AUTONOMOUS-JOIN-EVIDENCE.json')),await evaluateAutonomousJoin());
+const demo=await runJoinDemo('inner-first');
+assert.deepEqual(JSON.parse(await read('example-autonomous-join.json')),demo);
+assert.equal(await read('example-autonomous-join.html'),renderJoinDemo(demo));
+console.log('Verified local autonomous study and example trace.');

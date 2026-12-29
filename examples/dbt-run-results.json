@@ -1,0 +1,10 @@
+{
+  "metadata": {"invocation_id": "synthetic-run-001"},
+  "results": [
+    {"unique_id": "model.shop.stg_payments", "status": "success"},
+    {"unique_id": "model.shop.orders", "status": "success"},
+    {"unique_id": "model.shop.revenue", "status": "success"},
+    {"unique_id": "test.shop.payment_units", "status": "fail"},
+    {"unique_id": "test.shop.order_totals", "status": "fail"}
+  ]
+}

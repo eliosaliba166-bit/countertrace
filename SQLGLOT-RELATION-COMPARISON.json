@@ -1,0 +1,374 @@
+{
+  "scope": "Scoped table lineage versus regex on pinned public models. Differences are not gold-verified. Unsupported templates are reported.",
+  "sqlglot": "26.33.0",
+  "sourceSha256": {
+    "compare-sqlglot-relations.py": "29cde6590caa62253e0c10f623662ff25b0dd5eb2af409bcae30beb980804c92",
+    "extract-datatrace-static.py": "57e701fa9b8571889b5e58880c8f72aa86b431f1542be4f1edcceae511546605"
+  },
+  "models": [
+    {
+      "project": "ecom",
+      "model": "stg_customers",
+      "legacy": [
+        "raw_customers"
+      ],
+      "scoped": [
+        "raw_customers"
+      ],
+      "error": null
+    },
+    {
+      "project": "ecom",
+      "model": "stg_orders",
+      "legacy": [
+        "raw_orders"
+      ],
+      "scoped": [
+        "raw_orders"
+      ],
+      "error": null
+    },
+    {
+      "project": "ecom",
+      "model": "stg_payments",
+      "legacy": [
+        "raw_payments"
+      ],
+      "scoped": [
+        "raw_payments"
+      ],
+      "error": null
+    },
+    {
+      "project": "ecom",
+      "model": "fct_orders",
+      "legacy": [
+        "stg_orders",
+        "stg_customers",
+        "stg_payments"
+      ],
+      "scoped": [
+        "stg_orders",
+        "stg_customers",
+        "stg_payments"
+      ],
+      "error": null
+    },
+    {
+      "project": "ecom",
+      "model": "dim_customers",
+      "legacy": [
+        "stg_customers",
+        "stg_orders"
+      ],
+      "scoped": [
+        "stg_customers",
+        "stg_orders"
+      ],
+      "error": null
+    },
+    {
+      "project": "retails",
+      "model": "stg_customer",
+      "legacy": [
+        "customer"
+      ],
+      "scoped": [
+        "customer"
+      ],
+      "error": null
+    },
+    {
+      "project": "retails",
+      "model": "stg_orders",
+      "legacy": [
+        "orders"
+      ],
+      "scoped": [
+        "orders"
+      ],
+      "error": null
+    },
+    {
+      "project": "retails",
+      "model": "stg_nation",
+      "legacy": [
+        "nation"
+      ],
+      "scoped": [
+        "nation"
+      ],
+      "error": null
+    },
+    {
+      "project": "retails",
+      "model": "stg_supplier",
+      "legacy": [
+        "supplier"
+      ],
+      "scoped": [
+        "supplier"
+      ],
+      "error": null
+    },
+    {
+      "project": "retails",
+      "model": "fct_customer",
+      "legacy": [
+        "stg_customer",
+        "stg_nation",
+        "stg_orders"
+      ],
+      "scoped": [
+        "stg_customer",
+        "stg_nation",
+        "stg_orders"
+      ],
+      "error": null
+    },
+    {
+      "project": "retails",
+      "model": "dim_nation",
+      "legacy": [
+        "stg_customer",
+        "stg_supplier",
+        "stg_nation",
+        "region"
+      ],
+      "scoped": [
+        "stg_customer",
+        "stg_supplier",
+        "stg_nation",
+        "region"
+      ],
+      "error": null
+    },
+    {
+      "project": "warehouse",
+      "model": "stg_customers",
+      "legacy": [
+        "raw_customers"
+      ],
+      "scoped": [
+        "raw_customers"
+      ],
+      "error": null
+    },
+    {
+      "project": "warehouse",
+      "model": "stg_invoices",
+      "legacy": [
+        "raw_invoices"
+      ],
+      "scoped": [
+        "raw_invoices"
+      ],
+      "error": null
+    },
+    {
+      "project": "warehouse",
+      "model": "stg_payments",
+      "legacy": [
+        "raw_payments"
+      ],
+      "scoped": [
+        "raw_payments"
+      ],
+      "error": null
+    },
+    {
+      "project": "warehouse",
+      "model": "int_invoice_payments",
+      "legacy": [
+        "stg_invoices",
+        "stg_payments"
+      ],
+      "scoped": [
+        "stg_invoices",
+        "stg_payments"
+      ],
+      "error": null
+    },
+    {
+      "project": "warehouse",
+      "model": "fct_invoices",
+      "legacy": [
+        "int_invoice_payments",
+        "stg_customers"
+      ],
+      "scoped": [
+        "int_invoice_payments",
+        "stg_customers"
+      ],
+      "error": null
+    },
+    {
+      "project": "warehouse",
+      "model": "dim_customers",
+      "legacy": [
+        "stg_customers",
+        "fct_invoices"
+      ],
+      "scoped": [
+        "stg_customers",
+        "fct_invoices"
+      ],
+      "error": null
+    }
+  ],
+  "projects": {
+    "ecom": {
+      "models": {
+        "stg_customers": [
+          "raw_customers"
+        ],
+        "stg_orders": [
+          "raw_orders"
+        ],
+        "stg_payments": [
+          "raw_payments"
+        ],
+        "fct_orders": [
+          "stg_orders",
+          "stg_customers",
+          "stg_payments"
+        ],
+        "dim_customers": [
+          "stg_customers",
+          "stg_orders"
+        ]
+      },
+      "tests": {
+        "fct_orders__paid_amount_non_negative": "fct_orders",
+        "fct_orders__no_null_customer": "fct_orders",
+        "fct_orders__unique_order_id": "fct_orders",
+        "fct_orders__paid_amount_not_null": "fct_orders",
+        "fct_orders__paid_matches_order": "fct_orders",
+        "dim_customers__row_count": "dim_customers"
+      },
+      "issues": []
+    },
+    "retails": {
+      "models": {
+        "stg_customer": [
+          "customer"
+        ],
+        "stg_orders": [
+          "orders"
+        ],
+        "stg_nation": [
+          "nation"
+        ],
+        "stg_supplier": [
+          "supplier"
+        ],
+        "fct_customer": [
+          "stg_customer",
+          "stg_nation",
+          "stg_orders"
+        ],
+        "dim_nation": [
+          "stg_customer",
+          "stg_supplier",
+          "stg_nation",
+          "region"
+        ]
+      },
+      "tests": {
+        "fct_customer__no_null_name": "fct_customer",
+        "fct_customer__unique_custkey": "fct_customer",
+        "fct_customer__spend_non_negative": "fct_customer",
+        "fct_customer__row_count": "fct_customer",
+        "dim_nation__row_count": "dim_nation"
+      },
+      "issues": []
+    },
+    "warehouse": {
+      "models": {
+        "stg_customers": [
+          "raw_customers"
+        ],
+        "stg_invoices": [
+          "raw_invoices"
+        ],
+        "stg_payments": [
+          "raw_payments"
+        ],
+        "int_invoice_payments": [
+          "stg_invoices",
+          "stg_payments"
+        ],
+        "fct_invoices": [
+          "int_invoice_payments",
+          "stg_customers"
+        ],
+        "dim_customers": [
+          "stg_customers",
+          "fct_invoices"
+        ]
+      },
+      "tests": {
+        "fct_invoices__country_not_null": "fct_invoices",
+        "fct_invoices__unique_invoice": "fct_invoices",
+        "fct_invoices__paid_not_null": "fct_invoices",
+        "fct_invoices__paid_le_invoiced": "fct_invoices",
+        "dim_customers__row_count": "dim_customers"
+      },
+      "issues": [
+        {
+          "id": "DATA-388",
+          "status": "open",
+          "title": "Missing country on some customers after CRM connector upgrade",
+          "body": "Since we swapped the CRM source connector last week, a chunk of customers show a blank region on the exec dashboard. Looks like the country field isn't coming through from the raw customer feed for some rows. Started right after the connector change.",
+          "mentions": [
+            "table:raw_customers",
+            "model:stg_customers"
+          ]
+        },
+        {
+          "id": "DATA-417",
+          "status": "open",
+          "title": "EU paid revenue looks ~2x since billing migration",
+          "body": "Finance flagged that paid totals are roughly double the invoiced amounts for many accounts since the billing/payments migration. Smells like duplicated payment rows or a bad join in the invoice/payments rollup. Reconciliation (paid vs invoiced) is off.",
+          "mentions": [
+            "model:int_invoice_payments",
+            "table:raw_payments"
+          ]
+        },
+        {
+          "id": "DATA-431",
+          "status": "closed",
+          "title": "January revenue dip in early-2024 monthly report",
+          "body": "Monthly revenue dropped for Jan 2024 after someone tightened a staging date filter on invoices. January invoices may be getting excluded upstream.",
+          "mentions": [
+            "model:stg_invoices"
+          ]
+        },
+        {
+          "id": "DATA-405",
+          "status": "closed",
+          "title": "Dashboard color theme inconsistent on mobile",
+          "body": "Unrelated front-end ticket; the revenue tiles use the old palette.",
+          "mentions": []
+        },
+        {
+          "id": "DATA-452",
+          "status": "open",
+          "title": "Some customers show inflated invoice counts and lifetime paid",
+          "body": "A handful of customers show far more invoices and higher lifetime paid than they actually have since the latest CRM load. The per-customer rollups look like they are double-counting for those accounts, and the usual safeguards did not flag anything.",
+          "mentions": [
+            "model:stg_customers"
+          ]
+        }
+      ]
+    }
+  },
+  "apiChecks": {
+    "cteRelations": [
+      "payments"
+    ],
+    "qualified": "WITH t AS (SELECT payments.amount AS amount FROM payments AS payments) SELECT t.amount AS amount FROM t AS t",
+    "lineageNodes": 3,
+    "diffEdits": 7
+  }
+}

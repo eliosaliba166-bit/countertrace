@@ -1,0 +1,47 @@
+{
+  "scope": "480 constructed SQLite fixtures. Totals-only SQL lacks contribution checks by design. Lineage-aware SQL checks the same contract. No production impact or uniqueness claim.",
+  "results": {
+    "clean": {
+      "cases": 80,
+      "productFlags": 0,
+      "totalsSqlFlags": 0,
+      "lineageSqlFlags": 0,
+      "masked": 0
+    },
+    "offset contributions": {
+      "cases": 80,
+      "productFlags": 80,
+      "totalsSqlFlags": 0,
+      "lineageSqlFlags": 80,
+      "masked": 80
+    },
+    "swap groups": {
+      "cases": 80,
+      "productFlags": 80,
+      "totalsSqlFlags": 0,
+      "lineageSqlFlags": 80,
+      "masked": 80
+    },
+    "duplicate and omit": {
+      "cases": 80,
+      "productFlags": 80,
+      "totalsSqlFlags": 0,
+      "lineageSqlFlags": 80,
+      "masked": 80
+    },
+    "missing output": {
+      "cases": 80,
+      "productFlags": 80,
+      "totalsSqlFlags": 80,
+      "lineageSqlFlags": 80,
+      "masked": 0
+    },
+    "wrong total": {
+      "cases": 80,
+      "productFlags": 80,
+      "totalsSqlFlags": 80,
+      "lineageSqlFlags": 80,
+      "masked": 0
+    }
+  }
+}

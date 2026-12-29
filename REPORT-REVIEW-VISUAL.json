@@ -1,0 +1,94 @@
+{
+  "scope": "Headless local Chromium rendering and form submission. No human usability evaluation.",
+  "images": [
+    {
+      "name": "report-review-control-1440.png",
+      "width": 1440,
+      "height": 900,
+      "sha256": "66fcddd7bd4114a02b683ce7b5a3e25663fe18fc06f96fd2f3b2b8d504719759"
+    },
+    {
+      "name": "report-review-review-1440.png",
+      "width": 1440,
+      "height": 900,
+      "sha256": "876314824833b195bd721e0b816a29706e65e1c3156eb60bca37f25309ada8b2"
+    },
+    {
+      "name": "report-review-snapshot-1440.png",
+      "width": 1440,
+      "height": 900,
+      "sha256": "3fcc38281e2c1bef61172dfcb9bb6267cf02caef6729d61dadb87b9152827b7e"
+    },
+    {
+      "name": "report-review-control-390.png",
+      "width": 390,
+      "height": 900,
+      "sha256": "853181947e5bf6a2172b482fd6bbf677fb142683f6f19a9f4ac147beb671158d"
+    },
+    {
+      "name": "report-review-review-390.png",
+      "width": 390,
+      "height": 900,
+      "sha256": "db5a89f46aec276b3641ca85330dd4b1fc99487b2fadcaaac5f88c72ed5e7fd6"
+    },
+    {
+      "name": "report-review-snapshot-390.png",
+      "width": 390,
+      "height": 900,
+      "sha256": "a7c23fe904ffcecd2e43e5cd3cdf1d098a9e0183f0bfb5052616e80aaa304485"
+    }
+  ],
+  "checks": [
+    {
+      "width": 1440,
+      "state": "control",
+      "overflow": false,
+      "form": true,
+      "result": "Declared shape observed"
+    },
+    {
+      "width": 1440,
+      "state": "review",
+      "overflow": false,
+      "form": true,
+      "result": "Review required"
+    },
+    {
+      "width": 1440,
+      "state": "snapshot",
+      "overflow": false,
+      "form": true,
+      "result": "Changes require review"
+    },
+    {
+      "width": 390,
+      "state": "control",
+      "overflow": false,
+      "form": true,
+      "result": "Declared shape observed"
+    },
+    {
+      "width": 390,
+      "state": "review",
+      "overflow": false,
+      "form": true,
+      "result": "Review required"
+    },
+    {
+      "width": 390,
+      "state": "snapshot",
+      "overflow": false,
+      "form": true,
+      "result": "Changes require review"
+    }
+  ],
+  "sourceHashes": {
+    "report-review-server.py": "fbb6012ae7f9a6c19879d6f9eee5342e1e28b7d0baa950e340a5304056d904fd",
+    "audit-report-contract.py": "f2a4eb48f42fb56555e8889567002a481b10accce6836425fb2631697b5860c2",
+    "example-report-contract.sql": "671a0583489903bc9910e27ca7eca4b051da0933c445fc58a6406891d805104c",
+    "example-report-contract.json": "7d73d599fb4c9c4ca0e00167190c5cb01ea183c815aea915930f19bd0e1748d4",
+    "capture-report-review.mjs": "f789dd7147cb832f50ad32e29228dac991365ae387c75860c8490d965a0cfcb5",
+    "sql-snapshot-review.py": "acc33ca4a1b6370185f540b541c3243d799d23e537abf679ed454b5bb4f0c8f3",
+    "JAFFLE-SNAPSHOT-BEHAVIOR.json": "f2c6d758dcde0779a67d3123bf4c255a651eef39adac9fa62d7f15434888edac"
+  }
+}

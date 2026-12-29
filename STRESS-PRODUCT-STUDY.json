@@ -1,0 +1,3018 @@
+{
+  "scope": "Seeded authored stress test. Shared generator and policy author. Not production data.",
+  "freezeSha256": "a8906b2fccd57484da7517d1fd6b23fcc303454c49775292d7bfa52f322c515f",
+  "summary": [
+    {
+      "budget": 8,
+      "family": "product",
+      "faults": 16,
+      "v2": {
+        "detected": 0,
+        "calls": 128
+      },
+      "v4": {
+        "detected": 16,
+        "calls": 16
+      }
+    },
+    {
+      "budget": 8,
+      "family": "range",
+      "faults": 16,
+      "v2": {
+        "detected": 0,
+        "calls": 128
+      },
+      "v4": {
+        "detected": 16,
+        "calls": 16
+      }
+    },
+    {
+      "budget": 8,
+      "family": "modulo",
+      "faults": 16,
+      "v2": {
+        "detected": 0,
+        "calls": 128
+      },
+      "v4": {
+        "detected": 16,
+        "calls": 16
+      }
+    },
+    {
+      "budget": 8,
+      "family": "square",
+      "faults": 16,
+      "v2": {
+        "detected": 0,
+        "calls": 128
+      },
+      "v4": {
+        "detected": 0,
+        "calls": 128
+      }
+    },
+    {
+      "budget": 8,
+      "family": "negative",
+      "faults": 16,
+      "v2": {
+        "detected": 16,
+        "calls": 16
+      },
+      "v4": {
+        "detected": 16,
+        "calls": 16
+      }
+    },
+    {
+      "budget": 16,
+      "family": "product",
+      "faults": 16,
+      "v2": {
+        "detected": 0,
+        "calls": 256
+      },
+      "v4": {
+        "detected": 16,
+        "calls": 16
+      }
+    },
+    {
+      "budget": 16,
+      "family": "range",
+      "faults": 16,
+      "v2": {
+        "detected": 0,
+        "calls": 256
+      },
+      "v4": {
+        "detected": 16,
+        "calls": 16
+      }
+    },
+    {
+      "budget": 16,
+      "family": "modulo",
+      "faults": 16,
+      "v2": {
+        "detected": 0,
+        "calls": 256
+      },
+      "v4": {
+        "detected": 16,
+        "calls": 16
+      }
+    },
+    {
+      "budget": 16,
+      "family": "square",
+      "faults": 16,
+      "v2": {
+        "detected": 0,
+        "calls": 256
+      },
+      "v4": {
+        "detected": 0,
+        "calls": 256
+      }
+    },
+    {
+      "budget": 16,
+      "family": "negative",
+      "faults": 16,
+      "v2": {
+        "detected": 16,
+        "calls": 16
+      },
+      "v4": {
+        "detected": 16,
+        "calls": 16
+      }
+    }
+  ],
+  "rows": [
+    {
+      "id": "product-0",
+      "family": "product",
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          9696,
+          6825
+        ]
+      }
+    },
+    {
+      "id": "product-0",
+      "family": "product",
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          9696,
+          6825
+        ]
+      }
+    },
+    {
+      "id": "range-0",
+      "family": "range",
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          8190,
+          8080
+        ]
+      }
+    },
+    {
+      "id": "range-0",
+      "family": "range",
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          8190,
+          8080
+        ]
+      }
+    },
+    {
+      "id": "modulo-0",
+      "family": "modulo",
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          8190,
+          8080
+        ]
+      }
+    },
+    {
+      "id": "modulo-0",
+      "family": "modulo",
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          8190,
+          8080
+        ]
+      }
+    },
+    {
+      "id": "square-0",
+      "family": "square",
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      }
+    },
+    {
+      "id": "square-0",
+      "family": "square",
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      }
+    },
+    {
+      "id": "negative-0",
+      "family": "negative",
+      "budget": 8,
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          8190,
+          8080
+        ]
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          8190,
+          8080
+        ]
+      }
+    },
+    {
+      "id": "negative-0",
+      "family": "negative",
+      "budget": 16,
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          8190,
+          8080
+        ]
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          8190,
+          8080
+        ]
+      }
+    },
+    {
+      "id": "product-1",
+      "family": "product",
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          8078,
+          3249
+        ]
+      }
+    },
+    {
+      "id": "product-1",
+      "family": "product",
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          8078,
+          3249
+        ]
+      }
+    },
+    {
+      "id": "range-1",
+      "family": "range",
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          8078,
+          3249
+        ]
+      }
+    },
+    {
+      "id": "range-1",
+      "family": "range",
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          8078,
+          3249
+        ]
+      }
+    },
+    {
+      "id": "modulo-1",
+      "family": "modulo",
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          8078,
+          3249
+        ]
+      }
+    },
+    {
+      "id": "modulo-1",
+      "family": "modulo",
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          8078,
+          3249
+        ]
+      }
+    },
+    {
+      "id": "square-1",
+      "family": "square",
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      }
+    },
+    {
+      "id": "square-1",
+      "family": "square",
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      }
+    },
+    {
+      "id": "negative-1",
+      "family": "negative",
+      "budget": 8,
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          8078,
+          3249
+        ]
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          8078,
+          3249
+        ]
+      }
+    },
+    {
+      "id": "negative-1",
+      "family": "negative",
+      "budget": 16,
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          8078,
+          3249
+        ]
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          8078,
+          3249
+        ]
+      }
+    },
+    {
+      "id": "product-2",
+      "family": "product",
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          9845,
+          3276
+        ]
+      }
+    },
+    {
+      "id": "product-2",
+      "family": "product",
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          9845,
+          3276
+        ]
+      }
+    },
+    {
+      "id": "range-2",
+      "family": "range",
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6930,
+          4654
+        ]
+      }
+    },
+    {
+      "id": "range-2",
+      "family": "range",
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6930,
+          4654
+        ]
+      }
+    },
+    {
+      "id": "modulo-2",
+      "family": "modulo",
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6930,
+          4654
+        ]
+      }
+    },
+    {
+      "id": "modulo-2",
+      "family": "modulo",
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6930,
+          4654
+        ]
+      }
+    },
+    {
+      "id": "square-2",
+      "family": "square",
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      }
+    },
+    {
+      "id": "square-2",
+      "family": "square",
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      }
+    },
+    {
+      "id": "negative-2",
+      "family": "negative",
+      "budget": 8,
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6930,
+          4654
+        ]
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6930,
+          4654
+        ]
+      }
+    },
+    {
+      "id": "negative-2",
+      "family": "negative",
+      "budget": 16,
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6930,
+          4654
+        ]
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6930,
+          4654
+        ]
+      }
+    },
+    {
+      "id": "product-3",
+      "family": "product",
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3559,
+          553
+        ]
+      }
+    },
+    {
+      "id": "product-3",
+      "family": "product",
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3559,
+          553
+        ]
+      }
+    },
+    {
+      "id": "range-3",
+      "family": "range",
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          553,
+          3559
+        ]
+      }
+    },
+    {
+      "id": "range-3",
+      "family": "range",
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          553,
+          3559
+        ]
+      }
+    },
+    {
+      "id": "modulo-3",
+      "family": "modulo",
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          553,
+          3559
+        ]
+      }
+    },
+    {
+      "id": "modulo-3",
+      "family": "modulo",
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          553,
+          3559
+        ]
+      }
+    },
+    {
+      "id": "square-3",
+      "family": "square",
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      }
+    },
+    {
+      "id": "square-3",
+      "family": "square",
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      }
+    },
+    {
+      "id": "negative-3",
+      "family": "negative",
+      "budget": 8,
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          553,
+          3559
+        ]
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          553,
+          3559
+        ]
+      }
+    },
+    {
+      "id": "negative-3",
+      "family": "negative",
+      "budget": 16,
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          553,
+          3559
+        ]
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          553,
+          3559
+        ]
+      }
+    },
+    {
+      "id": "product-4",
+      "family": "product",
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          8313,
+          7509
+        ]
+      }
+    },
+    {
+      "id": "product-4",
+      "family": "product",
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          8313,
+          7509
+        ]
+      }
+    },
+    {
+      "id": "range-4",
+      "family": "range",
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7509,
+          8313
+        ]
+      }
+    },
+    {
+      "id": "range-4",
+      "family": "range",
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7509,
+          8313
+        ]
+      }
+    },
+    {
+      "id": "modulo-4",
+      "family": "modulo",
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7509,
+          8313
+        ]
+      }
+    },
+    {
+      "id": "modulo-4",
+      "family": "modulo",
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7509,
+          8313
+        ]
+      }
+    },
+    {
+      "id": "square-4",
+      "family": "square",
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      }
+    },
+    {
+      "id": "square-4",
+      "family": "square",
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      }
+    },
+    {
+      "id": "negative-4",
+      "family": "negative",
+      "budget": 8,
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7509,
+          8313
+        ]
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7509,
+          8313
+        ]
+      }
+    },
+    {
+      "id": "negative-4",
+      "family": "negative",
+      "budget": 16,
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7509,
+          8313
+        ]
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7509,
+          8313
+        ]
+      }
+    },
+    {
+      "id": "product-5",
+      "family": "product",
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3713,
+          1915
+        ]
+      }
+    },
+    {
+      "id": "product-5",
+      "family": "product",
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3713,
+          1915
+        ]
+      }
+    },
+    {
+      "id": "range-5",
+      "family": "range",
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          1915,
+          3713
+        ]
+      }
+    },
+    {
+      "id": "range-5",
+      "family": "range",
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          1915,
+          3713
+        ]
+      }
+    },
+    {
+      "id": "modulo-5",
+      "family": "modulo",
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          1915,
+          3713
+        ]
+      }
+    },
+    {
+      "id": "modulo-5",
+      "family": "modulo",
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          1915,
+          3713
+        ]
+      }
+    },
+    {
+      "id": "square-5",
+      "family": "square",
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      }
+    },
+    {
+      "id": "square-5",
+      "family": "square",
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      }
+    },
+    {
+      "id": "negative-5",
+      "family": "negative",
+      "budget": 8,
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          1915,
+          3713
+        ]
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          1915,
+          3713
+        ]
+      }
+    },
+    {
+      "id": "negative-5",
+      "family": "negative",
+      "budget": 16,
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          1915,
+          3713
+        ]
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          1915,
+          3713
+        ]
+      }
+    },
+    {
+      "id": "product-6",
+      "family": "product",
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          5357,
+          4839
+        ]
+      }
+    },
+    {
+      "id": "product-6",
+      "family": "product",
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          5357,
+          4839
+        ]
+      }
+    },
+    {
+      "id": "range-6",
+      "family": "range",
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4839,
+          5357
+        ]
+      }
+    },
+    {
+      "id": "range-6",
+      "family": "range",
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4839,
+          5357
+        ]
+      }
+    },
+    {
+      "id": "modulo-6",
+      "family": "modulo",
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4839,
+          5357
+        ]
+      }
+    },
+    {
+      "id": "modulo-6",
+      "family": "modulo",
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4839,
+          5357
+        ]
+      }
+    },
+    {
+      "id": "square-6",
+      "family": "square",
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      }
+    },
+    {
+      "id": "square-6",
+      "family": "square",
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      }
+    },
+    {
+      "id": "negative-6",
+      "family": "negative",
+      "budget": 8,
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4839,
+          5357
+        ]
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4839,
+          5357
+        ]
+      }
+    },
+    {
+      "id": "negative-6",
+      "family": "negative",
+      "budget": 16,
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4839,
+          5357
+        ]
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4839,
+          5357
+        ]
+      }
+    },
+    {
+      "id": "product-7",
+      "family": "product",
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          9640,
+          3304
+        ]
+      }
+    },
+    {
+      "id": "product-7",
+      "family": "product",
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          9640,
+          3304
+        ]
+      }
+    },
+    {
+      "id": "range-7",
+      "family": "range",
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7712,
+          4130
+        ]
+      }
+    },
+    {
+      "id": "range-7",
+      "family": "range",
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7712,
+          4130
+        ]
+      }
+    },
+    {
+      "id": "modulo-7",
+      "family": "modulo",
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7712,
+          4130
+        ]
+      }
+    },
+    {
+      "id": "modulo-7",
+      "family": "modulo",
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7712,
+          4130
+        ]
+      }
+    },
+    {
+      "id": "square-7",
+      "family": "square",
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      }
+    },
+    {
+      "id": "square-7",
+      "family": "square",
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      }
+    },
+    {
+      "id": "negative-7",
+      "family": "negative",
+      "budget": 8,
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7712,
+          4130
+        ]
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7712,
+          4130
+        ]
+      }
+    },
+    {
+      "id": "negative-7",
+      "family": "negative",
+      "budget": 16,
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7712,
+          4130
+        ]
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7712,
+          4130
+        ]
+      }
+    },
+    {
+      "id": "product-8",
+      "family": "product",
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          9955,
+          1008
+        ]
+      }
+    },
+    {
+      "id": "product-8",
+      "family": "product",
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          9955,
+          1008
+        ]
+      }
+    },
+    {
+      "id": "range-8",
+      "family": "range",
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2896,
+          3465
+        ]
+      }
+    },
+    {
+      "id": "range-8",
+      "family": "range",
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2896,
+          3465
+        ]
+      }
+    },
+    {
+      "id": "modulo-8",
+      "family": "modulo",
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2896,
+          3465
+        ]
+      }
+    },
+    {
+      "id": "modulo-8",
+      "family": "modulo",
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2896,
+          3465
+        ]
+      }
+    },
+    {
+      "id": "square-8",
+      "family": "square",
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      }
+    },
+    {
+      "id": "square-8",
+      "family": "square",
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      }
+    },
+    {
+      "id": "negative-8",
+      "family": "negative",
+      "budget": 8,
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2896,
+          3465
+        ]
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2896,
+          3465
+        ]
+      }
+    },
+    {
+      "id": "negative-8",
+      "family": "negative",
+      "budget": 16,
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2896,
+          3465
+        ]
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2896,
+          3465
+        ]
+      }
+    },
+    {
+      "id": "product-9",
+      "family": "product",
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          8474,
+          608
+        ]
+      }
+    },
+    {
+      "id": "product-9",
+      "family": "product",
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          8474,
+          608
+        ]
+      }
+    },
+    {
+      "id": "range-9",
+      "family": "range",
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          1444,
+          3568
+        ]
+      }
+    },
+    {
+      "id": "range-9",
+      "family": "range",
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          1444,
+          3568
+        ]
+      }
+    },
+    {
+      "id": "modulo-9",
+      "family": "modulo",
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          1444,
+          3568
+        ]
+      }
+    },
+    {
+      "id": "modulo-9",
+      "family": "modulo",
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          1444,
+          3568
+        ]
+      }
+    },
+    {
+      "id": "square-9",
+      "family": "square",
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      }
+    },
+    {
+      "id": "square-9",
+      "family": "square",
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      }
+    },
+    {
+      "id": "negative-9",
+      "family": "negative",
+      "budget": 8,
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          1444,
+          3568
+        ]
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          1444,
+          3568
+        ]
+      }
+    },
+    {
+      "id": "negative-9",
+      "family": "negative",
+      "budget": 16,
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          1444,
+          3568
+        ]
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          1444,
+          3568
+        ]
+      }
+    },
+    {
+      "id": "product-10",
+      "family": "product",
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7941,
+          2138
+        ]
+      }
+    },
+    {
+      "id": "product-10",
+      "family": "product",
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7941,
+          2138
+        ]
+      }
+    },
+    {
+      "id": "range-10",
+      "family": "range",
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7941,
+          2138
+        ]
+      }
+    },
+    {
+      "id": "range-10",
+      "family": "range",
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7941,
+          2138
+        ]
+      }
+    },
+    {
+      "id": "modulo-10",
+      "family": "modulo",
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7941,
+          2138
+        ]
+      }
+    },
+    {
+      "id": "modulo-10",
+      "family": "modulo",
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7941,
+          2138
+        ]
+      }
+    },
+    {
+      "id": "square-10",
+      "family": "square",
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      }
+    },
+    {
+      "id": "square-10",
+      "family": "square",
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      }
+    },
+    {
+      "id": "negative-10",
+      "family": "negative",
+      "budget": 8,
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7941,
+          2138
+        ]
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7941,
+          2138
+        ]
+      }
+    },
+    {
+      "id": "negative-10",
+      "family": "negative",
+      "budget": 16,
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7941,
+          2138
+        ]
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7941,
+          2138
+        ]
+      }
+    },
+    {
+      "id": "product-11",
+      "family": "product",
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7626,
+          488
+        ]
+      }
+    },
+    {
+      "id": "product-11",
+      "family": "product",
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7626,
+          488
+        ]
+      }
+    },
+    {
+      "id": "range-11",
+      "family": "range",
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2501,
+          1488
+        ]
+      }
+    },
+    {
+      "id": "range-11",
+      "family": "range",
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2501,
+          1488
+        ]
+      }
+    },
+    {
+      "id": "modulo-11",
+      "family": "modulo",
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2501,
+          1488
+        ]
+      }
+    },
+    {
+      "id": "modulo-11",
+      "family": "modulo",
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2501,
+          1488
+        ]
+      }
+    },
+    {
+      "id": "square-11",
+      "family": "square",
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      }
+    },
+    {
+      "id": "square-11",
+      "family": "square",
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      }
+    },
+    {
+      "id": "negative-11",
+      "family": "negative",
+      "budget": 8,
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2501,
+          1488
+        ]
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2501,
+          1488
+        ]
+      }
+    },
+    {
+      "id": "negative-11",
+      "family": "negative",
+      "budget": 16,
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2501,
+          1488
+        ]
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2501,
+          1488
+        ]
+      }
+    },
+    {
+      "id": "product-12",
+      "family": "product",
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7562,
+          2177
+        ]
+      }
+    },
+    {
+      "id": "product-12",
+      "family": "product",
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7562,
+          2177
+        ]
+      }
+    },
+    {
+      "id": "range-12",
+      "family": "range",
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3781,
+          4354
+        ]
+      }
+    },
+    {
+      "id": "range-12",
+      "family": "range",
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3781,
+          4354
+        ]
+      }
+    },
+    {
+      "id": "modulo-12",
+      "family": "modulo",
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3781,
+          4354
+        ]
+      }
+    },
+    {
+      "id": "modulo-12",
+      "family": "modulo",
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3781,
+          4354
+        ]
+      }
+    },
+    {
+      "id": "square-12",
+      "family": "square",
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      }
+    },
+    {
+      "id": "square-12",
+      "family": "square",
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      }
+    },
+    {
+      "id": "negative-12",
+      "family": "negative",
+      "budget": 8,
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3781,
+          4354
+        ]
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3781,
+          4354
+        ]
+      }
+    },
+    {
+      "id": "negative-12",
+      "family": "negative",
+      "budget": 16,
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3781,
+          4354
+        ]
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3781,
+          4354
+        ]
+      }
+    },
+    {
+      "id": "product-13",
+      "family": "product",
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6538,
+          6197
+        ]
+      }
+    },
+    {
+      "id": "product-13",
+      "family": "product",
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6538,
+          6197
+        ]
+      }
+    },
+    {
+      "id": "range-13",
+      "family": "range",
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6538,
+          6197
+        ]
+      }
+    },
+    {
+      "id": "range-13",
+      "family": "range",
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6538,
+          6197
+        ]
+      }
+    },
+    {
+      "id": "modulo-13",
+      "family": "modulo",
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6538,
+          6197
+        ]
+      }
+    },
+    {
+      "id": "modulo-13",
+      "family": "modulo",
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6538,
+          6197
+        ]
+      }
+    },
+    {
+      "id": "square-13",
+      "family": "square",
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      }
+    },
+    {
+      "id": "square-13",
+      "family": "square",
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      }
+    },
+    {
+      "id": "negative-13",
+      "family": "negative",
+      "budget": 8,
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6538,
+          6197
+        ]
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6538,
+          6197
+        ]
+      }
+    },
+    {
+      "id": "negative-13",
+      "family": "negative",
+      "budget": 16,
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6538,
+          6197
+        ]
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6538,
+          6197
+        ]
+      }
+    },
+    {
+      "id": "product-14",
+      "family": "product",
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          9801,
+          327
+        ]
+      }
+    },
+    {
+      "id": "product-14",
+      "family": "product",
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          9801,
+          327
+        ]
+      }
+    },
+    {
+      "id": "range-14",
+      "family": "range",
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2673,
+          1199
+        ]
+      }
+    },
+    {
+      "id": "range-14",
+      "family": "range",
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2673,
+          1199
+        ]
+      }
+    },
+    {
+      "id": "modulo-14",
+      "family": "modulo",
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2673,
+          1199
+        ]
+      }
+    },
+    {
+      "id": "modulo-14",
+      "family": "modulo",
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2673,
+          1199
+        ]
+      }
+    },
+    {
+      "id": "square-14",
+      "family": "square",
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      }
+    },
+    {
+      "id": "square-14",
+      "family": "square",
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      }
+    },
+    {
+      "id": "negative-14",
+      "family": "negative",
+      "budget": 8,
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2673,
+          1199
+        ]
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2673,
+          1199
+        ]
+      }
+    },
+    {
+      "id": "negative-14",
+      "family": "negative",
+      "budget": 16,
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2673,
+          1199
+        ]
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2673,
+          1199
+        ]
+      }
+    },
+    {
+      "id": "product-15",
+      "family": "product",
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6920,
+          6319
+        ]
+      }
+    },
+    {
+      "id": "product-15",
+      "family": "product",
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6920,
+          6319
+        ]
+      }
+    },
+    {
+      "id": "range-15",
+      "family": "range",
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6319,
+          6920
+        ]
+      }
+    },
+    {
+      "id": "range-15",
+      "family": "range",
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6319,
+          6920
+        ]
+      }
+    },
+    {
+      "id": "modulo-15",
+      "family": "modulo",
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6319,
+          6920
+        ]
+      }
+    },
+    {
+      "id": "modulo-15",
+      "family": "modulo",
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6319,
+          6920
+        ]
+      }
+    },
+    {
+      "id": "square-15",
+      "family": "square",
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      }
+    },
+    {
+      "id": "square-15",
+      "family": "square",
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      }
+    },
+    {
+      "id": "negative-15",
+      "family": "negative",
+      "budget": 8,
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6319,
+          6920
+        ]
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6319,
+          6920
+        ]
+      }
+    },
+    {
+      "id": "negative-15",
+      "family": "negative",
+      "budget": 16,
+      "v2": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6319,
+          6920
+        ]
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6319,
+          6920
+        ]
+      }
+    }
+  ]
+}

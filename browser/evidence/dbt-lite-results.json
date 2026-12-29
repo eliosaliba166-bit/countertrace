@@ -1,0 +1,1053 @@
+{
+  "schemaVersion": 2,
+  "freezeHash": "sha256:176f86fb2382a036e77e94f9902e8f6b6ac66c806e8654001b52d76047a887a8",
+  "scope": "Local dbt-lite rendering audit. dbt-utils entries are integration test fixture queries, not production models; jaffle-shop contains no SQL files. No authored fixture contract is inferred.",
+  "sourceCounts": {
+    "jaffleShopSqlFiles": 0,
+    "dbtUtilsIntegrationModelSqlFiles": 58,
+    "jaffleShopNote": "Checkout contains only .git metadata; no SQL model files are present."
+  },
+  "counts": {
+    "supported": 13,
+    "abstained": 58,
+    "unsupportedJinja": 45,
+    "mutationsCaught": 0,
+    "mutationsAuthored": 0
+  },
+  "models": [
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/datetime/test_date_spine.sql",
+      "sha256": "sha256:10d6df5f73948454abc6564e2508e83f0153bd342bed560967cb2034e636dd5b",
+      "renderedSha256": "sha256:ae80a7c5eda320d5056cfb66224f5fff58f33cde12857a1f519727c2dee2f83c",
+      "rendered": "with date_spine as (\r\n\r\n    {% if target.type == 'postgres' %}\r\n        {{ dbt_utils.date_spine(\"day\", \"'2018-01-01'::date\", \"'2018-01-10'::date\") }}\r\n        \r\n    {% elif target.type == 'bigquery' %}\r\n        select cast(date_day as date) as date_day\r\n        from ({{ dbt_utils.date_spine(\"day\", \"'2018-01-01'\", \"'2018-01-10'\") }})\r\n    \r\n    {% else %}\r\n        {{ dbt_utils.date_spine(\"day\", \"'2018-01-01'\", \"'2018-01-10'\") }}\r\n    {% endif %}\r\n\r\n)\r\n\r\nselect date_day\r\nfrom date_spine",
+      "transformations": [
+        "-",
+        "select",
+        "else"
+      ],
+      "verdict": "ABSTAINED",
+      "reason": "unsupported Jinja: if, dbt_utils.date_spine, elif, else, endif",
+      "mutation": {
+        "label": "authored mutation of a real model",
+        "created": false,
+        "reason": "No model-specific authored fixture contract was available to define an outcome-preserving mutation."
+      }
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/generic_tests/equality_less_columns.sql",
+      "sha256": "sha256:0f58128aa5c2f703747e85cf1481c27ace6e0470f1422d06e6ce52a37a261b99",
+      "renderedSha256": "sha256:277d0382b927e6514e299b2838366d372ccfa1a6d10ded63e74650476610aa78",
+      "rendered": "with data as (\r\n\r\n    select * from data_test_equality_b\r\n\r\n)\r\n\r\nselect\r\n    col_a, col_b\r\nfrom data",
+      "transformations": [
+        "select"
+      ],
+      "verdict": "ABSTAINED",
+      "reason": "No authored fixture contract: unsupported construct: CTE",
+      "mutation": {
+        "label": "authored mutation of a real model",
+        "created": false,
+        "reason": "No model-specific authored fixture contract was available to define an outcome-preserving mutation."
+      }
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/generic_tests/recency_time_excluded.sql",
+      "sha256": "sha256:d7e30679ec13e2807675fe51ab04e09ab91a0225272644659dcf1708a1cacbc6",
+      "renderedSha256": "sha256:d7e30679ec13e2807675fe51ab04e09ab91a0225272644659dcf1708a1cacbc6",
+      "rendered": "with yesterday_time as (\r\nselect\r\n    1 as col1,\r\n    2 as col2,\r\n    {{ dbt.dateadd('day', -1, dbt.current_timestamp()) }} as created_at\r\n)\r\n\r\nselect \r\n    col1, \r\n    col2, \r\n    {{ dbt.date_trunc('day', 'created_at') }} as created_at\r\nfrom yesterday_time",
+      "transformations": [
+        "select"
+      ],
+      "verdict": "ABSTAINED",
+      "reason": "unsupported Jinja: dbt.dateadd, dbt.date_trunc",
+      "mutation": {
+        "label": "authored mutation of a real model",
+        "created": false,
+        "reason": "No model-specific authored fixture contract was available to define an outcome-preserving mutation."
+      }
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/generic_tests/recency_time_included.sql",
+      "sha256": "sha256:81cd2f147f9741ce2d39abea2e3906d133fadc457024498655a5831db6ae0c47",
+      "renderedSha256": "sha256:7b2199e89f6981216326e4383bc95ec3150f33a785a029c499f0709b25dc2d48",
+      "rendered": "select\r\n    1 as col1,\r\n    2 as col2,\r\n    cast({{ dbt.dateadd('hour', -23, dbt.current_timestamp()) }} as {{ dbt.type_timestamp() }}) as created_at",
+      "transformations": [
+        "select"
+      ],
+      "verdict": "ABSTAINED",
+      "reason": "unsupported Jinja: dbt.dateadd, dbt.type_timestamp",
+      "mutation": {
+        "label": "authored mutation of a real model",
+        "created": false,
+        "reason": "No model-specific authored fixture contract was available to define an outcome-preserving mutation."
+      }
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/generic_tests/test_equal_column_subset.sql",
+      "sha256": "sha256:b1978d42d09c77bb8676acf5a802e30f10ac1cce2d31b76fad7bc53c11192096",
+      "renderedSha256": "sha256:aa96f4a76eb8f7dad095abec54da81f7e144406222ed032f4c778a4d9969fae6",
+      "rendered": "select\r\n\r\n  first_name,\r\n  last_name,\r\n  email\r\n\r\nfrom data_people",
+      "transformations": [
+        "select"
+      ],
+      "verdict": "ABSTAINED",
+      "reason": "No authored fixture contract: no such table: data_people",
+      "mutation": {
+        "label": "authored mutation of a real model",
+        "created": false,
+        "reason": "No model-specific authored fixture contract was available to define an outcome-preserving mutation."
+      }
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/generic_tests/test_equal_rowcount_empty_a.sql",
+      "sha256": "sha256:218e6ba531723bd0ca9b9dcd08630a1d421e26f798a8d68cb30a9141343bc029",
+      "renderedSha256": "sha256:055425c4fcf393af6b5b5653fc5a06736b057b5548ff3b2630d4e662a5da3169",
+      "rendered": "select\r\n    field\r\nfrom data_test_equal_rowcount\r\nwhere 1 = 0",
+      "transformations": [
+        "select",
+        "where"
+      ],
+      "verdict": "ABSTAINED",
+      "reason": "No authored fixture contract: no such table: data_test_equal_rowcount",
+      "mutation": {
+        "label": "authored mutation of a real model",
+        "created": false,
+        "reason": "No model-specific authored fixture contract was available to define an outcome-preserving mutation."
+      }
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/generic_tests/test_equal_rowcount_empty_b.sql",
+      "sha256": "sha256:218e6ba531723bd0ca9b9dcd08630a1d421e26f798a8d68cb30a9141343bc029",
+      "renderedSha256": "sha256:055425c4fcf393af6b5b5653fc5a06736b057b5548ff3b2630d4e662a5da3169",
+      "rendered": "select\r\n    field\r\nfrom data_test_equal_rowcount\r\nwhere 1 = 0",
+      "transformations": [
+        "select",
+        "where"
+      ],
+      "verdict": "ABSTAINED",
+      "reason": "No authored fixture contract: no such table: data_test_equal_rowcount",
+      "mutation": {
+        "label": "authored mutation of a real model",
+        "created": false,
+        "reason": "No model-specific authored fixture contract was available to define an outcome-preserving mutation."
+      }
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/generic_tests/test_equal_rowcount_groups.sql",
+      "sha256": "sha256:e62ac5d296ae28129a171f8febc0bd88e8f0f798d12cc95cdadf255fac031908",
+      "renderedSha256": "sha256:caf6e60efaabea5bf3401a89b7e328e38efcb07784993947d11c44c63cb7e674",
+      "rendered": "with data as (\r\n\r\n    select * from data_test_equal_rowcount_groups_a\r\n\r\n)\r\n\r\nselect\r\n    group_col, field\r\nfrom data",
+      "transformations": [
+        "select"
+      ],
+      "verdict": "ABSTAINED",
+      "reason": "No authored fixture contract: unsupported construct: CTE",
+      "mutation": {
+        "label": "authored mutation of a real model",
+        "created": false,
+        "reason": "No model-specific authored fixture contract was available to define an outcome-preserving mutation."
+      }
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/generic_tests/test_equal_rowcount.sql",
+      "sha256": "sha256:39a0bfae8a876d28e99c797d18631e78219065604edb1de1548c301ea77c2ea3",
+      "renderedSha256": "sha256:de01d51904cfc27c656cb17843e419a33467faed4343258dff3331596f995124",
+      "rendered": "with data as (\r\n\r\n    select * from data_test_equal_rowcount\r\n\r\n)\r\n\r\nselect\r\n    field\r\nfrom data",
+      "transformations": [
+        "select"
+      ],
+      "verdict": "ABSTAINED",
+      "reason": "No authored fixture contract: unsupported construct: CTE",
+      "mutation": {
+        "label": "authored mutation of a real model",
+        "created": false,
+        "reason": "No model-specific authored fixture contract was available to define an outcome-preserving mutation."
+      }
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/generic_tests/test_fewer_rows_than_empty_a.sql",
+      "sha256": "sha256:ad309cd4283ff04e8a39cfd2ff33af1b55fe12dc02e352f8130e7568dd6ab702",
+      "renderedSha256": "sha256:3453e0e984dd3ae97e9e3ea4591cbb9577d25f65b66190acfb97908aaa7134d8",
+      "rendered": "select\r\n    col_a, field\r\nfrom data_test_fewer_rows_than_table_1\r\nwhere 1 = 0",
+      "transformations": [
+        "select",
+        "where"
+      ],
+      "verdict": "ABSTAINED",
+      "reason": "No authored fixture contract: no such table: data_test_fewer_rows_than_table_1",
+      "mutation": {
+        "label": "authored mutation of a real model",
+        "created": false,
+        "reason": "No model-specific authored fixture contract was available to define an outcome-preserving mutation."
+      }
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/generic_tests/test_fewer_rows_than_empty_b.sql",
+      "sha256": "sha256:ad309cd4283ff04e8a39cfd2ff33af1b55fe12dc02e352f8130e7568dd6ab702",
+      "renderedSha256": "sha256:3453e0e984dd3ae97e9e3ea4591cbb9577d25f65b66190acfb97908aaa7134d8",
+      "rendered": "select\r\n    col_a, field\r\nfrom data_test_fewer_rows_than_table_1\r\nwhere 1 = 0",
+      "transformations": [
+        "select",
+        "where"
+      ],
+      "verdict": "ABSTAINED",
+      "reason": "No authored fixture contract: no such table: data_test_fewer_rows_than_table_1",
+      "mutation": {
+        "label": "authored mutation of a real model",
+        "created": false,
+        "reason": "No model-specific authored fixture contract was available to define an outcome-preserving mutation."
+      }
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/generic_tests/test_fewer_rows_than.sql",
+      "sha256": "sha256:0259212254560dca46ac3bce6daa229a3b89c7d42c5f412c62074f32b6821e75",
+      "renderedSha256": "sha256:baba1a56c00026d88d7c74edd01fa0d4390b97ad8526a08d80b197a1ac109c9e",
+      "rendered": "with data as (\r\n\r\n    select * from data_test_fewer_rows_than_table_1\r\n\r\n)\r\n\r\nselect\r\n   col_a, field\r\nfrom data",
+      "transformations": [
+        "select"
+      ],
+      "verdict": "ABSTAINED",
+      "reason": "No authored fixture contract: unsupported construct: CTE",
+      "mutation": {
+        "label": "authored mutation of a real model",
+        "created": false,
+        "reason": "No model-specific authored fixture contract was available to define an outcome-preserving mutation."
+      }
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/geo/test_haversine_distance_km.sql",
+      "sha256": "sha256:33903a63294eaeecb0d7f662b4cb5513e2e1f8cf6168b2a5e3ba524bebc87277",
+      "renderedSha256": "sha256:5393339eccf35de01f1c85018a3f6c1b923ba3ff7605b4781660111b9ecf8f0d",
+      "rendered": "with data as (\r\n    select * from data_haversine_km\r\n),\r\nfinal as (\r\n    select\r\n        output as expected,\r\n        cast(\r\n            {{\r\n                dbt_utils.haversine_distance(\r\n                    lat1='lat_1',\r\n                    lon1='lon_1',\r\n                    lat2='lat_2',\r\n                    lon2='lon_2',\r\n                    unit='km'\r\n                    )\r\n            }} as {{ type_numeric() }}\r\n        ) as actual\r\n    from data\r\n)\r\nselect\r\n    expected,\r\n    round(actual,0) as actual\r\nfrom final",
+      "transformations": [
+        "select"
+      ],
+      "verdict": "ABSTAINED",
+      "reason": "unsupported Jinja: dbt_utils.haversine_distance, type_numeric",
+      "mutation": {
+        "label": "authored mutation of a real model",
+        "created": false,
+        "reason": "No model-specific authored fixture contract was available to define an outcome-preserving mutation."
+      }
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/geo/test_haversine_distance_mi.sql",
+      "sha256": "sha256:b908ffd580d7eeb99bda8bc77b9e698c4419c93d2270bd46b0e914418b7da86d",
+      "renderedSha256": "sha256:7a2d11ed29763d160791f4634eaa784926c1a15378b92dd5847779a7dfac6d38",
+      "rendered": "with data as (\r\n    select * from data_haversine_mi\r\n),\r\nfinal as (\r\n    select\r\n        output as expected,\r\n        cast(\r\n            {{\r\n                dbt_utils.haversine_distance(\r\n                    lat1='lat_1',\r\n                    lon1='lon_1',\r\n                    lat2='lat_2',\r\n                    lon2='lon_2',\r\n                    unit='mi'\r\n                    )\r\n            }} as {{ type_numeric() }}\r\n        ) as actual\r\n    from data\r\n\r\n    union all\r\n\r\n    select\r\n        output as expected,\r\n        cast(\r\n            {{\r\n                dbt_utils.haversine_distance(\r\n                    lat1='lat_1',\r\n                    lon1='lon_1',\r\n                    lat2='lat_2',\r\n                    lon2='lon_2',\r\n                    )\r\n            }} as {{ type_numeric() }}\r\n        ) as actual\r\n    from data\r\n)\r\nselect\r\n    expected,\r\n    round(actual,0) as actual\r\nfrom final",
+      "transformations": [
+        "select"
+      ],
+      "verdict": "ABSTAINED",
+      "reason": "unsupported Jinja: dbt_utils.haversine_distance, type_numeric",
+      "mutation": {
+        "label": "authored mutation of a real model",
+        "created": false,
+        "reason": "No model-specific authored fixture contract was available to define an outcome-preserving mutation."
+      }
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/sql/test_deduplicate_after_cte.sql",
+      "sha256": "sha256:5298f4eac0cb0f28112eeb5844496d24215c702632177f887ef45b253dfa33ba",
+      "renderedSha256": "sha256:d4376d3a7cbc5a5fa898a77f7e45d946f3aa4682f08fa353c0bf3f4e235bba9e",
+      "rendered": "with\r\n\r\nsource as (\r\n    select *\r\n    from data_deduplicate\r\n    where user_id = 1\r\n)\r\n\r\n{{\r\n    dbt_utils.deduplicate(\r\n        'source',\r\n        partition_by='user_id',\r\n        order_by='version desc',\r\n    )\r\n}}",
+      "transformations": [
+        "select",
+        "where"
+      ],
+      "verdict": "ABSTAINED",
+      "reason": "unsupported Jinja: dbt_utils.deduplicate",
+      "mutation": {
+        "label": "authored mutation of a real model",
+        "created": false,
+        "reason": "No model-specific authored fixture contract was available to define an outcome-preserving mutation."
+      }
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/sql/test_deduplicate_nulls.sql",
+      "sha256": "sha256:c2d67053aa5f99079c21b136c2b382cf924af2a9f2260c0b678cab43eb69d495",
+      "renderedSha256": "sha256:e2529370010363247b48c06d1522cfd365acced6362659821f199fe752c26067",
+      "rendered": "{{\r\n    dbt_utils.deduplicate(\r\n        ref('data_deduplicate_nulls'),\r\n        partition_by='user_id',\r\n        order_by='version desc',\r\n    )\r\n}}",
+      "transformations": [],
+      "verdict": "ABSTAINED",
+      "reason": "unsupported Jinja: dbt_utils.deduplicate",
+      "mutation": {
+        "label": "authored mutation of a real model",
+        "created": false,
+        "reason": "No model-specific authored fixture contract was available to define an outcome-preserving mutation."
+      }
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/sql/test_deduplicate.sql",
+      "sha256": "sha256:c1c0b5135a142fa3affb5d027817d97f45bc1976e0d607f18b501a818545a1a0",
+      "renderedSha256": "sha256:4560fc7703396aaa76d0c169d81ffd4f767a98e488a781ebfc91e738cd2011da",
+      "rendered": "with\r\n\r\nsource as (\r\n    select *\r\n    from data_deduplicate\r\n    where user_id = 1\r\n),\r\n\r\ndeduped as (\r\n\r\n    {{\r\n        dbt_utils.deduplicate(\r\n            'source',\r\n            partition_by='user_id',\r\n            order_by='version desc',\r\n        ) | indent\r\n    }}\r\n\r\n)\r\n\r\nselect * from deduped",
+      "transformations": [
+        "select",
+        "where"
+      ],
+      "verdict": "ABSTAINED",
+      "reason": "unsupported Jinja: dbt_utils.deduplicate",
+      "mutation": {
+        "label": "authored mutation of a real model",
+        "created": false,
+        "reason": "No model-specific authored fixture contract was available to define an outcome-preserving mutation."
+      }
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/sql/test_generate_series.sql",
+      "sha256": "sha256:af5c18708f351a2ab617ed5a1110a1cba2186e63c99122c0bb5fe61a6c9e3878",
+      "renderedSha256": "sha256:38be045dff02a3d25e575541195e31d13ca2ac9f74c23dadda94431fef8f20e5",
+      "rendered": "with data as (\r\n\r\n    {{ dbt_utils.generate_series(10) }}\r\n\r\n)\r\n\r\nselect generated_number from data",
+      "transformations": [
+        "select"
+      ],
+      "verdict": "ABSTAINED",
+      "reason": "unsupported Jinja: dbt_utils.generate_series",
+      "mutation": {
+        "label": "authored mutation of a real model",
+        "created": false,
+        "reason": "No model-specific authored fixture contract was available to define an outcome-preserving mutation."
+      }
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/sql/test_generate_surrogate_key.sql",
+      "sha256": "sha256:a7620370960de728aeccc767f53ea56d7e2b87e4ef16371b9eda2102efdf1739",
+      "renderedSha256": "sha256:784450e102064b81c024a3062a11864b4370948e9540bceec5a9b97e0a363c40",
+      "rendered": "with data as (\r\n\r\n    select * from data_generate_surrogate_key\r\n\r\n)\r\n\r\nselect\r\n    {{ dbt_utils.generate_surrogate_key(['column_1']) }} as actual_column_1_only,\r\n    expected_column_1_only,\r\n    {{ dbt_utils.generate_surrogate_key(['column_1', 'column_2', 'column_3']) }} as actual_all_columns_list,\r\n    expected_all_columns,\r\n    {{ dbt_utils.generate_surrogate_key(['column_1', dbt.string_literal('monthly-sales')]) }} as actual_with_string_literal,\r\n    expected_with_string_literal,\r\n    {{ dbt_utils.generate_surrogate_key(['column_1', '42']) }} as actual_with_numeric_literal,\r\n    expected_with_numeric_literal\r\n\r\nfrom data",
+      "transformations": [
+        "select",
+        "-"
+      ],
+      "verdict": "ABSTAINED",
+      "reason": "unsupported Jinja: dbt_utils.generate_surrogate_key",
+      "mutation": {
+        "label": "authored mutation of a real model",
+        "created": false,
+        "reason": "No model-specific authored fixture contract was available to define an outcome-preserving mutation."
+      }
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/sql/test_get_column_values_where.sql",
+      "sha256": "sha256:1e3bff9f6c6f08228ccbfdf4e59472566f94324b532d8ea89e866d4586a9ab62",
+      "renderedSha256": "sha256:f9bbd2bc19339f6e46fdb36fc2d452065b7b3a856248bd3b564e0f08f973e1eb",
+      "rendered": "{% set column_values = dbt_utils.get_column_values(ref('data_get_column_values_where'), 'field', where=\"condition = 'left'\") %}\r\n\r\n \r\n{% for val in column_values -%}\r\nselect {{ string_literal(val) }} as field {% if not loop.last %}union all{% endif %} \r\n{% endfor %}",
+      "transformations": [
+        "where",
+        "select"
+      ],
+      "verdict": "ABSTAINED",
+      "reason": "unsupported Jinja: set, for, string_literal, if, endif, endfor",
+      "mutation": {
+        "label": "authored mutation of a real model",
+        "created": false,
+        "reason": "No model-specific authored fixture contract was available to define an outcome-preserving mutation."
+      }
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/sql/test_get_column_values.sql",
+      "sha256": "sha256:17f6f74640d9904e400499c0fbfa46db07d3c25634195c9d113b394178cce804",
+      "renderedSha256": "sha256:4c46c8b26f145616aff8238e666cb0089147167302e4415300bb9d2560b73a67",
+      "rendered": "{% set column_values = dbt_utils.get_column_values(ref('data_get_column_values'), 'field', default=[], order_by=\"field\") %}\r\n\r\n\r\n{% if target.type == 'snowflake' %}\r\n\r\nselect\r\n    {% for val in column_values -%}\r\n\r\n        sum(case when field = '{{ val }}' then 1 else 0 end) as count_{{ val }}\r\n        {%- if not loop.last %},{% endif -%}\r\n\r\n    {%- endfor %}\r\n\r\nfrom data_get_column_values\r\n\r\n{% else %}\r\n\r\nselect\r\n    {% for val in column_values -%}\r\n\r\n        {{ safe_cast(\"sum(case when field = '\" ~ val ~ \"' then 1 else 0 end)\", type_string()) }} as count_{{ val }}\r\n        {%- if not loop.last %},{% endif -%}\r\n\r\n    {%- endfor %}\r\n\r\nfrom data_get_column_values\r\n\r\n{% endif %}",
+      "transformations": [
+        "select",
+        "sum",
+        "case",
+        "when",
+        "then",
+        "else",
+        "end"
+      ],
+      "verdict": "ABSTAINED",
+      "reason": "unsupported Jinja: set, if, for, val, -, endif, else, safe_cast",
+      "mutation": {
+        "label": "authored mutation of a real model",
+        "created": false,
+        "reason": "No model-specific authored fixture contract was available to define an outcome-preserving mutation."
+      }
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/sql/test_get_filtered_columns_in_relation.sql",
+      "sha256": "sha256:73dbc7b40efd092da33481b447f056052624d059b4388bd4a5ceefc999dc1604",
+      "renderedSha256": "sha256:ad4a452940ee1c099d2170518fd132845c79d2cb6392c950ac124259acc7b701",
+      "rendered": "{% set column_names = dbt_utils.get_filtered_columns_in_relation(from= ref('data_filtered_columns_in_relation'), except=[exclude_field]) %}\r\n\r\nwith data as (\r\n\r\n    select\r\n\r\n        {% for column_name in column_names %}\r\n            max({{ column_name }}) as {{ column_name }} {% if not loop.last %},{% endif %}\r\n        {% endfor %}\r\n\r\n    from data_filtered_columns_in_relation\r\n\r\n)\r\n\r\nselect * from data",
+      "transformations": [
+        "select"
+      ],
+      "verdict": "ABSTAINED",
+      "reason": "unsupported Jinja: set, for, column_name, if, endif, endfor",
+      "mutation": {
+        "label": "authored mutation of a real model",
+        "created": false,
+        "reason": "No model-specific authored fixture contract was available to define an outcome-preserving mutation."
+      }
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/sql/test_get_relations_by_pattern.sql",
+      "sha256": "sha256:6317eae735426a1853fa6caf4f25467a736044cebfbf93109cb38567d7823cb5",
+      "renderedSha256": "sha256:b744bc0fa903c8128c527f6527caa0520c784f93d04af48380a3c5336f520e8b",
+      "rendered": "{% set relations = dbt_utils.get_relations_by_pattern(target.schema ~ '%', 'data_events_%') %}\r\n\r\nwith unioned as (\r\n    \r\n    {{ dbt_utils.union_relations(relations) }}\r\n    \r\n)\r\n\r\nselect\r\n\r\n    user_id,\r\n    event\r\n\r\nfrom unioned",
+      "transformations": [
+        "select"
+      ],
+      "verdict": "ABSTAINED",
+      "reason": "unsupported Jinja: set, dbt_utils.union_relations",
+      "mutation": {
+        "label": "authored mutation of a real model",
+        "created": false,
+        "reason": "No model-specific authored fixture contract was available to define an outcome-preserving mutation."
+      }
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/sql/test_get_relations_by_prefix_and_union.sql",
+      "sha256": "sha256:95b4687d5cf9a5d64712a697c47dac508cdb414e086475338536b96df163ec9a",
+      "renderedSha256": "sha256:732fc498cbc26ff2ccc8defab72e38f4b5fdda925e68c7a8af6ad925fe7493c1",
+      "rendered": "{% set relations = dbt_utils.get_relations_by_prefix(target.schema, 'data_events_') %}\r\n{{ dbt_utils.union_relations(relations) }}",
+      "transformations": [],
+      "verdict": "ABSTAINED",
+      "reason": "unsupported Jinja: set, dbt_utils.union_relations",
+      "mutation": {
+        "label": "authored mutation of a real model",
+        "created": false,
+        "reason": "No model-specific authored fixture contract was available to define an outcome-preserving mutation."
+      }
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/sql/test_get_single_value_default.sql",
+      "sha256": "sha256:a577b70ec13f80fcb5ebf89372756f9220dbf771cbb4e4e424971c133f1cadad",
+      "renderedSha256": "sha256:919afc473b7daffe443152ec8cdb3d4cecd5966b57245632de619359c7c3b78b",
+      "rendered": "{% set false_statement = 'select 1 as id ' ~ limit_zero() %}\r\n\r\nwith default_data as (\r\n\r\n    select\r\n        cast({{ dbt.string_literal('2022-01-01') }} as {{ dbt.type_timestamp() }}) as date_expected,\r\n        cast({{ dbt.string_literal(dbt_utils.get_single_value(false_statement, '2022-01-01')) }} as {{ dbt.type_timestamp() }}) as date_actual,\r\n\r\n        1.23456 as float_expected,\r\n        {{ dbt_utils.get_single_value(false_statement, 1.23456) }} as float_actual,\r\n\r\n        123456 as int_expected,\r\n        {{ dbt_utils.get_single_value(false_statement, 123456) }} as int_actual,\r\n\r\n        cast({{ dbt.string_literal('fallback') }} as {{ dbt.type_string() }}) as string_expected,    \r\n        cast({{ dbt.string_literal(dbt_utils.get_single_value(false_statement, 'fallback')) }} as {{ dbt.type_string() }}) as string_actual\r\n\r\n    from data_get_single_value\r\n)\r\n\r\nselect * \r\nfrom default_data",
+      "transformations": [
+        "select",
+        "-"
+      ],
+      "verdict": "ABSTAINED",
+      "reason": "unsupported Jinja: set, dbt.string_literal, dbt.type_timestamp, dbt_utils.get_single_value, dbt.type_string",
+      "mutation": {
+        "label": "authored mutation of a real model",
+        "created": false,
+        "reason": "No model-specific authored fixture contract was available to define an outcome-preserving mutation."
+      }
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/sql/test_get_single_value.sql",
+      "sha256": "sha256:96b8fb89bf0e6d473b3e896b339076eb66b7ef1fff6e7ddd43f84b42a6903000",
+      "renderedSha256": "sha256:eeaaa63c0cfe3c4bca24e6f0f6902e1ac1d8cbe3590a6868d713573333ace3b6",
+      "rendered": "{% set date_statement %}\r\n    select date_value from data_get_single_value\r\n{% endset %}\r\n\r\n{% set float_statement %}\r\n    select float_value from data_get_single_value\r\n{% endset %}\r\n\r\n{% set int_statement %}\r\n    select int_value from data_get_single_value\r\n{% endset %}\r\n\r\n{% set string_statement %}\r\n    select string_value from data_get_single_value\r\n{% endset %}\r\n\r\nwith default_data as (\r\n\r\n    select\r\n        cast(date_value as {{ dbt.type_timestamp() }}) as date_expected, \r\n        cast({{ dbt.string_literal(dbt_utils.get_single_value(date_statement)) }} as {{ dbt.type_timestamp() }}) as date_actual,\r\n\r\n        float_value as float_expected,\r\n        {{ dbt_utils.get_single_value(float_statement) }} as float_actual,\r\n\r\n        int_value as int_expected,\r\n        {{ dbt_utils.get_single_value(int_statement) }} as int_actual,\r\n\r\n        string_value as string_expected,    \r\n        cast({{ dbt.string_literal(dbt_utils.get_single_value(string_statement)) }} as {{ dbt.type_string() }}) as string_actual\r\n\r\n    from data_get_single_value\r\n)\r\n\r\nselect * \r\nfrom default_data",
+      "transformations": [
+        "select"
+      ],
+      "verdict": "ABSTAINED",
+      "reason": "unsupported Jinja: set, endset, dbt.type_timestamp, dbt.string_literal, dbt_utils.get_single_value, dbt.type_string",
+      "mutation": {
+        "label": "authored mutation of a real model",
+        "created": false,
+        "reason": "No model-specific authored fixture contract was available to define an outcome-preserving mutation."
+      }
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/sql/test_groupby.sql",
+      "sha256": "sha256:7911c627229838b3d46cad127549b61a8425e11cca2912cc9be147a3a5b47c9f",
+      "renderedSha256": "sha256:aed63d3857fa468c045938cfec74802733db4c38f0f5fe512a94e89345b3e12a",
+      "rendered": "with test_data as (\r\n    \r\n    select\r\n    \r\n        {{ safe_cast(\"'a'\", type_string() )}} as column_1,\r\n        {{ safe_cast(\"'b'\", type_string() )}} as column_2\r\n    \r\n),\r\n\r\ngrouped as (\r\n\r\n    select \r\n        *,\r\n        count(*) as total\r\n\r\n    from test_data\r\n    {{ dbt_utils.group_by(2) }}\r\n    \r\n)\r\n\r\nselect * from grouped",
+      "transformations": [
+        "select",
+        "count"
+      ],
+      "verdict": "ABSTAINED",
+      "reason": "unsupported Jinja: safe_cast, dbt_utils.group_by",
+      "mutation": {
+        "label": "authored mutation of a real model",
+        "created": false,
+        "reason": "No model-specific authored fixture contract was available to define an outcome-preserving mutation."
+      }
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/sql/test_not_empty_string_failing.sql",
+      "sha256": "sha256:a8e5026facbef51908c3481354b786d3c8c95755b65dc8c2247a3a000dcceadc",
+      "renderedSha256": "sha256:473292292baf3a63f69f18cdb91dbfce1cbfc1c5687324fb8274f24b98d7c33b",
+      "rendered": "with blank_data as (\r\n\r\n    select\r\n        1 as id,\r\n        'not an empty string' as string_trim_whitespace_true\r\n\r\n    union all\r\n\r\n    select\r\n        2 as id,\r\n        'also not an empty string' as string_trim_whitespace_true\r\n\r\n    union all\r\n\r\n    select\r\n        3 as id,\r\n        'string with trailing whitespace  ' as string_trim_whitespace_true\r\n\r\n    union all\r\n\r\n    select\r\n        4 as id,\r\n        '   ' as string_trim_whitespace_true\r\n\r\n    union all\r\n\r\n    select\r\n        5 as id,\r\n        '' as string_trim_whitespace_true\r\n\r\n    union all\r\n\r\n    select\r\n        6 as id,\r\n        null as string_trim_whitespace_true\r\n\r\n)\r\n\r\nselect * from blank_data",
+      "transformations": [
+        "select"
+      ],
+      "verdict": "ABSTAINED",
+      "reason": "No authored fixture contract: unsupported construct: CTE",
+      "mutation": {
+        "label": "authored mutation of a real model",
+        "created": false,
+        "reason": "No model-specific authored fixture contract was available to define an outcome-preserving mutation."
+      }
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/sql/test_not_empty_string_passing.sql",
+      "sha256": "sha256:7ac7eed641d5e080d422e8b3e2208f1c7c4662bd4c815723e5c8a64d56b140a0",
+      "renderedSha256": "sha256:56c74acfc8ed3588240e2aeea904a5d2933ffb085318b1de7a4574e26d6267f6",
+      "rendered": "with blank_data as (\r\n\r\n    select\r\n        1 as id,\r\n        'not an empty string' as string_trim_whitespace_true,\r\n        'not an empty string' as string_trim_whitespace_false\r\n\r\n    union all\r\n\r\n    select\r\n        2 as id,\r\n        'also not an empty string' as string_trim_whitespace_true,\r\n        'also not an empty string' as string_trim_whitespace_false\r\n\r\n    union all\r\n\r\n    select\r\n        3 as id,\r\n        'string with trailing whitespace  ' as string_trim_whitespace_true,\r\n        '   ' as string_trim_whitespace_false   \r\n\r\n    union all\r\n\r\n    select\r\n        6 as id,\r\n        null as string_trim_whitespace_true,\r\n        null as string_trim_whitespace_false\r\n\r\n)\r\n\r\nselect * from blank_data",
+      "transformations": [
+        "select"
+      ],
+      "verdict": "ABSTAINED",
+      "reason": "No authored fixture contract: unsupported construct: CTE",
+      "mutation": {
+        "label": "authored mutation of a real model",
+        "created": false,
+        "reason": "No model-specific authored fixture contract was available to define an outcome-preserving mutation."
+      }
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/sql/test_nullcheck_table.sql",
+      "sha256": "sha256:f4e3dc05974995c5b2a09bc0c628ba0a104a535c7372eaf5482fabab423a8e57",
+      "renderedSha256": "sha256:bf14ad184939514391fb902f5a74365742303c1652c86a9d69f0045680f6cc84",
+      "rendered": "{% set tbl = ref('data_nullcheck_table') %}\r\n\r\n\r\nwith nulled as (\r\n\r\n    {{ dbt_utils.nullcheck_table(tbl) }}\r\n\r\n)\r\n\r\n{% if target.type == 'snowflake' %}\r\n\r\nselect\r\n    field_1::varchar as field_1,\r\n    field_2::varchar as field_2,\r\n    field_3::varchar as field_3\r\n\r\nfrom nulled\r\n\r\n{% else %}\r\n\r\nselect\r\n\r\n    {{ safe_cast('field_1',\r\n        type_string()\r\n    )}} as field_1,\r\n\r\n    {{ safe_cast('field_2',\r\n        type_string()\r\n    )}} as field_2,\r\n\r\n    {{ safe_cast('field_3',\r\n        type_string()\r\n    )}} as field_3\r\n\r\nfrom nulled\r\n\r\n{% endif %}",
+      "transformations": [
+        "select",
+        "else"
+      ],
+      "verdict": "ABSTAINED",
+      "reason": "unsupported Jinja: set, dbt_utils.nullcheck_table, if, else, safe_cast, endif",
+      "mutation": {
+        "label": "authored mutation of a real model",
+        "created": false,
+        "reason": "No model-specific authored fixture contract was available to define an outcome-preserving mutation."
+      }
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/sql/test_pivot_apostrophe.sql",
+      "sha256": "sha256:3874d2bb75bf1e73177b2ae421ae50642dd8f516a762f2a7c942d7651cda6acd",
+      "renderedSha256": "sha256:528b90e716e40c7c577ad9a8e5e719f22be68310926cc7ed764b8c0a34379098",
+      "rendered": "{% if target.type == 'snowflake' %}\r\n    {% set column_values = ['RED', 'BLUE', \"BLUE'S\"] %}\r\n     \r\n{% else %}\r\n    {% set column_values = ['red', 'blue', \"blue's\"] %}\r\n     \r\n{% endif %}\r\n\r\nselect\r\n    size,\r\n    {{ dbt_utils.pivot('color', column_values, cmp=cmp, quote_identifiers=False) }}\r\n\r\nfrom data_pivot\r\ngroup by size",
+      "transformations": [
+        "else",
+        "select",
+        "group by"
+      ],
+      "verdict": "ABSTAINED",
+      "reason": "unsupported Jinja: if, set, else, endif, dbt_utils.pivot",
+      "mutation": {
+        "label": "authored mutation of a real model",
+        "created": false,
+        "reason": "No model-specific authored fixture contract was available to define an outcome-preserving mutation."
+      }
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/sql/test_pivot.sql",
+      "sha256": "sha256:151853378fc5535c7fab1883357b620e086e7313f377dd93ad45650fdbd4e8d1",
+      "renderedSha256": "sha256:2ae8cdf90a8726b5b0984def80057559202e3014c606650a848f04a94f678a58",
+      "rendered": "{% if target.type == 'snowflake' %}\r\n    {% set column_values = ['RED', 'BLUE'] %}\r\n     \r\n{% else %}\r\n    {% set column_values = ['red', 'blue'] %}\r\n     \r\n{% endif %}\r\n\r\nselect\r\n    size,\r\n    {{ dbt_utils.pivot('color', column_values, cmp=cmp) }}\r\n\r\nfrom data_pivot\r\ngroup by size",
+      "transformations": [
+        "else",
+        "select",
+        "group by"
+      ],
+      "verdict": "ABSTAINED",
+      "reason": "unsupported Jinja: if, set, else, endif, dbt_utils.pivot",
+      "mutation": {
+        "label": "authored mutation of a real model",
+        "created": false,
+        "reason": "No model-specific authored fixture contract was available to define an outcome-preserving mutation."
+      }
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/sql/test_safe_add.sql",
+      "sha256": "sha256:f19f8e410506f79d88c466043834fe0949b814067ec478c9705be85ddddd8d36",
+      "renderedSha256": "sha256:b19b4aa274c6b7c6a366c0f99af4c97d6e74cff398770d17aad391c9cfb4e11d",
+      "rendered": "with data as (\r\n\r\n    select * from data_safe_add\r\n\r\n)\r\n\r\nselect\r\n    {{ dbt_utils.safe_add(['field_1', 'field_2', 'field_3']) }} as actual,\r\n    expected\r\n\r\nfrom data",
+      "transformations": [
+        "select"
+      ],
+      "verdict": "ABSTAINED",
+      "reason": "unsupported Jinja: dbt_utils.safe_add",
+      "mutation": {
+        "label": "authored mutation of a real model",
+        "created": false,
+        "reason": "No model-specific authored fixture contract was available to define an outcome-preserving mutation."
+      }
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/sql/test_safe_divide.sql",
+      "sha256": "sha256:07687b5536efcc2c3275a76b5bc76e348ef0388a297c46301be15913974536d5",
+      "renderedSha256": "sha256:60b5d9a2dfb2a9e31b74287120373e51e459f069015039a38ce690c326df51b4",
+      "rendered": "with data_safe_divide as (\r\n\r\n    select * from data_safe_divide\r\n\r\n),\r\n\r\ndata_safe_divide_numerator_expressions as (\r\n\r\n    select * from data_safe_divide_numerator_expressions\r\n),\r\n\r\ndata_safe_divide_denominator_expressions as (\r\n\r\n    select * from data_safe_divide_denominator_expressions\r\n)\r\n\r\nselect\r\n    {{ dbt_utils.safe_divide('numerator', 'denominator') }} as actual,\r\n    output as expected\r\n\r\nfrom data_safe_divide\r\n\r\nunion all\r\n\r\nselect \r\n    {{ dbt_utils.safe_divide('numerator_1 * numerator_2', 'denominator') }} as actual,\r\n    output as expected\r\n\r\nfrom data_safe_divide_numerator_expressions\r\n\r\nunion all\r\n\r\nselect \r\n    {{ dbt_utils.safe_divide('numerator', 'denominator_1 * denominator_2') }} as actual,\r\n    output as expected\r\n\r\nfrom data_safe_divide_denominator_expressions",
+      "transformations": [
+        "select"
+      ],
+      "verdict": "ABSTAINED",
+      "reason": "unsupported Jinja: dbt_utils.safe_divide",
+      "mutation": {
+        "label": "authored mutation of a real model",
+        "created": false,
+        "reason": "No model-specific authored fixture contract was available to define an outcome-preserving mutation."
+      }
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/sql/test_safe_subtract.sql",
+      "sha256": "sha256:fb2b8fe5e57ef49c8f1623d241969af4aac7b34c67595b70a83923bdbf2c9665",
+      "renderedSha256": "sha256:2d71171a161fb11b1d731f3194ce92ae9ad68eb625744663e707a1aac60bdf23",
+      "rendered": "with data as (\r\n\r\n    select * from data_safe_subtract\r\n\r\n)\r\n\r\nselect\r\n    {{ dbt_utils.safe_subtract(['field_1', 'field_2', 'field_3']) }} as actual,\r\n    expected\r\n\r\nfrom data",
+      "transformations": [
+        "select"
+      ],
+      "verdict": "ABSTAINED",
+      "reason": "unsupported Jinja: dbt_utils.safe_subtract",
+      "mutation": {
+        "label": "authored mutation of a real model",
+        "created": false,
+        "reason": "No model-specific authored fixture contract was available to define an outcome-preserving mutation."
+      }
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/sql/test_star_aggregate.sql",
+      "sha256": "sha256:3c0dfab8493bbeb3d46f3cf265d0957e170c2cdc9612609899197012ca7cbb5c",
+      "renderedSha256": "sha256:c9e7a474dc86c1958822a51519092f12febcf51ae1097f24993964efa5838bb9",
+      "rendered": "{% set selected_columns = dbt_utils.star(from=ref('data_star_aggregate'), except=['value_field']) %}\r\n\r\nwith data as (\r\n\r\n    select\r\n        {{ selected_columns }},\r\n        sum(value_field) as value_field_sum\r\n\r\n    from data_star_aggregate\r\n    group by {{ selected_columns }}\r\n\r\n)\r\n\r\nselect * from data",
+      "transformations": [
+        "select",
+        "sum",
+        "group by"
+      ],
+      "verdict": "ABSTAINED",
+      "reason": "unsupported Jinja: set, selected_columns",
+      "mutation": {
+        "label": "authored mutation of a real model",
+        "created": false,
+        "reason": "No model-specific authored fixture contract was available to define an outcome-preserving mutation."
+      }
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/sql/test_star_no_columns.sql",
+      "sha256": "sha256:17c65da12d515f4866ca4306294758732ee25b880038727027251d48cb1eac69",
+      "renderedSha256": "sha256:fc4c1f8b1f46e5842e9e42f2cce44b4cbd5772841e8f239fafc4d27ba76b49b2",
+      "rendered": "with data as (\r\n\r\n    select\r\n        {{ dbt_utils.star(from=ref('data_star'), except=['field_1', 'field_2', 'field_3']) }}\r\n         \r\n        1 as canary_column\r\n    from data_star\r\n\r\n)\r\n\r\nselect * from data",
+      "transformations": [
+        "select"
+      ],
+      "verdict": "ABSTAINED",
+      "reason": "unsupported Jinja: dbt_utils.star",
+      "mutation": {
+        "label": "authored mutation of a real model",
+        "created": false,
+        "reason": "No model-specific authored fixture contract was available to define an outcome-preserving mutation."
+      }
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/sql/test_star_prefix_suffix.sql",
+      "sha256": "sha256:53db33507cd75e7d94fb7f77dea1515a9005c4b623d6d541bbfb666145134046",
+      "renderedSha256": "sha256:0a528285a3f1207097e5b29632be8b458da617b4ad8568bd69f9d9c45313d61a",
+      "rendered": "{% set prefix_with = 'prefix_' if target.type != 'snowflake' else 'PREFIX_' %}\r\n{% set suffix_with = '_suffix' if target.type != 'snowflake' else '_SUFFIX' %}\r\n\r\nwith data as (\r\n\r\n    select\r\n        {{ dbt_utils.star(from=ref('data_star'), prefix=prefix_with, suffix=suffix_with) }}\r\n\r\n    from data_star\r\n\r\n)\r\n\r\nselect * from data",
+      "transformations": [
+        "else",
+        "select"
+      ],
+      "verdict": "ABSTAINED",
+      "reason": "unsupported Jinja: set, dbt_utils.star",
+      "mutation": {
+        "label": "authored mutation of a real model",
+        "created": false,
+        "reason": "No model-specific authored fixture contract was available to define an outcome-preserving mutation."
+      }
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/sql/test_star_quote_identifiers.sql",
+      "sha256": "sha256:8f9124e11869d1817f07711396ed3da693c7c5c2cc6f197ac8b51d90c0732857",
+      "renderedSha256": "sha256:8f9124e11869d1817f07711396ed3da693c7c5c2cc6f197ac8b51d90c0732857",
+      "rendered": "select\r\n    {{ dbt.string_literal(adapter.quote(\"column_one\")) | lower }} as expected,\r\n    {{ dbt.string_literal(dbt_utils.star(from=ref('data_star_quote_identifiers'), quote_identifiers=True)) | trim | lower }} as actual\r\n\r\nunion all\r\n\r\nselect\r\n    {{ dbt.string_literal(\"column_one\") | lower }} as expected,\r\n    {{ dbt.string_literal(dbt_utils.star(from=ref('data_star_quote_identifiers'), quote_identifiers=False)) | trim | lower }} as actual",
+      "transformations": [
+        "select"
+      ],
+      "verdict": "ABSTAINED",
+      "reason": "unsupported Jinja: dbt.string_literal",
+      "mutation": {
+        "label": "authored mutation of a real model",
+        "created": false,
+        "reason": "No model-specific authored fixture contract was available to define an outcome-preserving mutation."
+      }
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/sql/test_star_unquote_aliases.sql",
+      "sha256": "sha256:5608d33833de3c900ba70da26afc0fc59f9704d7ca7ada2e3fcbe6aab4dd40bf",
+      "renderedSha256": "sha256:41365d757dd6fbb9f771ba269ceb310584628e89af864a41a4cad8143da74f31",
+      "rendered": "{% set quoted_col = adapter.quote(\"column_one\") %}\r\n\r\n\r\nselect\r\n    {{ dbt.string_literal(quoted_col ~ \" as column_one\") | lower }} as expected,\r\n    {{ dbt.string_literal(dbt_utils.star(from=ref('data_star_quote_identifiers'), quote_identifiers=True, unquote_aliases=True)) | trim | lower }} as actual\r\n\r\nunion all\r\n\r\nselect\r\n    {{ dbt.string_literal(quoted_col ~ \" as renamed_col\") | lower }} as expected,\r\n    {{ dbt.string_literal(dbt_utils.star(from=ref('data_star_quote_identifiers'), quote_identifiers=True, unquote_aliases=True, rename={\"column_one\": \"renamed_col\"})) | trim | lower }} as actual\r\n\r\nunion all\r\n\r\nselect\r\n    {{ dbt.string_literal(quoted_col ~ \" as renamed_col\") | lower }} as expected,\r\n    {{ dbt.string_literal(dbt_utils.star(from=ref('data_star_quote_identifiers'), quote_identifiers=True, rename={\"column_one\": \"renamed_col\"})) | trim | lower }} as actual\r\n\r\nunion all\r\n\r\n \r\n \r\n \r\nselect\r\n    {{ dbt.string_literal(quoted_col ~ \" as renamed_col\") | lower }} as expected,\r\n    {{ dbt.string_literal(dbt_utils.star(from=ref('data_star_quote_identifiers'), quote_identifiers=True, rename={\"COLUMN_ONE\": \"renamed_col\"})) | trim | lower }} as actual",
+      "transformations": [
+        "select"
+      ],
+      "verdict": "ABSTAINED",
+      "reason": "unsupported Jinja: set, dbt.string_literal",
+      "mutation": {
+        "label": "authored mutation of a real model",
+        "created": false,
+        "reason": "No model-specific authored fixture contract was available to define an outcome-preserving mutation."
+      }
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/sql/test_star_uppercase.sql",
+      "sha256": "sha256:85c6b13c036fae3c53c288d1a76babca5cc18267e33a9dfffc012709384fa94a",
+      "renderedSha256": "sha256:2816782776bac7064cdeee654ff059ac9f8f74ac844f24c38ad3196ee415505b",
+      "rendered": "with data as (\r\n\r\n    select\r\n        {{ dbt_utils.star(from=ref('data_star'), except=[exclude_field]) }}\r\n\r\n    from data_star\r\n\r\n)\r\n\r\nselect * from data",
+      "transformations": [
+        "select"
+      ],
+      "verdict": "ABSTAINED",
+      "reason": "unsupported Jinja: dbt_utils.star",
+      "mutation": {
+        "label": "authored mutation of a real model",
+        "created": false,
+        "reason": "No model-specific authored fixture contract was available to define an outcome-preserving mutation."
+      }
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/sql/test_star.sql",
+      "sha256": "sha256:d6d9a2368fe55100559e5eae71f630aef9425c5bccc084d975183ae25b00ade3",
+      "renderedSha256": "sha256:2816782776bac7064cdeee654ff059ac9f8f74ac844f24c38ad3196ee415505b",
+      "rendered": "with data as (\r\n\r\n    select\r\n        {{ dbt_utils.star(from=ref('data_star'), except=[exclude_field]) }}\r\n\r\n    from data_star\r\n\r\n)\r\n\r\nselect * from data",
+      "transformations": [
+        "select"
+      ],
+      "verdict": "ABSTAINED",
+      "reason": "unsupported Jinja: dbt_utils.star",
+      "mutation": {
+        "label": "authored mutation of a real model",
+        "created": false,
+        "reason": "No model-specific authored fixture contract was available to define an outcome-preserving mutation."
+      }
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/sql/test_union_base.sql",
+      "sha256": "sha256:fe15629f49235bcc2d280e07b56be3d65a92e01c7a9e911f4653d7fa31e60c07",
+      "renderedSha256": "sha256:fcc65ee460e8e857c733bc07ec697777be83f01affa439db91f69f5517a23739",
+      "rendered": "{{ dbt_utils.union_relations([\r\n        ref('data_union_table_1'),\r\n        ref('data_union_table_2')]\r\n) }}",
+      "transformations": [],
+      "verdict": "ABSTAINED",
+      "reason": "unsupported Jinja: dbt_utils.union_relations",
+      "mutation": {
+        "label": "authored mutation of a real model",
+        "created": false,
+        "reason": "No model-specific authored fixture contract was available to define an outcome-preserving mutation."
+      }
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/sql/test_union_exclude_base_lowercase.sql",
+      "sha256": "sha256:0094cf246729c6cec941528b633adc8e971bf03a139e65918c447c21ef9f958c",
+      "renderedSha256": "sha256:a2698c6fc08582505d75cec63dbc27d2b6c33d5d2700a459c83858d397f960b4",
+      "rendered": "{{ dbt_utils.union_relations(\r\n    relations=[\r\n        ref('data_union_table_1'),\r\n        ref('data_union_table_2'),\r\n    ],\r\n    exclude=['name']\r\n) }}",
+      "transformations": [],
+      "verdict": "ABSTAINED",
+      "reason": "unsupported Jinja: dbt_utils.union_relations",
+      "mutation": {
+        "label": "authored mutation of a real model",
+        "created": false,
+        "reason": "No model-specific authored fixture contract was available to define an outcome-preserving mutation."
+      }
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/sql/test_union_exclude_base_uppercase.sql",
+      "sha256": "sha256:fc6798d58a7366ce8dde46681876bac58245f61dce3e1368d1be91b22dda6615",
+      "renderedSha256": "sha256:cccc7fcf0186d96a6afa8b7614a8ec52d18c30bbaf35ccb35d62474928063c78",
+      "rendered": "{{ dbt_utils.union_relations(\r\n    relations=[\r\n        ref('data_union_table_1'),\r\n        ref('data_union_table_2'),\r\n    ],\r\n    exclude=['NAME']\r\n) }}",
+      "transformations": [],
+      "verdict": "ABSTAINED",
+      "reason": "unsupported Jinja: dbt_utils.union_relations",
+      "mutation": {
+        "label": "authored mutation of a real model",
+        "created": false,
+        "reason": "No model-specific authored fixture contract was available to define an outcome-preserving mutation."
+      }
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/sql/test_union_exclude_lowercase.sql",
+      "sha256": "sha256:978fa42b630e1f03324fafbb1a0c2f2cbe0596531ea84c21fa16d1b0a64b9278",
+      "renderedSha256": "sha256:2cc31473b40b0cd1d77c45a1b612e845f5204e9e2fdcf871a712beb27ff4c62f",
+      "rendered": "select\r\n    {{ dbt_utils.star(ref(\"test_union_exclude_base_lowercase\"), except=[\"_dbt_source_relation\"]) }}\r\n\r\nfrom test_union_exclude_base_lowercase",
+      "transformations": [
+        "select"
+      ],
+      "verdict": "ABSTAINED",
+      "reason": "unsupported Jinja: dbt_utils.star",
+      "mutation": {
+        "label": "authored mutation of a real model",
+        "created": false,
+        "reason": "No model-specific authored fixture contract was available to define an outcome-preserving mutation."
+      }
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/sql/test_union_exclude_uppercase.sql",
+      "sha256": "sha256:f1869e743eb8748ad2540a8f5841a8bd06fa73cd539314a77be045669edebd93",
+      "renderedSha256": "sha256:e30a5e13c2cbc45a0bed0bdc94ffae77e566a353653688893a54c045afb9a718",
+      "rendered": "select\r\n    {{ dbt_utils.star(ref(\"test_union_exclude_base_uppercase\"), except=[\"_DBT_SOURCE_RELATION\"]) }}\r\n\r\nfrom test_union_exclude_base_uppercase",
+      "transformations": [
+        "select"
+      ],
+      "verdict": "ABSTAINED",
+      "reason": "unsupported Jinja: dbt_utils.star",
+      "mutation": {
+        "label": "authored mutation of a real model",
+        "created": false,
+        "reason": "No model-specific authored fixture contract was available to define an outcome-preserving mutation."
+      }
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/sql/test_union_no_source_column.sql",
+      "sha256": "sha256:3cb496bcbe9e5c06562d83ad0e0b2c578ee063d94ce56f428a260268c4fa3414",
+      "renderedSha256": "sha256:3cb496bcbe9e5c06562d83ad0e0b2c578ee063d94ce56f428a260268c4fa3414",
+      "rendered": "{{ dbt_utils.union_relations([\r\n       ref('data_union_table_1'),\r\n       ref('data_union_table_2')\r\n   ],\r\n   source_column_name = none\r\n) }}",
+      "transformations": [],
+      "verdict": "ABSTAINED",
+      "reason": "unsupported Jinja: dbt_utils.union_relations",
+      "mutation": {
+        "label": "authored mutation of a real model",
+        "created": false,
+        "reason": "No model-specific authored fixture contract was available to define an outcome-preserving mutation."
+      }
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/sql/test_union_where_base.sql",
+      "sha256": "sha256:4b790683f3825d65d5a657d796380c05794559bfd02a5909cbf237f4d8a5a3f2",
+      "renderedSha256": "sha256:1d180c05c8363cff80016ac4178a3a163d7af76fadf8f97df07b1cd9b87701c6",
+      "rendered": "{{ dbt_utils.union_relations(\r\n    [ref('data_union_table_1'), ref('data_union_table_2')],\r\n    where=\"id = 1\"\r\n) }}",
+      "transformations": [
+        "where"
+      ],
+      "verdict": "ABSTAINED",
+      "reason": "unsupported Jinja: dbt_utils.union_relations",
+      "mutation": {
+        "label": "authored mutation of a real model",
+        "created": false,
+        "reason": "No model-specific authored fixture contract was available to define an outcome-preserving mutation."
+      }
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/sql/test_union_where.sql",
+      "sha256": "sha256:e6b4eb6c2498fa6b2e3787797aeb81e0cb935ab8c707745ae2760354250d8576",
+      "renderedSha256": "sha256:cffa7bd6894304e974442738a189a297a90061cde2378f21dce504b566a61879",
+      "rendered": "select \r\n    id, \r\n    favorite_number\r\nfrom \r\n    test_union_where_base",
+      "transformations": [
+        "select"
+      ],
+      "verdict": "ABSTAINED",
+      "reason": "No authored fixture contract: no such table: test_union_where_base",
+      "mutation": {
+        "label": "authored mutation of a real model",
+        "created": false,
+        "reason": "No model-specific authored fixture contract was available to define an outcome-preserving mutation."
+      }
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/sql/test_union.sql",
+      "sha256": "sha256:3f77ebfe4fa0918b2b5367801867ea29441c96c2b6d8135debe19f0cc7c6a6f3",
+      "renderedSha256": "sha256:5ea6c2835af2cedc5c2e91890066a77a2476c7b554ce80da4eb2172098f5b1b6",
+      "rendered": "select\r\n    id,\r\n    name,\r\n    favorite_color,\r\n    favorite_number\r\n\r\nfrom test_union_base",
+      "transformations": [
+        "select"
+      ],
+      "verdict": "ABSTAINED",
+      "reason": "No authored fixture contract: no such table: test_union_base",
+      "mutation": {
+        "label": "authored mutation of a real model",
+        "created": false,
+        "reason": "No model-specific authored fixture contract was available to define an outcome-preserving mutation."
+      }
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/sql/test_unpivot_bool.sql",
+      "sha256": "sha256:49273da810b06128abbcb814e40fa911c51c2d725383b52176eb54ec677e28c9",
+      "renderedSha256": "sha256:34f235d8bec0e12118b162ea6f83e77bdece48e65f6bde6adfc1c9d8305e39e6",
+      "rendered": "{% if target.name == 'snowflake' %}\r\n    {% set exclude = ['CUSTOMER_ID', 'CREATED_AT'] %}\r\n{% else %}\r\n    {% set exclude = ['customer_id', 'created_at'] %}\r\n{% endif %}\r\n\r\n\r\nselect\r\n    customer_id,\r\n    created_at,\r\n    case\r\n        when '{{ target.name }}' = 'snowflake' then lower(prop)\r\n        else prop\r\n    end as prop,\r\n    val\r\n\r\nfrom (\r\n    {{ dbt_utils.unpivot(\r\n        relation=ref('data_unpivot_bool'),\r\n        cast_to=type_string(),\r\n        exclude=exclude,\r\n        field_name='prop',\r\n        value_name='val'\r\n    ) }}\r\n) as sbq",
+      "transformations": [
+        "else",
+        "select",
+        "case",
+        "when",
+        "then",
+        "end"
+      ],
+      "verdict": "ABSTAINED",
+      "reason": "unsupported Jinja: if, set, else, endif, target.name, dbt_utils.unpivot",
+      "mutation": {
+        "label": "authored mutation of a real model",
+        "created": false,
+        "reason": "No model-specific authored fixture contract was available to define an outcome-preserving mutation."
+      }
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/sql/test_unpivot_quote.sql",
+      "sha256": "sha256:15c3780077a7fa252e78edb54a052a5eef8e407449bbeae52bb30336288542ff",
+      "renderedSha256": "sha256:3bce64430282ef34a780b90de78a4ac8a4d9e9f947dade7ce15bfdc6cd175d1c",
+      "rendered": "{{ dbt_utils.unpivot(\r\n        relation=ref('data_unpivot_quote'),\r\n        cast_to=type_string(),\r\n        exclude=['Customer_Id', 'Created_At'],\r\n        remove=['Name'],\r\n        field_name='Prop',\r\n        value_name='Val',\r\n        quote_identifiers=True,\r\n    ) }}",
+      "transformations": [],
+      "verdict": "ABSTAINED",
+      "reason": "unsupported Jinja: dbt_utils.unpivot",
+      "mutation": {
+        "label": "authored mutation of a real model",
+        "created": false,
+        "reason": "No model-specific authored fixture contract was available to define an outcome-preserving mutation."
+      }
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/sql/test_unpivot.sql",
+      "sha256": "sha256:3ab32ff559630f77873fecd369ea118a71aeb75b99616f7afe712d813d058e20",
+      "renderedSha256": "sha256:98b582d178708d59865b84838702aae776a671ed3f7a888568ddbfd08ecd9758",
+      "rendered": "{% if target.name == 'snowflake' %}\r\n    {% set exclude = ['CUSTOMER_ID', 'CREATED_AT'] %}\r\n{% else %}\r\n    {% set exclude = ['customer_id', 'created_at'] %}\r\n{% endif %}\r\n\r\n\r\nselect\r\n    customer_id,\r\n    created_at,\r\n    case\r\n        when '{{ target.name }}' = 'snowflake' then lower(prop)\r\n        else prop\r\n    end as prop,\r\n    val\r\n\r\nfrom (\r\n    {{ dbt_utils.unpivot(\r\n        relation=ref('data_unpivot'),\r\n        cast_to=type_string(),\r\n        exclude=exclude,\r\n        remove=['name'],\r\n        field_name='prop',\r\n        value_name='val'\r\n    ) }}\r\n) as sbq",
+      "transformations": [
+        "else",
+        "select",
+        "case",
+        "when",
+        "then",
+        "end"
+      ],
+      "verdict": "ABSTAINED",
+      "reason": "unsupported Jinja: if, set, else, endif, target.name, dbt_utils.unpivot",
+      "mutation": {
+        "label": "authored mutation of a real model",
+        "created": false,
+        "reason": "No model-specific authored fixture contract was available to define an outcome-preserving mutation."
+      }
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/sql/test_width_bucket.sql",
+      "sha256": "sha256:bb9a5c5c4431b721c6aebe8a39187f3f3048491d37cbd03ef5f8e9bd8ddc16ed",
+      "renderedSha256": "sha256:b4eac382fab042aa29b28880fd9d23f173e7f9ad1f7769b94c09e5cb9540c344",
+      "rendered": "with data as (\r\n\r\n    select * from data_width_bucket\r\n\r\n)\r\n\r\nselect\r\n    {{ dbt_utils.width_bucket('amount', 'min_value', 'max_value', 'num_buckets') }} as actual,\r\n    bucket as expected\r\n\r\nfrom data",
+      "transformations": [
+        "select"
+      ],
+      "verdict": "ABSTAINED",
+      "reason": "unsupported Jinja: dbt_utils.width_bucket",
+      "mutation": {
+        "label": "authored mutation of a real model",
+        "created": false,
+        "reason": "No model-specific authored fixture contract was available to define an outcome-preserving mutation."
+      }
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/web/test_url_host.sql",
+      "sha256": "sha256:1c5b749e4273529090368cb09c900c7e0e9f24859d47ccf6057d980e445b0f56",
+      "renderedSha256": "sha256:50caa055fdc9de7051e8b758b2a4428779273c121545caf0d762ce5ccf50ba44",
+      "rendered": "with data as (\r\n    \r\n    select * from data_url_host\r\n    \r\n)\r\n\r\nselect\r\n\r\n    {{ dbt_utils.get_url_host('original_url') }} as actual,\r\n    parsed_url as expected\r\n    \r\nfrom data",
+      "transformations": [
+        "select"
+      ],
+      "verdict": "ABSTAINED",
+      "reason": "unsupported Jinja: dbt_utils.get_url_host",
+      "mutation": {
+        "label": "authored mutation of a real model",
+        "created": false,
+        "reason": "No model-specific authored fixture contract was available to define an outcome-preserving mutation."
+      }
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/web/test_url_path.sql",
+      "sha256": "sha256:e1feac9337ec88dea6293679ad709fba61b4024d34297e2ffbd7e6af10cae9ab",
+      "renderedSha256": "sha256:30fcb90e40d10eb6170ffad983ab1e2219fe15c7824f375bbe32697f2ebecd82",
+      "rendered": "with data as (\r\n    \r\n    select * from data_url_path\r\n    \r\n)\r\n\r\nselect\r\n\r\n    coalesce({{ dbt_utils.get_url_path('original_url') }}, '') as actual,\r\n    coalesce(parsed_path, '') as expected\r\n    \r\nfrom data",
+      "transformations": [
+        "select"
+      ],
+      "verdict": "ABSTAINED",
+      "reason": "unsupported Jinja: dbt_utils.get_url_path",
+      "mutation": {
+        "label": "authored mutation of a real model",
+        "created": false,
+        "reason": "No model-specific authored fixture contract was available to define an outcome-preserving mutation."
+      }
+    },
+    {
+      "source": "dbt-utils-integration-fixture",
+      "path": "external-sources/dbt-utils/integration_tests/models/web/test_urls.sql",
+      "sha256": "sha256:f023b41b2d7a15175c62791eff5e5e8f8208cd22f9b8d388cf382be9792cc7df",
+      "renderedSha256": "sha256:684abedbb506326aba968e924c9531eb8900842f6e350ac8b3e9955cae96731b",
+      "rendered": "with data as (\r\n\r\n    select * from data_urls\r\n\r\n)\r\n\r\nselect\r\n    {{ dbt_utils.get_url_parameter('url', 'utm_medium') }} as actual,\r\n    medium as expected\r\n\r\nfrom data\r\n\r\nunion all\r\n\r\nselect\r\n    {{ dbt_utils.get_url_parameter('url', 'utm_source') }} as actual,\r\n    source as expected\r\n\r\nfrom data",
+      "transformations": [
+        "select"
+      ],
+      "verdict": "ABSTAINED",
+      "reason": "unsupported Jinja: dbt_utils.get_url_parameter",
+      "mutation": {
+        "label": "authored mutation of a real model",
+        "created": false,
+        "reason": "No model-specific authored fixture contract was available to define an outcome-preserving mutation."
+      }
+    }
+  ],
+  "baselines": {
+    "budget": "not comparable: zero authored mutations could be run",
+    "countertrace": {
+      "caught": 0,
+      "total": 0
+    },
+    "boundaryValue": {
+      "caught": 0,
+      "total": 0
+    },
+    "constantSeeding": {
+      "caught": 0,
+      "total": 0
+    },
+    "random": {
+      "caught": 0,
+      "total": 0
+    },
+    "tieOrLoss": "No comparison possible; there were no eligible authored mutations."
+  },
+  "limitations": [
+    "No model-specific fixture contracts were present in the selected source trees.",
+    "The integration test SQL contains dbt-utils macros and test harness behavior; plain SQL rendering does not make its test oracle a model contract.",
+    "The existing jaffle-shop checkout has no SQL files.",
+    "No production or adoption claim is made."
+  ]
+}

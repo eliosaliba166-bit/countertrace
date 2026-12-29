@@ -1,0 +1,4 @@
+{
+  "Upstream staging SQL": {"firstTick":0,"lastTick":3000,"ticksPerUnit":1},
+  "Local adjustment": {"firstTick":50,"lastTick":3050,"ticksPerUnit":100}
+}

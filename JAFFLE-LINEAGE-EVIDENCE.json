@@ -1,0 +1,166 @@
+{
+  "scope": "Actual vendored Jaffle seed and upstream SQL executed in SQLite. Downstream stages and mutations are local simulations. No production validation or independent labels.",
+  "source": "https://github.com/dbt-labs/jaffle_shop_duckdb",
+  "summaries": {
+    "clean": {
+      "sourceRows": 113,
+      "firstObservedDivergence": null,
+      "stageCounts": [
+        {
+          "rows": 113,
+          "localViolations": 0,
+          "linkMismatches": 0,
+          "missingSourceIds": 0,
+          "unexpectedIds": 0,
+          "missingPreviousIds": 0
+        },
+        {
+          "rows": 113,
+          "localViolations": 0,
+          "linkMismatches": 0,
+          "missingSourceIds": 0,
+          "unexpectedIds": 0,
+          "missingPreviousIds": 0
+        },
+        {
+          "rows": 113,
+          "localViolations": 0,
+          "linkMismatches": 0,
+          "missingSourceIds": 0,
+          "unexpectedIds": 0,
+          "missingPreviousIds": 0
+        }
+      ],
+      "final": 0,
+      "missingFinal": 0
+    },
+    "cancelled offsets": {
+      "sourceRows": 113,
+      "firstObservedDivergence": "Upstream staging SQL",
+      "stageCounts": [
+        {
+          "rows": 113,
+          "localViolations": 113,
+          "linkMismatches": 0,
+          "missingSourceIds": 0,
+          "unexpectedIds": 0,
+          "missingPreviousIds": 0
+        },
+        {
+          "rows": 113,
+          "localViolations": 113,
+          "linkMismatches": 0,
+          "missingSourceIds": 0,
+          "unexpectedIds": 0,
+          "missingPreviousIds": 0
+        },
+        {
+          "rows": 113,
+          "localViolations": 0,
+          "linkMismatches": 0,
+          "missingSourceIds": 0,
+          "unexpectedIds": 0,
+          "missingPreviousIds": 0
+        }
+      ],
+      "final": 0,
+      "missingFinal": 0
+    },
+    "broken link": {
+      "sourceRows": 113,
+      "firstObservedDivergence": "Local adjustment",
+      "stageCounts": [
+        {
+          "rows": 113,
+          "localViolations": 0,
+          "linkMismatches": 0,
+          "missingSourceIds": 0,
+          "unexpectedIds": 0,
+          "missingPreviousIds": 0
+        },
+        {
+          "rows": 113,
+          "localViolations": 1,
+          "linkMismatches": 1,
+          "missingSourceIds": 0,
+          "unexpectedIds": 0,
+          "missingPreviousIds": 0
+        },
+        {
+          "rows": 113,
+          "localViolations": 0,
+          "linkMismatches": 0,
+          "missingSourceIds": 0,
+          "unexpectedIds": 0,
+          "missingPreviousIds": 0
+        }
+      ],
+      "final": 0,
+      "missingFinal": 0
+    },
+    "dropped row": {
+      "sourceRows": 113,
+      "firstObservedDivergence": "Local adjustment",
+      "stageCounts": [
+        {
+          "rows": 113,
+          "localViolations": 0,
+          "linkMismatches": 0,
+          "missingSourceIds": 0,
+          "unexpectedIds": 0,
+          "missingPreviousIds": 0
+        },
+        {
+          "rows": 112,
+          "localViolations": 0,
+          "linkMismatches": 0,
+          "missingSourceIds": 1,
+          "unexpectedIds": 0,
+          "missingPreviousIds": 1
+        },
+        {
+          "rows": 112,
+          "localViolations": 0,
+          "linkMismatches": 0,
+          "missingSourceIds": 1,
+          "unexpectedIds": 0,
+          "missingPreviousIds": 0
+        }
+      ],
+      "final": 0,
+      "missingFinal": 1
+    },
+    "wrong scale": {
+      "sourceRows": 113,
+      "firstObservedDivergence": "Upstream staging SQL",
+      "stageCounts": [
+        {
+          "rows": 113,
+          "localViolations": 110,
+          "linkMismatches": 0,
+          "missingSourceIds": 0,
+          "unexpectedIds": 0,
+          "missingPreviousIds": 0
+        },
+        {
+          "rows": 113,
+          "localViolations": 0,
+          "linkMismatches": 0,
+          "missingSourceIds": 0,
+          "unexpectedIds": 0,
+          "missingPreviousIds": 0
+        },
+        {
+          "rows": 113,
+          "localViolations": 0,
+          "linkMismatches": 0,
+          "missingSourceIds": 0,
+          "unexpectedIds": 0,
+          "missingPreviousIds": 0
+        }
+      ],
+      "final": 110,
+      "missingFinal": 0
+    }
+  }
+}

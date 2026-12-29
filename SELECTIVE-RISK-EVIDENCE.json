@@ -1,0 +1,331 @@
+{
+  "scope": "Selective risk on thirteen authored SQLite scenarios. Wrong means a returned candidate differs on at least one integer in 0–3000. Wilson intervals are descriptive and do not establish production calibration. Audit evaluates the same bounded domain used as truth.",
+  "sources": {
+    "evaluate-selective-risk.mjs": "580130d7eaf808df10898d730d678242c6ef2252e0088159560e2c862d6d98bd",
+    "jaffle-active-sql.mjs": "e1cc153ae40252c36782ef9e68abf4096a023dc3a3a4248a00c970d26e188092",
+    "jaffle-declared-workflow.mjs": "5c872e2f92829beda481476c477842a569e9f24c159cda3a4292a1f097698990",
+    "declared-probe-planner.mjs": "9ed9b108b5205a6deb03e67467bf8553131e8284706e1030836f231ae087d54f"
+  },
+  "metrics": {
+    "sample": {
+      "cases": 13,
+      "accepted": 12,
+      "wrong": 2,
+      "coverage": 0.9230769230769231,
+      "selectiveRisk": 0.16666666666666666,
+      "wilson95": [
+        0.04696414761482223,
+        0.44803635738467273
+      ]
+    },
+    "challenge": {
+      "cases": 13,
+      "accepted": 11,
+      "wrong": 1,
+      "coverage": 0.8461538461538461,
+      "selectiveRisk": 0.09090909090909091,
+      "wilson95": [
+        0.01623175226282597,
+        0.3773646254862038
+      ]
+    },
+    "audit": {
+      "cases": 13,
+      "accepted": 10,
+      "wrong": 0,
+      "coverage": 0.7692307692307693,
+      "selectiveRisk": 0,
+      "wilson95": [
+        0,
+        0.2775401687666166
+      ]
+    }
+  },
+  "rows": [
+    {
+      "id": "identity",
+      "policy": "sample",
+      "accepted": true,
+      "wrong": false,
+      "witness": null
+    },
+    {
+      "id": "identity",
+      "policy": "challenge",
+      "accepted": true,
+      "wrong": false,
+      "witness": null
+    },
+    {
+      "id": "identity",
+      "policy": "audit",
+      "accepted": true,
+      "wrong": false,
+      "witness": null
+    },
+    {
+      "id": "tenfold",
+      "policy": "sample",
+      "accepted": true,
+      "wrong": false,
+      "witness": null
+    },
+    {
+      "id": "tenfold",
+      "policy": "challenge",
+      "accepted": true,
+      "wrong": false,
+      "witness": null
+    },
+    {
+      "id": "tenfold",
+      "policy": "audit",
+      "accepted": true,
+      "wrong": false,
+      "witness": null
+    },
+    {
+      "id": "hundredth",
+      "policy": "sample",
+      "accepted": true,
+      "wrong": false,
+      "witness": null
+    },
+    {
+      "id": "hundredth",
+      "policy": "challenge",
+      "accepted": true,
+      "wrong": false,
+      "witness": null
+    },
+    {
+      "id": "hundredth",
+      "policy": "audit",
+      "accepted": true,
+      "wrong": false,
+      "witness": null
+    },
+    {
+      "id": "tenth",
+      "policy": "sample",
+      "accepted": true,
+      "wrong": false,
+      "witness": null
+    },
+    {
+      "id": "tenth",
+      "policy": "challenge",
+      "accepted": true,
+      "wrong": false,
+      "witness": null
+    },
+    {
+      "id": "tenth",
+      "policy": "audit",
+      "accepted": true,
+      "wrong": false,
+      "witness": null
+    },
+    {
+      "id": "plus100",
+      "policy": "sample",
+      "accepted": true,
+      "wrong": false,
+      "witness": null
+    },
+    {
+      "id": "plus100",
+      "policy": "challenge",
+      "accepted": true,
+      "wrong": false,
+      "witness": null
+    },
+    {
+      "id": "plus100",
+      "policy": "audit",
+      "accepted": true,
+      "wrong": false,
+      "witness": null
+    },
+    {
+      "id": "minus100",
+      "policy": "sample",
+      "accepted": true,
+      "wrong": false,
+      "witness": null
+    },
+    {
+      "id": "minus100",
+      "policy": "challenge",
+      "accepted": true,
+      "wrong": false,
+      "witness": null
+    },
+    {
+      "id": "minus100",
+      "policy": "audit",
+      "accepted": true,
+      "wrong": false,
+      "witness": null
+    },
+    {
+      "id": "double",
+      "policy": "sample",
+      "accepted": true,
+      "wrong": false,
+      "witness": null
+    },
+    {
+      "id": "double",
+      "policy": "challenge",
+      "accepted": true,
+      "wrong": false,
+      "witness": null
+    },
+    {
+      "id": "double",
+      "policy": "audit",
+      "accepted": true,
+      "wrong": false,
+      "witness": null
+    },
+    {
+      "id": "zero",
+      "policy": "sample",
+      "accepted": true,
+      "wrong": false,
+      "witness": null
+    },
+    {
+      "id": "zero",
+      "policy": "challenge",
+      "accepted": true,
+      "wrong": false,
+      "witness": null
+    },
+    {
+      "id": "zero",
+      "policy": "audit",
+      "accepted": true,
+      "wrong": false,
+      "witness": null
+    },
+    {
+      "id": "threshold",
+      "policy": "sample",
+      "accepted": true,
+      "wrong": false,
+      "witness": null
+    },
+    {
+      "id": "threshold",
+      "policy": "challenge",
+      "accepted": true,
+      "wrong": false,
+      "witness": null
+    },
+    {
+      "id": "threshold",
+      "policy": "audit",
+      "accepted": true,
+      "wrong": false,
+      "witness": null
+    },
+    {
+      "id": "gate_1500_2",
+      "policy": "sample",
+      "accepted": true,
+      "wrong": false,
+      "witness": null
+    },
+    {
+      "id": "gate_1500_2",
+      "policy": "challenge",
+      "accepted": true,
+      "wrong": false,
+      "witness": null
+    },
+    {
+      "id": "gate_1500_2",
+      "policy": "audit",
+      "accepted": true,
+      "wrong": false,
+      "witness": null
+    },
+    {
+      "id": "unknown_validation",
+      "policy": "sample",
+      "accepted": true,
+      "wrong": true,
+      "witness": {
+        "input": 1777,
+        "actual": 0,
+        "expected": 1777
+      }
+    },
+    {
+      "id": "unknown_validation",
+      "policy": "challenge",
+      "accepted": true,
+      "wrong": true,
+      "witness": {
+        "input": 1777,
+        "actual": 0,
+        "expected": 1777
+      }
+    },
+    {
+      "id": "unknown_validation",
+      "policy": "audit",
+      "accepted": false,
+      "wrong": false,
+      "witness": null
+    },
+    {
+      "id": "unknown_holdout",
+      "policy": "sample",
+      "accepted": true,
+      "wrong": true,
+      "witness": {
+        "input": 1234,
+        "actual": 0,
+        "expected": 1234
+      }
+    },
+    {
+      "id": "unknown_holdout",
+      "policy": "challenge",
+      "accepted": false,
+      "wrong": false,
+      "witness": null
+    },
+    {
+      "id": "unknown_holdout",
+      "policy": "audit",
+      "accepted": false,
+      "wrong": false,
+      "witness": null
+    },
+    {
+      "id": "unknown_offset",
+      "policy": "sample",
+      "accepted": false,
+      "wrong": false,
+      "witness": null
+    },
+    {
+      "id": "unknown_offset",
+      "policy": "challenge",
+      "accepted": false,
+      "wrong": false,
+      "witness": null
+    },
+    {
+      "id": "unknown_offset",
+      "policy": "audit",
+      "accepted": false,
+      "wrong": false,
+      "witness": null
+    }
+  ]
+}

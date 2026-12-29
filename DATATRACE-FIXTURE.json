@@ -1,0 +1,296 @@
+{
+  "provenance": {
+    "repository": "https://github.com/HKUSTDial/datatrace",
+    "tasks": "https://github.com/HKUSTDial/datatrace/blob/main/data/tasks.jsonl",
+    "tasksBlob": "96394afcb3539daff0b5163bd28810ebfb87af82",
+    "selection": "First 15 published tasks, three projects. Test failures, build failures and observed drift are adapted. Drift becomes a synthetic failed observation check. Gold labels are evaluation-only.",
+    "license": "MIT repository; third-party source datasets excluded."
+  },
+  "projects": {
+    "ecom": {
+      "source": "https://github.com/HKUSTDial/datatrace/blob/main/src/pilot/project_ecom.py",
+      "blob": "097f8feb301933cceea0fd222b2eb7f5e9f8b03d",
+      "models": {
+        "stg_customers": [
+          "raw_customers"
+        ],
+        "stg_orders": [
+          "raw_orders"
+        ],
+        "stg_payments": [
+          "raw_payments"
+        ],
+        "fct_orders": [
+          "stg_orders",
+          "stg_customers",
+          "stg_payments"
+        ],
+        "dim_customers": [
+          "stg_customers",
+          "stg_orders"
+        ]
+      },
+      "tests": {
+        "fct_orders__paid_amount_non_negative": "fct_orders",
+        "fct_orders__no_null_customer": "fct_orders",
+        "fct_orders__unique_order_id": "fct_orders",
+        "fct_orders__paid_amount_not_null": "fct_orders",
+        "fct_orders__paid_matches_order": "fct_orders",
+        "dim_customers__row_count": "dim_customers"
+      }
+    },
+    "retails": {
+      "source": "https://github.com/HKUSTDial/datatrace/blob/main/src/pilot/project_retails.py",
+      "blob": "6eae64f31c1fc69d0355e70dd0bee4a2fc0e967e",
+      "models": {
+        "stg_customer": [
+          "customer"
+        ],
+        "stg_orders": [
+          "orders"
+        ],
+        "stg_nation": [
+          "nation"
+        ],
+        "stg_supplier": [
+          "supplier"
+        ],
+        "fct_customer": [
+          "stg_customer",
+          "stg_nation",
+          "stg_orders"
+        ],
+        "dim_nation": [
+          "stg_customer",
+          "stg_supplier",
+          "stg_nation",
+          "region"
+        ]
+      },
+      "tests": {
+        "fct_customer__no_null_name": "fct_customer",
+        "fct_customer__unique_custkey": "fct_customer",
+        "fct_customer__spend_non_negative": "fct_customer",
+        "fct_customer__row_count": "fct_customer",
+        "dim_nation__row_count": "dim_nation"
+      }
+    },
+    "warehouse": {
+      "source": "https://github.com/HKUSTDial/datatrace/blob/main/src/pilot/project_warehouse.py",
+      "blob": "a8d6f523931c2d62a65e336b9fb4b38bdeec881e",
+      "models": {
+        "stg_customers": [
+          "raw_customers"
+        ],
+        "stg_invoices": [
+          "raw_invoices"
+        ],
+        "stg_payments": [
+          "raw_payments"
+        ],
+        "int_invoice_payments": [
+          "stg_invoices",
+          "stg_payments"
+        ],
+        "fct_invoices": [
+          "int_invoice_payments",
+          "stg_customers"
+        ],
+        "dim_customers": [
+          "stg_customers",
+          "fct_invoices"
+        ]
+      },
+      "tests": {
+        "fct_invoices__country_not_null": "fct_invoices",
+        "fct_invoices__unique_invoice": "fct_invoices",
+        "fct_invoices__paid_not_null": "fct_invoices",
+        "fct_invoices__paid_le_invoiced": "fct_invoices",
+        "dim_customers__row_count": "dim_customers"
+      }
+    }
+  },
+  "tasks": [
+    {
+      "id": "ecom::null_injection",
+      "project": "e-commerce orders & payments analytics",
+      "observed": [
+        {
+          "type": "test",
+          "name": "fct_orders__paid_amount_not_null"
+        }
+      ],
+      "gold": "table:raw_payments"
+    },
+    {
+      "id": "ecom::duplicate_pk",
+      "project": "e-commerce orders & payments analytics",
+      "observed": [
+        {
+          "type": "test",
+          "name": "fct_orders__unique_order_id"
+        }
+      ],
+      "gold": "table:raw_orders"
+    },
+    {
+      "id": "ecom::incorrect_join_key",
+      "project": "e-commerce orders & payments analytics",
+      "observed": [
+        {
+          "type": "test",
+          "name": "fct_orders__paid_matches_order"
+        }
+      ],
+      "gold": "model:fct_orders"
+    },
+    {
+      "id": "ecom::off_by_one_temporal",
+      "project": "e-commerce orders & payments analytics",
+      "observed": [
+        {
+          "type": "drift",
+          "name": "dim_customers"
+        },
+        {
+          "type": "drift",
+          "name": "fct_orders"
+        }
+      ],
+      "gold": "model:stg_orders"
+    },
+    {
+      "id": "ecom::column_rename",
+      "project": "e-commerce orders & payments analytics",
+      "observed": [
+        {
+          "type": "model",
+          "name": "fct_orders"
+        }
+      ],
+      "gold": "model:stg_customers"
+    },
+    {
+      "id": "retails::null_injection",
+      "project": "retail customer & nation analytics (TPC-H schema)",
+      "observed": [
+        {
+          "type": "test",
+          "name": "fct_customer__no_null_name"
+        }
+      ],
+      "gold": "table:customer"
+    },
+    {
+      "id": "retails::duplicate_pk",
+      "project": "retail customer & nation analytics (TPC-H schema)",
+      "observed": [
+        {
+          "type": "drift",
+          "name": "dim_nation"
+        },
+        {
+          "type": "drift",
+          "name": "fct_customer"
+        }
+      ],
+      "gold": "table:customer"
+    },
+    {
+      "id": "retails::incorrect_join_key",
+      "project": "retail customer & nation analytics (TPC-H schema)",
+      "observed": [
+        {
+          "type": "test",
+          "name": "fct_customer__unique_custkey"
+        },
+        {
+          "type": "test",
+          "name": "fct_customer__row_count"
+        }
+      ],
+      "gold": "model:fct_customer"
+    },
+    {
+      "id": "retails::off_by_one_temporal",
+      "project": "retail customer & nation analytics (TPC-H schema)",
+      "observed": [
+        {
+          "type": "drift",
+          "name": "fct_customer"
+        }
+      ],
+      "gold": "model:stg_orders"
+    },
+    {
+      "id": "retails::column_rename",
+      "project": "retail customer & nation analytics (TPC-H schema)",
+      "observed": [
+        {
+          "type": "model",
+          "name": "fct_customer"
+        }
+      ],
+      "gold": "model:stg_nation"
+    },
+    {
+      "id": "warehouse::null_injection",
+      "project": "B2B billing & invoicing analytics (multi-source: CRM + billing)",
+      "observed": [
+        {
+          "type": "test",
+          "name": "fct_invoices__country_not_null"
+        }
+      ],
+      "gold": "column:raw_customers.country_code"
+    },
+    {
+      "id": "warehouse::duplicate_pk",
+      "project": "B2B billing & invoicing analytics (multi-source: CRM + billing)",
+      "observed": [
+        {
+          "type": "test",
+          "name": "fct_invoices__paid_le_invoiced"
+        }
+      ],
+      "gold": "table:raw_payments"
+    },
+    {
+      "id": "warehouse::incorrect_join_key",
+      "project": "B2B billing & invoicing analytics (multi-source: CRM + billing)",
+      "observed": [
+        {
+          "type": "test",
+          "name": "fct_invoices__paid_le_invoiced"
+        }
+      ],
+      "gold": "model:int_invoice_payments"
+    },
+    {
+      "id": "warehouse::off_by_one_temporal",
+      "project": "B2B billing & invoicing analytics (multi-source: CRM + billing)",
+      "observed": [
+        {
+          "type": "drift",
+          "name": "dim_customers"
+        },
+        {
+          "type": "drift",
+          "name": "fct_invoices"
+        }
+      ],
+      "gold": "model:stg_invoices"
+    },
+    {
+      "id": "warehouse::column_rename",
+      "project": "B2B billing & invoicing analytics (multi-source: CRM + billing)",
+      "observed": [
+        {
+          "type": "model",
+          "name": "fct_invoices"
+        }
+      ],
+      "gold": "model:stg_customers"
+    }
+  ]
+}

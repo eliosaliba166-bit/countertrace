@@ -1,0 +1,54 @@
+{
+  "scope": "Generated policy conformance cases. Expected states are specified by fixture construction. This is not independent judging or a production accuracy measurement.",
+  "seed": 746219,
+  "counts": {
+    "clean": {
+      "cases": 100,
+      "expected": "complete",
+      "complete": 100,
+      "review": 0,
+      "abstain": 0,
+      "disagreements": 0
+    },
+    "context": {
+      "cases": 100,
+      "expected": "review",
+      "complete": 0,
+      "review": 100,
+      "abstain": 0,
+      "disagreements": 0
+    },
+    "pointwise": {
+      "cases": 100,
+      "expected": "review",
+      "complete": 0,
+      "review": 100,
+      "abstain": 0,
+      "disagreements": 0
+    },
+    "unstable": {
+      "cases": 100,
+      "expected": "abstain",
+      "complete": 0,
+      "review": 0,
+      "abstain": 100,
+      "disagreements": 0
+    },
+    "unreplicated": {
+      "cases": 100,
+      "expected": "abstain",
+      "complete": 0,
+      "review": 0,
+      "abstain": 100,
+      "disagreements": 0
+    },
+    "unrelated repeat": {
+      "cases": 100,
+      "expected": "abstain",
+      "complete": 0,
+      "review": 0,
+      "abstain": 100,
+      "disagreements": 0
+    }
+  }
+}

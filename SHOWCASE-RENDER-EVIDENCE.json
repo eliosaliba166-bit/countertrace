@@ -1,0 +1,30 @@
+{
+  "scope": "Local headless Chromium showcase checks. No container or public deployment tested.",
+  "browser": "159.0.8154.110",
+  "checks": [
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "width": {
+        "viewport": 1440,
+        "document": 1440
+      },
+      "errors": [],
+      "incidentRendered": true
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "width": {
+        "viewport": 390,
+        "document": 390
+      },
+      "errors": [],
+      "incidentRendered": true
+    }
+  ]
+}

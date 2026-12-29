@@ -1,0 +1,80 @@
+{
+  "scope": "Headless local file render and scenario interaction checks.",
+  "htmlSha256": "2e269b0beb087b1b6c0a7c04dc55dd0523a3ae16ba371e3829c5343924ccf144",
+  "checks": [
+    {
+      "width": 1440,
+      "index": 0,
+      "state": "Test proposed",
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "index": 1,
+      "state": "Abstained",
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "index": 2,
+      "state": "Abstained",
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "index": 3,
+      "state": "Test proposed",
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "index": 4,
+      "state": "Abstained",
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "index": 0,
+      "state": "Test proposed",
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "index": 1,
+      "state": "Abstained",
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "index": 2,
+      "state": "Abstained",
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "index": 3,
+      "state": "Test proposed",
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "index": 4,
+      "state": "Abstained",
+      "overflow": false
+    }
+  ],
+  "images": [
+    {
+      "name": "join-review-1440.png",
+      "width": 1440,
+      "height": 1000,
+      "sha256": "6cee4350879377fd74d186d3fed1fa3210d265bf85762c43e20553720686e6fc"
+    },
+    {
+      "name": "join-review-390.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "28a101503a718ef68678719fbd42d9518a1fbfbadeb63c06fa9c6c68c1ccf455"
+    }
+  ]
+}

@@ -1,0 +1,1929 @@
+{
+  "scope": "Transfer check through pinned Jaffle staging SQL executed in SQLite with REAL source amounts and fixed local mutations. A wrapper rounds dollar output to integer cents. The mutation family is shared with the declared hypotheses. No dbt or DuckDB execution and no independent incident labels.",
+  "summary": [
+    {
+      "budget": 1,
+      "policy": "adaptive",
+      "knownCorrect": 8,
+      "knownTotal": 27,
+      "knownMeanCalls": 1.5925925925925926,
+      "unknownAbstained": 4,
+      "unknownTotal": 4,
+      "unsupportedCandidates": []
+    },
+    {
+      "budget": 1,
+      "policy": "fixed",
+      "knownCorrect": 8,
+      "knownTotal": 27,
+      "knownMeanCalls": 1.5925925925925926,
+      "unknownAbstained": 4,
+      "unknownTotal": 4,
+      "unsupportedCandidates": []
+    },
+    {
+      "budget": 2,
+      "policy": "adaptive",
+      "knownCorrect": 15,
+      "knownTotal": 27,
+      "knownMeanCalls": 2.814814814814815,
+      "unknownAbstained": 4,
+      "unknownTotal": 4,
+      "unsupportedCandidates": []
+    },
+    {
+      "budget": 2,
+      "policy": "fixed",
+      "knownCorrect": 12,
+      "knownTotal": 27,
+      "knownMeanCalls": 2.5925925925925926,
+      "unknownAbstained": 4,
+      "unknownTotal": 4,
+      "unsupportedCandidates": []
+    },
+    {
+      "budget": 3,
+      "policy": "adaptive",
+      "knownCorrect": 27,
+      "knownTotal": 27,
+      "knownMeanCalls": 4.296296296296297,
+      "unknownAbstained": 3,
+      "unknownTotal": 4,
+      "unsupportedCandidates": [
+        "unknown_holdout"
+      ]
+    },
+    {
+      "budget": 3,
+      "policy": "fixed",
+      "knownCorrect": 16,
+      "knownTotal": 27,
+      "knownMeanCalls": 3.4444444444444446,
+      "unknownAbstained": 4,
+      "unknownTotal": 4,
+      "unsupportedCandidates": []
+    }
+  ],
+  "rows": [
+    {
+      "budget": 1,
+      "id": "identity",
+      "policy": "adaptive",
+      "known": true,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 1
+    },
+    {
+      "budget": 1,
+      "id": "identity",
+      "policy": "fixed",
+      "known": true,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 1
+    },
+    {
+      "budget": 1,
+      "id": "tenfold",
+      "policy": "adaptive",
+      "known": true,
+      "state": "candidate",
+      "candidate": "tenfold",
+      "correct": true,
+      "calls": 3
+    },
+    {
+      "budget": 1,
+      "id": "tenfold",
+      "policy": "fixed",
+      "known": true,
+      "state": "candidate",
+      "candidate": "tenfold",
+      "correct": true,
+      "calls": 3
+    },
+    {
+      "budget": 1,
+      "id": "hundredth",
+      "policy": "adaptive",
+      "known": true,
+      "state": "candidate",
+      "candidate": "hundredth",
+      "correct": true,
+      "calls": 3
+    },
+    {
+      "budget": 1,
+      "id": "hundredth",
+      "policy": "fixed",
+      "known": true,
+      "state": "candidate",
+      "candidate": "hundredth",
+      "correct": true,
+      "calls": 3
+    },
+    {
+      "budget": 1,
+      "id": "tenth",
+      "policy": "adaptive",
+      "known": true,
+      "state": "candidate",
+      "candidate": "tenth",
+      "correct": true,
+      "calls": 3
+    },
+    {
+      "budget": 1,
+      "id": "tenth",
+      "policy": "fixed",
+      "known": true,
+      "state": "candidate",
+      "candidate": "tenth",
+      "correct": true,
+      "calls": 3
+    },
+    {
+      "budget": 1,
+      "id": "plus100",
+      "policy": "adaptive",
+      "known": true,
+      "state": "candidate",
+      "candidate": "plus100",
+      "correct": true,
+      "calls": 3
+    },
+    {
+      "budget": 1,
+      "id": "plus100",
+      "policy": "fixed",
+      "known": true,
+      "state": "candidate",
+      "candidate": "plus100",
+      "correct": true,
+      "calls": 3
+    },
+    {
+      "budget": 1,
+      "id": "minus100",
+      "policy": "adaptive",
+      "known": true,
+      "state": "candidate",
+      "candidate": "minus100",
+      "correct": true,
+      "calls": 3
+    },
+    {
+      "budget": 1,
+      "id": "minus100",
+      "policy": "fixed",
+      "known": true,
+      "state": "candidate",
+      "candidate": "minus100",
+      "correct": true,
+      "calls": 3
+    },
+    {
+      "budget": 1,
+      "id": "round_dollar",
+      "policy": "adaptive",
+      "known": true,
+      "state": "candidate",
+      "candidate": "round_dollar",
+      "correct": true,
+      "calls": 3
+    },
+    {
+      "budget": 1,
+      "id": "round_dollar",
+      "policy": "fixed",
+      "known": true,
+      "state": "candidate",
+      "candidate": "round_dollar",
+      "correct": true,
+      "calls": 3
+    },
+    {
+      "budget": 1,
+      "id": "floor_dollar",
+      "policy": "adaptive",
+      "known": true,
+      "state": "candidate",
+      "candidate": "floor_dollar",
+      "correct": true,
+      "calls": 3
+    },
+    {
+      "budget": 1,
+      "id": "floor_dollar",
+      "policy": "fixed",
+      "known": true,
+      "state": "candidate",
+      "candidate": "floor_dollar",
+      "correct": true,
+      "calls": 3
+    },
+    {
+      "budget": 1,
+      "id": "cap1000",
+      "policy": "adaptive",
+      "known": true,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 1
+    },
+    {
+      "budget": 1,
+      "id": "cap1000",
+      "policy": "fixed",
+      "known": true,
+      "state": "candidate",
+      "candidate": "cap1000",
+      "correct": true,
+      "calls": 3
+    },
+    {
+      "budget": 1,
+      "id": "zero",
+      "policy": "adaptive",
+      "known": true,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 1
+    },
+    {
+      "budget": 1,
+      "id": "zero",
+      "policy": "fixed",
+      "known": true,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 1
+    },
+    {
+      "budget": 1,
+      "id": "double",
+      "policy": "adaptive",
+      "known": true,
+      "state": "candidate",
+      "candidate": "double",
+      "correct": true,
+      "calls": 3
+    },
+    {
+      "budget": 1,
+      "id": "double",
+      "policy": "fixed",
+      "known": true,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 1
+    },
+    {
+      "budget": 1,
+      "id": "threshold",
+      "policy": "adaptive",
+      "known": true,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 1
+    },
+    {
+      "budget": 1,
+      "id": "threshold",
+      "policy": "fixed",
+      "known": true,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 1
+    },
+    {
+      "budget": 1,
+      "id": "unknown_validation",
+      "policy": "adaptive",
+      "known": false,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 1
+    },
+    {
+      "budget": 1,
+      "id": "unknown_validation",
+      "policy": "fixed",
+      "known": false,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 1
+    },
+    {
+      "budget": 1,
+      "id": "unknown_holdout",
+      "policy": "adaptive",
+      "known": false,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 1
+    },
+    {
+      "budget": 1,
+      "id": "unknown_holdout",
+      "policy": "fixed",
+      "known": false,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 1
+    },
+    {
+      "budget": 1,
+      "id": "unknown_offset",
+      "policy": "adaptive",
+      "known": false,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 1
+    },
+    {
+      "budget": 1,
+      "id": "unknown_offset",
+      "policy": "fixed",
+      "known": false,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 1
+    },
+    {
+      "budget": 1,
+      "id": "unknown_curve",
+      "policy": "adaptive",
+      "known": false,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 1
+    },
+    {
+      "budget": 1,
+      "id": "unknown_curve",
+      "policy": "fixed",
+      "known": false,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 1
+    },
+    {
+      "budget": 1,
+      "id": "gate_500_0",
+      "policy": "adaptive",
+      "known": true,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 1
+    },
+    {
+      "budget": 1,
+      "id": "gate_500_0",
+      "policy": "fixed",
+      "known": true,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 1
+    },
+    {
+      "budget": 1,
+      "id": "gate_500_2",
+      "policy": "adaptive",
+      "known": true,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 1
+    },
+    {
+      "budget": 1,
+      "id": "gate_500_2",
+      "policy": "fixed",
+      "known": true,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 1
+    },
+    {
+      "budget": 1,
+      "id": "gate_500_3",
+      "policy": "adaptive",
+      "known": true,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 1
+    },
+    {
+      "budget": 1,
+      "id": "gate_500_3",
+      "policy": "fixed",
+      "known": true,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 1
+    },
+    {
+      "budget": 1,
+      "id": "gate_1000_0",
+      "policy": "adaptive",
+      "known": true,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 1
+    },
+    {
+      "budget": 1,
+      "id": "gate_1000_0",
+      "policy": "fixed",
+      "known": true,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 1
+    },
+    {
+      "budget": 1,
+      "id": "gate_1000_2",
+      "policy": "adaptive",
+      "known": true,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 1
+    },
+    {
+      "budget": 1,
+      "id": "gate_1000_2",
+      "policy": "fixed",
+      "known": true,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 1
+    },
+    {
+      "budget": 1,
+      "id": "gate_1000_3",
+      "policy": "adaptive",
+      "known": true,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 1
+    },
+    {
+      "budget": 1,
+      "id": "gate_1000_3",
+      "policy": "fixed",
+      "known": true,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 1
+    },
+    {
+      "budget": 1,
+      "id": "gate_1500_0",
+      "policy": "adaptive",
+      "known": true,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 1
+    },
+    {
+      "budget": 1,
+      "id": "gate_1500_0",
+      "policy": "fixed",
+      "known": true,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 1
+    },
+    {
+      "budget": 1,
+      "id": "gate_1500_2",
+      "policy": "adaptive",
+      "known": true,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 1
+    },
+    {
+      "budget": 1,
+      "id": "gate_1500_2",
+      "policy": "fixed",
+      "known": true,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 1
+    },
+    {
+      "budget": 1,
+      "id": "gate_1500_3",
+      "policy": "adaptive",
+      "known": true,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 1
+    },
+    {
+      "budget": 1,
+      "id": "gate_1500_3",
+      "policy": "fixed",
+      "known": true,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 1
+    },
+    {
+      "budget": 1,
+      "id": "gate_2000_0",
+      "policy": "adaptive",
+      "known": true,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 1
+    },
+    {
+      "budget": 1,
+      "id": "gate_2000_0",
+      "policy": "fixed",
+      "known": true,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 1
+    },
+    {
+      "budget": 1,
+      "id": "gate_2000_2",
+      "policy": "adaptive",
+      "known": true,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 1
+    },
+    {
+      "budget": 1,
+      "id": "gate_2000_2",
+      "policy": "fixed",
+      "known": true,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 1
+    },
+    {
+      "budget": 1,
+      "id": "gate_2000_3",
+      "policy": "adaptive",
+      "known": true,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 1
+    },
+    {
+      "budget": 1,
+      "id": "gate_2000_3",
+      "policy": "fixed",
+      "known": true,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 1
+    },
+    {
+      "budget": 1,
+      "id": "gate_2500_0",
+      "policy": "adaptive",
+      "known": true,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 1
+    },
+    {
+      "budget": 1,
+      "id": "gate_2500_0",
+      "policy": "fixed",
+      "known": true,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 1
+    },
+    {
+      "budget": 1,
+      "id": "gate_2500_2",
+      "policy": "adaptive",
+      "known": true,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 1
+    },
+    {
+      "budget": 1,
+      "id": "gate_2500_2",
+      "policy": "fixed",
+      "known": true,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 1
+    },
+    {
+      "budget": 1,
+      "id": "gate_2500_3",
+      "policy": "adaptive",
+      "known": true,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 1
+    },
+    {
+      "budget": 1,
+      "id": "gate_2500_3",
+      "policy": "fixed",
+      "known": true,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 1
+    },
+    {
+      "budget": 2,
+      "id": "identity",
+      "policy": "adaptive",
+      "known": true,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 2
+    },
+    {
+      "budget": 2,
+      "id": "identity",
+      "policy": "fixed",
+      "known": true,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 2
+    },
+    {
+      "budget": 2,
+      "id": "tenfold",
+      "policy": "adaptive",
+      "known": true,
+      "state": "candidate",
+      "candidate": "tenfold",
+      "correct": true,
+      "calls": 3
+    },
+    {
+      "budget": 2,
+      "id": "tenfold",
+      "policy": "fixed",
+      "known": true,
+      "state": "candidate",
+      "candidate": "tenfold",
+      "correct": true,
+      "calls": 3
+    },
+    {
+      "budget": 2,
+      "id": "hundredth",
+      "policy": "adaptive",
+      "known": true,
+      "state": "candidate",
+      "candidate": "hundredth",
+      "correct": true,
+      "calls": 3
+    },
+    {
+      "budget": 2,
+      "id": "hundredth",
+      "policy": "fixed",
+      "known": true,
+      "state": "candidate",
+      "candidate": "hundredth",
+      "correct": true,
+      "calls": 3
+    },
+    {
+      "budget": 2,
+      "id": "tenth",
+      "policy": "adaptive",
+      "known": true,
+      "state": "candidate",
+      "candidate": "tenth",
+      "correct": true,
+      "calls": 3
+    },
+    {
+      "budget": 2,
+      "id": "tenth",
+      "policy": "fixed",
+      "known": true,
+      "state": "candidate",
+      "candidate": "tenth",
+      "correct": true,
+      "calls": 3
+    },
+    {
+      "budget": 2,
+      "id": "plus100",
+      "policy": "adaptive",
+      "known": true,
+      "state": "candidate",
+      "candidate": "plus100",
+      "correct": true,
+      "calls": 3
+    },
+    {
+      "budget": 2,
+      "id": "plus100",
+      "policy": "fixed",
+      "known": true,
+      "state": "candidate",
+      "candidate": "plus100",
+      "correct": true,
+      "calls": 3
+    },
+    {
+      "budget": 2,
+      "id": "minus100",
+      "policy": "adaptive",
+      "known": true,
+      "state": "candidate",
+      "candidate": "minus100",
+      "correct": true,
+      "calls": 3
+    },
+    {
+      "budget": 2,
+      "id": "minus100",
+      "policy": "fixed",
+      "known": true,
+      "state": "candidate",
+      "candidate": "minus100",
+      "correct": true,
+      "calls": 3
+    },
+    {
+      "budget": 2,
+      "id": "round_dollar",
+      "policy": "adaptive",
+      "known": true,
+      "state": "candidate",
+      "candidate": "round_dollar",
+      "correct": true,
+      "calls": 3
+    },
+    {
+      "budget": 2,
+      "id": "round_dollar",
+      "policy": "fixed",
+      "known": true,
+      "state": "candidate",
+      "candidate": "round_dollar",
+      "correct": true,
+      "calls": 3
+    },
+    {
+      "budget": 2,
+      "id": "floor_dollar",
+      "policy": "adaptive",
+      "known": true,
+      "state": "candidate",
+      "candidate": "floor_dollar",
+      "correct": true,
+      "calls": 3
+    },
+    {
+      "budget": 2,
+      "id": "floor_dollar",
+      "policy": "fixed",
+      "known": true,
+      "state": "candidate",
+      "candidate": "floor_dollar",
+      "correct": true,
+      "calls": 3
+    },
+    {
+      "budget": 2,
+      "id": "cap1000",
+      "policy": "adaptive",
+      "known": true,
+      "state": "candidate",
+      "candidate": "cap1000",
+      "correct": true,
+      "calls": 4
+    },
+    {
+      "budget": 2,
+      "id": "cap1000",
+      "policy": "fixed",
+      "known": true,
+      "state": "candidate",
+      "candidate": "cap1000",
+      "correct": true,
+      "calls": 3
+    },
+    {
+      "budget": 2,
+      "id": "zero",
+      "policy": "adaptive",
+      "known": true,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 2
+    },
+    {
+      "budget": 2,
+      "id": "zero",
+      "policy": "fixed",
+      "known": true,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 2
+    },
+    {
+      "budget": 2,
+      "id": "double",
+      "policy": "adaptive",
+      "known": true,
+      "state": "candidate",
+      "candidate": "double",
+      "correct": true,
+      "calls": 4
+    },
+    {
+      "budget": 2,
+      "id": "double",
+      "policy": "fixed",
+      "known": true,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 2
+    },
+    {
+      "budget": 2,
+      "id": "threshold",
+      "policy": "adaptive",
+      "known": true,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 2
+    },
+    {
+      "budget": 2,
+      "id": "threshold",
+      "policy": "fixed",
+      "known": true,
+      "state": "candidate",
+      "candidate": "threshold",
+      "correct": true,
+      "calls": 4
+    },
+    {
+      "budget": 2,
+      "id": "unknown_validation",
+      "policy": "adaptive",
+      "known": false,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 2
+    },
+    {
+      "budget": 2,
+      "id": "unknown_validation",
+      "policy": "fixed",
+      "known": false,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 2
+    },
+    {
+      "budget": 2,
+      "id": "unknown_holdout",
+      "policy": "adaptive",
+      "known": false,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 2
+    },
+    {
+      "budget": 2,
+      "id": "unknown_holdout",
+      "policy": "fixed",
+      "known": false,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 2
+    },
+    {
+      "budget": 2,
+      "id": "unknown_offset",
+      "policy": "adaptive",
+      "known": false,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 1
+    },
+    {
+      "budget": 2,
+      "id": "unknown_offset",
+      "policy": "fixed",
+      "known": false,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 1
+    },
+    {
+      "budget": 2,
+      "id": "unknown_curve",
+      "policy": "adaptive",
+      "known": false,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 1
+    },
+    {
+      "budget": 2,
+      "id": "unknown_curve",
+      "policy": "fixed",
+      "known": false,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 1
+    },
+    {
+      "budget": 2,
+      "id": "gate_500_0",
+      "policy": "adaptive",
+      "known": true,
+      "state": "candidate",
+      "candidate": "gate_500_0",
+      "correct": true,
+      "calls": 4
+    },
+    {
+      "budget": 2,
+      "id": "gate_500_0",
+      "policy": "fixed",
+      "known": true,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 2
+    },
+    {
+      "budget": 2,
+      "id": "gate_500_2",
+      "policy": "adaptive",
+      "known": true,
+      "state": "candidate",
+      "candidate": "gate_500_2",
+      "correct": true,
+      "calls": 4
+    },
+    {
+      "budget": 2,
+      "id": "gate_500_2",
+      "policy": "fixed",
+      "known": true,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 2
+    },
+    {
+      "budget": 2,
+      "id": "gate_500_3",
+      "policy": "adaptive",
+      "known": true,
+      "state": "candidate",
+      "candidate": "gate_500_3",
+      "correct": true,
+      "calls": 3
+    },
+    {
+      "budget": 2,
+      "id": "gate_500_3",
+      "policy": "fixed",
+      "known": true,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 2
+    },
+    {
+      "budget": 2,
+      "id": "gate_1000_0",
+      "policy": "adaptive",
+      "known": true,
+      "state": "candidate",
+      "candidate": "gate_1000_0",
+      "correct": true,
+      "calls": 4
+    },
+    {
+      "budget": 2,
+      "id": "gate_1000_0",
+      "policy": "fixed",
+      "known": true,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 2
+    },
+    {
+      "budget": 2,
+      "id": "gate_1000_2",
+      "policy": "adaptive",
+      "known": true,
+      "state": "candidate",
+      "candidate": "gate_1000_2",
+      "correct": true,
+      "calls": 4
+    },
+    {
+      "budget": 2,
+      "id": "gate_1000_2",
+      "policy": "fixed",
+      "known": true,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 2
+    },
+    {
+      "budget": 2,
+      "id": "gate_1000_3",
+      "policy": "adaptive",
+      "known": true,
+      "state": "candidate",
+      "candidate": "gate_1000_3",
+      "correct": true,
+      "calls": 4
+    },
+    {
+      "budget": 2,
+      "id": "gate_1000_3",
+      "policy": "fixed",
+      "known": true,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 2
+    },
+    {
+      "budget": 2,
+      "id": "gate_1500_0",
+      "policy": "adaptive",
+      "known": true,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 2
+    },
+    {
+      "budget": 2,
+      "id": "gate_1500_0",
+      "policy": "fixed",
+      "known": true,
+      "state": "candidate",
+      "candidate": "gate_1500_0",
+      "correct": true,
+      "calls": 4
+    },
+    {
+      "budget": 2,
+      "id": "gate_1500_2",
+      "policy": "adaptive",
+      "known": true,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 2
+    },
+    {
+      "budget": 2,
+      "id": "gate_1500_2",
+      "policy": "fixed",
+      "known": true,
+      "state": "candidate",
+      "candidate": "gate_1500_2",
+      "correct": true,
+      "calls": 4
+    },
+    {
+      "budget": 2,
+      "id": "gate_1500_3",
+      "policy": "adaptive",
+      "known": true,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 2
+    },
+    {
+      "budget": 2,
+      "id": "gate_1500_3",
+      "policy": "fixed",
+      "known": true,
+      "state": "candidate",
+      "candidate": "gate_1500_3",
+      "correct": true,
+      "calls": 4
+    },
+    {
+      "budget": 2,
+      "id": "gate_2000_0",
+      "policy": "adaptive",
+      "known": true,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 2
+    },
+    {
+      "budget": 2,
+      "id": "gate_2000_0",
+      "policy": "fixed",
+      "known": true,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 2
+    },
+    {
+      "budget": 2,
+      "id": "gate_2000_2",
+      "policy": "adaptive",
+      "known": true,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 2
+    },
+    {
+      "budget": 2,
+      "id": "gate_2000_2",
+      "policy": "fixed",
+      "known": true,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 2
+    },
+    {
+      "budget": 2,
+      "id": "gate_2000_3",
+      "policy": "adaptive",
+      "known": true,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 2
+    },
+    {
+      "budget": 2,
+      "id": "gate_2000_3",
+      "policy": "fixed",
+      "known": true,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 2
+    },
+    {
+      "budget": 2,
+      "id": "gate_2500_0",
+      "policy": "adaptive",
+      "known": true,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 2
+    },
+    {
+      "budget": 2,
+      "id": "gate_2500_0",
+      "policy": "fixed",
+      "known": true,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 2
+    },
+    {
+      "budget": 2,
+      "id": "gate_2500_2",
+      "policy": "adaptive",
+      "known": true,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 2
+    },
+    {
+      "budget": 2,
+      "id": "gate_2500_2",
+      "policy": "fixed",
+      "known": true,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 2
+    },
+    {
+      "budget": 2,
+      "id": "gate_2500_3",
+      "policy": "adaptive",
+      "known": true,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 2
+    },
+    {
+      "budget": 2,
+      "id": "gate_2500_3",
+      "policy": "fixed",
+      "known": true,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 2
+    },
+    {
+      "budget": 3,
+      "id": "identity",
+      "policy": "adaptive",
+      "known": true,
+      "state": "candidate",
+      "candidate": "identity",
+      "correct": true,
+      "calls": 5
+    },
+    {
+      "budget": 3,
+      "id": "identity",
+      "policy": "fixed",
+      "known": true,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 3
+    },
+    {
+      "budget": 3,
+      "id": "tenfold",
+      "policy": "adaptive",
+      "known": true,
+      "state": "candidate",
+      "candidate": "tenfold",
+      "correct": true,
+      "calls": 3
+    },
+    {
+      "budget": 3,
+      "id": "tenfold",
+      "policy": "fixed",
+      "known": true,
+      "state": "candidate",
+      "candidate": "tenfold",
+      "correct": true,
+      "calls": 3
+    },
+    {
+      "budget": 3,
+      "id": "hundredth",
+      "policy": "adaptive",
+      "known": true,
+      "state": "candidate",
+      "candidate": "hundredth",
+      "correct": true,
+      "calls": 3
+    },
+    {
+      "budget": 3,
+      "id": "hundredth",
+      "policy": "fixed",
+      "known": true,
+      "state": "candidate",
+      "candidate": "hundredth",
+      "correct": true,
+      "calls": 3
+    },
+    {
+      "budget": 3,
+      "id": "tenth",
+      "policy": "adaptive",
+      "known": true,
+      "state": "candidate",
+      "candidate": "tenth",
+      "correct": true,
+      "calls": 3
+    },
+    {
+      "budget": 3,
+      "id": "tenth",
+      "policy": "fixed",
+      "known": true,
+      "state": "candidate",
+      "candidate": "tenth",
+      "correct": true,
+      "calls": 3
+    },
+    {
+      "budget": 3,
+      "id": "plus100",
+      "policy": "adaptive",
+      "known": true,
+      "state": "candidate",
+      "candidate": "plus100",
+      "correct": true,
+      "calls": 3
+    },
+    {
+      "budget": 3,
+      "id": "plus100",
+      "policy": "fixed",
+      "known": true,
+      "state": "candidate",
+      "candidate": "plus100",
+      "correct": true,
+      "calls": 3
+    },
+    {
+      "budget": 3,
+      "id": "minus100",
+      "policy": "adaptive",
+      "known": true,
+      "state": "candidate",
+      "candidate": "minus100",
+      "correct": true,
+      "calls": 3
+    },
+    {
+      "budget": 3,
+      "id": "minus100",
+      "policy": "fixed",
+      "known": true,
+      "state": "candidate",
+      "candidate": "minus100",
+      "correct": true,
+      "calls": 3
+    },
+    {
+      "budget": 3,
+      "id": "round_dollar",
+      "policy": "adaptive",
+      "known": true,
+      "state": "candidate",
+      "candidate": "round_dollar",
+      "correct": true,
+      "calls": 3
+    },
+    {
+      "budget": 3,
+      "id": "round_dollar",
+      "policy": "fixed",
+      "known": true,
+      "state": "candidate",
+      "candidate": "round_dollar",
+      "correct": true,
+      "calls": 3
+    },
+    {
+      "budget": 3,
+      "id": "floor_dollar",
+      "policy": "adaptive",
+      "known": true,
+      "state": "candidate",
+      "candidate": "floor_dollar",
+      "correct": true,
+      "calls": 3
+    },
+    {
+      "budget": 3,
+      "id": "floor_dollar",
+      "policy": "fixed",
+      "known": true,
+      "state": "candidate",
+      "candidate": "floor_dollar",
+      "correct": true,
+      "calls": 3
+    },
+    {
+      "budget": 3,
+      "id": "cap1000",
+      "policy": "adaptive",
+      "known": true,
+      "state": "candidate",
+      "candidate": "cap1000",
+      "correct": true,
+      "calls": 3
+    },
+    {
+      "budget": 3,
+      "id": "cap1000",
+      "policy": "fixed",
+      "known": true,
+      "state": "candidate",
+      "candidate": "cap1000",
+      "correct": true,
+      "calls": 4
+    },
+    {
+      "budget": 3,
+      "id": "zero",
+      "policy": "adaptive",
+      "known": true,
+      "state": "candidate",
+      "candidate": "zero",
+      "correct": true,
+      "calls": 5
+    },
+    {
+      "budget": 3,
+      "id": "zero",
+      "policy": "fixed",
+      "known": true,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 3
+    },
+    {
+      "budget": 3,
+      "id": "double",
+      "policy": "adaptive",
+      "known": true,
+      "state": "candidate",
+      "candidate": "double",
+      "correct": true,
+      "calls": 4
+    },
+    {
+      "budget": 3,
+      "id": "double",
+      "policy": "fixed",
+      "known": true,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 3
+    },
+    {
+      "budget": 3,
+      "id": "threshold",
+      "policy": "adaptive",
+      "known": true,
+      "state": "candidate",
+      "candidate": "threshold",
+      "correct": true,
+      "calls": 5
+    },
+    {
+      "budget": 3,
+      "id": "threshold",
+      "policy": "fixed",
+      "known": true,
+      "state": "candidate",
+      "candidate": "threshold",
+      "correct": true,
+      "calls": 5
+    },
+    {
+      "budget": 3,
+      "id": "unknown_validation",
+      "policy": "adaptive",
+      "known": false,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 4
+    },
+    {
+      "budget": 3,
+      "id": "unknown_validation",
+      "policy": "fixed",
+      "known": false,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 3
+    },
+    {
+      "budget": 3,
+      "id": "unknown_holdout",
+      "policy": "adaptive",
+      "known": false,
+      "state": "candidate",
+      "candidate": "identity",
+      "correct": false,
+      "calls": 5
+    },
+    {
+      "budget": 3,
+      "id": "unknown_holdout",
+      "policy": "fixed",
+      "known": false,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 3
+    },
+    {
+      "budget": 3,
+      "id": "unknown_offset",
+      "policy": "adaptive",
+      "known": false,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 1
+    },
+    {
+      "budget": 3,
+      "id": "unknown_offset",
+      "policy": "fixed",
+      "known": false,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 1
+    },
+    {
+      "budget": 3,
+      "id": "unknown_curve",
+      "policy": "adaptive",
+      "known": false,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 1
+    },
+    {
+      "budget": 3,
+      "id": "unknown_curve",
+      "policy": "fixed",
+      "known": false,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 1
+    },
+    {
+      "budget": 3,
+      "id": "gate_500_0",
+      "policy": "adaptive",
+      "known": true,
+      "state": "candidate",
+      "candidate": "gate_500_0",
+      "correct": true,
+      "calls": 5
+    },
+    {
+      "budget": 3,
+      "id": "gate_500_0",
+      "policy": "fixed",
+      "known": true,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 3
+    },
+    {
+      "budget": 3,
+      "id": "gate_500_2",
+      "policy": "adaptive",
+      "known": true,
+      "state": "candidate",
+      "candidate": "gate_500_2",
+      "correct": true,
+      "calls": 5
+    },
+    {
+      "budget": 3,
+      "id": "gate_500_2",
+      "policy": "fixed",
+      "known": true,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 3
+    },
+    {
+      "budget": 3,
+      "id": "gate_500_3",
+      "policy": "adaptive",
+      "known": true,
+      "state": "candidate",
+      "candidate": "gate_500_3",
+      "correct": true,
+      "calls": 4
+    },
+    {
+      "budget": 3,
+      "id": "gate_500_3",
+      "policy": "fixed",
+      "known": true,
+      "state": "candidate",
+      "candidate": "gate_500_3",
+      "correct": true,
+      "calls": 3
+    },
+    {
+      "budget": 3,
+      "id": "gate_1000_0",
+      "policy": "adaptive",
+      "known": true,
+      "state": "candidate",
+      "candidate": "gate_1000_0",
+      "correct": true,
+      "calls": 5
+    },
+    {
+      "budget": 3,
+      "id": "gate_1000_0",
+      "policy": "fixed",
+      "known": true,
+      "state": "candidate",
+      "candidate": "gate_1000_0",
+      "correct": true,
+      "calls": 4
+    },
+    {
+      "budget": 3,
+      "id": "gate_1000_2",
+      "policy": "adaptive",
+      "known": true,
+      "state": "candidate",
+      "candidate": "gate_1000_2",
+      "correct": true,
+      "calls": 5
+    },
+    {
+      "budget": 3,
+      "id": "gate_1000_2",
+      "policy": "fixed",
+      "known": true,
+      "state": "candidate",
+      "candidate": "gate_1000_2",
+      "correct": true,
+      "calls": 4
+    },
+    {
+      "budget": 3,
+      "id": "gate_1000_3",
+      "policy": "adaptive",
+      "known": true,
+      "state": "candidate",
+      "candidate": "gate_1000_3",
+      "correct": true,
+      "calls": 4
+    },
+    {
+      "budget": 3,
+      "id": "gate_1000_3",
+      "policy": "fixed",
+      "known": true,
+      "state": "candidate",
+      "candidate": "gate_1000_3",
+      "correct": true,
+      "calls": 4
+    },
+    {
+      "budget": 3,
+      "id": "gate_1500_0",
+      "policy": "adaptive",
+      "known": true,
+      "state": "candidate",
+      "candidate": "gate_1500_0",
+      "correct": true,
+      "calls": 5
+    },
+    {
+      "budget": 3,
+      "id": "gate_1500_0",
+      "policy": "fixed",
+      "known": true,
+      "state": "candidate",
+      "candidate": "gate_1500_0",
+      "correct": true,
+      "calls": 5
+    },
+    {
+      "budget": 3,
+      "id": "gate_1500_2",
+      "policy": "adaptive",
+      "known": true,
+      "state": "candidate",
+      "candidate": "gate_1500_2",
+      "correct": true,
+      "calls": 5
+    },
+    {
+      "budget": 3,
+      "id": "gate_1500_2",
+      "policy": "fixed",
+      "known": true,
+      "state": "candidate",
+      "candidate": "gate_1500_2",
+      "correct": true,
+      "calls": 5
+    },
+    {
+      "budget": 3,
+      "id": "gate_1500_3",
+      "policy": "adaptive",
+      "known": true,
+      "state": "candidate",
+      "candidate": "gate_1500_3",
+      "correct": true,
+      "calls": 5
+    },
+    {
+      "budget": 3,
+      "id": "gate_1500_3",
+      "policy": "fixed",
+      "known": true,
+      "state": "candidate",
+      "candidate": "gate_1500_3",
+      "correct": true,
+      "calls": 5
+    },
+    {
+      "budget": 3,
+      "id": "gate_2000_0",
+      "policy": "adaptive",
+      "known": true,
+      "state": "candidate",
+      "candidate": "gate_2000_0",
+      "correct": true,
+      "calls": 5
+    },
+    {
+      "budget": 3,
+      "id": "gate_2000_0",
+      "policy": "fixed",
+      "known": true,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 3
+    },
+    {
+      "budget": 3,
+      "id": "gate_2000_2",
+      "policy": "adaptive",
+      "known": true,
+      "state": "candidate",
+      "candidate": "gate_2000_2",
+      "correct": true,
+      "calls": 5
+    },
+    {
+      "budget": 3,
+      "id": "gate_2000_2",
+      "policy": "fixed",
+      "known": true,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 3
+    },
+    {
+      "budget": 3,
+      "id": "gate_2000_3",
+      "policy": "adaptive",
+      "known": true,
+      "state": "candidate",
+      "candidate": "gate_2000_3",
+      "correct": true,
+      "calls": 5
+    },
+    {
+      "budget": 3,
+      "id": "gate_2000_3",
+      "policy": "fixed",
+      "known": true,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 3
+    },
+    {
+      "budget": 3,
+      "id": "gate_2500_0",
+      "policy": "adaptive",
+      "known": true,
+      "state": "candidate",
+      "candidate": "gate_2500_0",
+      "correct": true,
+      "calls": 5
+    },
+    {
+      "budget": 3,
+      "id": "gate_2500_0",
+      "policy": "fixed",
+      "known": true,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 3
+    },
+    {
+      "budget": 3,
+      "id": "gate_2500_2",
+      "policy": "adaptive",
+      "known": true,
+      "state": "candidate",
+      "candidate": "gate_2500_2",
+      "correct": true,
+      "calls": 5
+    },
+    {
+      "budget": 3,
+      "id": "gate_2500_2",
+      "policy": "fixed",
+      "known": true,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 3
+    },
+    {
+      "budget": 3,
+      "id": "gate_2500_3",
+      "policy": "adaptive",
+      "known": true,
+      "state": "candidate",
+      "candidate": "gate_2500_3",
+      "correct": true,
+      "calls": 5
+    },
+    {
+      "budget": 3,
+      "id": "gate_2500_3",
+      "policy": "fixed",
+      "known": true,
+      "state": "abstain",
+      "candidate": null,
+      "correct": false,
+      "calls": 3
+    }
+  ]
+}

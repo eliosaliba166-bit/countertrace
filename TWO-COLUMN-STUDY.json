@@ -1,0 +1,1011 @@
+{
+  "scope": "Exploratory authored SQLite integer mutations. Detection means an observed violation of the net contract, not root-cause identification. Baselines use the full budget; adaptive can stop early. Random trials are correlated replays. Rare pairs can fall outside the candidate pool. No production generalization.",
+  "sources": {
+    "evaluate-two-column.mjs": "20a4ceb38cc90019a7061f546999aa32a0fb2f31f9c67e39a2f7b6b8cc322e98",
+    "two-column-investigator.mjs": "9c3351034396d4c013ee2b16758924dc52d72f9963a20f44602c60590bbad32a",
+    "two-column-sql.mjs": "f7f456aaf4a6ec446644c7506f441c28ab3fcb3eecccb810d97494a3556e88d1"
+  },
+  "summary": [
+    {
+      "budget": 4,
+      "faults": 17,
+      "adaptive": 15,
+      "challenged": 16,
+      "boundary": 12,
+      "randomHits": 1411,
+      "randomTrials": 1700,
+      "cleanFalseAlarms": 0,
+      "adaptiveCalls": 23,
+      "challengedCalls": 55
+    },
+    {
+      "budget": 8,
+      "faults": 17,
+      "adaptive": 15,
+      "challenged": 16,
+      "boundary": 16,
+      "randomHits": 1451,
+      "randomTrials": 1700,
+      "cleanFalseAlarms": 0,
+      "adaptiveCalls": 23,
+      "challengedCalls": 95
+    },
+    {
+      "budget": 16,
+      "faults": 17,
+      "adaptive": 15,
+      "challenged": 16,
+      "boundary": 16,
+      "randomHits": 1480,
+      "randomTrials": 1700,
+      "cleanFalseAlarms": 0,
+      "adaptiveCalls": 23,
+      "challengedCalls": 170
+    }
+  ],
+  "rows": [
+    {
+      "id": "clean",
+      "budget": 4,
+      "fault": false,
+      "witness": null,
+      "adaptiveDetected": false,
+      "adaptiveCalls": 2,
+      "challengedDetected": false,
+      "challengedCalls": 4,
+      "adaptiveState": "candidate",
+      "adaptiveCandidate": "net",
+      "boundaryDetected": false,
+      "randomHits": 0,
+      "randomTrials": 100
+    },
+    {
+      "id": "clean",
+      "budget": 8,
+      "fault": false,
+      "witness": null,
+      "adaptiveDetected": false,
+      "adaptiveCalls": 2,
+      "challengedDetected": false,
+      "challengedCalls": 8,
+      "adaptiveState": "candidate",
+      "adaptiveCandidate": "net",
+      "boundaryDetected": false,
+      "randomHits": 0,
+      "randomTrials": 100
+    },
+    {
+      "id": "clean",
+      "budget": 16,
+      "fault": false,
+      "witness": null,
+      "adaptiveDetected": false,
+      "adaptiveCalls": 2,
+      "challengedDetected": false,
+      "challengedCalls": 16,
+      "adaptiveState": "candidate",
+      "adaptiveCandidate": "net",
+      "boundaryDetected": false,
+      "randomHits": 0,
+      "randomTrials": 100
+    },
+    {
+      "id": "gross",
+      "budget": 4,
+      "fault": true,
+      "witness": [
+        100,
+        100
+      ],
+      "adaptiveDetected": true,
+      "adaptiveCalls": 1,
+      "challengedDetected": true,
+      "challengedCalls": 4,
+      "adaptiveState": "candidate",
+      "adaptiveCandidate": "gross",
+      "boundaryDetected": true,
+      "randomHits": 100,
+      "randomTrials": 100
+    },
+    {
+      "id": "gross",
+      "budget": 8,
+      "fault": true,
+      "witness": [
+        100,
+        100
+      ],
+      "adaptiveDetected": true,
+      "adaptiveCalls": 1,
+      "challengedDetected": true,
+      "challengedCalls": 8,
+      "adaptiveState": "candidate",
+      "adaptiveCandidate": "gross",
+      "boundaryDetected": true,
+      "randomHits": 100,
+      "randomTrials": 100
+    },
+    {
+      "id": "gross",
+      "budget": 16,
+      "fault": true,
+      "witness": [
+        100,
+        100
+      ],
+      "adaptiveDetected": true,
+      "adaptiveCalls": 1,
+      "challengedDetected": true,
+      "challengedCalls": 16,
+      "adaptiveState": "candidate",
+      "adaptiveCandidate": "gross",
+      "boundaryDetected": true,
+      "randomHits": 100,
+      "randomTrials": 100
+    },
+    {
+      "id": "discount-only",
+      "budget": 4,
+      "fault": true,
+      "witness": [
+        100,
+        100
+      ],
+      "adaptiveDetected": true,
+      "adaptiveCalls": 1,
+      "challengedDetected": true,
+      "challengedCalls": 4,
+      "adaptiveState": "candidate",
+      "adaptiveCandidate": "discount-only",
+      "boundaryDetected": true,
+      "randomHits": 100,
+      "randomTrials": 100
+    },
+    {
+      "id": "discount-only",
+      "budget": 8,
+      "fault": true,
+      "witness": [
+        100,
+        100
+      ],
+      "adaptiveDetected": true,
+      "adaptiveCalls": 1,
+      "challengedDetected": true,
+      "challengedCalls": 8,
+      "adaptiveState": "candidate",
+      "adaptiveCandidate": "discount-only",
+      "boundaryDetected": true,
+      "randomHits": 100,
+      "randomTrials": 100
+    },
+    {
+      "id": "discount-only",
+      "budget": 16,
+      "fault": true,
+      "witness": [
+        100,
+        100
+      ],
+      "adaptiveDetected": true,
+      "adaptiveCalls": 1,
+      "challengedDetected": true,
+      "challengedCalls": 16,
+      "adaptiveState": "candidate",
+      "adaptiveCandidate": "discount-only",
+      "boundaryDetected": true,
+      "randomHits": 100,
+      "randomTrials": 100
+    },
+    {
+      "id": "round",
+      "budget": 4,
+      "fault": true,
+      "witness": [
+        1,
+        1
+      ],
+      "adaptiveDetected": true,
+      "adaptiveCalls": 1,
+      "challengedDetected": true,
+      "challengedCalls": 4,
+      "adaptiveState": "candidate",
+      "adaptiveCandidate": "round",
+      "boundaryDetected": false,
+      "randomHits": 90,
+      "randomTrials": 100
+    },
+    {
+      "id": "round",
+      "budget": 8,
+      "fault": true,
+      "witness": [
+        1,
+        1
+      ],
+      "adaptiveDetected": true,
+      "adaptiveCalls": 1,
+      "challengedDetected": true,
+      "challengedCalls": 8,
+      "adaptiveState": "candidate",
+      "adaptiveCandidate": "round",
+      "boundaryDetected": true,
+      "randomHits": 100,
+      "randomTrials": 100
+    },
+    {
+      "id": "round",
+      "budget": 16,
+      "fault": true,
+      "witness": [
+        1,
+        1
+      ],
+      "adaptiveDetected": true,
+      "adaptiveCalls": 1,
+      "challengedDetected": true,
+      "challengedCalls": 16,
+      "adaptiveState": "candidate",
+      "adaptiveCandidate": "round",
+      "boundaryDetected": true,
+      "randomHits": 100,
+      "randomTrials": 100
+    },
+    {
+      "id": "reverse",
+      "budget": 4,
+      "fault": true,
+      "witness": [
+        100,
+        100
+      ],
+      "adaptiveDetected": true,
+      "adaptiveCalls": 1,
+      "challengedDetected": true,
+      "challengedCalls": 4,
+      "adaptiveState": "candidate",
+      "adaptiveCandidate": "reverse",
+      "boundaryDetected": true,
+      "randomHits": 100,
+      "randomTrials": 100
+    },
+    {
+      "id": "reverse",
+      "budget": 8,
+      "fault": true,
+      "witness": [
+        100,
+        100
+      ],
+      "adaptiveDetected": true,
+      "adaptiveCalls": 1,
+      "challengedDetected": true,
+      "challengedCalls": 8,
+      "adaptiveState": "candidate",
+      "adaptiveCandidate": "reverse",
+      "boundaryDetected": true,
+      "randomHits": 100,
+      "randomTrials": 100
+    },
+    {
+      "id": "reverse",
+      "budget": 16,
+      "fault": true,
+      "witness": [
+        100,
+        100
+      ],
+      "adaptiveDetected": true,
+      "adaptiveCalls": 1,
+      "challengedDetected": true,
+      "challengedCalls": 16,
+      "adaptiveState": "candidate",
+      "adaptiveCandidate": "reverse",
+      "boundaryDetected": true,
+      "randomHits": 100,
+      "randomTrials": 100
+    },
+    {
+      "id": "cap",
+      "budget": 4,
+      "fault": true,
+      "witness": [
+        10000,
+        5000
+      ],
+      "adaptiveDetected": true,
+      "adaptiveCalls": 1,
+      "challengedDetected": true,
+      "challengedCalls": 4,
+      "adaptiveState": "candidate",
+      "adaptiveCandidate": "cap",
+      "boundaryDetected": true,
+      "randomHits": 100,
+      "randomTrials": 100
+    },
+    {
+      "id": "cap",
+      "budget": 8,
+      "fault": true,
+      "witness": [
+        10000,
+        5000
+      ],
+      "adaptiveDetected": true,
+      "adaptiveCalls": 1,
+      "challengedDetected": true,
+      "challengedCalls": 8,
+      "adaptiveState": "candidate",
+      "adaptiveCandidate": "cap",
+      "boundaryDetected": true,
+      "randomHits": 100,
+      "randomTrials": 100
+    },
+    {
+      "id": "cap",
+      "budget": 16,
+      "fault": true,
+      "witness": [
+        10000,
+        5000
+      ],
+      "adaptiveDetected": true,
+      "adaptiveCalls": 1,
+      "challengedDetected": true,
+      "challengedCalls": 16,
+      "adaptiveState": "candidate",
+      "adaptiveCandidate": "cap",
+      "boundaryDetected": true,
+      "randomHits": 100,
+      "randomTrials": 100
+    },
+    {
+      "id": "threshold",
+      "budget": 4,
+      "fault": true,
+      "witness": [
+        4999,
+        100
+      ],
+      "adaptiveDetected": true,
+      "adaptiveCalls": 2,
+      "challengedDetected": true,
+      "challengedCalls": 4,
+      "adaptiveState": "candidate",
+      "adaptiveCandidate": "threshold",
+      "boundaryDetected": false,
+      "randomHits": 96,
+      "randomTrials": 100
+    },
+    {
+      "id": "threshold",
+      "budget": 8,
+      "fault": true,
+      "witness": [
+        4999,
+        100
+      ],
+      "adaptiveDetected": true,
+      "adaptiveCalls": 2,
+      "challengedDetected": true,
+      "challengedCalls": 8,
+      "adaptiveState": "candidate",
+      "adaptiveCandidate": "threshold",
+      "boundaryDetected": true,
+      "randomHits": 100,
+      "randomTrials": 100
+    },
+    {
+      "id": "threshold",
+      "budget": 16,
+      "fault": true,
+      "witness": [
+        4999,
+        100
+      ],
+      "adaptiveDetected": true,
+      "adaptiveCalls": 2,
+      "challengedDetected": true,
+      "challengedCalls": 16,
+      "adaptiveState": "candidate",
+      "adaptiveCandidate": "threshold",
+      "boundaryDetected": true,
+      "randomHits": 100,
+      "randomTrials": 100
+    },
+    {
+      "id": "percent",
+      "budget": 4,
+      "fault": true,
+      "witness": [
+        100,
+        100
+      ],
+      "adaptiveDetected": true,
+      "adaptiveCalls": 1,
+      "challengedDetected": true,
+      "challengedCalls": 4,
+      "adaptiveState": "candidate",
+      "adaptiveCandidate": "percent",
+      "boundaryDetected": true,
+      "randomHits": 100,
+      "randomTrials": 100
+    },
+    {
+      "id": "percent",
+      "budget": 8,
+      "fault": true,
+      "witness": [
+        100,
+        100
+      ],
+      "adaptiveDetected": true,
+      "adaptiveCalls": 1,
+      "challengedDetected": true,
+      "challengedCalls": 8,
+      "adaptiveState": "candidate",
+      "adaptiveCandidate": "percent",
+      "boundaryDetected": true,
+      "randomHits": 100,
+      "randomTrials": 100
+    },
+    {
+      "id": "percent",
+      "budget": 16,
+      "fault": true,
+      "witness": [
+        100,
+        100
+      ],
+      "adaptiveDetected": true,
+      "adaptiveCalls": 1,
+      "challengedDetected": true,
+      "challengedCalls": 16,
+      "adaptiveState": "candidate",
+      "adaptiveCandidate": "percent",
+      "boundaryDetected": true,
+      "randomHits": 100,
+      "randomTrials": 100
+    },
+    {
+      "id": "offset",
+      "budget": 4,
+      "fault": true,
+      "witness": [
+        0,
+        0
+      ],
+      "adaptiveDetected": true,
+      "adaptiveCalls": 1,
+      "challengedDetected": true,
+      "challengedCalls": 2,
+      "adaptiveState": "candidate",
+      "adaptiveCandidate": "round",
+      "boundaryDetected": true,
+      "randomHits": 100,
+      "randomTrials": 100
+    },
+    {
+      "id": "offset",
+      "budget": 8,
+      "fault": true,
+      "witness": [
+        0,
+        0
+      ],
+      "adaptiveDetected": true,
+      "adaptiveCalls": 1,
+      "challengedDetected": true,
+      "challengedCalls": 2,
+      "adaptiveState": "candidate",
+      "adaptiveCandidate": "round",
+      "boundaryDetected": true,
+      "randomHits": 100,
+      "randomTrials": 100
+    },
+    {
+      "id": "offset",
+      "budget": 16,
+      "fault": true,
+      "witness": [
+        0,
+        0
+      ],
+      "adaptiveDetected": true,
+      "adaptiveCalls": 1,
+      "challengedDetected": true,
+      "challengedCalls": 2,
+      "adaptiveState": "candidate",
+      "adaptiveCandidate": "round",
+      "boundaryDetected": true,
+      "randomHits": 100,
+      "randomTrials": 100
+    },
+    {
+      "id": "floor-discount",
+      "budget": 4,
+      "fault": true,
+      "witness": [
+        1,
+        1
+      ],
+      "adaptiveDetected": true,
+      "adaptiveCalls": 1,
+      "challengedDetected": true,
+      "challengedCalls": 4,
+      "adaptiveState": "candidate",
+      "adaptiveCandidate": "round",
+      "boundaryDetected": false,
+      "randomHits": 100,
+      "randomTrials": 100
+    },
+    {
+      "id": "floor-discount",
+      "budget": 8,
+      "fault": true,
+      "witness": [
+        1,
+        1
+      ],
+      "adaptiveDetected": true,
+      "adaptiveCalls": 1,
+      "challengedDetected": true,
+      "challengedCalls": 8,
+      "adaptiveState": "candidate",
+      "adaptiveCandidate": "round",
+      "boundaryDetected": true,
+      "randomHits": 100,
+      "randomTrials": 100
+    },
+    {
+      "id": "floor-discount",
+      "budget": 16,
+      "fault": true,
+      "witness": [
+        1,
+        1
+      ],
+      "adaptiveDetected": true,
+      "adaptiveCalls": 1,
+      "challengedDetected": true,
+      "challengedCalls": 11,
+      "adaptiveState": "candidate",
+      "adaptiveCandidate": "round",
+      "boundaryDetected": true,
+      "randomHits": 100,
+      "randomTrials": 100
+    },
+    {
+      "id": "exclusive-threshold",
+      "budget": 4,
+      "fault": true,
+      "witness": [
+        5000,
+        100
+      ],
+      "adaptiveDetected": true,
+      "adaptiveCalls": 1,
+      "challengedDetected": true,
+      "challengedCalls": 3,
+      "adaptiveState": "candidate",
+      "adaptiveCandidate": "gross",
+      "boundaryDetected": false,
+      "randomHits": 96,
+      "randomTrials": 100
+    },
+    {
+      "id": "exclusive-threshold",
+      "budget": 8,
+      "fault": true,
+      "witness": [
+        5000,
+        100
+      ],
+      "adaptiveDetected": true,
+      "adaptiveCalls": 1,
+      "challengedDetected": true,
+      "challengedCalls": 3,
+      "adaptiveState": "candidate",
+      "adaptiveCandidate": "gross",
+      "boundaryDetected": true,
+      "randomHits": 100,
+      "randomTrials": 100
+    },
+    {
+      "id": "exclusive-threshold",
+      "budget": 16,
+      "fault": true,
+      "witness": [
+        5000,
+        100
+      ],
+      "adaptiveDetected": true,
+      "adaptiveCalls": 1,
+      "challengedDetected": true,
+      "challengedCalls": 3,
+      "adaptiveState": "candidate",
+      "adaptiveCandidate": "gross",
+      "boundaryDetected": true,
+      "randomHits": 100,
+      "randomTrials": 100
+    },
+    {
+      "id": "minimum-charge",
+      "budget": 4,
+      "fault": true,
+      "witness": [
+        0,
+        0
+      ],
+      "adaptiveDetected": true,
+      "adaptiveCalls": 2,
+      "challengedDetected": true,
+      "challengedCalls": 2,
+      "adaptiveState": "abstain",
+      "adaptiveCandidate": null,
+      "boundaryDetected": true,
+      "randomHits": 25,
+      "randomTrials": 100
+    },
+    {
+      "id": "minimum-charge",
+      "budget": 8,
+      "fault": true,
+      "witness": [
+        0,
+        0
+      ],
+      "adaptiveDetected": true,
+      "adaptiveCalls": 2,
+      "challengedDetected": true,
+      "challengedCalls": 2,
+      "adaptiveState": "abstain",
+      "adaptiveCandidate": null,
+      "boundaryDetected": true,
+      "randomHits": 42,
+      "randomTrials": 100
+    },
+    {
+      "id": "minimum-charge",
+      "budget": 16,
+      "fault": true,
+      "witness": [
+        0,
+        0
+      ],
+      "adaptiveDetected": true,
+      "adaptiveCalls": 2,
+      "challengedDetected": true,
+      "challengedCalls": 2,
+      "adaptiveState": "abstain",
+      "adaptiveCandidate": null,
+      "boundaryDetected": true,
+      "randomHits": 62,
+      "randomTrials": 100
+    },
+    {
+      "id": "half-discount",
+      "budget": 4,
+      "fault": true,
+      "witness": [
+        10000,
+        100
+      ],
+      "adaptiveDetected": true,
+      "adaptiveCalls": 1,
+      "challengedDetected": true,
+      "challengedCalls": 1,
+      "adaptiveState": "abstain",
+      "adaptiveCandidate": null,
+      "boundaryDetected": true,
+      "randomHits": 100,
+      "randomTrials": 100
+    },
+    {
+      "id": "half-discount",
+      "budget": 8,
+      "fault": true,
+      "witness": [
+        10000,
+        100
+      ],
+      "adaptiveDetected": true,
+      "adaptiveCalls": 1,
+      "challengedDetected": true,
+      "challengedCalls": 1,
+      "adaptiveState": "abstain",
+      "adaptiveCandidate": null,
+      "boundaryDetected": true,
+      "randomHits": 100,
+      "randomTrials": 100
+    },
+    {
+      "id": "half-discount",
+      "budget": 16,
+      "fault": true,
+      "witness": [
+        10000,
+        100
+      ],
+      "adaptiveDetected": true,
+      "adaptiveCalls": 1,
+      "challengedDetected": true,
+      "challengedCalls": 1,
+      "adaptiveState": "abstain",
+      "adaptiveCandidate": null,
+      "boundaryDetected": true,
+      "randomHits": 100,
+      "randomTrials": 100
+    },
+    {
+      "id": "cap-2500",
+      "budget": 4,
+      "fault": true,
+      "witness": [
+        10000,
+        3000
+      ],
+      "adaptiveDetected": true,
+      "adaptiveCalls": 1,
+      "challengedDetected": true,
+      "challengedCalls": 1,
+      "adaptiveState": "abstain",
+      "adaptiveCandidate": null,
+      "boundaryDetected": true,
+      "randomHits": 100,
+      "randomTrials": 100
+    },
+    {
+      "id": "cap-2500",
+      "budget": 8,
+      "fault": true,
+      "witness": [
+        10000,
+        3000
+      ],
+      "adaptiveDetected": true,
+      "adaptiveCalls": 1,
+      "challengedDetected": true,
+      "challengedCalls": 1,
+      "adaptiveState": "abstain",
+      "adaptiveCandidate": null,
+      "boundaryDetected": true,
+      "randomHits": 100,
+      "randomTrials": 100
+    },
+    {
+      "id": "cap-2500",
+      "budget": 16,
+      "fault": true,
+      "witness": [
+        10000,
+        3000
+      ],
+      "adaptiveDetected": true,
+      "adaptiveCalls": 1,
+      "challengedDetected": true,
+      "challengedCalls": 1,
+      "adaptiveState": "abstain",
+      "adaptiveCandidate": null,
+      "boundaryDetected": true,
+      "randomHits": 100,
+      "randomTrials": 100
+    },
+    {
+      "id": "only-large",
+      "budget": 4,
+      "fault": true,
+      "witness": [
+        9000,
+        9000
+      ],
+      "adaptiveDetected": false,
+      "adaptiveCalls": 2,
+      "challengedDetected": true,
+      "challengedCalls": 4,
+      "adaptiveState": "candidate",
+      "adaptiveCandidate": "net",
+      "boundaryDetected": true,
+      "randomHits": 4,
+      "randomTrials": 100
+    },
+    {
+      "id": "only-large",
+      "budget": 8,
+      "fault": true,
+      "witness": [
+        9000,
+        9000
+      ],
+      "adaptiveDetected": false,
+      "adaptiveCalls": 2,
+      "challengedDetected": true,
+      "challengedCalls": 4,
+      "adaptiveState": "candidate",
+      "adaptiveCandidate": "net",
+      "boundaryDetected": true,
+      "randomHits": 9,
+      "randomTrials": 100
+    },
+    {
+      "id": "only-large",
+      "budget": 16,
+      "fault": true,
+      "witness": [
+        9000,
+        9000
+      ],
+      "adaptiveDetected": false,
+      "adaptiveCalls": 2,
+      "challengedDetected": true,
+      "challengedCalls": 4,
+      "adaptiveState": "candidate",
+      "adaptiveCandidate": "net",
+      "boundaryDetected": true,
+      "randomHits": 18,
+      "randomTrials": 100
+    },
+    {
+      "id": "rare-pair",
+      "budget": 4,
+      "fault": true,
+      "witness": [
+        7777,
+        8888
+      ],
+      "adaptiveDetected": false,
+      "adaptiveCalls": 2,
+      "challengedDetected": false,
+      "challengedCalls": 4,
+      "adaptiveState": "candidate",
+      "adaptiveCandidate": "net",
+      "boundaryDetected": false,
+      "randomHits": 0,
+      "randomTrials": 100
+    },
+    {
+      "id": "rare-pair",
+      "budget": 8,
+      "fault": true,
+      "witness": [
+        7777,
+        8888
+      ],
+      "adaptiveDetected": false,
+      "adaptiveCalls": 2,
+      "challengedDetected": false,
+      "challengedCalls": 8,
+      "adaptiveState": "candidate",
+      "adaptiveCandidate": "net",
+      "boundaryDetected": false,
+      "randomHits": 0,
+      "randomTrials": 100
+    },
+    {
+      "id": "rare-pair",
+      "budget": 16,
+      "fault": true,
+      "witness": [
+        7777,
+        8888
+      ],
+      "adaptiveDetected": false,
+      "adaptiveCalls": 2,
+      "challengedDetected": false,
+      "challengedCalls": 16,
+      "adaptiveState": "candidate",
+      "adaptiveCandidate": "net",
+      "boundaryDetected": false,
+      "randomHits": 0,
+      "randomTrials": 100
+    },
+    {
+      "id": "discount-basis",
+      "budget": 4,
+      "fault": true,
+      "witness": [
+        10000,
+        1000
+      ],
+      "adaptiveDetected": true,
+      "adaptiveCalls": 1,
+      "challengedDetected": true,
+      "challengedCalls": 1,
+      "adaptiveState": "abstain",
+      "adaptiveCandidate": null,
+      "boundaryDetected": true,
+      "randomHits": 100,
+      "randomTrials": 100
+    },
+    {
+      "id": "discount-basis",
+      "budget": 8,
+      "fault": true,
+      "witness": [
+        10000,
+        1000
+      ],
+      "adaptiveDetected": true,
+      "adaptiveCalls": 1,
+      "challengedDetected": true,
+      "challengedCalls": 1,
+      "adaptiveState": "abstain",
+      "adaptiveCandidate": null,
+      "boundaryDetected": true,
+      "randomHits": 100,
+      "randomTrials": 100
+    },
+    {
+      "id": "discount-basis",
+      "budget": 16,
+      "fault": true,
+      "witness": [
+        10000,
+        1000
+      ],
+      "adaptiveDetected": true,
+      "adaptiveCalls": 1,
+      "challengedDetected": true,
+      "challengedCalls": 1,
+      "adaptiveState": "abstain",
+      "adaptiveCandidate": null,
+      "boundaryDetected": true,
+      "randomHits": 100,
+      "randomTrials": 100
+    },
+    {
+      "id": "zero",
+      "budget": 4,
+      "fault": true,
+      "witness": [
+        100,
+        0
+      ],
+      "adaptiveDetected": true,
+      "adaptiveCalls": 1,
+      "challengedDetected": true,
+      "challengedCalls": 1,
+      "adaptiveState": "abstain",
+      "adaptiveCandidate": null,
+      "boundaryDetected": true,
+      "randomHits": 100,
+      "randomTrials": 100
+    },
+    {
+      "id": "zero",
+      "budget": 8,
+      "fault": true,
+      "witness": [
+        100,
+        0
+      ],
+      "adaptiveDetected": true,
+      "adaptiveCalls": 1,
+      "challengedDetected": true,
+      "challengedCalls": 1,
+      "adaptiveState": "abstain",
+      "adaptiveCandidate": null,
+      "boundaryDetected": true,
+      "randomHits": 100,
+      "randomTrials": 100
+    },
+    {
+      "id": "zero",
+      "budget": 16,
+      "fault": true,
+      "witness": [
+        100,
+        0
+      ],
+      "adaptiveDetected": true,
+      "adaptiveCalls": 1,
+      "challengedDetected": true,
+      "challengedCalls": 1,
+      "adaptiveState": "abstain",
+      "adaptiveCandidate": null,
+      "boundaryDetected": true,
+      "randomHits": 100,
+      "randomTrials": 100
+    }
+  ]
+}

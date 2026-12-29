@@ -1,0 +1,10 @@
+{
+  "repository": "calogica/dbt-expectations",
+  "commit": "db3dc81dada4bf987a3beee375978421568a240a",
+  "license": "Apache-2.0",
+  "projection": "Only resource_type, depends_on.nodes, unique_id, status and invocation/schema metadata retained. SQL, environment and all other fields omitted.",
+  "manifestBlob": "2d20c8d0ab77517fc846a4f429e7b4c6d9c79b0b",
+  "runResultsBlob": "fc3594f99c9c6756f6c552a87757441c012d5055",
+  "manifestPath": "docs/manifest.json",
+  "runResultsPath": "docs/run_results.json"
+}

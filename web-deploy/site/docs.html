@@ -1,0 +1,52 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%2385dec9' d='M4 4h32v32H4z'/%3E%3C/svg%3E"><meta name="description" content="Documentation · Countertrace. Local SQL checks, evidence and documented limits."><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Documentation · Countertrace</title><link rel="stylesheet" href="./style.css"></head><body>
+<header><a class="brand" href="./index.html">Countertrace</a><a href="./try-sql.html">Try your SQL</a></header>
+<nav class="workspace-nav" aria-label="Documentation"><a href="#how">How it works</a><a href="#integrate">Integrate</a><a href="#evidence">Evidence</a><a href="#limits">Limits</a><a href="#faq">FAQ</a><a href="#glossary">Glossary</a></nav>
+<main id="main"><div class="eyebrow">Local guide</div><h1>Countertrace documentation</h1>
+<section class="panel" id="how"><h2>How it works</h2><p>A declared contract defines what the SQL expression should return. The verifier chooses bounded probes, runs the expression locally, and compares the results with the contract.</p>
+<svg class="architecture" role="img" aria-labelledby="arch-title arch-desc" viewBox="0 0 960 190"><title id="arch-title">Countertrace investigation architecture</title><desc id="arch-desc">SQL and a contract go through a bounded probe planner and local SQLite execution. The result is observed, challenged with a witness or hold-out, then recorded in a receipt.</desc><g><rect x="15" y="56" width="180" height="76" rx="12"/><text x="105" y="91">SQL + contract</text><rect x="210" y="56" width="180" height="76" rx="12"/><text x="300" y="91">Probe planner</text><rect x="405" y="56" width="180" height="76" rx="12"/><text x="495" y="91">SQLite check</text><rect x="600" y="56" width="160" height="76" rx="12"/><text x="680" y="91">Challenge</text><rect x="775" y="56" width="170" height="76" rx="12"/><text x="860" y="91">Receipt</text><path d="M195 94h15m180 0h15m180 0h15m160 0h15"/></g></svg>
+<p><strong>Agent roles:</strong> Author proposes, the Countertrace gate returns evidence, Repair receives that evidence with separate state, and the Ledger records outcomes. The default roles are scripted.</p><svg class="architecture" role="img" aria-label="Author proposes SQL to the Countertrace gate; repair receives evidence; the ledger records the result" viewBox="0 0 960 150"><g><rect x="20" y="40" width="190" height="65" rx="10"/><text x="115" y="78">Author · proposal</text><rect x="275" y="40" width="190" height="65" rx="10"/><text x="370" y="78">Countertrace · evidence</text><rect x="530" y="40" width="170" height="65" rx="10"/><text x="615" y="78">Repair · separate state</text><rect x="765" y="40" width="170" height="65" rx="10"/><text x="850" y="78">Ledger · trust</text><path d="M210 72h65m190 0h65m170 0h65"/></g></svg><ol><li><strong>Investigate:</strong> inspect the expression and its declared inputs.</li><li><strong>Probe:</strong> spend a bounded budget on selected inputs.</li><li><strong>Observe:</strong> compare actual and expected values.</li><li><strong>Challenge:</strong> replay a counterexample or check a proposed repair on hold-outs.</li></ol><p>A bounded pass describes only the recorded checks. Insufficient or unsupported evidence returns an abstention or refusal.</p></section>
+<section class="panel" id="integrate"><h2>Integrate</h2><h3>MCP stdio configuration</h3><pre><code>{
+  "mcpServers": {
+    "countertrace": {
+      "command": "node",
+      "args": ["/path/to/Countertrace/mcp-server.mjs"]
+    }
+  }
+}</code></pre><p>Use the local stdio server with the <code>gate_sql_change</code> or <code>verify_sql_transform</code> tool. The example does not configure a hosted endpoint.</p>
+<h3>GitHub Action</h3><pre><code>steps:
+  - uses: actions/checkout@v4
+  - uses: ./path/to/Countertrace
+    with:
+      project-directory: .
+      base: origin/main</code></pre><p>The scan checks changed dbt SQL against explicit local contracts.</p>
+<h3>Pre-commit hook</h3><pre><code>repos:
+  - repo: local
+    hooks:
+      - id: countertrace-dbt-scan
+        name: Countertrace dbt model scan
+        entry: node countertrace-cli.mjs scan . --base HEAD
+        language: system
+        pass_filenames: false</code></pre>
+<h3>CLI</h3><pre><code>node countertrace-cli.mjs gate --sql candidate.sql --contract contract.json --budget 8
+node countertrace-cli.mjs scan ./dbt-project --base origin/main</code></pre></section>
+<section class="panel" id="evidence"><h2>Evidence</h2><p>Wave 13 measures generated expression divergence, authored repair outcomes, hostile input handling, and accessibility. The cross-engine run found 1,674 divergences in 2,000 authored expressions; all were flagged as dialect gaps and abstained. This is not evidence of database bugs.</p>
+<ul><li><a href="./evidence/CROSS-ENGINE-FUZZ-RESULTS.json">Cross-engine fuzz counts and reproductions</a></li><li><a href="./evidence/REPAIR-BENCHMARK-RESULTS.json">Repair benchmark rows and failures</a></li><li><a href="./evidence/ROBUSTNESS-RESULTS.json">Hostile-input outcome counts</a></li><li><a href="./evidence/ACCESSIBILITY-RESULTS.json">Accessibility audit measurements</a></li><li><a href="./evidence/dbt-lite-results.json">Wave 12 dbt-lite inventory</a></li><li><a href="./evidence/scale-results.json">Wave 12 scale results</a></li><li><a href="./evidence/real-bug-results.json">Real-bug corpus results</a></li></ul>
+<p>The small shared-author corpus is a tie: Countertrace, boundary probing, and constant-seeding each found 7/7 runnable cases at budgets 2, 4, and 8. See the <a href="./evidence/real-bug-results.json">full results</a>. This does not establish a detection advantage.</p></section>
+<section class="panel" id="limits"><h2>Limits</h2><p><a href="./known-limits.html">Read the full skeptical review of known limits</a>.</p><ul><li>It does not prove SQL correctness beyond tested inputs, declared bounds, or recorded probes.</li><li>It does not establish correctness under a non-SQLite dialect. PGlite comparisons are bounded to the generated expressions and listed gaps.</li><li>The playground does not run dbt, compile arbitrary Jinja, connect to a warehouse, or execute full models. Its ref/source renderer extracts only a scalar expression.</li><li>It does not support arbitrary SQL, window functions, joins, aggregates, date/time semantics, or unrestricted functions in the numeric playground.</li><li>It does not infer a trusted business contract. Inferred contracts are marked for review and editable.</li><li>It does not auto-apply repairs. Suggestions need human or agent sign-off and can still overfit unseen behavior.</li><li>Receipts protect recorded file integrity; they do not identify a real-world signer or prove correctness outside their contents.</li><li>It does not provide production monitoring, hosted service, organization-wide enforcement, customer adoption evidence, or measured ROI.</li><li>It does not certify absence of database bugs. Fuzz divergences are expression-fixture findings.</li></ul></section>
+<section class="panel" id="faq"><h2>FAQ</h2>
+<details><summary>1. What problem does Countertrace solve for a real team?</summary><p>It checks whether an agent SQL change matches declared behavior on bounded inputs and returns a replayable witness for a mismatch.</p></details>
+<details><summary>2. What does the revenue example establish?</summary><p>An authored fixture demonstrates duplicate-join fan-out changing 100 cents into 200 cents. It does not measure production frequency.</p></details>
+<details><summary>3. What ROI have you measured?</summary><p>No customer ROI or production savings have been measured.</p></details>
+<details><summary>4. Where is the AI in this product?</summary><p>The coding agent may propose SQL; Countertrace's verifier is deterministic.</p></details>
+<details><summary>5. Does the benchmark show better detection than simple methods?</summary><p>No. The small shared-author corpus is a 7/7 tie at budgets 2, 4, and 8.</p></details>
+<details><summary>6. How do you handle an agent gaming the probes?</summary><p>Hold-out checks reduce overfitting risk but do not eliminate gaming or gaps in the contract.</p></details>
+<details><summary>7. How does this fit an enterprise data stack?</summary><p>Current interfaces are a local CLI, browser app, and MCP stdio server. Mandatory enterprise enforcement requires deployment policy outside this demo.</p></details>
+<details><summary>8. What is the delivery model?</summary><p>Hosted SaaS is an intention, not a deployed service. Current evidence is local.</p></details>
+<details><summary>9. What moat or adoption do you claim?</summary><p>No moat, adoption, or production advantage is claimed.</p></details>
+<details><summary>10. What does a signed receipt prove?</summary><p>It protects integrity of bounded recorded evidence. It does not prove all-input correctness or signer identity.</p></details>
+<details><summary>11. What happens when evidence is missing or a tool is outside policy?</summary><p>The verifier abstains when evidence is insufficient, and deny-by-default policy refuses unsupported actions.</p></details>
+<details><summary>12. How is enforcement made mandatory for an autonomous agent?</summary><p>The repository has a local gate and MCP interface, but mandatory enforcement requires deployment-level controls. An agent can bypass an unintegrated verifier.</p></details></section>
+<section class="panel" id="glossary"><h2>Glossary</h2><dl><dt>Receipt</dt><dd>A record of what was checked and what the checker returned.</dd><dt>Counterexample</dt><dd>An input where the candidate result differs from the declared expected result.</dd><dt>Abstention</dt><dd>A clear statement that the tool cannot establish a verdict with the supported form or available evidence.</dd><dt>Residual risk</dt><dd>The parts of the input space that remain untested after the probe budget is used.</dd></dl></section></main>
+<footer>Local documentation · <a href="./index.html">Workspace</a> · <a href="./try-sql.html">Try your SQL</a></footer></body></html>

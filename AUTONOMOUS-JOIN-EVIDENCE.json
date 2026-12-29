@@ -1,0 +1,683 @@
+{
+  "scope": "Controlled local SQLite behaviors. Fixed schedule optimized on separate initial snapshots. Both policies use two checks including confirmation. Input rows are a cost proxy. The finite behavior catalog and synthetic cases cannot establish production accuracy.",
+  "trainingCases": 30,
+  "fixedSchedule": [
+    "12050227f2722ef268cda5a42970d412d7b3e6b1eb6bc3cadf0610aebaa51de3",
+    "df870e0ec96456f40b4e211741d4b5f09e2f77f138fe8f1115822bb0a18f7cd1"
+  ],
+  "summary": {
+    "adaptive": {
+      "cases": 36,
+      "correct": 36,
+      "wrong": 0,
+      "abstained": 0,
+      "calls": 60,
+      "inputRows": 198
+    },
+    "fixed": {
+      "cases": 36,
+      "correct": 36,
+      "wrong": 0,
+      "abstained": 0,
+      "calls": 60,
+      "inputRows": 240
+    },
+    "unknown": {
+      "cases": 12,
+      "abstained": 12,
+      "compatibleButUnlisted": 0
+    }
+  },
+  "unknown": [
+    {
+      "model": "drop-on-duplicate",
+      "state": "abstain",
+      "compatible": [],
+      "calls": 1
+    },
+    {
+      "model": "nonnull-only",
+      "state": "abstain",
+      "compatible": [],
+      "calls": 2
+    },
+    {
+      "model": "drop-on-duplicate",
+      "state": "abstain",
+      "compatible": [],
+      "calls": 1
+    },
+    {
+      "model": "nonnull-only",
+      "state": "abstain",
+      "compatible": [],
+      "calls": 2
+    },
+    {
+      "model": "drop-on-duplicate",
+      "state": "abstain",
+      "compatible": [],
+      "calls": 0
+    },
+    {
+      "model": "nonnull-only",
+      "state": "abstain",
+      "compatible": [],
+      "calls": 2
+    },
+    {
+      "model": "drop-on-duplicate",
+      "state": "abstain",
+      "compatible": [],
+      "calls": 0
+    },
+    {
+      "model": "nonnull-only",
+      "state": "abstain",
+      "compatible": [],
+      "calls": 0
+    },
+    {
+      "model": "drop-on-duplicate",
+      "state": "abstain",
+      "compatible": [],
+      "calls": 1
+    },
+    {
+      "model": "nonnull-only",
+      "state": "abstain",
+      "compatible": [],
+      "calls": 0
+    },
+    {
+      "model": "drop-on-duplicate",
+      "state": "abstain",
+      "compatible": [],
+      "calls": 0
+    },
+    {
+      "model": "nonnull-only",
+      "state": "abstain",
+      "compatible": [],
+      "calls": 1
+    }
+  ],
+  "rows": [
+    {
+      "name": "0-inner",
+      "model": "inner",
+      "adaptive": {
+        "state": "candidate",
+        "candidate": "inner",
+        "calls": 2,
+        "rows": 7
+      },
+      "fixed": {
+        "state": "candidate",
+        "candidate": "inner",
+        "calls": 2,
+        "rows": 8
+      }
+    },
+    {
+      "name": "0-left",
+      "model": "left",
+      "adaptive": {
+        "state": "candidate",
+        "candidate": "left",
+        "calls": 2,
+        "rows": 7
+      },
+      "fixed": {
+        "state": "candidate",
+        "candidate": "left",
+        "calls": 2,
+        "rows": 8
+      }
+    },
+    {
+      "name": "0-inner-first",
+      "model": "inner-first",
+      "adaptive": {
+        "state": "candidate",
+        "candidate": "inner-first",
+        "calls": 2,
+        "rows": 7
+      },
+      "fixed": {
+        "state": "candidate",
+        "candidate": "inner-first",
+        "calls": 2,
+        "rows": 8
+      }
+    },
+    {
+      "name": "0-inner-last",
+      "model": "inner-last",
+      "adaptive": {
+        "state": "candidate",
+        "candidate": "inner-last",
+        "calls": 2,
+        "rows": 7
+      },
+      "fixed": {
+        "state": "candidate",
+        "candidate": "inner-last",
+        "calls": 2,
+        "rows": 8
+      }
+    },
+    {
+      "name": "0-left-first",
+      "model": "left-first",
+      "adaptive": {
+        "state": "candidate",
+        "candidate": "left-first",
+        "calls": 2,
+        "rows": 7
+      },
+      "fixed": {
+        "state": "candidate",
+        "candidate": "left-first",
+        "calls": 2,
+        "rows": 8
+      }
+    },
+    {
+      "name": "0-left-last",
+      "model": "left-last",
+      "adaptive": {
+        "state": "candidate",
+        "candidate": "left-last",
+        "calls": 2,
+        "rows": 7
+      },
+      "fixed": {
+        "state": "candidate",
+        "candidate": "left-last",
+        "calls": 2,
+        "rows": 8
+      }
+    },
+    {
+      "name": "1-inner",
+      "model": "inner",
+      "adaptive": {
+        "state": "candidate",
+        "candidate": "inner",
+        "calls": 2,
+        "rows": 6
+      },
+      "fixed": {
+        "state": "candidate",
+        "candidate": "inner",
+        "calls": 2,
+        "rows": 8
+      }
+    },
+    {
+      "name": "1-left",
+      "model": "left",
+      "adaptive": {
+        "state": "candidate",
+        "candidate": "left",
+        "calls": 2,
+        "rows": 6
+      },
+      "fixed": {
+        "state": "candidate",
+        "candidate": "left",
+        "calls": 2,
+        "rows": 8
+      }
+    },
+    {
+      "name": "1-inner-first",
+      "model": "inner-first",
+      "adaptive": {
+        "state": "candidate",
+        "candidate": "inner-first",
+        "calls": 2,
+        "rows": 6
+      },
+      "fixed": {
+        "state": "candidate",
+        "candidate": "inner-first",
+        "calls": 2,
+        "rows": 8
+      }
+    },
+    {
+      "name": "1-inner-last",
+      "model": "inner-last",
+      "adaptive": {
+        "state": "candidate",
+        "candidate": "inner-last",
+        "calls": 2,
+        "rows": 6
+      },
+      "fixed": {
+        "state": "candidate",
+        "candidate": "inner-last",
+        "calls": 2,
+        "rows": 8
+      }
+    },
+    {
+      "name": "1-left-first",
+      "model": "left-first",
+      "adaptive": {
+        "state": "candidate",
+        "candidate": "left-first",
+        "calls": 2,
+        "rows": 6
+      },
+      "fixed": {
+        "state": "candidate",
+        "candidate": "left-first",
+        "calls": 2,
+        "rows": 8
+      }
+    },
+    {
+      "name": "1-left-last",
+      "model": "left-last",
+      "adaptive": {
+        "state": "candidate",
+        "candidate": "left-last",
+        "calls": 2,
+        "rows": 6
+      },
+      "fixed": {
+        "state": "candidate",
+        "candidate": "left-last",
+        "calls": 2,
+        "rows": 8
+      }
+    },
+    {
+      "name": "2-inner",
+      "model": "inner",
+      "adaptive": {
+        "state": "candidate",
+        "candidate": "inner",
+        "calls": 2,
+        "rows": 6
+      },
+      "fixed": {
+        "state": "candidate",
+        "candidate": "inner",
+        "calls": 2,
+        "rows": 8
+      }
+    },
+    {
+      "name": "2-left",
+      "model": "left",
+      "adaptive": {
+        "state": "candidate",
+        "candidate": "left",
+        "calls": 2,
+        "rows": 6
+      },
+      "fixed": {
+        "state": "candidate",
+        "candidate": "left",
+        "calls": 2,
+        "rows": 8
+      }
+    },
+    {
+      "name": "2-inner-first",
+      "model": "inner-first",
+      "adaptive": {
+        "state": "candidate",
+        "candidate": "inner-first",
+        "calls": 2,
+        "rows": 6
+      },
+      "fixed": {
+        "state": "candidate",
+        "candidate": "inner-first",
+        "calls": 2,
+        "rows": 8
+      }
+    },
+    {
+      "name": "2-inner-last",
+      "model": "inner-last",
+      "adaptive": {
+        "state": "candidate",
+        "candidate": "inner-last",
+        "calls": 2,
+        "rows": 6
+      },
+      "fixed": {
+        "state": "candidate",
+        "candidate": "inner-last",
+        "calls": 2,
+        "rows": 8
+      }
+    },
+    {
+      "name": "2-left-first",
+      "model": "left-first",
+      "adaptive": {
+        "state": "candidate",
+        "candidate": "left-first",
+        "calls": 2,
+        "rows": 6
+      },
+      "fixed": {
+        "state": "candidate",
+        "candidate": "left-first",
+        "calls": 2,
+        "rows": 8
+      }
+    },
+    {
+      "name": "2-left-last",
+      "model": "left-last",
+      "adaptive": {
+        "state": "candidate",
+        "candidate": "left-last",
+        "calls": 2,
+        "rows": 6
+      },
+      "fixed": {
+        "state": "candidate",
+        "candidate": "left-last",
+        "calls": 2,
+        "rows": 8
+      }
+    },
+    {
+      "name": "3-inner",
+      "model": "inner",
+      "adaptive": {
+        "state": "candidate",
+        "candidate": "inner",
+        "calls": 1,
+        "rows": 4
+      },
+      "fixed": {
+        "state": "candidate",
+        "candidate": "inner",
+        "calls": 1,
+        "rows": 4
+      }
+    },
+    {
+      "name": "3-left",
+      "model": "left",
+      "adaptive": {
+        "state": "candidate",
+        "candidate": "left",
+        "calls": 1,
+        "rows": 4
+      },
+      "fixed": {
+        "state": "candidate",
+        "candidate": "left",
+        "calls": 1,
+        "rows": 4
+      }
+    },
+    {
+      "name": "3-inner-first",
+      "model": "inner-first",
+      "adaptive": {
+        "state": "candidate",
+        "candidate": "inner-first",
+        "calls": 1,
+        "rows": 4
+      },
+      "fixed": {
+        "state": "candidate",
+        "candidate": "inner-first",
+        "calls": 1,
+        "rows": 4
+      }
+    },
+    {
+      "name": "3-inner-last",
+      "model": "inner-last",
+      "adaptive": {
+        "state": "candidate",
+        "candidate": "inner-last",
+        "calls": 1,
+        "rows": 4
+      },
+      "fixed": {
+        "state": "candidate",
+        "candidate": "inner-last",
+        "calls": 1,
+        "rows": 4
+      }
+    },
+    {
+      "name": "3-left-first",
+      "model": "left-first",
+      "adaptive": {
+        "state": "candidate",
+        "candidate": "left-first",
+        "calls": 1,
+        "rows": 4
+      },
+      "fixed": {
+        "state": "candidate",
+        "candidate": "left-first",
+        "calls": 1,
+        "rows": 4
+      }
+    },
+    {
+      "name": "3-left-last",
+      "model": "left-last",
+      "adaptive": {
+        "state": "candidate",
+        "candidate": "left-last",
+        "calls": 1,
+        "rows": 4
+      },
+      "fixed": {
+        "state": "candidate",
+        "candidate": "left-last",
+        "calls": 1,
+        "rows": 4
+      }
+    },
+    {
+      "name": "4-inner",
+      "model": "inner",
+      "adaptive": {
+        "state": "candidate",
+        "candidate": "inner",
+        "calls": 2,
+        "rows": 6
+      },
+      "fixed": {
+        "state": "candidate",
+        "candidate": "inner",
+        "calls": 2,
+        "rows": 8
+      }
+    },
+    {
+      "name": "4-left",
+      "model": "left",
+      "adaptive": {
+        "state": "candidate",
+        "candidate": "left",
+        "calls": 2,
+        "rows": 6
+      },
+      "fixed": {
+        "state": "candidate",
+        "candidate": "left",
+        "calls": 2,
+        "rows": 8
+      }
+    },
+    {
+      "name": "4-inner-first",
+      "model": "inner-first",
+      "adaptive": {
+        "state": "candidate",
+        "candidate": "inner-first",
+        "calls": 2,
+        "rows": 6
+      },
+      "fixed": {
+        "state": "candidate",
+        "candidate": "inner-first",
+        "calls": 2,
+        "rows": 8
+      }
+    },
+    {
+      "name": "4-inner-last",
+      "model": "inner-last",
+      "adaptive": {
+        "state": "candidate",
+        "candidate": "inner-last",
+        "calls": 2,
+        "rows": 6
+      },
+      "fixed": {
+        "state": "candidate",
+        "candidate": "inner-last",
+        "calls": 2,
+        "rows": 8
+      }
+    },
+    {
+      "name": "4-left-first",
+      "model": "left-first",
+      "adaptive": {
+        "state": "candidate",
+        "candidate": "left-first",
+        "calls": 2,
+        "rows": 6
+      },
+      "fixed": {
+        "state": "candidate",
+        "candidate": "left-first",
+        "calls": 2,
+        "rows": 8
+      }
+    },
+    {
+      "name": "4-left-last",
+      "model": "left-last",
+      "adaptive": {
+        "state": "candidate",
+        "candidate": "left-last",
+        "calls": 2,
+        "rows": 6
+      },
+      "fixed": {
+        "state": "candidate",
+        "candidate": "left-last",
+        "calls": 2,
+        "rows": 8
+      }
+    },
+    {
+      "name": "5-inner",
+      "model": "inner",
+      "adaptive": {
+        "state": "candidate",
+        "candidate": "inner",
+        "calls": 1,
+        "rows": 4
+      },
+      "fixed": {
+        "state": "candidate",
+        "candidate": "inner",
+        "calls": 1,
+        "rows": 4
+      }
+    },
+    {
+      "name": "5-left",
+      "model": "left",
+      "adaptive": {
+        "state": "candidate",
+        "candidate": "left",
+        "calls": 1,
+        "rows": 4
+      },
+      "fixed": {
+        "state": "candidate",
+        "candidate": "left",
+        "calls": 1,
+        "rows": 4
+      }
+    },
+    {
+      "name": "5-inner-first",
+      "model": "inner-first",
+      "adaptive": {
+        "state": "candidate",
+        "candidate": "inner-first",
+        "calls": 1,
+        "rows": 4
+      },
+      "fixed": {
+        "state": "candidate",
+        "candidate": "inner-first",
+        "calls": 1,
+        "rows": 4
+      }
+    },
+    {
+      "name": "5-inner-last",
+      "model": "inner-last",
+      "adaptive": {
+        "state": "candidate",
+        "candidate": "inner-last",
+        "calls": 1,
+        "rows": 4
+      },
+      "fixed": {
+        "state": "candidate",
+        "candidate": "inner-last",
+        "calls": 1,
+        "rows": 4
+      }
+    },
+    {
+      "name": "5-left-first",
+      "model": "left-first",
+      "adaptive": {
+        "state": "candidate",
+        "candidate": "left-first",
+        "calls": 1,
+        "rows": 4
+      },
+      "fixed": {
+        "state": "candidate",
+        "candidate": "left-first",
+        "calls": 1,
+        "rows": 4
+      }
+    },
+    {
+      "name": "5-left-last",
+      "model": "left-last",
+      "adaptive": {
+        "state": "candidate",
+        "candidate": "left-last",
+        "calls": 1,
+        "rows": 4
+      },
+      "fixed": {
+        "state": "candidate",
+        "candidate": "left-last",
+        "calls": 1,
+        "rows": 4
+      }
+    }
+  ]
+}

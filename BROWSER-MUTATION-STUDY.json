@@ -1,0 +1,4724 @@
+{
+  "scope": "Authored guard mutations. Not independent or production incidents.",
+  "freezeSha256": "73657de7f0207266b5a941c1681057f2d6876e81bc53a14418dde6fe30eee9d8",
+  "limitations": "Wilson intervals are descriptive. Authored cases share templates and are not independent. Random trials reuse cases.",
+  "summary": [
+    {
+      "family": "clean",
+      "planned": {
+        "detected": 0,
+        "total": 1,
+        "wilson95": [
+          0,
+          0.7935
+        ],
+        "calls": 8
+      },
+      "literal": {
+        "detected": 0,
+        "total": 1,
+        "wilson95": [
+          0,
+          0.7935
+        ],
+        "calls": 8
+      },
+      "boundary": {
+        "detected": 0,
+        "total": 1,
+        "wilson95": [
+          0,
+          0.7935
+        ],
+        "calls": 8
+      },
+      "random": {
+        "detected": 0,
+        "total": 1,
+        "wilson95": [
+          0,
+          0.7935
+        ],
+        "calls": 8
+      },
+      "randomTrials": {
+        "hits": 0,
+        "total": 32
+      }
+    },
+    {
+      "family": "range-constant",
+      "planned": {
+        "detected": 20,
+        "total": 20,
+        "wilson95": [
+          0.8389,
+          1
+        ],
+        "calls": 20
+      },
+      "literal": {
+        "detected": 20,
+        "total": 20,
+        "wilson95": [
+          0.8389,
+          1
+        ],
+        "calls": 140
+      },
+      "boundary": {
+        "detected": 0,
+        "total": 20,
+        "wilson95": [
+          0,
+          0.1611
+        ],
+        "calls": 160
+      },
+      "random": {
+        "detected": 0,
+        "total": 20,
+        "wilson95": [
+          0,
+          0.1611
+        ],
+        "calls": 160
+      },
+      "randomTrials": {
+        "hits": 0,
+        "total": 640
+      }
+    },
+    {
+      "family": "modulo-constant",
+      "planned": {
+        "detected": 20,
+        "total": 20,
+        "wilson95": [
+          0.8389,
+          1
+        ],
+        "calls": 20
+      },
+      "literal": {
+        "detected": 20,
+        "total": 20,
+        "wilson95": [
+          0.8389,
+          1
+        ],
+        "calls": 80
+      },
+      "boundary": {
+        "detected": 0,
+        "total": 20,
+        "wilson95": [
+          0,
+          0.1611
+        ],
+        "calls": 160
+      },
+      "random": {
+        "detected": 1,
+        "total": 20,
+        "wilson95": [
+          0.0089,
+          0.2361
+        ],
+        "calls": 157
+      },
+      "randomTrials": {
+        "hits": 18,
+        "total": 640
+      }
+    },
+    {
+      "family": "comparison-flip",
+      "planned": {
+        "detected": 20,
+        "total": 20,
+        "wilson95": [
+          0.8389,
+          1
+        ],
+        "calls": 20
+      },
+      "literal": {
+        "detected": 20,
+        "total": 20,
+        "wilson95": [
+          0.8389,
+          1
+        ],
+        "calls": 140
+      },
+      "boundary": {
+        "detected": 11,
+        "total": 20,
+        "wilson95": [
+          0.3421,
+          0.7418
+        ],
+        "calls": 138
+      },
+      "random": {
+        "detected": 20,
+        "total": 20,
+        "wilson95": [
+          0.8389,
+          1
+        ],
+        "calls": 20
+      },
+      "randomTrials": {
+        "hits": 625,
+        "total": 640
+      }
+    },
+    {
+      "family": "connector-swap",
+      "planned": {
+        "detected": 20,
+        "total": 20,
+        "wilson95": [
+          0.8389,
+          1
+        ],
+        "calls": 20
+      },
+      "literal": {
+        "detected": 20,
+        "total": 20,
+        "wilson95": [
+          0.8389,
+          1
+        ],
+        "calls": 20
+      },
+      "boundary": {
+        "detected": 0,
+        "total": 20,
+        "wilson95": [
+          0,
+          0.1611
+        ],
+        "calls": 160
+      },
+      "random": {
+        "detected": 0,
+        "total": 20,
+        "wilson95": [
+          0,
+          0.1611
+        ],
+        "calls": 160
+      },
+      "randomTrials": {
+        "hits": 0,
+        "total": 640
+      }
+    },
+    {
+      "family": "sum-constant",
+      "planned": {
+        "detected": 20,
+        "total": 20,
+        "wilson95": [
+          0.8389,
+          1
+        ],
+        "calls": 20
+      },
+      "literal": {
+        "detected": 13,
+        "total": 20,
+        "wilson95": [
+          0.4329,
+          0.8188
+        ],
+        "calls": 108
+      },
+      "boundary": {
+        "detected": 0,
+        "total": 20,
+        "wilson95": [
+          0,
+          0.1611
+        ],
+        "calls": 160
+      },
+      "random": {
+        "detected": 0,
+        "total": 20,
+        "wilson95": [
+          0,
+          0.1611
+        ],
+        "calls": 160
+      },
+      "randomTrials": {
+        "hits": 0,
+        "total": 640
+      }
+    },
+    {
+      "family": "product-constant",
+      "planned": {
+        "detected": 20,
+        "total": 20,
+        "wilson95": [
+          0.8389,
+          1
+        ],
+        "calls": 20
+      },
+      "literal": {
+        "detected": 0,
+        "total": 20,
+        "wilson95": [
+          0,
+          0.1611
+        ],
+        "calls": 160
+      },
+      "boundary": {
+        "detected": 0,
+        "total": 20,
+        "wilson95": [
+          0,
+          0.1611
+        ],
+        "calls": 160
+      },
+      "random": {
+        "detected": 0,
+        "total": 20,
+        "wilson95": [
+          0,
+          0.1611
+        ],
+        "calls": 160
+      },
+      "randomTrials": {
+        "hits": 0,
+        "total": 640
+      }
+    },
+    {
+      "family": "all-faults",
+      "planned": {
+        "detected": 120,
+        "total": 120,
+        "wilson95": [
+          0.969,
+          1
+        ],
+        "calls": 120
+      },
+      "literal": {
+        "detected": 93,
+        "total": 120,
+        "wilson95": [
+          0.6924,
+          0.8405
+        ],
+        "calls": 648
+      },
+      "boundary": {
+        "detected": 11,
+        "total": 120,
+        "wilson95": [
+          0.052,
+          0.1567
+        ],
+        "calls": 938
+      },
+      "random": {
+        "detected": 21,
+        "total": 120,
+        "wilson95": [
+          0.1174,
+          0.2528
+        ],
+        "calls": 817
+      },
+      "randomTrials": {
+        "hits": 643,
+        "total": 3840
+      }
+    }
+  ],
+  "rows": [
+    {
+      "id": "clean",
+      "family": "clean",
+      "fault": false,
+      "planned": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "literal": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 0
+    },
+    {
+      "id": "range-constant-0",
+      "family": "range-constant",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 6839,
+          "d": 5235,
+          "actual": 0,
+          "expected": 3258
+        }
+      },
+      "literal": {
+        "detected": true,
+        "calls": 7,
+        "witness": {
+          "a": 6833,
+          "d": 5235,
+          "actual": 0,
+          "expected": 3255
+        }
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 0
+    },
+    {
+      "id": "modulo-constant-0",
+      "family": "modulo-constant",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 10000,
+          "d": 10,
+          "actual": 0,
+          "expected": 9990
+        }
+      },
+      "literal": {
+        "detected": true,
+        "calls": 4,
+        "witness": {
+          "a": 696,
+          "d": 10,
+          "actual": 0,
+          "expected": 695
+        }
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 0
+    },
+    {
+      "id": "comparison-flip-0",
+      "family": "comparison-flip",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 6829,
+          "d": 0,
+          "actual": 0,
+          "expected": 6829
+        }
+      },
+      "literal": {
+        "detected": true,
+        "calls": 7,
+        "witness": {
+          "a": 6829,
+          "d": 6830,
+          "actual": 0,
+          "expected": 2164
+        }
+      },
+      "boundary": {
+        "detected": true,
+        "calls": 6,
+        "witness": {
+          "a": 5000,
+          "d": 5000,
+          "actual": 0,
+          "expected": 2500
+        }
+      },
+      "random": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 759,
+          "d": 1710,
+          "actual": 0,
+          "expected": 629
+        }
+      },
+      "randomHits": 32
+    },
+    {
+      "id": "connector-swap-0",
+      "family": "connector-swap",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 10000,
+          "d": 5235,
+          "actual": 0,
+          "expected": 4765
+        }
+      },
+      "literal": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 6830,
+          "d": 6830,
+          "actual": 0,
+          "expected": 2165
+        }
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 0
+    },
+    {
+      "id": "sum-constant-0",
+      "family": "sum-constant",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 10000,
+          "d": 2065,
+          "actual": 0,
+          "expected": 7935
+        }
+      },
+      "literal": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 0
+    },
+    {
+      "id": "product-constant-0",
+      "family": "product-constant",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 6830,
+          "d": 5235,
+          "actual": 0,
+          "expected": 3254
+        }
+      },
+      "literal": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 0
+    },
+    {
+      "id": "range-constant-1",
+      "family": "range-constant",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 4292,
+          "d": 5819,
+          "actual": 0,
+          "expected": 1794
+        }
+      },
+      "literal": {
+        "detected": true,
+        "calls": 7,
+        "witness": {
+          "a": 4286,
+          "d": 5819,
+          "actual": 0,
+          "expected": 1791
+        }
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 0
+    },
+    {
+      "id": "modulo-constant-1",
+      "family": "modulo-constant",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 10000,
+          "d": 28,
+          "actual": 0,
+          "expected": 9972
+        }
+      },
+      "literal": {
+        "detected": true,
+        "calls": 4,
+        "witness": {
+          "a": 833,
+          "d": 28,
+          "actual": 0,
+          "expected": 830
+        }
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 2
+    },
+    {
+      "id": "comparison-flip-1",
+      "family": "comparison-flip",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 4282,
+          "d": 0,
+          "actual": 0,
+          "expected": 4282
+        }
+      },
+      "literal": {
+        "detected": true,
+        "calls": 7,
+        "witness": {
+          "a": 4282,
+          "d": 4283,
+          "actual": 0,
+          "expected": 2448
+        }
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 759,
+          "d": 1710,
+          "actual": 0,
+          "expected": 629
+        }
+      },
+      "randomHits": 32
+    },
+    {
+      "id": "connector-swap-1",
+      "family": "connector-swap",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 10000,
+          "d": 5819,
+          "actual": 0,
+          "expected": 4181
+        }
+      },
+      "literal": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 4283,
+          "d": 4283,
+          "actual": 0,
+          "expected": 2448
+        }
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 0
+    },
+    {
+      "id": "sum-constant-1",
+      "family": "sum-constant",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 10000,
+          "d": 102,
+          "actual": 0,
+          "expected": 9898
+        }
+      },
+      "literal": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 0
+    },
+    {
+      "id": "product-constant-1",
+      "family": "product-constant",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 5820,
+          "d": 4283,
+          "actual": 0,
+          "expected": 3327
+        }
+      },
+      "literal": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 0
+    },
+    {
+      "id": "range-constant-2",
+      "family": "range-constant",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 5663,
+          "d": 3747,
+          "actual": 0,
+          "expected": 3541
+        }
+      },
+      "literal": {
+        "detected": true,
+        "calls": 7,
+        "witness": {
+          "a": 5657,
+          "d": 3747,
+          "actual": 0,
+          "expected": 3537
+        }
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 0
+    },
+    {
+      "id": "modulo-constant-2",
+      "family": "modulo-constant",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 10000,
+          "d": 12,
+          "actual": 0,
+          "expected": 9988
+        }
+      },
+      "literal": {
+        "detected": true,
+        "calls": 4,
+        "witness": {
+          "a": 619,
+          "d": 12,
+          "actual": 0,
+          "expected": 618
+        }
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 2
+    },
+    {
+      "id": "comparison-flip-2",
+      "family": "comparison-flip",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 5653,
+          "d": 0,
+          "actual": 0,
+          "expected": 5653
+        }
+      },
+      "literal": {
+        "detected": true,
+        "calls": 7,
+        "witness": {
+          "a": 5653,
+          "d": 5654,
+          "actual": 0,
+          "expected": 2456
+        }
+      },
+      "boundary": {
+        "detected": true,
+        "calls": 6,
+        "witness": {
+          "a": 5000,
+          "d": 5000,
+          "actual": 0,
+          "expected": 2500
+        }
+      },
+      "random": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 759,
+          "d": 1710,
+          "actual": 0,
+          "expected": 629
+        }
+      },
+      "randomHits": 32
+    },
+    {
+      "id": "connector-swap-2",
+      "family": "connector-swap",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 10000,
+          "d": 3747,
+          "actual": 0,
+          "expected": 6253
+        }
+      },
+      "literal": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 5654,
+          "d": 5654,
+          "actual": 0,
+          "expected": 2457
+        }
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 0
+    },
+    {
+      "id": "sum-constant-2",
+      "family": "sum-constant",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 9401,
+          "d": 0,
+          "actual": 0,
+          "expected": 9401
+        }
+      },
+      "literal": {
+        "detected": true,
+        "calls": 4,
+        "witness": {
+          "a": 9401,
+          "d": 0,
+          "actual": 0,
+          "expected": 9401
+        }
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 0
+    },
+    {
+      "id": "product-constant-2",
+      "family": "product-constant",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 5654,
+          "d": 3747,
+          "actual": 0,
+          "expected": 3535
+        }
+      },
+      "literal": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 0
+    },
+    {
+      "id": "range-constant-3",
+      "family": "range-constant",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 5385,
+          "d": 2322,
+          "actual": 0,
+          "expected": 4134
+        }
+      },
+      "literal": {
+        "detected": true,
+        "calls": 7,
+        "witness": {
+          "a": 5379,
+          "d": 2322,
+          "actual": 0,
+          "expected": 4129
+        }
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 0
+    },
+    {
+      "id": "modulo-constant-3",
+      "family": "modulo-constant",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 10000,
+          "d": 24,
+          "actual": 0,
+          "expected": 9976
+        }
+      },
+      "literal": {
+        "detected": true,
+        "calls": 4,
+        "witness": {
+          "a": 362,
+          "d": 24,
+          "actual": 0,
+          "expected": 361
+        }
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 5
+    },
+    {
+      "id": "comparison-flip-3",
+      "family": "comparison-flip",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 5375,
+          "d": 0,
+          "actual": 0,
+          "expected": 5375
+        }
+      },
+      "literal": {
+        "detected": true,
+        "calls": 7,
+        "witness": {
+          "a": 5375,
+          "d": 5376,
+          "actual": 0,
+          "expected": 2485
+        }
+      },
+      "boundary": {
+        "detected": true,
+        "calls": 6,
+        "witness": {
+          "a": 5000,
+          "d": 5000,
+          "actual": 0,
+          "expected": 2500
+        }
+      },
+      "random": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 759,
+          "d": 1710,
+          "actual": 0,
+          "expected": 629
+        }
+      },
+      "randomHits": 32
+    },
+    {
+      "id": "connector-swap-3",
+      "family": "connector-swap",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 10000,
+          "d": 2322,
+          "actual": 0,
+          "expected": 7678
+        }
+      },
+      "literal": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 5376,
+          "d": 5376,
+          "actual": 0,
+          "expected": 2485
+        }
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 0
+    },
+    {
+      "id": "sum-constant-3",
+      "family": "sum-constant",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 7698,
+          "d": 0,
+          "actual": 0,
+          "expected": 7698
+        }
+      },
+      "literal": {
+        "detected": true,
+        "calls": 4,
+        "witness": {
+          "a": 7698,
+          "d": 0,
+          "actual": 0,
+          "expected": 7698
+        }
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 0
+    },
+    {
+      "id": "product-constant-3",
+      "family": "product-constant",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 5376,
+          "d": 2322,
+          "actual": 0,
+          "expected": 4127
+        }
+      },
+      "literal": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 0
+    },
+    {
+      "id": "range-constant-4",
+      "family": "range-constant",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 2510,
+          "d": 6392,
+          "actual": 0,
+          "expected": 905
+        }
+      },
+      "literal": {
+        "detected": true,
+        "calls": 7,
+        "witness": {
+          "a": 2504,
+          "d": 6392,
+          "actual": 0,
+          "expected": 903
+        }
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 0
+    },
+    {
+      "id": "modulo-constant-4",
+      "family": "modulo-constant",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 10000,
+          "d": 17,
+          "actual": 0,
+          "expected": 9983
+        }
+      },
+      "literal": {
+        "detected": true,
+        "calls": 4,
+        "witness": {
+          "a": 443,
+          "d": 17,
+          "actual": 0,
+          "expected": 442
+        }
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 1
+    },
+    {
+      "id": "comparison-flip-4",
+      "family": "comparison-flip",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 2500,
+          "d": 0,
+          "actual": 0,
+          "expected": 2500
+        }
+      },
+      "literal": {
+        "detected": true,
+        "calls": 7,
+        "witness": {
+          "a": 2500,
+          "d": 2501,
+          "actual": 0,
+          "expected": 1874
+        }
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 759,
+          "d": 1710,
+          "actual": 0,
+          "expected": 629
+        }
+      },
+      "randomHits": 27
+    },
+    {
+      "id": "connector-swap-4",
+      "family": "connector-swap",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 10000,
+          "d": 6392,
+          "actual": 0,
+          "expected": 3608
+        }
+      },
+      "literal": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 2501,
+          "d": 2501,
+          "actual": 0,
+          "expected": 1875
+        }
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 0
+    },
+    {
+      "id": "sum-constant-4",
+      "family": "sum-constant",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 8893,
+          "d": 0,
+          "actual": 0,
+          "expected": 8893
+        }
+      },
+      "literal": {
+        "detected": true,
+        "calls": 4,
+        "witness": {
+          "a": 8893,
+          "d": 0,
+          "actual": 0,
+          "expected": 8893
+        }
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 0
+    },
+    {
+      "id": "product-constant-4",
+      "family": "product-constant",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 6393,
+          "d": 2501,
+          "actual": 0,
+          "expected": 4794
+        }
+      },
+      "literal": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 0
+    },
+    {
+      "id": "range-constant-5",
+      "family": "range-constant",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 5602,
+          "d": 6491,
+          "actual": 0,
+          "expected": 1965
+        }
+      },
+      "literal": {
+        "detected": true,
+        "calls": 7,
+        "witness": {
+          "a": 5596,
+          "d": 6491,
+          "actual": 0,
+          "expected": 1963
+        }
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 0
+    },
+    {
+      "id": "modulo-constant-5",
+      "family": "modulo-constant",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 10000,
+          "d": 46,
+          "actual": 0,
+          "expected": 9954
+        }
+      },
+      "literal": {
+        "detected": true,
+        "calls": 4,
+        "witness": {
+          "a": 613,
+          "d": 46,
+          "actual": 0,
+          "expected": 610
+        }
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 1
+    },
+    {
+      "id": "comparison-flip-5",
+      "family": "comparison-flip",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 5592,
+          "d": 0,
+          "actual": 0,
+          "expected": 5592
+        }
+      },
+      "literal": {
+        "detected": true,
+        "calls": 7,
+        "witness": {
+          "a": 5592,
+          "d": 5593,
+          "actual": 0,
+          "expected": 2464
+        }
+      },
+      "boundary": {
+        "detected": true,
+        "calls": 6,
+        "witness": {
+          "a": 5000,
+          "d": 5000,
+          "actual": 0,
+          "expected": 2500
+        }
+      },
+      "random": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 759,
+          "d": 1710,
+          "actual": 0,
+          "expected": 629
+        }
+      },
+      "randomHits": 32
+    },
+    {
+      "id": "connector-swap-5",
+      "family": "connector-swap",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 10000,
+          "d": 6491,
+          "actual": 0,
+          "expected": 3509
+        }
+      },
+      "literal": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 5593,
+          "d": 5593,
+          "actual": 0,
+          "expected": 2464
+        }
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 0
+    },
+    {
+      "id": "sum-constant-5",
+      "family": "sum-constant",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 10000,
+          "d": 2084,
+          "actual": 0,
+          "expected": 7916
+        }
+      },
+      "literal": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 0
+    },
+    {
+      "id": "product-constant-5",
+      "family": "product-constant",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 6492,
+          "d": 5593,
+          "actual": 0,
+          "expected": 2861
+        }
+      },
+      "literal": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 0
+    },
+    {
+      "id": "range-constant-6",
+      "family": "range-constant",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 3811,
+          "d": 4740,
+          "actual": 0,
+          "expected": 2004
+        }
+      },
+      "literal": {
+        "detected": true,
+        "calls": 7,
+        "witness": {
+          "a": 3805,
+          "d": 4740,
+          "actual": 0,
+          "expected": 2001
+        }
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 0
+    },
+    {
+      "id": "modulo-constant-6",
+      "family": "modulo-constant",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 10000,
+          "d": 9,
+          "actual": 0,
+          "expected": 9991
+        }
+      },
+      "literal": {
+        "detected": true,
+        "calls": 4,
+        "witness": {
+          "a": 800,
+          "d": 9,
+          "actual": 0,
+          "expected": 799
+        }
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 0
+    },
+    {
+      "id": "comparison-flip-6",
+      "family": "comparison-flip",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 3801,
+          "d": 0,
+          "actual": 0,
+          "expected": 3801
+        }
+      },
+      "literal": {
+        "detected": true,
+        "calls": 7,
+        "witness": {
+          "a": 3801,
+          "d": 3802,
+          "actual": 0,
+          "expected": 2355
+        }
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 759,
+          "d": 1710,
+          "actual": 0,
+          "expected": 629
+        }
+      },
+      "randomHits": 31
+    },
+    {
+      "id": "connector-swap-6",
+      "family": "connector-swap",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 10000,
+          "d": 4740,
+          "actual": 0,
+          "expected": 5260
+        }
+      },
+      "literal": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 3802,
+          "d": 3802,
+          "actual": 0,
+          "expected": 2356
+        }
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 0
+    },
+    {
+      "id": "sum-constant-6",
+      "family": "sum-constant",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 8542,
+          "d": 0,
+          "actual": 0,
+          "expected": 8542
+        }
+      },
+      "literal": {
+        "detected": true,
+        "calls": 4,
+        "witness": {
+          "a": 8542,
+          "d": 0,
+          "actual": 0,
+          "expected": 8542
+        }
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 0
+    },
+    {
+      "id": "product-constant-6",
+      "family": "product-constant",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 4741,
+          "d": 3802,
+          "actual": 0,
+          "expected": 2938
+        }
+      },
+      "literal": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 0
+    },
+    {
+      "id": "range-constant-7",
+      "family": "range-constant",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 4592,
+          "d": 769,
+          "actual": 0,
+          "expected": 4238
+        }
+      },
+      "literal": {
+        "detected": true,
+        "calls": 7,
+        "witness": {
+          "a": 4586,
+          "d": 769,
+          "actual": 0,
+          "expected": 4233
+        }
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 0
+    },
+    {
+      "id": "modulo-constant-7",
+      "family": "modulo-constant",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 10000,
+          "d": 50,
+          "actual": 0,
+          "expected": 9950
+        }
+      },
+      "literal": {
+        "detected": true,
+        "calls": 4,
+        "witness": {
+          "a": 596,
+          "d": 50,
+          "actual": 0,
+          "expected": 593
+        }
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 0
+    },
+    {
+      "id": "comparison-flip-7",
+      "family": "comparison-flip",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 4582,
+          "d": 0,
+          "actual": 0,
+          "expected": 4582
+        }
+      },
+      "literal": {
+        "detected": true,
+        "calls": 7,
+        "witness": {
+          "a": 4582,
+          "d": 4583,
+          "actual": 0,
+          "expected": 2482
+        }
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 759,
+          "d": 1710,
+          "actual": 0,
+          "expected": 629
+        }
+      },
+      "randomHits": 32
+    },
+    {
+      "id": "connector-swap-7",
+      "family": "connector-swap",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 10000,
+          "d": 769,
+          "actual": 0,
+          "expected": 9231
+        }
+      },
+      "literal": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 4583,
+          "d": 4583,
+          "actual": 0,
+          "expected": 2482
+        }
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 0
+    },
+    {
+      "id": "sum-constant-7",
+      "family": "sum-constant",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 5352,
+          "d": 0,
+          "actual": 0,
+          "expected": 5352
+        }
+      },
+      "literal": {
+        "detected": true,
+        "calls": 4,
+        "witness": {
+          "a": 5352,
+          "d": 0,
+          "actual": 0,
+          "expected": 5352
+        }
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 0
+    },
+    {
+      "id": "product-constant-7",
+      "family": "product-constant",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 4583,
+          "d": 769,
+          "actual": 0,
+          "expected": 4230
+        }
+      },
+      "literal": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 0
+    },
+    {
+      "id": "range-constant-8",
+      "family": "range-constant",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 5200,
+          "d": 3350,
+          "actual": 0,
+          "expected": 3458
+        }
+      },
+      "literal": {
+        "detected": true,
+        "calls": 7,
+        "witness": {
+          "a": 5194,
+          "d": 3350,
+          "actual": 0,
+          "expected": 3454
+        }
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 0
+    },
+    {
+      "id": "modulo-constant-8",
+      "family": "modulo-constant",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 10000,
+          "d": 20,
+          "actual": 0,
+          "expected": 9980
+        }
+      },
+      "literal": {
+        "detected": true,
+        "calls": 4,
+        "witness": {
+          "a": 133,
+          "d": 20,
+          "actual": 0,
+          "expected": 132
+        }
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": true,
+        "calls": 5,
+        "witness": {
+          "a": 2997,
+          "d": 286,
+          "actual": 0,
+          "expected": 2911
+        }
+      },
+      "randomHits": 1
+    },
+    {
+      "id": "comparison-flip-8",
+      "family": "comparison-flip",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 5190,
+          "d": 0,
+          "actual": 0,
+          "expected": 5190
+        }
+      },
+      "literal": {
+        "detected": true,
+        "calls": 7,
+        "witness": {
+          "a": 5190,
+          "d": 5191,
+          "actual": 0,
+          "expected": 2495
+        }
+      },
+      "boundary": {
+        "detected": true,
+        "calls": 6,
+        "witness": {
+          "a": 5000,
+          "d": 5000,
+          "actual": 0,
+          "expected": 2500
+        }
+      },
+      "random": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 759,
+          "d": 1710,
+          "actual": 0,
+          "expected": 629
+        }
+      },
+      "randomHits": 32
+    },
+    {
+      "id": "connector-swap-8",
+      "family": "connector-swap",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 10000,
+          "d": 3350,
+          "actual": 0,
+          "expected": 6650
+        }
+      },
+      "literal": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 5191,
+          "d": 5191,
+          "actual": 0,
+          "expected": 2496
+        }
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 0
+    },
+    {
+      "id": "sum-constant-8",
+      "family": "sum-constant",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 8541,
+          "d": 0,
+          "actual": 0,
+          "expected": 8541
+        }
+      },
+      "literal": {
+        "detected": true,
+        "calls": 4,
+        "witness": {
+          "a": 8541,
+          "d": 0,
+          "actual": 0,
+          "expected": 8541
+        }
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 0
+    },
+    {
+      "id": "product-constant-8",
+      "family": "product-constant",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 5191,
+          "d": 3350,
+          "actual": 0,
+          "expected": 3452
+        }
+      },
+      "literal": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 0
+    },
+    {
+      "id": "range-constant-9",
+      "family": "range-constant",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 4242,
+          "d": 3076,
+          "actual": 0,
+          "expected": 2937
+        }
+      },
+      "literal": {
+        "detected": true,
+        "calls": 7,
+        "witness": {
+          "a": 4236,
+          "d": 3076,
+          "actual": 0,
+          "expected": 2933
+        }
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 0
+    },
+    {
+      "id": "modulo-constant-9",
+      "family": "modulo-constant",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 10000,
+          "d": 14,
+          "actual": 0,
+          "expected": 9986
+        }
+      },
+      "literal": {
+        "detected": true,
+        "calls": 4,
+        "witness": {
+          "a": 600,
+          "d": 14,
+          "actual": 0,
+          "expected": 599
+        }
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 0
+    },
+    {
+      "id": "comparison-flip-9",
+      "family": "comparison-flip",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 4232,
+          "d": 0,
+          "actual": 0,
+          "expected": 4232
+        }
+      },
+      "literal": {
+        "detected": true,
+        "calls": 7,
+        "witness": {
+          "a": 4232,
+          "d": 4233,
+          "actual": 0,
+          "expected": 2440
+        }
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 759,
+          "d": 1710,
+          "actual": 0,
+          "expected": 629
+        }
+      },
+      "randomHits": 32
+    },
+    {
+      "id": "connector-swap-9",
+      "family": "connector-swap",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 10000,
+          "d": 3076,
+          "actual": 0,
+          "expected": 6924
+        }
+      },
+      "literal": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 4233,
+          "d": 4233,
+          "actual": 0,
+          "expected": 2441
+        }
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 0
+    },
+    {
+      "id": "sum-constant-9",
+      "family": "sum-constant",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 7309,
+          "d": 0,
+          "actual": 0,
+          "expected": 7309
+        }
+      },
+      "literal": {
+        "detected": true,
+        "calls": 4,
+        "witness": {
+          "a": 7309,
+          "d": 0,
+          "actual": 0,
+          "expected": 7309
+        }
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 0
+    },
+    {
+      "id": "product-constant-9",
+      "family": "product-constant",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 4233,
+          "d": 3076,
+          "actual": 0,
+          "expected": 2930
+        }
+      },
+      "literal": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 0
+    },
+    {
+      "id": "range-constant-10",
+      "family": "range-constant",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 5130,
+          "d": 5449,
+          "actual": 0,
+          "expected": 2334
+        }
+      },
+      "literal": {
+        "detected": true,
+        "calls": 7,
+        "witness": {
+          "a": 5124,
+          "d": 5449,
+          "actual": 0,
+          "expected": 2331
+        }
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 0
+    },
+    {
+      "id": "modulo-constant-10",
+      "family": "modulo-constant",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 10000,
+          "d": 17,
+          "actual": 0,
+          "expected": 9983
+        }
+      },
+      "literal": {
+        "detected": true,
+        "calls": 4,
+        "witness": {
+          "a": 560,
+          "d": 17,
+          "actual": 0,
+          "expected": 559
+        }
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 0
+    },
+    {
+      "id": "comparison-flip-10",
+      "family": "comparison-flip",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 5120,
+          "d": 0,
+          "actual": 0,
+          "expected": 5120
+        }
+      },
+      "literal": {
+        "detected": true,
+        "calls": 7,
+        "witness": {
+          "a": 5120,
+          "d": 5121,
+          "actual": 0,
+          "expected": 2498
+        }
+      },
+      "boundary": {
+        "detected": true,
+        "calls": 6,
+        "witness": {
+          "a": 5000,
+          "d": 5000,
+          "actual": 0,
+          "expected": 2500
+        }
+      },
+      "random": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 759,
+          "d": 1710,
+          "actual": 0,
+          "expected": 629
+        }
+      },
+      "randomHits": 31
+    },
+    {
+      "id": "connector-swap-10",
+      "family": "connector-swap",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 10000,
+          "d": 5449,
+          "actual": 0,
+          "expected": 4551
+        }
+      },
+      "literal": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 5121,
+          "d": 5121,
+          "actual": 0,
+          "expected": 2498
+        }
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 0
+    },
+    {
+      "id": "sum-constant-10",
+      "family": "sum-constant",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 10000,
+          "d": 570,
+          "actual": 0,
+          "expected": 9430
+        }
+      },
+      "literal": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 0
+    },
+    {
+      "id": "product-constant-10",
+      "family": "product-constant",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 5450,
+          "d": 5121,
+          "actual": 0,
+          "expected": 2659
+        }
+      },
+      "literal": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 0
+    },
+    {
+      "id": "range-constant-11",
+      "family": "range-constant",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 2819,
+          "d": 6548,
+          "actual": 0,
+          "expected": 973
+        }
+      },
+      "literal": {
+        "detected": true,
+        "calls": 7,
+        "witness": {
+          "a": 2813,
+          "d": 6548,
+          "actual": 0,
+          "expected": 971
+        }
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 0
+    },
+    {
+      "id": "modulo-constant-11",
+      "family": "modulo-constant",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 10000,
+          "d": 40,
+          "actual": 0,
+          "expected": 9960
+        }
+      },
+      "literal": {
+        "detected": true,
+        "calls": 4,
+        "witness": {
+          "a": 181,
+          "d": 40,
+          "actual": 0,
+          "expected": 180
+        }
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 0
+    },
+    {
+      "id": "comparison-flip-11",
+      "family": "comparison-flip",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 2809,
+          "d": 0,
+          "actual": 0,
+          "expected": 2809
+        }
+      },
+      "literal": {
+        "detected": true,
+        "calls": 7,
+        "witness": {
+          "a": 2809,
+          "d": 2810,
+          "actual": 0,
+          "expected": 2019
+        }
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 759,
+          "d": 1710,
+          "actual": 0,
+          "expected": 629
+        }
+      },
+      "randomHits": 29
+    },
+    {
+      "id": "connector-swap-11",
+      "family": "connector-swap",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 10000,
+          "d": 6548,
+          "actual": 0,
+          "expected": 3452
+        }
+      },
+      "literal": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 2810,
+          "d": 2810,
+          "actual": 0,
+          "expected": 2020
+        }
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 0
+    },
+    {
+      "id": "sum-constant-11",
+      "family": "sum-constant",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 9358,
+          "d": 0,
+          "actual": 0,
+          "expected": 9358
+        }
+      },
+      "literal": {
+        "detected": true,
+        "calls": 4,
+        "witness": {
+          "a": 9358,
+          "d": 0,
+          "actual": 0,
+          "expected": 9358
+        }
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 0
+    },
+    {
+      "id": "product-constant-11",
+      "family": "product-constant",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 6549,
+          "d": 2810,
+          "actual": 0,
+          "expected": 4708
+        }
+      },
+      "literal": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 0
+    },
+    {
+      "id": "range-constant-12",
+      "family": "range-constant",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 6868,
+          "d": 5133,
+          "actual": 0,
+          "expected": 3342
+        }
+      },
+      "literal": {
+        "detected": true,
+        "calls": 7,
+        "witness": {
+          "a": 6862,
+          "d": 5133,
+          "actual": 0,
+          "expected": 3339
+        }
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 0
+    },
+    {
+      "id": "modulo-constant-12",
+      "family": "modulo-constant",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 10000,
+          "d": 46,
+          "actual": 0,
+          "expected": 9954
+        }
+      },
+      "literal": {
+        "detected": true,
+        "calls": 4,
+        "witness": {
+          "a": 168,
+          "d": 46,
+          "actual": 0,
+          "expected": 167
+        }
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 2
+    },
+    {
+      "id": "comparison-flip-12",
+      "family": "comparison-flip",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 6858,
+          "d": 0,
+          "actual": 0,
+          "expected": 6858
+        }
+      },
+      "literal": {
+        "detected": true,
+        "calls": 7,
+        "witness": {
+          "a": 6858,
+          "d": 6859,
+          "actual": 0,
+          "expected": 2154
+        }
+      },
+      "boundary": {
+        "detected": true,
+        "calls": 6,
+        "witness": {
+          "a": 5000,
+          "d": 5000,
+          "actual": 0,
+          "expected": 2500
+        }
+      },
+      "random": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 759,
+          "d": 1710,
+          "actual": 0,
+          "expected": 629
+        }
+      },
+      "randomHits": 32
+    },
+    {
+      "id": "connector-swap-12",
+      "family": "connector-swap",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 10000,
+          "d": 5133,
+          "actual": 0,
+          "expected": 4867
+        }
+      },
+      "literal": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 6859,
+          "d": 6859,
+          "actual": 0,
+          "expected": 2154
+        }
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 0
+    },
+    {
+      "id": "sum-constant-12",
+      "family": "sum-constant",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 10000,
+          "d": 1992,
+          "actual": 0,
+          "expected": 8008
+        }
+      },
+      "literal": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 0
+    },
+    {
+      "id": "product-constant-12",
+      "family": "product-constant",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 6859,
+          "d": 5133,
+          "actual": 0,
+          "expected": 3338
+        }
+      },
+      "literal": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 0
+    },
+    {
+      "id": "range-constant-13",
+      "family": "range-constant",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 2527,
+          "d": 1325,
+          "actual": 0,
+          "expected": 2192
+        }
+      },
+      "literal": {
+        "detected": true,
+        "calls": 7,
+        "witness": {
+          "a": 2521,
+          "d": 1325,
+          "actual": 0,
+          "expected": 2186
+        }
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 0
+    },
+    {
+      "id": "modulo-constant-13",
+      "family": "modulo-constant",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 10000,
+          "d": 44,
+          "actual": 0,
+          "expected": 9956
+        }
+      },
+      "literal": {
+        "detected": true,
+        "calls": 4,
+        "witness": {
+          "a": 832,
+          "d": 44,
+          "actual": 0,
+          "expected": 828
+        }
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 1
+    },
+    {
+      "id": "comparison-flip-13",
+      "family": "comparison-flip",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 2517,
+          "d": 0,
+          "actual": 0,
+          "expected": 2517
+        }
+      },
+      "literal": {
+        "detected": true,
+        "calls": 7,
+        "witness": {
+          "a": 2517,
+          "d": 2518,
+          "actual": 0,
+          "expected": 1883
+        }
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 759,
+          "d": 1710,
+          "actual": 0,
+          "expected": 629
+        }
+      },
+      "randomHits": 30
+    },
+    {
+      "id": "connector-swap-13",
+      "family": "connector-swap",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 10000,
+          "d": 1325,
+          "actual": 0,
+          "expected": 8675
+        }
+      },
+      "literal": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 2518,
+          "d": 2518,
+          "actual": 0,
+          "expected": 1883
+        }
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 0
+    },
+    {
+      "id": "sum-constant-13",
+      "family": "sum-constant",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 3843,
+          "d": 0,
+          "actual": 0,
+          "expected": 3843
+        }
+      },
+      "literal": {
+        "detected": true,
+        "calls": 4,
+        "witness": {
+          "a": 3843,
+          "d": 0,
+          "actual": 0,
+          "expected": 3843
+        }
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 0
+    },
+    {
+      "id": "product-constant-13",
+      "family": "product-constant",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 2518,
+          "d": 1325,
+          "actual": 0,
+          "expected": 2184
+        }
+      },
+      "literal": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 0
+    },
+    {
+      "id": "range-constant-14",
+      "family": "range-constant",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 6984,
+          "d": 1298,
+          "actual": 0,
+          "expected": 6077
+        }
+      },
+      "literal": {
+        "detected": true,
+        "calls": 7,
+        "witness": {
+          "a": 6978,
+          "d": 1298,
+          "actual": 0,
+          "expected": 6072
+        }
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 0
+    },
+    {
+      "id": "modulo-constant-14",
+      "family": "modulo-constant",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 10000,
+          "d": 24,
+          "actual": 0,
+          "expected": 9976
+        }
+      },
+      "literal": {
+        "detected": true,
+        "calls": 4,
+        "witness": {
+          "a": 693,
+          "d": 24,
+          "actual": 0,
+          "expected": 691
+        }
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 0
+    },
+    {
+      "id": "comparison-flip-14",
+      "family": "comparison-flip",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 6974,
+          "d": 0,
+          "actual": 0,
+          "expected": 6974
+        }
+      },
+      "literal": {
+        "detected": true,
+        "calls": 7,
+        "witness": {
+          "a": 6974,
+          "d": 6975,
+          "actual": 0,
+          "expected": 2109
+        }
+      },
+      "boundary": {
+        "detected": true,
+        "calls": 6,
+        "witness": {
+          "a": 5000,
+          "d": 5000,
+          "actual": 0,
+          "expected": 2500
+        }
+      },
+      "random": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 759,
+          "d": 1710,
+          "actual": 0,
+          "expected": 629
+        }
+      },
+      "randomHits": 32
+    },
+    {
+      "id": "connector-swap-14",
+      "family": "connector-swap",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 10000,
+          "d": 1298,
+          "actual": 0,
+          "expected": 8702
+        }
+      },
+      "literal": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 6975,
+          "d": 6975,
+          "actual": 0,
+          "expected": 2109
+        }
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 0
+    },
+    {
+      "id": "sum-constant-14",
+      "family": "sum-constant",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 8273,
+          "d": 0,
+          "actual": 0,
+          "expected": 8273
+        }
+      },
+      "literal": {
+        "detected": true,
+        "calls": 4,
+        "witness": {
+          "a": 8273,
+          "d": 0,
+          "actual": 0,
+          "expected": 8273
+        }
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 0
+    },
+    {
+      "id": "product-constant-14",
+      "family": "product-constant",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 6975,
+          "d": 1298,
+          "actual": 0,
+          "expected": 6069
+        }
+      },
+      "literal": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 0
+    },
+    {
+      "id": "range-constant-15",
+      "family": "range-constant",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 7420,
+          "d": 3051,
+          "actual": 0,
+          "expected": 5156
+        }
+      },
+      "literal": {
+        "detected": true,
+        "calls": 7,
+        "witness": {
+          "a": 7414,
+          "d": 3051,
+          "actual": 0,
+          "expected": 5151
+        }
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 0
+    },
+    {
+      "id": "modulo-constant-15",
+      "family": "modulo-constant",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 10000,
+          "d": 21,
+          "actual": 0,
+          "expected": 9979
+        }
+      },
+      "literal": {
+        "detected": true,
+        "calls": 4,
+        "witness": {
+          "a": 257,
+          "d": 21,
+          "actual": 0,
+          "expected": 256
+        }
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 1
+    },
+    {
+      "id": "comparison-flip-15",
+      "family": "comparison-flip",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 7410,
+          "d": 0,
+          "actual": 0,
+          "expected": 7410
+        }
+      },
+      "literal": {
+        "detected": true,
+        "calls": 7,
+        "witness": {
+          "a": 7410,
+          "d": 7411,
+          "actual": 0,
+          "expected": 1918
+        }
+      },
+      "boundary": {
+        "detected": true,
+        "calls": 6,
+        "witness": {
+          "a": 5000,
+          "d": 5000,
+          "actual": 0,
+          "expected": 2500
+        }
+      },
+      "random": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 759,
+          "d": 1710,
+          "actual": 0,
+          "expected": 629
+        }
+      },
+      "randomHits": 32
+    },
+    {
+      "id": "connector-swap-15",
+      "family": "connector-swap",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 10000,
+          "d": 3051,
+          "actual": 0,
+          "expected": 6949
+        }
+      },
+      "literal": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 7411,
+          "d": 7411,
+          "actual": 0,
+          "expected": 1918
+        }
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 0
+    },
+    {
+      "id": "sum-constant-15",
+      "family": "sum-constant",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 10000,
+          "d": 462,
+          "actual": 0,
+          "expected": 9538
+        }
+      },
+      "literal": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 0
+    },
+    {
+      "id": "product-constant-15",
+      "family": "product-constant",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 7411,
+          "d": 3051,
+          "actual": 0,
+          "expected": 5149
+        }
+      },
+      "literal": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 0
+    },
+    {
+      "id": "range-constant-16",
+      "family": "range-constant",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 6157,
+          "d": 5756,
+          "actual": 0,
+          "expected": 2613
+        }
+      },
+      "literal": {
+        "detected": true,
+        "calls": 7,
+        "witness": {
+          "a": 6151,
+          "d": 5756,
+          "actual": 0,
+          "expected": 2610
+        }
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 0
+    },
+    {
+      "id": "modulo-constant-16",
+      "family": "modulo-constant",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 10000,
+          "d": 7,
+          "actual": 0,
+          "expected": 9993
+        }
+      },
+      "literal": {
+        "detected": true,
+        "calls": 4,
+        "witness": {
+          "a": 418,
+          "d": 7,
+          "actual": 0,
+          "expected": 417
+        }
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 0
+    },
+    {
+      "id": "comparison-flip-16",
+      "family": "comparison-flip",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 6147,
+          "d": 0,
+          "actual": 0,
+          "expected": 6147
+        }
+      },
+      "literal": {
+        "detected": true,
+        "calls": 7,
+        "witness": {
+          "a": 6147,
+          "d": 6148,
+          "actual": 0,
+          "expected": 2367
+        }
+      },
+      "boundary": {
+        "detected": true,
+        "calls": 6,
+        "witness": {
+          "a": 5000,
+          "d": 5000,
+          "actual": 0,
+          "expected": 2500
+        }
+      },
+      "random": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 759,
+          "d": 1710,
+          "actual": 0,
+          "expected": 629
+        }
+      },
+      "randomHits": 32
+    },
+    {
+      "id": "connector-swap-16",
+      "family": "connector-swap",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 10000,
+          "d": 5756,
+          "actual": 0,
+          "expected": 4244
+        }
+      },
+      "literal": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 6148,
+          "d": 6148,
+          "actual": 0,
+          "expected": 2368
+        }
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 0
+    },
+    {
+      "id": "sum-constant-16",
+      "family": "sum-constant",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 10000,
+          "d": 1904,
+          "actual": 0,
+          "expected": 8096
+        }
+      },
+      "literal": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 0
+    },
+    {
+      "id": "product-constant-16",
+      "family": "product-constant",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 6148,
+          "d": 5756,
+          "actual": 0,
+          "expected": 2609
+        }
+      },
+      "literal": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 0
+    },
+    {
+      "id": "range-constant-17",
+      "family": "range-constant",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 7043,
+          "d": 2274,
+          "actual": 0,
+          "expected": 5441
+        }
+      },
+      "literal": {
+        "detected": true,
+        "calls": 7,
+        "witness": {
+          "a": 7037,
+          "d": 2274,
+          "actual": 0,
+          "expected": 5436
+        }
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 0
+    },
+    {
+      "id": "modulo-constant-17",
+      "family": "modulo-constant",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 10000,
+          "d": 16,
+          "actual": 0,
+          "expected": 9984
+        }
+      },
+      "literal": {
+        "detected": true,
+        "calls": 4,
+        "witness": {
+          "a": 327,
+          "d": 16,
+          "actual": 0,
+          "expected": 326
+        }
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 1
+    },
+    {
+      "id": "comparison-flip-17",
+      "family": "comparison-flip",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 7033,
+          "d": 0,
+          "actual": 0,
+          "expected": 7033
+        }
+      },
+      "literal": {
+        "detected": true,
+        "calls": 7,
+        "witness": {
+          "a": 7033,
+          "d": 7034,
+          "actual": 0,
+          "expected": 2085
+        }
+      },
+      "boundary": {
+        "detected": true,
+        "calls": 6,
+        "witness": {
+          "a": 5000,
+          "d": 5000,
+          "actual": 0,
+          "expected": 2500
+        }
+      },
+      "random": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 759,
+          "d": 1710,
+          "actual": 0,
+          "expected": 629
+        }
+      },
+      "randomHits": 32
+    },
+    {
+      "id": "connector-swap-17",
+      "family": "connector-swap",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 10000,
+          "d": 2274,
+          "actual": 0,
+          "expected": 7726
+        }
+      },
+      "literal": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 7034,
+          "d": 7034,
+          "actual": 0,
+          "expected": 2086
+        }
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 0
+    },
+    {
+      "id": "sum-constant-17",
+      "family": "sum-constant",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 9308,
+          "d": 0,
+          "actual": 0,
+          "expected": 9308
+        }
+      },
+      "literal": {
+        "detected": true,
+        "calls": 4,
+        "witness": {
+          "a": 9308,
+          "d": 0,
+          "actual": 0,
+          "expected": 9308
+        }
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 0
+    },
+    {
+      "id": "product-constant-17",
+      "family": "product-constant",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 7034,
+          "d": 2274,
+          "actual": 0,
+          "expected": 5434
+        }
+      },
+      "literal": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 0
+    },
+    {
+      "id": "range-constant-18",
+      "family": "range-constant",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 2456,
+          "d": 1708,
+          "actual": 0,
+          "expected": 2036
+        }
+      },
+      "literal": {
+        "detected": true,
+        "calls": 7,
+        "witness": {
+          "a": 2450,
+          "d": 1708,
+          "actual": 0,
+          "expected": 2031
+        }
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 0
+    },
+    {
+      "id": "modulo-constant-18",
+      "family": "modulo-constant",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 10000,
+          "d": 6,
+          "actual": 0,
+          "expected": 9994
+        }
+      },
+      "literal": {
+        "detected": true,
+        "calls": 4,
+        "witness": {
+          "a": 264,
+          "d": 6,
+          "actual": 0,
+          "expected": 263
+        }
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 1
+    },
+    {
+      "id": "comparison-flip-18",
+      "family": "comparison-flip",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 2446,
+          "d": 0,
+          "actual": 0,
+          "expected": 2446
+        }
+      },
+      "literal": {
+        "detected": true,
+        "calls": 7,
+        "witness": {
+          "a": 2446,
+          "d": 2447,
+          "actual": 0,
+          "expected": 1847
+        }
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 759,
+          "d": 1710,
+          "actual": 0,
+          "expected": 629
+        }
+      },
+      "randomHits": 31
+    },
+    {
+      "id": "connector-swap-18",
+      "family": "connector-swap",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 10000,
+          "d": 1708,
+          "actual": 0,
+          "expected": 8292
+        }
+      },
+      "literal": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 2447,
+          "d": 2447,
+          "actual": 0,
+          "expected": 1848
+        }
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 0
+    },
+    {
+      "id": "sum-constant-18",
+      "family": "sum-constant",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 4155,
+          "d": 0,
+          "actual": 0,
+          "expected": 4155
+        }
+      },
+      "literal": {
+        "detected": true,
+        "calls": 4,
+        "witness": {
+          "a": 4155,
+          "d": 0,
+          "actual": 0,
+          "expected": 4155
+        }
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 0
+    },
+    {
+      "id": "product-constant-18",
+      "family": "product-constant",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 2447,
+          "d": 1708,
+          "actual": 0,
+          "expected": 2029
+        }
+      },
+      "literal": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 0
+    },
+    {
+      "id": "range-constant-19",
+      "family": "range-constant",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 2535,
+          "d": 5043,
+          "actual": 0,
+          "expected": 1256
+        }
+      },
+      "literal": {
+        "detected": true,
+        "calls": 7,
+        "witness": {
+          "a": 2529,
+          "d": 5043,
+          "actual": 0,
+          "expected": 1253
+        }
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 0
+    },
+    {
+      "id": "modulo-constant-19",
+      "family": "modulo-constant",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 10000,
+          "d": 12,
+          "actual": 0,
+          "expected": 9988
+        }
+      },
+      "literal": {
+        "detected": true,
+        "calls": 4,
+        "witness": {
+          "a": 735,
+          "d": 12,
+          "actual": 0,
+          "expected": 734
+        }
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 0
+    },
+    {
+      "id": "comparison-flip-19",
+      "family": "comparison-flip",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 2525,
+          "d": 0,
+          "actual": 0,
+          "expected": 2525
+        }
+      },
+      "literal": {
+        "detected": true,
+        "calls": 7,
+        "witness": {
+          "a": 2525,
+          "d": 2526,
+          "actual": 0,
+          "expected": 1887
+        }
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 759,
+          "d": 1710,
+          "actual": 0,
+          "expected": 629
+        }
+      },
+      "randomHits": 30
+    },
+    {
+      "id": "connector-swap-19",
+      "family": "connector-swap",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 10000,
+          "d": 5043,
+          "actual": 0,
+          "expected": 4957
+        }
+      },
+      "literal": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 2526,
+          "d": 2526,
+          "actual": 0,
+          "expected": 1887
+        }
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 0
+    },
+    {
+      "id": "sum-constant-19",
+      "family": "sum-constant",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 7569,
+          "d": 0,
+          "actual": 0,
+          "expected": 7569
+        }
+      },
+      "literal": {
+        "detected": true,
+        "calls": 4,
+        "witness": {
+          "a": 7569,
+          "d": 0,
+          "actual": 0,
+          "expected": 7569
+        }
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 0
+    },
+    {
+      "id": "product-constant-19",
+      "family": "product-constant",
+      "fault": true,
+      "planned": {
+        "detected": true,
+        "calls": 1,
+        "witness": {
+          "a": 5044,
+          "d": 2526,
+          "actual": 0,
+          "expected": 3769
+        }
+      },
+      "literal": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "random": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "randomHits": 0
+    }
+  ]
+}

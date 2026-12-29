@@ -1,0 +1,581 @@
+{
+  "scope": "Locally authored SQLite transforms, uniform declared family. Both policies receive the same initial observation and two selection calls. Fixed schedules are optimized exhaustively for worst remaining group, then squared group sizes. No unknown faults or production outcomes are measured here.",
+  "metrics": {
+    "adaptive": {
+      "cases": 15,
+      "correct": 11,
+      "wrong": 0,
+      "meanSelectionCalls": 1.4
+    },
+    "fixed": {
+      "cases": 15,
+      "correct": 7,
+      "wrong": 0,
+      "meanSelectionCalls": 1.4
+    }
+  },
+  "rows": [
+    {
+      "id": "identity",
+      "policy": "adaptive",
+      "calls": 2,
+      "state": "candidate",
+      "correct": true,
+      "observations": [
+        {
+          "input": 0,
+          "output": 0
+        },
+        {
+          "input": 500,
+          "output": 500
+        },
+        {
+          "input": 1500,
+          "output": 1500
+        }
+      ]
+    },
+    {
+      "id": "identity",
+      "policy": "fixed",
+      "calls": 2,
+      "state": "candidate",
+      "correct": true,
+      "observations": [
+        {
+          "input": 0,
+          "output": 0
+        },
+        {
+          "input": 500,
+          "output": 500
+        },
+        {
+          "input": 1500,
+          "output": 1500
+        }
+      ]
+    },
+    {
+      "id": "scale2",
+      "policy": "adaptive",
+      "calls": 1,
+      "state": "candidate",
+      "correct": true,
+      "observations": [
+        {
+          "input": 0,
+          "output": 0
+        },
+        {
+          "input": 500,
+          "output": 250
+        }
+      ]
+    },
+    {
+      "id": "scale2",
+      "policy": "fixed",
+      "calls": 1,
+      "state": "candidate",
+      "correct": true,
+      "observations": [
+        {
+          "input": 0,
+          "output": 0
+        },
+        {
+          "input": 500,
+          "output": 250
+        }
+      ]
+    },
+    {
+      "id": "scale10",
+      "policy": "adaptive",
+      "calls": 1,
+      "state": "candidate",
+      "correct": true,
+      "observations": [
+        {
+          "input": 0,
+          "output": 0
+        },
+        {
+          "input": 500,
+          "output": 50
+        }
+      ]
+    },
+    {
+      "id": "scale10",
+      "policy": "fixed",
+      "calls": 1,
+      "state": "candidate",
+      "correct": true,
+      "observations": [
+        {
+          "input": 0,
+          "output": 0
+        },
+        {
+          "input": 500,
+          "output": 50
+        }
+      ]
+    },
+    {
+      "id": "scale100",
+      "policy": "adaptive",
+      "calls": 1,
+      "state": "candidate",
+      "correct": true,
+      "observations": [
+        {
+          "input": 0,
+          "output": 0
+        },
+        {
+          "input": 500,
+          "output": 5
+        }
+      ]
+    },
+    {
+      "id": "scale100",
+      "policy": "fixed",
+      "calls": 1,
+      "state": "candidate",
+      "correct": true,
+      "observations": [
+        {
+          "input": 0,
+          "output": 0
+        },
+        {
+          "input": 500,
+          "output": 5
+        }
+      ]
+    },
+    {
+      "id": "offsetm100",
+      "policy": "adaptive",
+      "calls": 0,
+      "state": "candidate",
+      "correct": true,
+      "observations": [
+        {
+          "input": 0,
+          "output": -100
+        }
+      ]
+    },
+    {
+      "id": "offsetm100",
+      "policy": "fixed",
+      "calls": 0,
+      "state": "candidate",
+      "correct": true,
+      "observations": [
+        {
+          "input": 0,
+          "output": -100
+        }
+      ]
+    },
+    {
+      "id": "offset50",
+      "policy": "adaptive",
+      "calls": 0,
+      "state": "candidate",
+      "correct": true,
+      "observations": [
+        {
+          "input": 0,
+          "output": 50
+        }
+      ]
+    },
+    {
+      "id": "offset50",
+      "policy": "fixed",
+      "calls": 0,
+      "state": "candidate",
+      "correct": true,
+      "observations": [
+        {
+          "input": 0,
+          "output": 50
+        }
+      ]
+    },
+    {
+      "id": "offset100",
+      "policy": "adaptive",
+      "calls": 0,
+      "state": "candidate",
+      "correct": true,
+      "observations": [
+        {
+          "input": 0,
+          "output": 100
+        }
+      ]
+    },
+    {
+      "id": "offset100",
+      "policy": "fixed",
+      "calls": 0,
+      "state": "candidate",
+      "correct": true,
+      "observations": [
+        {
+          "input": 0,
+          "output": 100
+        }
+      ]
+    },
+    {
+      "id": "gate250_0",
+      "policy": "adaptive",
+      "calls": 2,
+      "state": "candidate",
+      "correct": true,
+      "observations": [
+        {
+          "input": 0,
+          "output": 0
+        },
+        {
+          "input": 500,
+          "output": 0
+        },
+        {
+          "input": 250,
+          "output": 0
+        }
+      ]
+    },
+    {
+      "id": "gate250_0",
+      "policy": "fixed",
+      "calls": 2,
+      "state": "probe",
+      "correct": false,
+      "observations": [
+        {
+          "input": 0,
+          "output": 0
+        },
+        {
+          "input": 500,
+          "output": 0
+        },
+        {
+          "input": 1500,
+          "output": 0
+        }
+      ]
+    },
+    {
+      "id": "gate250_2",
+      "policy": "adaptive",
+      "calls": 2,
+      "state": "candidate",
+      "correct": true,
+      "observations": [
+        {
+          "input": 0,
+          "output": 0
+        },
+        {
+          "input": 500,
+          "output": 1000
+        },
+        {
+          "input": 250,
+          "output": 500
+        }
+      ]
+    },
+    {
+      "id": "gate250_2",
+      "policy": "fixed",
+      "calls": 2,
+      "state": "probe",
+      "correct": false,
+      "observations": [
+        {
+          "input": 0,
+          "output": 0
+        },
+        {
+          "input": 500,
+          "output": 1000
+        },
+        {
+          "input": 1500,
+          "output": 3000
+        }
+      ]
+    },
+    {
+      "id": "gate500_0",
+      "policy": "adaptive",
+      "calls": 2,
+      "state": "candidate",
+      "correct": true,
+      "observations": [
+        {
+          "input": 0,
+          "output": 0
+        },
+        {
+          "input": 500,
+          "output": 0
+        },
+        {
+          "input": 250,
+          "output": 250
+        }
+      ]
+    },
+    {
+      "id": "gate500_0",
+      "policy": "fixed",
+      "calls": 2,
+      "state": "probe",
+      "correct": false,
+      "observations": [
+        {
+          "input": 0,
+          "output": 0
+        },
+        {
+          "input": 500,
+          "output": 0
+        },
+        {
+          "input": 1500,
+          "output": 0
+        }
+      ]
+    },
+    {
+      "id": "gate500_2",
+      "policy": "adaptive",
+      "calls": 2,
+      "state": "candidate",
+      "correct": true,
+      "observations": [
+        {
+          "input": 0,
+          "output": 0
+        },
+        {
+          "input": 500,
+          "output": 1000
+        },
+        {
+          "input": 250,
+          "output": 250
+        }
+      ]
+    },
+    {
+      "id": "gate500_2",
+      "policy": "fixed",
+      "calls": 2,
+      "state": "probe",
+      "correct": false,
+      "observations": [
+        {
+          "input": 0,
+          "output": 0
+        },
+        {
+          "input": 500,
+          "output": 1000
+        },
+        {
+          "input": 1500,
+          "output": 3000
+        }
+      ]
+    },
+    {
+      "id": "gate1000_0",
+      "policy": "adaptive",
+      "calls": 2,
+      "state": "probe",
+      "correct": false,
+      "observations": [
+        {
+          "input": 0,
+          "output": 0
+        },
+        {
+          "input": 500,
+          "output": 500
+        },
+        {
+          "input": 1500,
+          "output": 0
+        }
+      ]
+    },
+    {
+      "id": "gate1000_0",
+      "policy": "fixed",
+      "calls": 2,
+      "state": "probe",
+      "correct": false,
+      "observations": [
+        {
+          "input": 0,
+          "output": 0
+        },
+        {
+          "input": 500,
+          "output": 500
+        },
+        {
+          "input": 1500,
+          "output": 0
+        }
+      ]
+    },
+    {
+      "id": "gate1000_2",
+      "policy": "adaptive",
+      "calls": 2,
+      "state": "probe",
+      "correct": false,
+      "observations": [
+        {
+          "input": 0,
+          "output": 0
+        },
+        {
+          "input": 500,
+          "output": 500
+        },
+        {
+          "input": 1500,
+          "output": 3000
+        }
+      ]
+    },
+    {
+      "id": "gate1000_2",
+      "policy": "fixed",
+      "calls": 2,
+      "state": "probe",
+      "correct": false,
+      "observations": [
+        {
+          "input": 0,
+          "output": 0
+        },
+        {
+          "input": 500,
+          "output": 500
+        },
+        {
+          "input": 1500,
+          "output": 3000
+        }
+      ]
+    },
+    {
+      "id": "gate1500_0",
+      "policy": "adaptive",
+      "calls": 2,
+      "state": "probe",
+      "correct": false,
+      "observations": [
+        {
+          "input": 0,
+          "output": 0
+        },
+        {
+          "input": 500,
+          "output": 500
+        },
+        {
+          "input": 1500,
+          "output": 0
+        }
+      ]
+    },
+    {
+      "id": "gate1500_0",
+      "policy": "fixed",
+      "calls": 2,
+      "state": "probe",
+      "correct": false,
+      "observations": [
+        {
+          "input": 0,
+          "output": 0
+        },
+        {
+          "input": 500,
+          "output": 500
+        },
+        {
+          "input": 1500,
+          "output": 0
+        }
+      ]
+    },
+    {
+      "id": "gate1500_2",
+      "policy": "adaptive",
+      "calls": 2,
+      "state": "probe",
+      "correct": false,
+      "observations": [
+        {
+          "input": 0,
+          "output": 0
+        },
+        {
+          "input": 500,
+          "output": 500
+        },
+        {
+          "input": 1500,
+          "output": 3000
+        }
+      ]
+    },
+    {
+      "id": "gate1500_2",
+      "policy": "fixed",
+      "calls": 2,
+      "state": "probe",
+      "correct": false,
+      "observations": [
+        {
+          "input": 0,
+          "output": 0
+        },
+        {
+          "input": 500,
+          "output": 500
+        },
+        {
+          "input": 1500,
+          "output": 3000
+        }
+      ]
+    }
+  ],
+  "dependencies": {
+    "compare-declared-probe-policies.mjs": "574a93a9782ada570bcfb07147fbd1f510afbcbecf2549c935e6ea3096bf4b9e",
+    "declared-probe-planner.mjs": "9ed9b108b5205a6deb03e67467bf8553131e8284706e1030836f231ae087d54f"
+  }
+}

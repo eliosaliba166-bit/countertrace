@@ -1,0 +1,102 @@
+{
+  "scope": "Arithmetic sensitivity of subjective scenarios. Differences do not estimate win probability or official scores.",
+  "dimensions": [
+    "architecture",
+    "originality",
+    "utility",
+    "execution"
+  ],
+  "gap": {
+    "target": 9.5,
+    "currentScenario": {
+      "low": 5.25,
+      "high": 7.75,
+      "midpoint": 6.5
+    },
+    "remainingFromUpper": 1.75,
+    "dimensions": [
+      {
+        "level": 4,
+        "maximumGain": 0.7,
+        "requiredLevelIfOthersStayAtUpper": 6.5,
+        "requiredLevelIfOthersArePerfect": 4.285714285714286
+      },
+      {
+        "level": 3.5,
+        "maximumGain": 0.75,
+        "requiredLevelIfOthersStayAtUpper": 7,
+        "requiredLevelIfOthersArePerfect": 4
+      },
+      {
+        "level": 4,
+        "maximumGain": 0.5,
+        "requiredLevelIfOthersStayAtUpper": 7.5,
+        "requiredLevelIfOthersArePerfect": 4
+      },
+      {
+        "level": 4,
+        "maximumGain": 0.3,
+        "requiredLevelIfOthersStayAtUpper": 9.833333333333334,
+        "requiredLevelIfOthersArePerfect": 3.3333333333333335
+      }
+    ]
+  },
+  "evidenceCeiling": {
+    "maximumLevels": [
+      4,
+      4,
+      4,
+      4
+    ],
+    "maximum": 8,
+    "shortfall": 1.5,
+    "scope": "Internal evidence-anchor ceiling. Structured records require human verification of independence, artifacts and findings."
+  },
+  "comparisons": [
+    {
+      "name": "PetFit AI",
+      "award": "TiDB AgentX Hackathon 2025, first place",
+      "scenario": {
+        "low": 4.449999999999999,
+        "high": 7.35,
+        "midpoint": 5.8999999999999995
+      },
+      "midpointDifference": 0.6000000000000005,
+      "possibleDifferenceRange": [
+        -2.0999999999999996,
+        3.3000000000000007
+      ],
+      "source": "https://devpost.com/software/petfit-ai"
+    },
+    {
+      "name": "EduPath",
+      "award": "TiDB AgentX Hackathon 2025, second place",
+      "scenario": {
+        "low": 4.1,
+        "high": 6.999999999999999,
+        "midpoint": 5.549999999999999
+      },
+      "midpointDifference": 0.9500000000000011,
+      "possibleDifferenceRange": [
+        -1.7499999999999991,
+        3.6500000000000004
+      ],
+      "source": "https://www.pingcap.com/blog/tidb-agentx-hackathon-2025-recap/"
+    },
+    {
+      "name": "AutoIR",
+      "award": "TiDB AgentX Hackathon 2025, third place",
+      "scenario": {
+        "low": 4.449999999999999,
+        "high": 7.35,
+        "midpoint": 5.8999999999999995
+      },
+      "midpointDifference": 0.6000000000000005,
+      "possibleDifferenceRange": [
+        -2.0999999999999996,
+        3.3000000000000007
+      ],
+      "source": "https://devpost.com/software/autoir-agentic-incident-response-on-tidb-aws"
+    }
+  ]
+}

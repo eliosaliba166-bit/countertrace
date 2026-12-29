@@ -1,0 +1,264 @@
+{
+  "scope": "Fixed pinned dbt SELECTs transpiled to SQLite, synthetic data and controlled edits. Results compare unordered row multisets. Equal fixture outputs do not prove equivalence. This is not a dbt execution or production validation.",
+  "rows": [
+    {
+      "edit": "join_kind",
+      "sourceModel": "models_customers.sql",
+      "structuralChange": true,
+      "differentModelsByFixture": {
+        "sparse": [
+          "customers"
+        ],
+        "mixed": [
+          "customers"
+        ]
+      },
+      "syntheticWitnesses": {
+        "sparse": {
+          "model": "customers",
+          "referenceOnly": [
+            [
+              2,
+              "B",
+              "Two",
+              null,
+              null,
+              null,
+              null
+            ]
+          ],
+          "candidateOnly": []
+        },
+        "mixed": {
+          "model": "customers",
+          "referenceOnly": [
+            [
+              3,
+              "C",
+              "Three",
+              null,
+              null,
+              null,
+              null
+            ]
+          ],
+          "candidateOnly": []
+        }
+      }
+    },
+    {
+      "edit": "payment_aggregate",
+      "sourceModel": "models_orders.sql",
+      "structuralChange": true,
+      "differentModelsByFixture": {
+        "sparse": [],
+        "mixed": [
+          "orders"
+        ]
+      },
+      "syntheticWitnesses": {
+        "mixed": {
+          "model": "orders",
+          "referenceOnly": [
+            [
+              11,
+              1,
+              "2024-01-01",
+              "completed",
+              1.25,
+              0.25,
+              0,
+              0,
+              1.5
+            ]
+          ],
+          "candidateOnly": [
+            [
+              11,
+              1,
+              "2024-01-01",
+              "completed",
+              1.25,
+              0.25,
+              0,
+              0,
+              1.25
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "edit": "customer_key",
+      "sourceModel": "models_staging_stg_orders.sql",
+      "structuralChange": true,
+      "differentModelsByFixture": {
+        "sparse": [
+          "stg_orders",
+          "orders",
+          "customers"
+        ],
+        "mixed": [
+          "stg_orders",
+          "orders",
+          "customers"
+        ]
+      },
+      "syntheticWitnesses": {
+        "sparse": {
+          "model": "stg_orders",
+          "referenceOnly": [
+            [
+              11,
+              1,
+              "2024-01-01",
+              "completed"
+            ]
+          ],
+          "candidateOnly": [
+            [
+              11,
+              11,
+              "2024-01-01",
+              "completed"
+            ]
+          ]
+        },
+        "mixed": {
+          "model": "stg_orders",
+          "referenceOnly": [
+            [
+              11,
+              1,
+              "2024-01-01",
+              "completed"
+            ],
+            [
+              12,
+              1,
+              "2024-02-01",
+              "placed"
+            ],
+            [
+              13,
+              2,
+              "2024-01-03",
+              "completed"
+            ]
+          ],
+          "candidateOnly": [
+            [
+              11,
+              11,
+              "2024-01-01",
+              "completed"
+            ],
+            [
+              12,
+              12,
+              "2024-02-01",
+              "placed"
+            ],
+            [
+              13,
+              13,
+              "2024-01-03",
+              "completed"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "edit": "payment_scale",
+      "sourceModel": "models_staging_stg_payments.sql",
+      "structuralChange": true,
+      "differentModelsByFixture": {
+        "sparse": [
+          "stg_payments",
+          "orders",
+          "customers"
+        ],
+        "mixed": [
+          "stg_payments",
+          "orders",
+          "customers"
+        ]
+      },
+      "syntheticWitnesses": {
+        "sparse": {
+          "model": "stg_payments",
+          "referenceOnly": [
+            [
+              101,
+              11,
+              "credit_card",
+              1.25
+            ]
+          ],
+          "candidateOnly": [
+            [
+              101,
+              11,
+              "credit_card",
+              0.125
+            ]
+          ]
+        },
+        "mixed": {
+          "model": "stg_payments",
+          "referenceOnly": [
+            [
+              101,
+              11,
+              "credit_card",
+              1.25
+            ],
+            [
+              102,
+              11,
+              "coupon",
+              0.25
+            ],
+            [
+              103,
+              12,
+              "bank_transfer",
+              6.0
+            ]
+          ],
+          "candidateOnly": [
+            [
+              101,
+              11,
+              "credit_card",
+              0.125
+            ],
+            [
+              102,
+              11,
+              "coupon",
+              0.025
+            ],
+            [
+              103,
+              12,
+              "bank_transfer",
+              0.6
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "edit": "equivalent_arithmetic",
+      "sourceModel": "models_staging_stg_payments.sql",
+      "structuralChange": true,
+      "differentModelsByFixture": {
+        "sparse": [],
+        "mixed": []
+      },
+      "syntheticWitnesses": {}
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "scope": "Synthetic DAGs with an injected root and random test failures. Graph and bounded ancestor-context rankings are deterministic. The root-unobserved group deliberately omits its direct failure. Reachability is not causal proof; this is not a production or AI advantage study.",
+  "seed": 918273,
+  "groups": [
+    {
+      "visibility": "dense",
+      "cases": 500,
+      "rootCandidates": 500,
+      "graphTop1": 292,
+      "alphabeticalTop1": 120,
+      "graphTop3": 491,
+      "alphabeticalTop3": 302,
+      "contextCandidates": 500,
+      "contextTop1": 241,
+      "contextTop3": 409,
+      "contextCandidateTotal": 4836,
+      "contrastTop1": 249,
+      "contrastTop3": 417
+    },
+    {
+      "visibility": "sparse",
+      "cases": 500,
+      "rootCandidates": 500,
+      "graphTop1": 280,
+      "alphabeticalTop1": 233,
+      "graphTop3": 484,
+      "alphabeticalTop3": 459,
+      "contextCandidates": 500,
+      "contextTop1": 252,
+      "contextTop3": 467,
+      "contextCandidateTotal": 3505,
+      "contrastTop1": 244,
+      "contrastTop3": 465
+    },
+    {
+      "visibility": "root unobserved",
+      "cases": 500,
+      "rootCandidates": 0,
+      "graphTop1": 0,
+      "alphabeticalTop1": 0,
+      "graphTop3": 0,
+      "alphabeticalTop3": 0,
+      "contextCandidates": 209,
+      "contextTop1": 0,
+      "contextTop3": 45,
+      "contextCandidateTotal": 2437,
+      "contrastTop1": 0,
+      "contrastTop3": 74
+    }
+  ]
+}

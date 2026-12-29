@@ -1,0 +1,81 @@
+{
+  "scope": "Pinned public SQL with a restricted static Jinja expansion. Structural regression snapshots only. No upstream code or SQL is executed. Baselines need human approval and cannot prove business correctness.",
+  "source": "https://github.com/dbt-labs/jaffle_shop_duckdb/tree/20cc904370818ceab08cf19f8fd196e9e81def88",
+  "gitBlobs": {
+    "models_customers.sql": "016a004fe529365f247e9cd78e1c4ef42f42ff30",
+    "models_orders.sql": "cbb293491182131b5f630e619bcb74a70f08deda",
+    "models_staging_stg_customers.sql": "cad047269506e91574cba11bb19df50df6c256ec",
+    "models_staging_stg_orders.sql": "a654dcb9474a783aa8cb0aee566e87d9ad185421",
+    "models_staging_stg_payments.sql": "700cf7f4f657b7c42c679699d0005f97cec52f4b",
+    "LICENSE": "8dada3edaf50dbc082c9a125058f25def75e625a"
+  },
+  "models": {
+    "models_customers.sql": {
+      "cteOrder": [
+        "customers",
+        "orders",
+        "payments",
+        "customer_orders",
+        "customer_payments",
+        "final"
+      ],
+      "ctes": {
+        "customers": "a5975310543c6e1c8c8b8ea52d10beb94d44dc136e0495b3e49c474a85f5f331",
+        "orders": "91d073d8a10a0f768688135f735027b549323e975c68bca1e546c168b98729e6",
+        "payments": "9791a95440ac1c86465c60fe79d0633d7e4803483c92a35d6cf5b126a709234a",
+        "customer_orders": "39ddfb8132219207d5d0c3fb47aefc09fd91d6f65af0330fdbed711e74855fcb",
+        "customer_payments": "6dc0fd683890b4812431bd9101949921377eb015d972368699495c2877b1e722",
+        "final": "f686ac44495d93021c06609f5459608403124aa7d73525001e319c23065e9eee"
+      },
+      "root": "f9a9daa568d9be7cfe8626e68ebec334ecf033171f99fd90dff0713a36f4c1f9"
+    },
+    "models_orders.sql": {
+      "cteOrder": [
+        "orders",
+        "payments",
+        "order_payments",
+        "final"
+      ],
+      "ctes": {
+        "orders": "91d073d8a10a0f768688135f735027b549323e975c68bca1e546c168b98729e6",
+        "payments": "9791a95440ac1c86465c60fe79d0633d7e4803483c92a35d6cf5b126a709234a",
+        "order_payments": "7851dab18f81709321213bd63fd092e1ef2f152e2b7a119d9ac412263479f59e",
+        "final": "74ae748f82f35b52cea23e1a2935a9d90cec2523f45712589f2d2bc7979f2891"
+      },
+      "root": "f9a9daa568d9be7cfe8626e68ebec334ecf033171f99fd90dff0713a36f4c1f9"
+    },
+    "models_staging_stg_customers.sql": {
+      "cteOrder": [
+        "source",
+        "renamed"
+      ],
+      "ctes": {
+        "source": "3122336bee913c837d6e507ccc263a2046bf2147970efdbc049d6b87d00c17bb",
+        "renamed": "22ad95df7edae086d32666c577add05c8b96cb9cabc23ef33a2086335bc2c94b"
+      },
+      "root": "8bc4c459c9a55414cea028ccaeed9ecbdd588bbbd23ac2075d956469689aa42e"
+    },
+    "models_staging_stg_orders.sql": {
+      "cteOrder": [
+        "source",
+        "renamed"
+      ],
+      "ctes": {
+        "source": "fb198f522a9d608342fd22a7cbaa750a860bd810aca46d2734faad7f5babbcf0",
+        "renamed": "e39e59cc61bd9cd192f78126c0c6b7a93dd51953c1e176457a35d7cf65cde101"
+      },
+      "root": "8bc4c459c9a55414cea028ccaeed9ecbdd588bbbd23ac2075d956469689aa42e"
+    },
+    "models_staging_stg_payments.sql": {
+      "cteOrder": [
+        "source",
+        "renamed"
+      ],
+      "ctes": {
+        "source": "60f38daceb147888413b9e583058fc8bc7a52e870bc7d27732201a65195abcb0",
+        "renamed": "7e007f81e01db1fa19969743c51686b66ebe75edb37332ec4ec26346cf91b20c"
+      },
+      "root": "8bc4c459c9a55414cea028ccaeed9ecbdd588bbbd23ac2075d956469689aa42e"
+    }
+  }
+}

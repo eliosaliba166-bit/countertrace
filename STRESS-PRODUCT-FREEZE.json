@@ -1,0 +1,13 @@
+{
+  "scope": "Seeded authored stress test. Shared generator and policy author. Not production data.",
+  "sources": {
+    "evaluate-stress-product.mjs": "63b670b6c01767750fb7681afa30fe65fe1f3f98621cc8eaf39732f19a8fee99",
+    "stress-product-corpus.mjs": "deadd117994c9942ab9ea660f119ba101190bd32319839b6e8b0700d3489237a",
+    "whitebox-v2-corpus.mjs": "e546a9d648c54f6e0319ba1f7276d81dd18e9b2d131195317ec25ee51ffd17ad",
+    "sql-boundary-candidates-v2.py": "166777c6b5d7791deccde1f3947dbde03754761752537e031d22af8c825103b4",
+    "sql-boundary-candidates-v4.py": "03be855d03a5f2393891dfe780961b3669917ed9d26f1b42a19ef516fce6a23f",
+    "generated-probe-sql.mjs": "914473fb8f3d3a160f67bf3c1fb519b80b2d0de4e7cbab85d6c7ee367a603bd7",
+    "two-column-investigator.mjs": "9c3351034396d4c013ee2b16758924dc52d72f9963a20f44602c60590bbad32a"
+  },
+  "casesSha256": "f4851499720edbac7deb54cd2d66cddde367706ff4dbc76ed3b14b1d3e028b9e"
+}

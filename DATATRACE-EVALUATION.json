@@ -1,0 +1,377 @@
+{
+  "scope": "15 published controlled-fault tasks, first three projects. Exact node match. Column labels cannot be matched. Drift observations become adapter-created checks. Exploratory evaluation, not a reproduction of DataTrace grading.",
+  "ambiguousObservationGroups": [
+    [
+      {
+        "id": "warehouse::duplicate_pk",
+        "gold": "table:raw_payments"
+      },
+      {
+        "id": "warehouse::incorrect_join_key",
+        "gold": "model:int_invoice_payments"
+      }
+    ]
+  ],
+  "provenance": {
+    "repository": "https://github.com/HKUSTDial/datatrace",
+    "tasks": "https://github.com/HKUSTDial/datatrace/blob/main/data/tasks.jsonl",
+    "tasksBlob": "96394afcb3539daff0b5163bd28810ebfb87af82",
+    "selection": "First 15 published tasks, three projects. Test failures, build failures and observed drift are adapted. Drift becomes a synthetic failed observation check. Gold labels are evaluation-only.",
+    "license": "MIT repository; third-party source datasets excluded."
+  },
+  "baseline": {
+    "total": 15,
+    "ranked": 15,
+    "abstained": 0,
+    "top1": 2,
+    "top3": 7,
+    "top1All": 0.13333333333333333,
+    "top3All": 0.4666666666666667
+  },
+  "sourceAware": {
+    "total": 15,
+    "ranked": 15,
+    "abstained": 0,
+    "top1": 2,
+    "top3": 8,
+    "top1All": 0.13333333333333333,
+    "top3All": 0.5333333333333333
+  },
+  "rows": [
+    {
+      "id": "ecom::null_injection",
+      "target": "table:raw_payments",
+      "baseline": [
+        "model.dt.fct_orders",
+        "model.dt.stg_customers",
+        "model.dt.stg_orders",
+        "model.dt.stg_payments"
+      ],
+      "sourceAware": [
+        "model.dt.fct_orders",
+        "model.dt.stg_customers",
+        "model.dt.stg_orders",
+        "model.dt.stg_payments",
+        "source.dt.raw_customers",
+        "source.dt.raw_orders",
+        "source.dt.raw_payments"
+      ],
+      "baselineRank": 0,
+      "sourceRank": 7
+    },
+    {
+      "id": "ecom::duplicate_pk",
+      "target": "table:raw_orders",
+      "baseline": [
+        "model.dt.fct_orders",
+        "model.dt.stg_customers",
+        "model.dt.stg_orders",
+        "model.dt.stg_payments"
+      ],
+      "sourceAware": [
+        "model.dt.fct_orders",
+        "model.dt.stg_customers",
+        "model.dt.stg_orders",
+        "model.dt.stg_payments",
+        "source.dt.raw_customers",
+        "source.dt.raw_orders",
+        "source.dt.raw_payments"
+      ],
+      "baselineRank": 0,
+      "sourceRank": 6
+    },
+    {
+      "id": "ecom::incorrect_join_key",
+      "target": "model:fct_orders",
+      "baseline": [
+        "model.dt.fct_orders",
+        "model.dt.stg_customers",
+        "model.dt.stg_orders",
+        "model.dt.stg_payments"
+      ],
+      "sourceAware": [
+        "model.dt.fct_orders",
+        "model.dt.stg_customers",
+        "model.dt.stg_orders",
+        "model.dt.stg_payments",
+        "source.dt.raw_customers",
+        "source.dt.raw_orders",
+        "source.dt.raw_payments"
+      ],
+      "baselineRank": 1,
+      "sourceRank": 1
+    },
+    {
+      "id": "ecom::off_by_one_temporal",
+      "target": "model:stg_orders",
+      "baseline": [
+        "model.dt.stg_customers",
+        "model.dt.stg_orders",
+        "model.dt.dim_customers",
+        "model.dt.fct_orders",
+        "model.dt.stg_payments"
+      ],
+      "sourceAware": [
+        "model.dt.stg_customers",
+        "model.dt.stg_orders",
+        "source.dt.raw_customers",
+        "source.dt.raw_orders",
+        "model.dt.dim_customers",
+        "model.dt.fct_orders",
+        "model.dt.stg_payments",
+        "source.dt.raw_payments"
+      ],
+      "baselineRank": 2,
+      "sourceRank": 2
+    },
+    {
+      "id": "ecom::column_rename",
+      "target": "model:stg_customers",
+      "baseline": [
+        "model.dt.fct_orders",
+        "model.dt.stg_customers",
+        "model.dt.stg_orders",
+        "model.dt.stg_payments"
+      ],
+      "sourceAware": [
+        "model.dt.fct_orders",
+        "model.dt.stg_customers",
+        "model.dt.stg_orders",
+        "model.dt.stg_payments",
+        "source.dt.raw_customers",
+        "source.dt.raw_orders",
+        "source.dt.raw_payments"
+      ],
+      "baselineRank": 2,
+      "sourceRank": 2
+    },
+    {
+      "id": "retails::null_injection",
+      "target": "table:customer",
+      "baseline": [
+        "model.dt.fct_customer",
+        "model.dt.stg_customer",
+        "model.dt.stg_nation",
+        "model.dt.stg_orders"
+      ],
+      "sourceAware": [
+        "model.dt.fct_customer",
+        "model.dt.stg_customer",
+        "model.dt.stg_nation",
+        "model.dt.stg_orders",
+        "source.dt.customer",
+        "source.dt.nation",
+        "source.dt.orders"
+      ],
+      "baselineRank": 0,
+      "sourceRank": 5
+    },
+    {
+      "id": "retails::duplicate_pk",
+      "target": "table:customer",
+      "baseline": [
+        "model.dt.stg_customer",
+        "model.dt.stg_nation",
+        "model.dt.dim_nation",
+        "model.dt.fct_customer",
+        "model.dt.stg_orders",
+        "model.dt.stg_supplier"
+      ],
+      "sourceAware": [
+        "model.dt.stg_customer",
+        "model.dt.stg_nation",
+        "source.dt.customer",
+        "source.dt.nation",
+        "model.dt.dim_nation",
+        "model.dt.fct_customer",
+        "model.dt.stg_orders",
+        "model.dt.stg_supplier",
+        "source.dt.region",
+        "source.dt.orders",
+        "source.dt.supplier"
+      ],
+      "baselineRank": 0,
+      "sourceRank": 3
+    },
+    {
+      "id": "retails::incorrect_join_key",
+      "target": "model:fct_customer",
+      "baseline": [
+        "model.dt.fct_customer",
+        "model.dt.stg_customer",
+        "model.dt.stg_nation",
+        "model.dt.stg_orders"
+      ],
+      "sourceAware": [
+        "model.dt.fct_customer",
+        "model.dt.stg_customer",
+        "model.dt.stg_nation",
+        "model.dt.stg_orders",
+        "source.dt.customer",
+        "source.dt.nation",
+        "source.dt.orders"
+      ],
+      "baselineRank": 1,
+      "sourceRank": 1
+    },
+    {
+      "id": "retails::off_by_one_temporal",
+      "target": "model:stg_orders",
+      "baseline": [
+        "model.dt.fct_customer",
+        "model.dt.stg_customer",
+        "model.dt.stg_nation",
+        "model.dt.stg_orders"
+      ],
+      "sourceAware": [
+        "model.dt.fct_customer",
+        "model.dt.stg_customer",
+        "model.dt.stg_nation",
+        "model.dt.stg_orders",
+        "source.dt.customer",
+        "source.dt.nation",
+        "source.dt.orders"
+      ],
+      "baselineRank": 4,
+      "sourceRank": 4
+    },
+    {
+      "id": "retails::column_rename",
+      "target": "model:stg_nation",
+      "baseline": [
+        "model.dt.fct_customer",
+        "model.dt.stg_customer",
+        "model.dt.stg_nation",
+        "model.dt.stg_orders"
+      ],
+      "sourceAware": [
+        "model.dt.fct_customer",
+        "model.dt.stg_customer",
+        "model.dt.stg_nation",
+        "model.dt.stg_orders",
+        "source.dt.customer",
+        "source.dt.nation",
+        "source.dt.orders"
+      ],
+      "baselineRank": 3,
+      "sourceRank": 3
+    },
+    {
+      "id": "warehouse::null_injection",
+      "target": "column:raw_customers.country_code",
+      "baseline": [
+        "model.dt.fct_invoices",
+        "model.dt.int_invoice_payments",
+        "model.dt.stg_customers",
+        "model.dt.stg_invoices",
+        "model.dt.stg_payments"
+      ],
+      "sourceAware": [
+        "model.dt.fct_invoices",
+        "model.dt.int_invoice_payments",
+        "model.dt.stg_customers",
+        "model.dt.stg_invoices",
+        "model.dt.stg_payments",
+        "source.dt.raw_customers",
+        "source.dt.raw_invoices",
+        "source.dt.raw_payments"
+      ],
+      "baselineRank": 0,
+      "sourceRank": 0
+    },
+    {
+      "id": "warehouse::duplicate_pk",
+      "target": "table:raw_payments",
+      "baseline": [
+        "model.dt.fct_invoices",
+        "model.dt.int_invoice_payments",
+        "model.dt.stg_customers",
+        "model.dt.stg_invoices",
+        "model.dt.stg_payments"
+      ],
+      "sourceAware": [
+        "model.dt.fct_invoices",
+        "model.dt.int_invoice_payments",
+        "model.dt.stg_customers",
+        "model.dt.stg_invoices",
+        "model.dt.stg_payments",
+        "source.dt.raw_customers",
+        "source.dt.raw_invoices",
+        "source.dt.raw_payments"
+      ],
+      "baselineRank": 0,
+      "sourceRank": 8
+    },
+    {
+      "id": "warehouse::incorrect_join_key",
+      "target": "model:int_invoice_payments",
+      "baseline": [
+        "model.dt.fct_invoices",
+        "model.dt.int_invoice_payments",
+        "model.dt.stg_customers",
+        "model.dt.stg_invoices",
+        "model.dt.stg_payments"
+      ],
+      "sourceAware": [
+        "model.dt.fct_invoices",
+        "model.dt.int_invoice_payments",
+        "model.dt.stg_customers",
+        "model.dt.stg_invoices",
+        "model.dt.stg_payments",
+        "source.dt.raw_customers",
+        "source.dt.raw_invoices",
+        "source.dt.raw_payments"
+      ],
+      "baselineRank": 2,
+      "sourceRank": 2
+    },
+    {
+      "id": "warehouse::off_by_one_temporal",
+      "target": "model:stg_invoices",
+      "baseline": [
+        "model.dt.fct_invoices",
+        "model.dt.stg_customers",
+        "model.dt.int_invoice_payments",
+        "model.dt.stg_invoices",
+        "model.dt.stg_payments",
+        "model.dt.dim_customers"
+      ],
+      "sourceAware": [
+        "model.dt.fct_invoices",
+        "model.dt.stg_customers",
+        "model.dt.int_invoice_payments",
+        "source.dt.raw_customers",
+        "model.dt.stg_invoices",
+        "model.dt.stg_payments",
+        "model.dt.dim_customers",
+        "source.dt.raw_invoices",
+        "source.dt.raw_payments"
+      ],
+      "baselineRank": 4,
+      "sourceRank": 5
+    },
+    {
+      "id": "warehouse::column_rename",
+      "target": "model:stg_customers",
+      "baseline": [
+        "model.dt.fct_invoices",
+        "model.dt.int_invoice_payments",
+        "model.dt.stg_customers",
+        "model.dt.stg_invoices",
+        "model.dt.stg_payments"
+      ],
+      "sourceAware": [
+        "model.dt.fct_invoices",
+        "model.dt.int_invoice_payments",
+        "model.dt.stg_customers",
+        "model.dt.stg_invoices",
+        "model.dt.stg_payments",
+        "source.dt.raw_customers",
+        "source.dt.raw_invoices",
+        "source.dt.raw_payments"
+      ],
+      "baselineRank": 3,
+      "sourceRank": 3
+    }
+  ]
+}

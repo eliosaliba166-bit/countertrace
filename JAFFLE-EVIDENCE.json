@@ -1,0 +1,64 @@
+{
+  "source": "https://github.com/dbt-labs/jaffle_shop_duckdb",
+  "execution": "Upstream staging SQL with Jinja ref resolved, executed in SQLite with REAL amount. Mutations are local. dbt and DuckDB were not run.",
+  "blobs": {
+    "LICENSE": "8dada3edaf50dbc082c9a125058f25def75e625a",
+    "models-staging-stg_payments.sql": "700cf7f4f657b7c42c679699d0005f97cec52f4b",
+    "seeds-raw_payments.csv": "a587baab5955d158a8892e0f79c3ace43d372828"
+  },
+  "seedRows": 113,
+  "auditViolations": 0,
+  "results": {
+    "upstream": {
+      "state": "complete",
+      "status": "Contract matches sampled behavior",
+      "queries": 7,
+      "model": {
+        "state": "no fault observed",
+        "label": null
+      }
+    },
+    "scale mutation": {
+      "state": "review",
+      "status": "Affine deviation inferred",
+      "queries": 13,
+      "model": {
+        "state": "advisory",
+        "label": "scale",
+        "confidence": 0.8628498312151495,
+        "probabilities": {
+          "offset": 0.0000624129056562427,
+          "scale": 0.8628498312151495,
+          "affine": 0.01539474234209798,
+          "nonlinear": 0.12169301353709648
+        },
+        "note": "Synthetic-trained model advice only. Confidence is uncalibrated."
+      }
+    },
+    "rounding mutation": {
+      "state": "abstain",
+      "status": "Outside hypothesis set",
+      "queries": 7,
+      "model": {
+        "state": "advisory",
+        "label": "nonlinear",
+        "confidence": 0.9999648444082021,
+        "probabilities": {
+          "offset": 9.224920974514941e-8,
+          "scale": 2.8131335991817096e-8,
+          "affine": 0.00003503521125207987,
+          "nonlinear": 0.9999648444082021
+        },
+        "note": "Synthetic-trained model advice only. Confidence is uncalibrated."
+      }
+    }
+  },
+  "compensatingMutations": {
+    "finalHoldoutFailures": 0,
+    "suspectStages": [
+      "Cents to dollars · mutated SQL",
+      "Downstream export · compensating mutation"
+    ],
+    "previewPassed": 4
+  }
+}

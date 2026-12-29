@@ -1,0 +1,28 @@
+{
+  "generatedUtc": "2026-12-27",
+  "scope": "Local files, bounded numeric fixtures and automated checks. No publishing, push, deployment, independent user study or dbt execution.",
+  "features": {
+    "E1-demo": {"command": "npm run demo", "blockedThenRepaired": true, "modelCalls": 0, "certificateChecked": true},
+    "E2-export": {"builder": "tools/export-repo.mjs", "freshCopyTestFiles": 7, "freshCopyFailures": 0, "localLinks": "pass", "resultJsonPolicy": "curated evidence only", "licensesIncluded": 9},
+    "E3-hardening": {"timeoutFallbackMs": 1000, "testedStates": ["proposer timeout fallback", "hostile expression rejection", "empty contract rejection", "over-budget rejection", "oversized domain rejection"], "deterministicTraceHash": "same input and seedless deterministic path repeat exactly"},
+    "F8-counterexample-exports": {"dbtYamlShapeTest": "pass", "sqlRegressionTest": "pass", "cliFlag": "--dbt-test", "mcpFields": ["dbt_unit_test", "sql_regression"], "dbtExecuted": false},
+    "F9-cost-benchmark": {"realBugCoverage": {"reviewed": 20, "runnable": 7, "notRunnable": 8, "excluded": 5}, "countertraceBoundaryConstantAtB8": "7/7 each", "perCaseProbeCounts": "not recorded", "wallClock": "not recorded", "relationalWitnessMinimality": "not measured", "cleanControls": 5, "cleanControlRuns": 15, "countertraceFalsePasses": 0, "comparativeFalsePasses": "not measured; frozen corpus has no clean controls"},
+    "F10-dialect-guard": {"targetDialects": ["postgres", "snowflake", "bigquery", "duckdb"], "patterns": ["integer division", "string-to-number cast", "NULL ordering", "date function", "half-way rounding"], "result": "ABSTAINED with a dialect gap reason", "limits": "conservative text patterns; no general SQL parser"},
+    "F11-certificate-tampering": {"integrityEnvelope": true, "testedRejections": ["edited SQL/hash", "edited observations", "wrong domain", "invalid or edited budget", "wrong engine version", "truncated probe list"], "browserTryTampering": true},
+    "F12-authored-adversarial": {"fixtures": 5, "goldenCounterexamples": 3, "goldenAbstentions": 2, "mixedIntoRealBugCounts": false},
+    "E4-video": {"narrationDuration": "2:30", "frames": 5, "resolution": "1920x1080", "states": ["guided incident", "agent gate", "certificate check", "three-way tie table", "abstention"]}
+  },
+  "verification": {"repositoryTestFiles": 129, "repositoryFailures": 0, "browserTests": "11/11", "workerIntegration": "3/3", "voiceLint": "pass", "claimsAudit": "pass", "linkCheck": "pass (110 markdown files)", "visualQa": "pass at 1366x768, 1920x1080 and 375x812; root scroll width is 375 at 375 CSS px", "staticAssets": 38},
+  "remainingWeaknesses": [
+    "The frozen seven runnable real-bug records are correlated and shared-author; Countertrace ties boundary and constant-seeding at 7/7.",
+    "The real-bug runner did not record per-case query cost, elapsed time or shrinking, so the five-method comparison is not cost-normalized.",
+    "Five clean controls are authored numeric fixtures only; they do not estimate false-pass rates on independent real cases.",
+    "The witness shrinker is greedy coordinate reduction and does not prove global minimality; it was not applied to relational corpus cases.",
+    "Dialect detection uses conservative text patterns and is not a complete dialect analyzer; an unflagged expression is not cross-engine verified.",
+    "The generated dbt unit test YAML shape is tested, but the output was not executed by dbt and includes model/input placeholders.",
+    "The independent certificate is unsigned and proves only its recorded SQLite probe results.",
+    "The authored adversarial pack includes two expected abstentions because NULL and full join semantics exceed this numeric grammar.",
+    "The one-contract, three-mutant power result remains small; one boundary mutant survives at budget 8.",
+    "No independent user study, production workload measurement or external deployment was performed."
+  ]
+}

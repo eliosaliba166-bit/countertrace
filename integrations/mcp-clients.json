@@ -1,0 +1,1 @@
+{"claudeDesktop":{"mcpServers":{"countertrace":{"command":"node","args":["/ABSOLUTE/PATH/TO/countertrace/mcp-server.mjs"]}}},"vscode":{"servers":{"countertrace":{"type":"stdio","command":"node","args":["/ABSOLUTE/PATH/TO/countertrace/mcp-server.mjs"]}}}}

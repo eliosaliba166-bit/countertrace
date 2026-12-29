@@ -1,0 +1,3692 @@
+{
+  "scope": "Controlled authored SQL. New cases share a designer and grammar with the policy. Calls exclude parsing cost. Squares are unsupported controls.",
+  "freezeSha256": "9615c6eecb3330375cd4bca056892024a8f8cc129d3a1fcdb2e416b1d5af11a1",
+  "summary": [
+    {
+      "cohort": "retrospective",
+      "budget": 4,
+      "faults": 32,
+      "v2": {
+        "detected": 0,
+        "calls": 132
+      },
+      "v4": {
+        "detected": 24,
+        "calls": 60
+      },
+      "falseAlarms": 0
+    },
+    {
+      "cohort": "retrospective",
+      "budget": 8,
+      "faults": 32,
+      "v2": {
+        "detected": 0,
+        "calls": 264
+      },
+      "v4": {
+        "detected": 24,
+        "calls": 96
+      },
+      "falseAlarms": 0
+    },
+    {
+      "cohort": "retrospective",
+      "budget": 16,
+      "faults": 32,
+      "v2": {
+        "detected": 0,
+        "calls": 528
+      },
+      "v4": {
+        "detected": 24,
+        "calls": 168
+      },
+      "falseAlarms": 0
+    },
+    {
+      "cohort": "new-authored",
+      "budget": 4,
+      "faults": 32,
+      "v2": {
+        "detected": 0,
+        "calls": 132
+      },
+      "v4": {
+        "detected": 24,
+        "calls": 60
+      },
+      "falseAlarms": 0
+    },
+    {
+      "cohort": "new-authored",
+      "budget": 8,
+      "faults": 32,
+      "v2": {
+        "detected": 0,
+        "calls": 264
+      },
+      "v4": {
+        "detected": 24,
+        "calls": 96
+      },
+      "falseAlarms": 0
+    },
+    {
+      "cohort": "new-authored",
+      "budget": 16,
+      "faults": 32,
+      "v2": {
+        "detected": 0,
+        "calls": 528
+      },
+      "v4": {
+        "detected": 24,
+        "calls": 168
+      },
+      "falseAlarms": 0
+    }
+  ],
+  "rows": [
+    {
+      "cohort": "retrospective",
+      "id": "clean",
+      "fault": false,
+      "budget": 4,
+      "v2": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v4": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "clean",
+      "fault": false,
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "clean",
+      "fault": false,
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "product-1",
+      "fault": true,
+      "budget": 4,
+      "v2": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          9975,
+          660
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "product-1",
+      "fault": true,
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          9975,
+          660
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "product-1",
+      "fault": true,
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          9975,
+          660
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "product-and-discount-1",
+      "fault": true,
+      "budget": 4,
+      "v2": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2850,
+          2310
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "product-and-discount-1",
+      "fault": true,
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2850,
+          2310
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "product-and-discount-1",
+      "fault": true,
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2850,
+          2310
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "product-and-amount-1",
+      "fault": true,
+      "budget": 4,
+      "v2": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2850,
+          2310
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "product-and-amount-1",
+      "fault": true,
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2850,
+          2310
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "product-and-amount-1",
+      "fault": true,
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2850,
+          2310
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "square-control-1",
+      "fault": true,
+      "budget": 4,
+      "v2": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v4": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "square-control-1",
+      "fault": true,
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "square-control-1",
+      "fault": true,
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "product-2",
+      "fault": true,
+      "budget": 4,
+      "v2": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3563,
+          3149
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "product-2",
+      "fault": true,
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3563,
+          3149
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "product-2",
+      "fault": true,
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3563,
+          3149
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "product-and-discount-2",
+      "fault": true,
+      "budget": 4,
+      "v2": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3563,
+          3149
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "product-and-discount-2",
+      "fault": true,
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3563,
+          3149
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "product-and-discount-2",
+      "fault": true,
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3563,
+          3149
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "product-and-amount-2",
+      "fault": true,
+      "budget": 4,
+      "v2": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3563,
+          3149
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "product-and-amount-2",
+      "fault": true,
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3563,
+          3149
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "product-and-amount-2",
+      "fault": true,
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3563,
+          3149
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "square-control-2",
+      "fault": true,
+      "budget": 4,
+      "v2": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v4": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "square-control-2",
+      "fault": true,
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "square-control-2",
+      "fault": true,
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "product-3",
+      "fault": true,
+      "budget": 4,
+      "v2": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          8552,
+          1994
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "product-3",
+      "fault": true,
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          8552,
+          1994
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "product-3",
+      "fault": true,
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          8552,
+          1994
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "product-and-discount-3",
+      "fault": true,
+      "budget": 4,
+      "v2": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4276,
+          3988
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "product-and-discount-3",
+      "fault": true,
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4276,
+          3988
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "product-and-discount-3",
+      "fault": true,
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4276,
+          3988
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "product-and-amount-3",
+      "fault": true,
+      "budget": 4,
+      "v2": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4276,
+          3988
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "product-and-amount-3",
+      "fault": true,
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4276,
+          3988
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "product-and-amount-3",
+      "fault": true,
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4276,
+          3988
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "square-control-3",
+      "fault": true,
+      "budget": 4,
+      "v2": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v4": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "square-control-3",
+      "fault": true,
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "square-control-3",
+      "fault": true,
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "product-4",
+      "fault": true,
+      "budget": 4,
+      "v2": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4989,
+          4827
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "product-4",
+      "fault": true,
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4989,
+          4827
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "product-4",
+      "fault": true,
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4989,
+          4827
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "product-and-discount-4",
+      "fault": true,
+      "budget": 4,
+      "v2": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4989,
+          4827
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "product-and-discount-4",
+      "fault": true,
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4989,
+          4827
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "product-and-discount-4",
+      "fault": true,
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4989,
+          4827
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "product-and-amount-4",
+      "fault": true,
+      "budget": 4,
+      "v2": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4989,
+          4827
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "product-and-amount-4",
+      "fault": true,
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4989,
+          4827
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "product-and-amount-4",
+      "fault": true,
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4989,
+          4827
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "square-control-4",
+      "fault": true,
+      "budget": 4,
+      "v2": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v4": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "square-control-4",
+      "fault": true,
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "square-control-4",
+      "fault": true,
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "product-5",
+      "fault": true,
+      "budget": 4,
+      "v2": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          5702,
+          5666
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "product-5",
+      "fault": true,
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          5702,
+          5666
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "product-5",
+      "fault": true,
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          5702,
+          5666
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "product-and-discount-5",
+      "fault": true,
+      "budget": 4,
+      "v2": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          5702,
+          5666
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "product-and-discount-5",
+      "fault": true,
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          5702,
+          5666
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "product-and-discount-5",
+      "fault": true,
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          5702,
+          5666
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "product-and-amount-5",
+      "fault": true,
+      "budget": 4,
+      "v2": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          5702,
+          5666
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "product-and-amount-5",
+      "fault": true,
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          5702,
+          5666
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "product-and-amount-5",
+      "fault": true,
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          5702,
+          5666
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "square-control-5",
+      "fault": true,
+      "budget": 4,
+      "v2": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v4": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "square-control-5",
+      "fault": true,
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "square-control-5",
+      "fault": true,
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "product-6",
+      "fault": true,
+      "budget": 4,
+      "v2": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6505,
+          6415
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "product-6",
+      "fault": true,
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6505,
+          6415
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "product-6",
+      "fault": true,
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6505,
+          6415
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "product-and-discount-6",
+      "fault": true,
+      "budget": 4,
+      "v2": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6415,
+          6505
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "product-and-discount-6",
+      "fault": true,
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6415,
+          6505
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "product-and-discount-6",
+      "fault": true,
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6415,
+          6505
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "product-and-amount-6",
+      "fault": true,
+      "budget": 4,
+      "v2": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6415,
+          6505
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "product-and-amount-6",
+      "fault": true,
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6415,
+          6505
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "product-and-amount-6",
+      "fault": true,
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6415,
+          6505
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "square-control-6",
+      "fault": true,
+      "budget": 4,
+      "v2": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v4": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "square-control-6",
+      "fault": true,
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "square-control-6",
+      "fault": true,
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "product-7",
+      "fault": true,
+      "budget": 4,
+      "v2": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          9792,
+          5346
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "product-7",
+      "fault": true,
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          9792,
+          5346
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "product-7",
+      "fault": true,
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          9792,
+          5346
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "product-and-discount-7",
+      "fault": true,
+      "budget": 4,
+      "v2": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7128,
+          7344
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "product-and-discount-7",
+      "fault": true,
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7128,
+          7344
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "product-and-discount-7",
+      "fault": true,
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7128,
+          7344
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "product-and-amount-7",
+      "fault": true,
+      "budget": 4,
+      "v2": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7128,
+          7344
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "product-and-amount-7",
+      "fault": true,
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7128,
+          7344
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "product-and-amount-7",
+      "fault": true,
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7128,
+          7344
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "square-control-7",
+      "fault": true,
+      "budget": 4,
+      "v2": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v4": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "square-control-7",
+      "fault": true,
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "square-control-7",
+      "fault": true,
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "product-8",
+      "fault": true,
+      "budget": 4,
+      "v2": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          8183,
+          7841
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "product-8",
+      "fault": true,
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          8183,
+          7841
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "product-8",
+      "fault": true,
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          8183,
+          7841
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "product-and-discount-8",
+      "fault": true,
+      "budget": 4,
+      "v2": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7841,
+          8183
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "product-and-discount-8",
+      "fault": true,
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7841,
+          8183
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "product-and-discount-8",
+      "fault": true,
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7841,
+          8183
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "product-and-amount-8",
+      "fault": true,
+      "budget": 4,
+      "v2": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7841,
+          8183
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "product-and-amount-8",
+      "fault": true,
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7841,
+          8183
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "product-and-amount-8",
+      "fault": true,
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7841,
+          8183
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "square-control-8",
+      "fault": true,
+      "budget": 4,
+      "v2": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v4": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "square-control-8",
+      "fault": true,
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "square-control-8",
+      "fault": true,
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "clean",
+      "fault": false,
+      "budget": 4,
+      "v2": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v4": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "clean",
+      "fault": false,
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "clean",
+      "fault": false,
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "product-1",
+      "fault": true,
+      "budget": 4,
+      "v2": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7158,
+          554
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "product-1",
+      "fault": true,
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7158,
+          554
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "product-1",
+      "fault": true,
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7158,
+          554
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "product-with-discount-1",
+      "fault": true,
+      "budget": 4,
+      "v2": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2386,
+          1662
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "product-with-discount-1",
+      "fault": true,
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2386,
+          1662
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "product-with-discount-1",
+      "fault": true,
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2386,
+          1662
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "product-with-amount-1",
+      "fault": true,
+      "budget": 4,
+      "v2": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2386,
+          1662
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "product-with-amount-1",
+      "fault": true,
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2386,
+          1662
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "product-with-amount-1",
+      "fault": true,
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2386,
+          1662
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "square-control-1",
+      "fault": true,
+      "budget": 4,
+      "v2": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v4": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "square-control-1",
+      "fault": true,
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "square-control-1",
+      "fault": true,
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "product-2",
+      "fault": true,
+      "budget": 4,
+      "v2": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          8079,
+          1111
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "product-2",
+      "fault": true,
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          8079,
+          1111
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "product-2",
+      "fault": true,
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          8079,
+          1111
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "product-with-discount-2",
+      "fault": true,
+      "budget": 4,
+      "v2": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3333,
+          2693
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "product-with-discount-2",
+      "fault": true,
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3333,
+          2693
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "product-with-discount-2",
+      "fault": true,
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3333,
+          2693
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "product-with-amount-2",
+      "fault": true,
+      "budget": 4,
+      "v2": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3333,
+          2693
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "product-with-amount-2",
+      "fault": true,
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3333,
+          2693
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "product-with-amount-2",
+      "fault": true,
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3333,
+          2693
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "square-control-2",
+      "fault": true,
+      "budget": 4,
+      "v2": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v4": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "square-control-2",
+      "fault": true,
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "square-control-2",
+      "fault": true,
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "product-3",
+      "fault": true,
+      "budget": 4,
+      "v2": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          9310,
+          1712
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "product-3",
+      "fault": true,
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          9310,
+          1712
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "product-3",
+      "fault": true,
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          9310,
+          1712
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "product-with-discount-3",
+      "fault": true,
+      "budget": 4,
+      "v2": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4280,
+          3724
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "product-with-discount-3",
+      "fault": true,
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4280,
+          3724
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "product-with-discount-3",
+      "fault": true,
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4280,
+          3724
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "product-with-amount-3",
+      "fault": true,
+      "budget": 4,
+      "v2": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4280,
+          3724
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "product-with-amount-3",
+      "fault": true,
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4280,
+          3724
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "product-with-amount-3",
+      "fault": true,
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4280,
+          3724
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "square-control-3",
+      "fault": true,
+      "budget": 4,
+      "v2": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v4": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "square-control-3",
+      "fault": true,
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "square-control-3",
+      "fault": true,
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "product-4",
+      "fault": true,
+      "budget": 4,
+      "v2": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          5227,
+          4755
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "product-4",
+      "fault": true,
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          5227,
+          4755
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "product-4",
+      "fault": true,
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          5227,
+          4755
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "product-with-discount-4",
+      "fault": true,
+      "budget": 4,
+      "v2": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          5227,
+          4755
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "product-with-discount-4",
+      "fault": true,
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          5227,
+          4755
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "product-with-discount-4",
+      "fault": true,
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          5227,
+          4755
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "product-with-amount-4",
+      "fault": true,
+      "budget": 4,
+      "v2": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          5227,
+          4755
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "product-with-amount-4",
+      "fault": true,
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          5227,
+          4755
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "product-with-amount-4",
+      "fault": true,
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          5227,
+          4755
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "square-control-4",
+      "fault": true,
+      "budget": 4,
+      "v2": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v4": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "square-control-4",
+      "fault": true,
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "square-control-4",
+      "fault": true,
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "product-5",
+      "fault": true,
+      "budget": 4,
+      "v2": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          9702,
+          3682
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "product-5",
+      "fault": true,
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          9702,
+          3682
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "product-5",
+      "fault": true,
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          9702,
+          3682
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "product-with-discount-5",
+      "fault": true,
+      "budget": 4,
+      "v2": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6174,
+          5786
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "product-with-discount-5",
+      "fault": true,
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6174,
+          5786
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "product-with-discount-5",
+      "fault": true,
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6174,
+          5786
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "product-with-amount-5",
+      "fault": true,
+      "budget": 4,
+      "v2": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6174,
+          5786
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "product-with-amount-5",
+      "fault": true,
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6174,
+          5786
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "product-with-amount-5",
+      "fault": true,
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6174,
+          5786
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "square-control-5",
+      "fault": true,
+      "budget": 4,
+      "v2": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v4": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "square-control-5",
+      "fault": true,
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "square-control-5",
+      "fault": true,
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "product-6",
+      "fault": true,
+      "budget": 4,
+      "v2": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7121,
+          6817
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "product-6",
+      "fault": true,
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7121,
+          6817
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "product-6",
+      "fault": true,
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7121,
+          6817
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "product-with-discount-6",
+      "fault": true,
+      "budget": 4,
+      "v2": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7121,
+          6817
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "product-with-discount-6",
+      "fault": true,
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7121,
+          6817
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "product-with-discount-6",
+      "fault": true,
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7121,
+          6817
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "product-with-amount-6",
+      "fault": true,
+      "budget": 4,
+      "v2": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7121,
+          6817
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "product-with-amount-6",
+      "fault": true,
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7121,
+          6817
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "product-with-amount-6",
+      "fault": true,
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7121,
+          6817
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "square-control-6",
+      "fault": true,
+      "budget": 4,
+      "v2": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v4": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "square-control-6",
+      "fault": true,
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "square-control-6",
+      "fault": true,
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "product-7",
+      "fault": true,
+      "budget": 4,
+      "v2": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          8068,
+          7848
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "product-7",
+      "fault": true,
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          8068,
+          7848
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "product-7",
+      "fault": true,
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          8068,
+          7848
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "product-with-discount-7",
+      "fault": true,
+      "budget": 4,
+      "v2": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          8068,
+          7848
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "product-with-discount-7",
+      "fault": true,
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          8068,
+          7848
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "product-with-discount-7",
+      "fault": true,
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          8068,
+          7848
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "product-with-amount-7",
+      "fault": true,
+      "budget": 4,
+      "v2": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          8068,
+          7848
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "product-with-amount-7",
+      "fault": true,
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          8068,
+          7848
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "product-with-amount-7",
+      "fault": true,
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          8068,
+          7848
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "square-control-7",
+      "fault": true,
+      "budget": 4,
+      "v2": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v4": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "square-control-7",
+      "fault": true,
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "square-control-7",
+      "fault": true,
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "product-8",
+      "fault": true,
+      "budget": 4,
+      "v2": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          9015,
+          8879
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "product-8",
+      "fault": true,
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          9015,
+          8879
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "product-8",
+      "fault": true,
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          9015,
+          8879
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "product-with-discount-8",
+      "fault": true,
+      "budget": 4,
+      "v2": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          9015,
+          8879
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "product-with-discount-8",
+      "fault": true,
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          9015,
+          8879
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "product-with-discount-8",
+      "fault": true,
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          9015,
+          8879
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "product-with-amount-8",
+      "fault": true,
+      "budget": 4,
+      "v2": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          9015,
+          8879
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "product-with-amount-8",
+      "fault": true,
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          9015,
+          8879
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "product-with-amount-8",
+      "fault": true,
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          9015,
+          8879
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "square-control-8",
+      "fault": true,
+      "budget": 4,
+      "v2": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v4": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "square-control-8",
+      "fault": true,
+      "budget": 8,
+      "v2": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v4": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "square-control-8",
+      "fault": true,
+      "budget": 16,
+      "v2": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v4": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      }
+    }
+  ]
+}

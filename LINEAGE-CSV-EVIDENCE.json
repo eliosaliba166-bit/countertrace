@@ -1,0 +1,93 @@
+{
+  "audit": {
+    "scope": "Recorded one-to-one stages only. The first observed divergence is a lead, not proof of root cause.",
+    "sourceRows": 2,
+    "firstObservedDivergence": "Convert",
+    "stages": [
+      {
+        "name": "Convert",
+        "index": 0,
+        "counts": {
+          "rows": 2,
+          "localViolations": 2,
+          "linkMismatches": 0,
+          "missingSourceIds": 0,
+          "unexpectedIds": 0,
+          "missingPreviousIds": 0
+        },
+        "witnesses": [
+          {
+            "kind": "local contract violation",
+            "id": "A",
+            "input": 10,
+            "observed": 25,
+            "expected": 20
+          },
+          {
+            "kind": "local contract violation",
+            "id": "B",
+            "input": 20,
+            "observed": 45,
+            "expected": 40
+          }
+        ],
+        "witnessesTruncated": false
+      },
+      {
+        "name": "Adjust",
+        "index": 1,
+        "counts": {
+          "rows": 2,
+          "localViolations": 2,
+          "linkMismatches": 0,
+          "missingSourceIds": 0,
+          "unexpectedIds": 0,
+          "missingPreviousIds": 0
+        },
+        "witnesses": [
+          {
+            "kind": "local contract violation",
+            "id": "A",
+            "input": 25,
+            "observed": 28,
+            "expected": 33
+          },
+          {
+            "kind": "local contract violation",
+            "id": "B",
+            "input": 45,
+            "observed": 48,
+            "expected": 53
+          }
+        ],
+        "witnessesTruncated": false
+      }
+    ],
+    "final": {
+      "violations": 0,
+      "missing": 0,
+      "witnesses": []
+    },
+    "requiresHumanReview": true
+  },
+  "assessment": {
+    "scope": "Read-only stage candidates from recorded rows. Holdouts share the same dataset. No changes are applied; unseen behavior and causal root cause remain unverified.",
+    "structuralReviewRequired": false,
+    "decisions": [
+      {
+        "stage": "Convert",
+        "state": "abstain",
+        "reason": "At least six distinct inputs are required",
+        "model": null,
+        "proposal": null
+      },
+      {
+        "stage": "Adjust",
+        "state": "abstain",
+        "reason": "At least six distinct inputs are required",
+        "model": null,
+        "proposal": null
+      }
+    ]
+  }
+}

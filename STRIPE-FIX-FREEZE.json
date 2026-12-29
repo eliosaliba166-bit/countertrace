@@ -1,0 +1,10 @@
+{
+  "scope": "Behavioral reconstructions of merged public fixes. Synthetic rows, not production data.",
+  "sources": {
+    "evaluate-stripe-fixes.mjs": "dd580b4c5df1065aae983061e53d67974d95ab58b284edcfbaf2b8e28a00eda6",
+    "stripe-fix-fixtures.mjs": "19cb8c60e700ca3eed47ab1e7603e789a1896fd53e50038804abd2cb7e2dff19",
+    "STRIPE-FIX-SOURCES.json": "bbb03c133d003d2c3d2ab37394a5f9315c37a7fd5dca137bacd648dadc5521a0",
+    "STRIPE-APACHE-LICENSE.txt": "3c8449a208d51610cadec52b795384e95422eeef494749e9e82f519a05decd67"
+  },
+  "fixturesSha256": "83815d5e78bacef6d29f573e5ab51dac76256c3aaa86a5016ae044e4afc5baff"
+}

@@ -1,0 +1,239 @@
+{
+  "scope": "Constructed dependency-signature examples. Repeated tests may have correlated outcomes. Equal topology does not imply equal SQL semantics. Weights are uncalibrated.",
+  "cases": [
+    {
+      "name": "base",
+      "original": {
+        "state": "review",
+        "unknownWeightRange": [
+          0.005555555555555551,
+          0.15000000000000005
+        ],
+        "scenarios": [
+          {
+            "noise": 0.08,
+            "propagation": 0.45,
+            "unknownWeight": 0.005555555555555551
+          },
+          {
+            "noise": 0.08,
+            "propagation": 0.85,
+            "unknownWeight": 0.005555555555555551
+          },
+          {
+            "noise": 0.25,
+            "propagation": 0.45,
+            "unknownWeight": 0.06382978723404259
+          },
+          {
+            "noise": 0.25,
+            "propagation": 0.85,
+            "unknownWeight": 0.06382978723404259
+          },
+          {
+            "noise": 0.4,
+            "propagation": 0.45,
+            "unknownWeight": 0.15000000000000005
+          },
+          {
+            "noise": 0.4,
+            "propagation": 0.85,
+            "unknownWeight": 0.15000000000000005
+          }
+        ],
+        "reason": "Unknown cause remains possible",
+        "scope": "Illustrative sensitivity weights, not calibrated probabilities. Missing candidates and correlated tests can invalidate the model."
+      },
+      "grouped": {
+        "state": "review",
+        "reason": "Review remains conditional on the modeled candidates",
+        "unknownWeightRange": [
+          0.005555555555555551,
+          0.15000000000000002
+        ],
+        "scenarios": [
+          {
+            "noise": 0.08,
+            "propagation": 0.45,
+            "unknownWeight": 0.005555555555555551
+          },
+          {
+            "noise": 0.08,
+            "propagation": 0.85,
+            "unknownWeight": 0.005555555555555551
+          },
+          {
+            "noise": 0.25,
+            "propagation": 0.45,
+            "unknownWeight": 0.06382978723404259
+          },
+          {
+            "noise": 0.25,
+            "propagation": 0.85,
+            "unknownWeight": 0.06382978723404259
+          },
+          {
+            "noise": 0.4,
+            "propagation": 0.45,
+            "unknownWeight": 0.15000000000000002
+          },
+          {
+            "noise": 0.4,
+            "propagation": 0.85,
+            "unknownWeight": 0.15000000000000002
+          }
+        ],
+        "observedTests": 4,
+        "modeledGroups": 4,
+        "scope": "Uncalibrated sensitivity analysis. Equal distance signatures are grouped conservatively; SQL semantics may differ."
+      }
+    },
+    {
+      "name": "repeated",
+      "original": {
+        "state": "review",
+        "unknownWeightRange": [
+          1.391283524137627e-13,
+          0.003964868579836225
+        ],
+        "scenarios": [
+          {
+            "noise": 0.08,
+            "propagation": 0.45,
+            "unknownWeight": 1.391283524137627e-13
+          },
+          {
+            "noise": 0.08,
+            "propagation": 0.85,
+            "unknownWeight": 1.391283524137627e-13
+          },
+          {
+            "noise": 0.25,
+            "propagation": 0.45,
+            "unknownWeight": 0.0000012701278214301902
+          },
+          {
+            "noise": 0.25,
+            "propagation": 0.85,
+            "unknownWeight": 0.0000012701278214301902
+          },
+          {
+            "noise": 0.4,
+            "propagation": 0.45,
+            "unknownWeight": 0.003964868579836225
+          },
+          {
+            "noise": 0.4,
+            "propagation": 0.85,
+            "unknownWeight": 0.003964868579836225
+          }
+        ],
+        "reason": "Unknown cause remains possible",
+        "scope": "Illustrative sensitivity weights, not calibrated probabilities. Missing candidates and correlated tests can invalidate the model."
+      },
+      "grouped": {
+        "state": "review",
+        "reason": "Review remains conditional on the modeled candidates",
+        "unknownWeightRange": [
+          0.005555555555555551,
+          0.15000000000000002
+        ],
+        "scenarios": [
+          {
+            "noise": 0.08,
+            "propagation": 0.45,
+            "unknownWeight": 0.005555555555555551
+          },
+          {
+            "noise": 0.08,
+            "propagation": 0.85,
+            "unknownWeight": 0.005555555555555551
+          },
+          {
+            "noise": 0.25,
+            "propagation": 0.45,
+            "unknownWeight": 0.06382978723404259
+          },
+          {
+            "noise": 0.25,
+            "propagation": 0.85,
+            "unknownWeight": 0.06382978723404259
+          },
+          {
+            "noise": 0.4,
+            "propagation": 0.45,
+            "unknownWeight": 0.15000000000000002
+          },
+          {
+            "noise": 0.4,
+            "propagation": 0.85,
+            "unknownWeight": 0.15000000000000002
+          }
+        ],
+        "observedTests": 14,
+        "modeledGroups": 4,
+        "scope": "Uncalibrated sensitivity analysis. Equal distance signatures are grouped conservatively; SQL semantics may differ."
+      }
+    },
+    {
+      "name": "conflict",
+      "original": {
+        "state": "review",
+        "unknownWeightRange": [
+          0.05623471882640579,
+          0.19148936170212777
+        ],
+        "scenarios": [
+          {
+            "noise": 0.08,
+            "propagation": 0.45,
+            "unknownWeight": 0.05623471882640579
+          },
+          {
+            "noise": 0.08,
+            "propagation": 0.85,
+            "unknownWeight": 0.05623471882640579
+          },
+          {
+            "noise": 0.25,
+            "propagation": 0.45,
+            "unknownWeight": 0.14754098360655749
+          },
+          {
+            "noise": 0.25,
+            "propagation": 0.85,
+            "unknownWeight": 0.14754098360655749
+          },
+          {
+            "noise": 0.4,
+            "propagation": 0.45,
+            "unknownWeight": 0.19148936170212777
+          },
+          {
+            "noise": 0.4,
+            "propagation": 0.85,
+            "unknownWeight": 0.19148936170212777
+          }
+        ],
+        "reason": "Unknown cause remains possible",
+        "scope": "Illustrative sensitivity weights, not calibrated probabilities. Missing candidates and correlated tests can invalidate the model."
+      },
+      "grouped": {
+        "state": "abstain",
+        "reason": "Conflicting outcomes share a modeled dependency signature",
+        "conflictingTests": [
+          "t1",
+          "copy0"
+        ]
+      }
+    }
+  ],
+  "dependencies": {
+    "evaluate-structural-guard.mjs": "a86744d33c88775e2f481210be4795c62566c67c5db2a64c3bdbaa8047210dbf",
+    "structural-guard-lab.mjs": "cb84fdf25738f7dea8de17e3030e252ba8ed80bb44df6eca76f28efb2e646bdd",
+    "dbt-structural-guard.mjs": "f8529df43561cd4c21b3afce1dbab9b88df8af3fa581cfd4b070e89ed60adcc2",
+    "dbt-open-set-guard.mjs": "3ebd08eeb00bbe4a4669ed66f74e4937df4345ccd0187efd341ece0c0d9044a2",
+    "dbt-context.mjs": "a10dee557716726d47f98208d834a2efefb795c442df501918dd1759dc0f3b58",
+    "dbt-robust-probe.mjs": "740528636b95a7e927db8397f96a8a6b4608480b8e0b824306ffb46b75b0a190"
+  }
+}

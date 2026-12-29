@@ -1,0 +1,240 @@
+{
+  "orders": [
+    {
+      "rid": "copy",
+      "orderId": "o0",
+      "customerId": "c1"
+    },
+    {
+      "rid": "r0",
+      "orderId": "o0",
+      "customerId": "c1"
+    },
+    {
+      "rid": "r1",
+      "orderId": "o1",
+      "customerId": "c3"
+    },
+    {
+      "rid": "r10",
+      "orderId": "o10",
+      "customerId": "c1"
+    },
+    {
+      "rid": "r11",
+      "orderId": "o11",
+      "customerId": "c7"
+    },
+    {
+      "rid": "r12",
+      "orderId": "o12",
+      "customerId": "c5"
+    },
+    {
+      "rid": "r13",
+      "orderId": "o13",
+      "customerId": "c6"
+    },
+    {
+      "rid": "r14",
+      "orderId": "o14",
+      "customerId": "c4"
+    },
+    {
+      "rid": "r15",
+      "orderId": "o15",
+      "customerId": "c5"
+    },
+    {
+      "rid": "r16",
+      "orderId": "o16",
+      "customerId": "c0"
+    },
+    {
+      "rid": "r17",
+      "orderId": "o17",
+      "customerId": "c0"
+    },
+    {
+      "rid": "r18",
+      "orderId": "o18",
+      "customerId": "c2"
+    },
+    {
+      "rid": "r19",
+      "orderId": "o19",
+      "customerId": "c7"
+    },
+    {
+      "rid": "r2",
+      "orderId": "o2",
+      "customerId": "c7"
+    },
+    {
+      "rid": "r20",
+      "orderId": "o20",
+      "customerId": "c7"
+    },
+    {
+      "rid": "r21",
+      "orderId": "o21",
+      "customerId": "c4"
+    },
+    {
+      "rid": "r22",
+      "orderId": "o22",
+      "customerId": "c3"
+    },
+    {
+      "rid": "r23",
+      "orderId": "o23",
+      "customerId": "c3"
+    },
+    {
+      "rid": "r24",
+      "orderId": "o24",
+      "customerId": "c0"
+    },
+    {
+      "rid": "r3",
+      "orderId": "o3",
+      "customerId": "c5"
+    },
+    {
+      "rid": "r4",
+      "orderId": "o4",
+      "customerId": "c5"
+    },
+    {
+      "rid": "r5",
+      "orderId": "o5",
+      "customerId": "c4"
+    },
+    {
+      "rid": "r6",
+      "orderId": "o6",
+      "customerId": "c4"
+    },
+    {
+      "rid": "r7",
+      "orderId": "o7",
+      "customerId": "c1"
+    },
+    {
+      "rid": "r8",
+      "orderId": "o8",
+      "customerId": "c7"
+    },
+    {
+      "rid": "r9",
+      "orderId": "o9",
+      "customerId": "c3"
+    }
+  ],
+  "customers": [
+    {
+      "id": "c0"
+    },
+    {
+      "id": "c1"
+    },
+    {
+      "id": "c2"
+    },
+    {
+      "id": "c3"
+    },
+    {
+      "id": "c4"
+    },
+    {
+      "id": "c5"
+    },
+    {
+      "id": "c6"
+    },
+    {
+      "id": "c7"
+    }
+  ],
+  "joined": [
+    {
+      "rid": "copy"
+    },
+    {
+      "rid": "r0"
+    },
+    {
+      "rid": "r1"
+    },
+    {
+      "rid": "r10"
+    },
+    {
+      "rid": "r11"
+    },
+    {
+      "rid": "r12"
+    },
+    {
+      "rid": "r13"
+    },
+    {
+      "rid": "r14"
+    },
+    {
+      "rid": "r15"
+    },
+    {
+      "rid": "r16"
+    },
+    {
+      "rid": "r17"
+    },
+    {
+      "rid": "r18"
+    },
+    {
+      "rid": "r19"
+    },
+    {
+      "rid": "r2"
+    },
+    {
+      "rid": "r20"
+    },
+    {
+      "rid": "r21"
+    },
+    {
+      "rid": "r22"
+    },
+    {
+      "rid": "r23"
+    },
+    {
+      "rid": "r24"
+    },
+    {
+      "rid": "r3"
+    },
+    {
+      "rid": "r4"
+    },
+    {
+      "rid": "r5"
+    },
+    {
+      "rid": "r6"
+    },
+    {
+      "rid": "r7"
+    },
+    {
+      "rid": "r8"
+    },
+    {
+      "rid": "r9"
+    }
+  ]
+}

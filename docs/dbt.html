@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Countertrace · dbt investigation</title><link rel="stylesheet" href="./style.css">
+<script type="module" src="./dbt-page.mjs"></script></head><body>
+<header><div class="brand"><span class="mark">C</span> Countertrace</div><a href="./index.html">SQL workspace</a></header>
+<main><div class="eyebrow">dbt artifact investigation</div><h1>Trace a failed test.</h1>
+<p class="lead">Inspect matching dbt artifacts locally and follow the dependency paths behind failed tests.</p>
+<section class="panel"><h2>Load artifacts</h2>
+<label for="manifest">manifest.json</label><input id="manifest" type="file" accept=".json,application/json">
+<label for="results">run_results.json</label><input id="results" type="file" accept=".json,application/json">
+<p class="hint">Choose artifacts from the same dbt invocation. Limits are 25 MiB and 10 MiB respectively. Files stay in this browser.</p>
+<button id="review">Review files</button><button id="example">Run bundled example</button></section>
+<section class="panel" aria-live="polite"><h2>Investigation</h2><p id="status">Load files or run the example.</p>
+<div id="leads"></div><button id="export" disabled>Download report</button></section></main></body></html>

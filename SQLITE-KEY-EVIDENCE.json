@@ -1,0 +1,25 @@
+{
+  "scope": "Synthetic SQLite TEXT/null pairs only. No dbt adapter or production data executed.",
+  "rows": 165,
+  "distinctTuples": 144,
+  "distinctSqliteEncodings": 144,
+  "baseline": [
+    {
+      "nullAsEmpty": false,
+      "collisionGroups": 22
+    },
+    {
+      "nullAsEmpty": true,
+      "collisionGroups": 22
+    }
+  ],
+  "encodingCollisionGroupsObserved": 0,
+  "sqlExpression": "(case when \"a\" is null then 'N;' else 'S' || length(cast(\"a\" as blob)) || ':' || hex(cast(\"a\" as blob)) || ';' end) || (case when \"b\" is null then 'N;' else 'S' || length(cast(\"b\" as blob)) || ':' || hex(cast(\"b\" as blob)) || ';' end)",
+  "sourceHashes": {
+    "sqlite-key-encoding.mjs": "ed6d3efdd38efd2b55579cbbb55ec3dc59a09e1d3a4e388261319d510a94bdf9",
+    "render-sqlite-key.mjs": "f071192e9c4366dcde4d62e6a9c7c7fc9bc58298473037f37e62cba6c293d62c",
+    "sqlite-key-encoding-test.mjs": "e996f521e62bffa8d068aaaf8da579b51ac0f3db5d4e34df0d7ccd6163763377",
+    "evaluate-sqlite-key.mjs": "d8f0be6de6d30921794ff52c4e06b9c6acc3bb39d384b93da3904afbfac01b03",
+    "surrogate-key-audit.mjs": "73d6bbdef40287ef11dbdff6bbb161d4cd1f63fbfdedfce30b40a9b18436667c"
+  }
+}

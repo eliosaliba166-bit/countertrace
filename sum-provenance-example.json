@@ -1,0 +1,13 @@
+{
+  "sources": [
+    {"id":"p1","group":"A","cents":1000},
+    {"id":"p2","group":"A","cents":500},
+    {"id":"p3","group":"B","cents":700}
+  ],
+  "edges": [
+    {"sourceId":"p1","outputId":"A","cents":1100},
+    {"sourceId":"p2","outputId":"A","cents":400},
+    {"sourceId":"p3","outputId":"B","cents":700}
+  ],
+  "outputs": [{"id":"A","cents":1500},{"id":"B","cents":700}]
+}

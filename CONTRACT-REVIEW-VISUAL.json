@@ -1,0 +1,94 @@
+{
+  "scope": "Headless local Chromium rendering and form submission. No human usability evaluation.",
+  "images": [
+    {
+      "name": "contract-review-initial-1440.png",
+      "width": 1440,
+      "height": 900,
+      "sha256": "06debf2368fc7b928ad9097039af528e0589660bbec47cf833963012f8838d1d"
+    },
+    {
+      "name": "contract-review-result-1440.png",
+      "width": 1440,
+      "height": 900,
+      "sha256": "019ea64f81d7c8ab708b2a6dbdfe0f103706e9ebda3fecfff30d7e33b9dd1a48"
+    },
+    {
+      "name": "contract-review-columns-1440.png",
+      "width": 1440,
+      "height": 900,
+      "sha256": "0c3ccbf18c90bfb7e636f840a3218d0f110ec37a7d0c05ef9b17e0aa21dde28c"
+    },
+    {
+      "name": "contract-review-initial-390.png",
+      "width": 390,
+      "height": 900,
+      "sha256": "d2f0598eddd1b9e5b07291378b10bb6565f6b5dd5c34cb0f0f6b35738025fe14"
+    },
+    {
+      "name": "contract-review-result-390.png",
+      "width": 390,
+      "height": 900,
+      "sha256": "c705ac71f9229398b703be9af76665f1db7586deccb136e7e4115f7dd4be4fb4"
+    },
+    {
+      "name": "contract-review-columns-390.png",
+      "width": 390,
+      "height": 900,
+      "sha256": "86c1ed3aff96859fd9bc9f669fb2eab7425e603a0ca6e68840e5353050197b65"
+    }
+  ],
+  "checks": [
+    {
+      "width": 1440,
+      "state": "initial",
+      "overflow": false,
+      "table": false,
+      "form": true
+    },
+    {
+      "width": 1440,
+      "state": "result",
+      "overflow": false,
+      "table": true,
+      "form": true
+    },
+    {
+      "width": 1440,
+      "state": "columns",
+      "overflow": false,
+      "table": true,
+      "form": true
+    },
+    {
+      "width": 390,
+      "state": "initial",
+      "overflow": false,
+      "table": false,
+      "form": true
+    },
+    {
+      "width": 390,
+      "state": "result",
+      "overflow": false,
+      "table": true,
+      "form": true
+    },
+    {
+      "width": 390,
+      "state": "columns",
+      "overflow": false,
+      "table": true,
+      "form": true
+    }
+  ],
+  "sourceHashes": {
+    "contract-review-server.mjs": "0174009a9aef941f45c611923a4e20065990a55a647eeb66fbcae44eb4bab438",
+    "contract-coverage-planner.mjs": "86545040194517945bdc8000519f920ee797a27322521271883c07a060fa2b09",
+    "capture-contract-review.mjs": "c7f5566c93f4e79c1483411de3ffbc7f7af93b735e088da79f470cf715b1b62f",
+    "dbt-column-review.mjs": "d144a559938ec2491653f03fb745f838c6a678d656f0d1d97880ea2e3e84aa03",
+    "examples/column-context/manifest.json": "43361c462f228aacabbe669fff6164707b1494cff3438f5749534d1f7385e2aa",
+    "examples/column-context/results.json": "cea2330cde6b8c7242b6b97673abe80c5ec9449143edcc656c21f946779aabf9",
+    "examples/column-context/context.json": "044e84500dc0f707172d3f9e684a7b8393404eefdd8fb4b6443c48fb52650e19"
+  }
+}

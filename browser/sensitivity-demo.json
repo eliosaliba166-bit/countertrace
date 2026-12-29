@@ -1,0 +1,34 @@
+{
+  "verdict": "VERIFIED_WITHIN_BOUNDS",
+  "assumption": "duplicate payment IDs",
+  "values": [
+    {
+      "value": 0,
+      "verdict": "VERIFIED_WITHIN_BOUNDS",
+      "reason": "Observed result rows match the declared reference query.",
+      "receiptHash": "51207e14786d87f35b62c85a701af196e2cc2bde0ee6d4ebaef0b3e10a78654f"
+    },
+    {
+      "value": 10,
+      "verdict": "COUNTEREXAMPLE_FOUND",
+      "reason": "Observed result rows differ from the declared reference query.",
+      "receiptHash": "45d18f4416a84a6ef75d959ff0af39a18e7e95126e1433e6ab604277fafb5236"
+    },
+    {
+      "value": 20,
+      "verdict": "COUNTEREXAMPLE_FOUND",
+      "reason": "Observed result rows differ from the declared reference query.",
+      "receiptHash": "a4b40b32d557e514739442d51dd4f944df6ba3297f09e62a182ebdc871679378"
+    },
+    {
+      "value": 50,
+      "verdict": "COUNTEREXAMPLE_FOUND",
+      "reason": "Observed result rows differ from the declared reference query.",
+      "receiptHash": "36494e9ab56affdb1b1a6f57bdf8efa133113d7b7b4f703f90d266d73dabda02"
+    }
+  ],
+  "flippedAt": 10,
+  "monotonic": true,
+  "statement": "At 10% duplicate payment IDs, the check finds a counterexample.",
+  "scope": "Synthetic finite SQLite fixture sweep; grid values do not estimate production rates."
+}

@@ -1,0 +1,61 @@
+{
+  "scope": "Synthetic generated faults only. Detection includes abstention. Hidden faults outside the sampled range are intentionally missed. No production validation.",
+  "seed": 82931,
+  "cases": 288,
+  "agent": {
+    "truePositive": 216,
+    "falseNegative": 36,
+    "falsePositive": 0,
+    "trueNegative": 36,
+    "queries": 2376
+  },
+  "contractBaseline": {
+    "truePositive": 216,
+    "falseNegative": 36,
+    "falsePositive": 0,
+    "trueNegative": 36,
+    "queries": 1728
+  },
+  "byFault": {
+    "correct": {
+      "cases": 36,
+      "agentDetected": 0,
+      "baselineDetected": 0
+    },
+    "offset": {
+      "cases": 36,
+      "agentDetected": 36,
+      "baselineDetected": 36
+    },
+    "scale": {
+      "cases": 36,
+      "agentDetected": 36,
+      "baselineDetected": 36
+    },
+    "rounding": {
+      "cases": 36,
+      "agentDetected": 36,
+      "baselineDetected": 36
+    },
+    "quadratic": {
+      "cases": 36,
+      "agentDetected": 36,
+      "baselineDetected": 36
+    },
+    "threshold": {
+      "cases": 36,
+      "agentDetected": 36,
+      "baselineDetected": 36
+    },
+    "unstable": {
+      "cases": 36,
+      "agentDetected": 36,
+      "baselineDetected": 36
+    },
+    "hidden outside range": {
+      "cases": 36,
+      "agentDetected": 0,
+      "baselineDetected": 0
+    }
+  }
+}

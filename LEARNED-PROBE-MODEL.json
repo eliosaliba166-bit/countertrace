@@ -1,0 +1,55 @@
+{
+  "method": "L2 logistic regression, full-batch gradient descent",
+  "features": [
+    "bias",
+    "amount",
+    "discount",
+    "interaction",
+    "amountEdge",
+    "discountEdge",
+    "amountMid",
+    "discountMid",
+    "hypothesisDisagreement",
+    "nearestDistance",
+    "observedFraction"
+  ],
+  "weights": [
+    -0.11356787783382485,
+    -0.17973224312451586,
+    -0.2526185792780098,
+    -0.06576049234939377,
+    -0.04664688743672912,
+    0.10734511183672633,
+    -0.046646887436729116,
+    0.10734511183672633,
+    1.3869623361722765,
+    0.403061346716554,
+    -0.004313256036529431
+  ],
+  "training": {
+    "cases": 48,
+    "examples": 32154,
+    "epochs": 120,
+    "rate": 0.3,
+    "regularization": 0.001,
+    "families": [
+      "amount-threshold",
+      "cap-discount",
+      "discount-scale",
+      "discount-threshold",
+      "fee",
+      "offset",
+      "round-bias",
+      "scale"
+    ]
+  },
+  "sources": {
+    "train-probe-policy.mjs": "1524b61c6b7c94713681efb08bbd0d255eb548952c699eebb791fe93a974a017",
+    "evaluate-learned-probes.mjs": "65b27117365238f3d693ef13dee061972fcd2050ba967619dc5e3efdf91fc74b",
+    "learned-probe-policy.mjs": "dbde37f4298db623b216514b570ff803a8c75dbfded1264bf358c31dddd8aadf",
+    "generated-probe-corpus.mjs": "c6526e6a89a369e0475eeea8576b9dc1ac5a35ff16bcab78517b60df9d04778c",
+    "generated-probe-sql.mjs": "914473fb8f3d3a160f67bf3c1fb519b80b2d0de4e7cbab85d6c7ee367a603bd7",
+    "two-column-investigator.mjs": "9c3351034396d4c013ee2b16758924dc52d72f9963a20f44602c60590bbad32a",
+    "auditable-probe-agent.mjs": "9c69822cfe35df049c6f8dfcd0721c1bc9944afdc80946e86cc7fae42400fca8"
+  }
+}

@@ -1,0 +1,226 @@
+[
+  {
+    "file": "guided-incident.png",
+    "focalSelector": "#hero-result",
+    "expectedKeyword": "Change blocked",
+    "innerTextLength": 213,
+    "heading": "! Change blocked. We found a data error.",
+    "headingHeight": 167.390625,
+    "containerWidth": 1800,
+    "headingTop": 89.59375,
+    "cardsRect": {
+      "top": 468.78125,
+      "bottom": 715.25,
+      "display": "grid"
+    },
+    "overlapCheck": "passed"
+  },
+  {
+    "file": "blocked-change.png",
+    "focalSelector": ".hero",
+    "expectedKeyword": "Change blocked",
+    "innerTextLength": 651,
+    "heading": "Trust the evidence. Not the agent.",
+    "headingHeight": 62.0859375,
+    "containerWidth": 1800,
+    "headingTop": 99.6875,
+    "cardsRect": {
+      "top": 553.078125,
+      "bottom": 799.546875,
+      "display": "grid"
+    },
+    "overlapCheck": "passed"
+  },
+  {
+    "file": "evidence-cards-recorded-session.png",
+    "focalSelector": ".evidence-cards",
+    "expectedKeyword": "False approvals",
+    "innerTextLength": 402,
+    "heading": "Real models built",
+    "headingHeight": 62.0859375,
+    "containerWidth": 1800,
+    "headingTop": 99.96875,
+    "cardsRect": {
+      "top": -6.921875,
+      "bottom": 243.953125,
+      "display": "grid"
+    },
+    "overlapCheck": "passed"
+  },
+  {
+    "file": "agent-gate.png",
+    "focalSelector": "#gate-result",
+    "expectedKeyword": "VERIFIED_WITHIN_BOUNDS",
+    "innerTextLength": 209,
+    "heading": "Agent gate · scripted, no model",
+    "headingHeight": 62.0859375,
+    "containerWidth": 1800,
+    "headingTop": 99.671875,
+    "cardsRect": {
+      "top": -7754.921875,
+      "bottom": -7504.046875,
+      "display": "grid"
+    },
+    "overlapCheck": "passed"
+  },
+  {
+    "file": "overfit-repair-rejected.png",
+    "focalSelector": "#arena-rows",
+    "expectedKeyword": "REPAIR_OVERFITS",
+    "innerTextLength": 272,
+    "heading": "Agent arena",
+    "headingHeight": 62.0859375,
+    "containerWidth": 1800,
+    "headingTop": 85.078125,
+    "cardsRect": {
+      "top": -11080.921875,
+      "bottom": -10830.046875,
+      "display": "grid"
+    },
+    "overlapCheck": "passed"
+  },
+  {
+    "file": "change-intent-block.png",
+    "focalSelector": "#w7-result",
+    "expectedKeyword": "WITHIN_INTENT",
+    "innerTextLength": 228,
+    "heading": "Agent change receipt",
+    "headingHeight": 62.0859375,
+    "containerWidth": 1800,
+    "headingTop": 84.765625,
+    "cardsRect": {
+      "top": 0,
+      "bottom": 0,
+      "display": "none"
+    },
+    "overlapCheck": "passed"
+  },
+  {
+    "file": "risk-map.png",
+    "focalSelector": "#w7-result",
+    "expectedKeyword": "Residual-risk map",
+    "innerTextLength": 545,
+    "heading": "Agent change receipt",
+    "headingHeight": 62.0859375,
+    "containerWidth": 1800,
+    "headingTop": 84.765625,
+    "cardsRect": {
+      "top": 0,
+      "bottom": 0,
+      "display": "none"
+    },
+    "overlapCheck": "passed"
+  },
+  {
+    "file": "certificate-check.png",
+    "focalSelector": ".evidence-tools",
+    "expectedKeyword": "Reproduce",
+    "innerTextLength": 535,
+    "heading": "Reproduce",
+    "headingHeight": 62.0859375,
+    "containerWidth": 1800,
+    "headingTop": 100.078125,
+    "cardsRect": {
+      "top": 0,
+      "bottom": 0,
+      "display": "none"
+    },
+    "overlapCheck": "passed"
+  },
+  {
+    "file": "certificate-tamper.png",
+    "focalSelector": ".evidence-tools",
+    "expectedKeyword": "Reproduce",
+    "innerTextLength": 432,
+    "heading": "Reproduce",
+    "headingHeight": 62.0859375,
+    "containerWidth": 1800,
+    "headingTop": 100.078125,
+    "cardsRect": {
+      "top": 0,
+      "bottom": 0,
+      "display": "none"
+    },
+    "overlapCheck": "passed"
+  },
+  {
+    "file": "tie-table.png",
+    "focalSelector": "#wave14-evidence",
+    "expectedKeyword": "24 / 24",
+    "innerTextLength": 1309,
+    "heading": "Real dbt models, measured end to end",
+    "headingHeight": 62.0859375,
+    "containerWidth": 1800,
+    "headingTop": 99.765625,
+    "cardsRect": {
+      "top": 0,
+      "bottom": 0,
+      "display": "none"
+    },
+    "overlapCheck": "passed"
+  },
+  {
+    "file": "abstention.png",
+    "focalSelector": "#pitfall-result",
+    "expectedKeyword": "ABSTAINED",
+    "innerTextLength": 133,
+    "heading": "Agent gate · scripted, no model",
+    "headingHeight": 62.0859375,
+    "containerWidth": 1800,
+    "headingTop": 130.765625,
+    "cardsRect": {
+      "top": 0,
+      "bottom": 0,
+      "display": "none"
+    },
+    "overlapCheck": "passed"
+  },
+  {
+    "file": "evidence-details.png",
+    "focalSelector": ".evidence-tools",
+    "expectedKeyword": "Evidence tools",
+    "innerTextLength": 432,
+    "heading": "Reproduce",
+    "headingHeight": 62.0859375,
+    "containerWidth": 1800,
+    "headingTop": 99.890625,
+    "cardsRect": {
+      "top": 0,
+      "bottom": 0,
+      "display": "none"
+    },
+    "overlapCheck": "passed"
+  },
+  {
+    "file": "approval-revoked-bad-data.png",
+    "focalSelector": "#conditional-approval",
+    "expectedKeyword": "duplicate",
+    "innerTextLength": 704,
+    "heading": "Approval follows its assumptions",
+    "headingHeight": 62.0859375,
+    "containerWidth": 1800,
+    "headingTop": 99.65625,
+    "cardsRect": {
+      "top": -10433.921875,
+      "bottom": -10183.046875,
+      "display": "grid"
+    },
+    "overlapCheck": "passed"
+  },
+  {
+    "file": "tie-stated-plainly.png",
+    "focalSelector": "#evidence-strip",
+    "expectedKeyword": "7/7",
+    "innerTextLength": 226,
+    "heading": "Evidence",
+    "headingHeight": 83.6953125,
+    "containerWidth": 1800,
+    "headingTop": 85.375,
+    "cardsRect": {
+      "top": -257.921875,
+      "bottom": -7.046875,
+      "display": "grid"
+    },
+    "overlapCheck": "passed"
+  }
+]

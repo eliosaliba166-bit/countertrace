@@ -1,0 +1,218 @@
+{
+  "scope": "Countertrace analysis of recorded local dbt results for a public issue. Counts support a hypothesis, not proof of historical cause.",
+  "hashes": {
+    "group-count-audit.mjs": "4c87813aca11157be1e1c0b17568499387172c064e2afe242a16ad71b9325528",
+    "audit-equal-rowcount.mjs": "6153cb74aad2f13e8649dc936402851914ebe1a92343c35997bec13f17b378a5",
+    "replay-equal-rowcount.mjs": "95483fbc6a76671d6bf14c235a8b62525c9581001ae2e21c6b91de01815b2592",
+    "EQUAL-ROWCOUNT-REPLAY.json": "16003a766851dc43cdcf1efe2afb0a692ad4e214eb894d904ed66776bfcf36be"
+  },
+  "cases": [
+    {
+      "name": "equal",
+      "legacy": {
+        "expectedDifference": 0,
+        "nullSensitiveDifference": 4,
+        "observedFailures": 4,
+        "explanation": "Observed result is consistent with null-sensitive equality",
+        "witnesses": [
+          {
+            "key": [
+              null
+            ],
+            "a": 2,
+            "b": 2,
+            "expectedDifference": 0,
+            "nullSensitiveDifference": 4
+          }
+        ],
+        "witnessesTruncated": false,
+        "scope": "Declared text/null groups only. Inspect compiled SQL and capture provenance before attributing a cause."
+      },
+      "fixed": {
+        "expectedDifference": 0,
+        "nullSensitiveDifference": 4,
+        "observedFailures": 0,
+        "explanation": "Observed result agrees with null-safe group counts",
+        "witnesses": [
+          {
+            "key": [
+              null
+            ],
+            "a": 2,
+            "b": 2,
+            "expectedDifference": 0,
+            "nullSensitiveDifference": 4
+          }
+        ],
+        "witnessesTruncated": false,
+        "scope": "Declared text/null groups only. Inspect compiled SQL and capture provenance before attributing a cause."
+      }
+    },
+    {
+      "name": "unequal",
+      "legacy": {
+        "expectedDifference": 1,
+        "nullSensitiveDifference": 3,
+        "observedFailures": 3,
+        "explanation": "Observed result is consistent with null-sensitive equality",
+        "witnesses": [
+          {
+            "key": [
+              null
+            ],
+            "a": 2,
+            "b": 1,
+            "expectedDifference": 1,
+            "nullSensitiveDifference": 3
+          }
+        ],
+        "witnessesTruncated": false,
+        "scope": "Declared text/null groups only. Inspect compiled SQL and capture provenance before attributing a cause."
+      },
+      "fixed": {
+        "expectedDifference": 1,
+        "nullSensitiveDifference": 3,
+        "observedFailures": 1,
+        "explanation": "Observed result agrees with null-safe group counts",
+        "witnesses": [
+          {
+            "key": [
+              null
+            ],
+            "a": 2,
+            "b": 1,
+            "expectedDifference": 1,
+            "nullSensitiveDifference": 3
+          }
+        ],
+        "witnessesTruncated": false,
+        "scope": "Declared text/null groups only. Inspect compiled SQL and capture provenance before attributing a cause."
+      }
+    },
+    {
+      "name": "onlya",
+      "legacy": {
+        "expectedDifference": 1,
+        "nullSensitiveDifference": 1,
+        "observedFailures": 1,
+        "explanation": "Observed result agrees with null-safe group counts",
+        "witnesses": [
+          {
+            "key": [
+              null
+            ],
+            "a": 1,
+            "b": 0,
+            "expectedDifference": 1,
+            "nullSensitiveDifference": 1
+          }
+        ],
+        "witnessesTruncated": false,
+        "scope": "Declared text/null groups only. Inspect compiled SQL and capture provenance before attributing a cause."
+      },
+      "fixed": {
+        "expectedDifference": 1,
+        "nullSensitiveDifference": 1,
+        "observedFailures": 1,
+        "explanation": "Observed result agrees with null-safe group counts",
+        "witnesses": [
+          {
+            "key": [
+              null
+            ],
+            "a": 1,
+            "b": 0,
+            "expectedDifference": 1,
+            "nullSensitiveDifference": 1
+          }
+        ],
+        "witnessesTruncated": false,
+        "scope": "Declared text/null groups only. Inspect compiled SQL and capture provenance before attributing a cause."
+      }
+    },
+    {
+      "name": "nonnull",
+      "legacy": {
+        "expectedDifference": 0,
+        "nullSensitiveDifference": 0,
+        "observedFailures": 0,
+        "explanation": "Observed result agrees with null-safe group counts",
+        "witnesses": [],
+        "witnessesTruncated": false,
+        "scope": "Declared text/null groups only. Inspect compiled SQL and capture provenance before attributing a cause."
+      },
+      "fixed": {
+        "expectedDifference": 0,
+        "nullSensitiveDifference": 0,
+        "observedFailures": 0,
+        "explanation": "Observed result agrees with null-safe group counts",
+        "witnesses": [],
+        "witnessesTruncated": false,
+        "scope": "Declared text/null groups only. Inspect compiled SQL and capture provenance before attributing a cause."
+      }
+    },
+    {
+      "name": "compound",
+      "legacy": {
+        "expectedDifference": 0,
+        "nullSensitiveDifference": 6,
+        "observedFailures": 6,
+        "explanation": "Observed result is consistent with null-sensitive equality",
+        "witnesses": [
+          {
+            "key": [
+              "x",
+              null
+            ],
+            "a": 2,
+            "b": 2,
+            "expectedDifference": 0,
+            "nullSensitiveDifference": 4
+          },
+          {
+            "key": [
+              null,
+              "y"
+            ],
+            "a": 1,
+            "b": 1,
+            "expectedDifference": 0,
+            "nullSensitiveDifference": 2
+          }
+        ],
+        "witnessesTruncated": false,
+        "scope": "Declared text/null groups only. Inspect compiled SQL and capture provenance before attributing a cause."
+      },
+      "fixed": {
+        "expectedDifference": 0,
+        "nullSensitiveDifference": 6,
+        "observedFailures": 0,
+        "explanation": "Observed result agrees with null-safe group counts",
+        "witnesses": [
+          {
+            "key": [
+              "x",
+              null
+            ],
+            "a": 2,
+            "b": 2,
+            "expectedDifference": 0,
+            "nullSensitiveDifference": 4
+          },
+          {
+            "key": [
+              null,
+              "y"
+            ],
+            "a": 1,
+            "b": 1,
+            "expectedDifference": 0,
+            "nullSensitiveDifference": 2
+          }
+        ],
+        "witnessesTruncated": false,
+        "scope": "Declared text/null groups only. Inspect compiled SQL and capture provenance before attributing a cause."
+      }
+    }
+  ]
+}

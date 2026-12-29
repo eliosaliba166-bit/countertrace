@@ -1,0 +1,525 @@
+{
+  "scope": "Trace visualization from real loopback HTTP responses and fixed SQLite executions. Not a browser screen recording.",
+  "responses": [
+    {
+      "path": "/",
+      "status": 200,
+      "marker": "Countertrace",
+      "bodySha256": "ddfd846af209151cc8c644743b396be7354e3ede2639beb2ab0ee4ab0f0b443e"
+    },
+    {
+      "path": "/product-lab?case=discount&budget=8",
+      "status": 200,
+      "marker": "Find a product boundary.",
+      "bodySha256": "2c3e4ac1683305f72139834ee392e4c11e79eeafd2f2f175e1f5b5068e0289ae"
+    },
+    {
+      "path": "/product-lab?case=square&budget=8",
+      "status": 200,
+      "marker": "No sampled violation",
+      "bodySha256": "89e15bda464bd485c6ad2c1ca4b632889c79a364f541f620ff6609e41f2dfe55"
+    },
+    {
+      "path": "/sql-aware-lab?case=rare-pair&budget=8",
+      "status": 200,
+      "marker": "Contract violation found",
+      "bodySha256": "d5140a02ceb1a2f84f2cb46a278234398560c367471e909f9a9b45aac8545c53"
+    },
+    {
+      "path": "/dbt-replay?case=compensating&step=1",
+      "status": 200,
+      "marker": "test.shop.staging_matches_raw",
+      "bodySha256": "86b7fd090072645a6504d29fedc4994aa1b22b8b5dc0c06e68c1dfbab5dc469c"
+    },
+    {
+      "path": "/policy-lab?case=only-large&budget=8",
+      "status": 200,
+      "marker": "Inspect the probe decisions",
+      "bodySha256": "010efc4bf1dcde1ead31fa58f22edb9e037bb73dc3dba84a128a16cb950831de"
+    }
+  ],
+  "results": {
+    "discount": {
+      "id": "discount",
+      "budget": 8,
+      "sql": "case when a*d=15000000 and d=2500 then 0 else a*(10000-d)/10000 end",
+      "v2": {
+        "observations": [
+          {
+            "a": 10000,
+            "d": 2500,
+            "actual": 7500,
+            "expected": 7500
+          },
+          {
+            "a": 9999,
+            "d": 2500,
+            "actual": 7499,
+            "expected": 7499
+          },
+          {
+            "a": 5000,
+            "d": 2500,
+            "actual": 3750,
+            "expected": 3750
+          },
+          {
+            "a": 1,
+            "d": 2500,
+            "actual": 0,
+            "expected": 0
+          },
+          {
+            "a": 0,
+            "d": 2500,
+            "actual": 0,
+            "expected": 0
+          },
+          {
+            "a": 10000,
+            "d": 0,
+            "actual": 10000,
+            "expected": 10000
+          },
+          {
+            "a": 10000,
+            "d": 1,
+            "actual": 9999,
+            "expected": 9999
+          },
+          {
+            "a": 10000,
+            "d": 2499,
+            "actual": 7501,
+            "expected": 7501
+          }
+        ],
+        "witness": null
+      },
+      "v4": {
+        "observations": [
+          {
+            "a": 6000,
+            "d": 2500,
+            "actual": 0,
+            "expected": 4500
+          }
+        ],
+        "witness": {
+          "a": 6000,
+          "d": 2500,
+          "actual": 0,
+          "expected": 4500
+        }
+      },
+      "v5": {
+        "observations": [
+          {
+            "a": 6000,
+            "d": 2500,
+            "actual": 0,
+            "expected": 4500
+          }
+        ],
+        "witness": {
+          "a": 6000,
+          "d": 2500,
+          "actual": 0,
+          "expected": 4500
+        }
+      },
+      "planSha256": "e74d1f60775a02a6751cc7731a6a70cf8f4c58ff2d6e9a222ce495894fb394b6",
+      "squarePlanSha256": "35be2c93614c26ad071149f6507290a7003be717fdcc218b2b8754609cc7c114"
+    },
+    "square": {
+      "id": "square",
+      "budget": 8,
+      "sql": "case when a*a=36000000 and d=2500 then 0 else a*(10000-d)/10000 end",
+      "v2": {
+        "observations": [
+          {
+            "a": 10000,
+            "d": 2500,
+            "actual": 7500,
+            "expected": 7500
+          },
+          {
+            "a": 9999,
+            "d": 2500,
+            "actual": 7499,
+            "expected": 7499
+          },
+          {
+            "a": 5000,
+            "d": 2500,
+            "actual": 3750,
+            "expected": 3750
+          },
+          {
+            "a": 1,
+            "d": 2500,
+            "actual": 0,
+            "expected": 0
+          },
+          {
+            "a": 0,
+            "d": 2500,
+            "actual": 0,
+            "expected": 0
+          },
+          {
+            "a": 10000,
+            "d": 0,
+            "actual": 10000,
+            "expected": 10000
+          },
+          {
+            "a": 10000,
+            "d": 1,
+            "actual": 9999,
+            "expected": 9999
+          },
+          {
+            "a": 10000,
+            "d": 2499,
+            "actual": 7501,
+            "expected": 7501
+          }
+        ],
+        "witness": null
+      },
+      "v4": {
+        "observations": [
+          {
+            "a": 10000,
+            "d": 2500,
+            "actual": 7500,
+            "expected": 7500
+          },
+          {
+            "a": 9999,
+            "d": 2500,
+            "actual": 7499,
+            "expected": 7499
+          },
+          {
+            "a": 5000,
+            "d": 2500,
+            "actual": 3750,
+            "expected": 3750
+          },
+          {
+            "a": 1,
+            "d": 2500,
+            "actual": 0,
+            "expected": 0
+          },
+          {
+            "a": 0,
+            "d": 2500,
+            "actual": 0,
+            "expected": 0
+          },
+          {
+            "a": 10000,
+            "d": 0,
+            "actual": 10000,
+            "expected": 10000
+          },
+          {
+            "a": 10000,
+            "d": 1,
+            "actual": 9999,
+            "expected": 9999
+          },
+          {
+            "a": 10000,
+            "d": 2499,
+            "actual": 7501,
+            "expected": 7501
+          }
+        ],
+        "witness": null
+      },
+      "v5": {
+        "observations": [
+          {
+            "a": 6000,
+            "d": 2500,
+            "actual": 0,
+            "expected": 4500
+          }
+        ],
+        "witness": {
+          "a": 6000,
+          "d": 2500,
+          "actual": 0,
+          "expected": 4500
+        }
+      },
+      "planSha256": "e74d1f60775a02a6751cc7731a6a70cf8f4c58ff2d6e9a222ce495894fb394b6",
+      "squarePlanSha256": "35be2c93614c26ad071149f6507290a7003be717fdcc218b2b8754609cc7c114"
+    },
+    "policy": {
+      "id": "only-large",
+      "budget": 8,
+      "expression": "case when a>=9000 and d>=9000 then a else a*(10000-d)/10000 end",
+      "modelSha256": "0833aa0e8bbcbe441e3a88bc66d0e33015daebb5c51a77b2b3d9920d8367109d",
+      "learned": {
+        "state": "sampled-match",
+        "observations": [
+          {
+            "amount": 100,
+            "discount": 2001,
+            "output": 79
+          },
+          {
+            "amount": 0,
+            "discount": 5000,
+            "output": 0
+          },
+          {
+            "amount": 10000,
+            "discount": 5000,
+            "output": 5000
+          },
+          {
+            "amount": 0,
+            "discount": 4999,
+            "output": 0
+          },
+          {
+            "amount": 1,
+            "discount": 5000,
+            "output": 0
+          },
+          {
+            "amount": 1,
+            "discount": 4999,
+            "output": 0
+          },
+          {
+            "amount": 2,
+            "discount": 5000,
+            "output": 1
+          },
+          {
+            "amount": 2,
+            "discount": 4999,
+            "output": 1
+          }
+        ],
+        "decisions": [
+          {
+            "pair": [
+              100,
+              2001
+            ],
+            "score": 1.5346607781601518
+          },
+          {
+            "pair": [
+              0,
+              5000
+            ],
+            "score": 0.06030876055726294
+          },
+          {
+            "pair": [
+              10000,
+              5000
+            ],
+            "score": 0.047156933948731314
+          },
+          {
+            "pair": [
+              0,
+              4999
+            ],
+            "score": -0.025252685920238868
+          },
+          {
+            "pair": [
+              1,
+              5000
+            ],
+            "score": -0.025300451962404834
+          },
+          {
+            "pair": [
+              1,
+              4999
+            ],
+            "score": -0.025343649716675024
+          },
+          {
+            "pair": [
+              2,
+              5000
+            ],
+            "score": -0.025391416416445874
+          },
+          {
+            "pair": [
+              2,
+              4999
+            ],
+            "score": -0.025434613513111177
+          }
+        ]
+      },
+      "audited": {
+        "version": 1,
+        "contract": "net-cents-floor-bps-v1",
+        "budget": 8,
+        "poolSha256": "8179523818dc28aa35aceeaa3c6a46a1b4faf2e7ab5fba7ee50eea5d07e6cec7",
+        "state": "violation",
+        "witness": {
+          "amount": 10000,
+          "discount": 10000,
+          "actual": 10000,
+          "expected": 0
+        },
+        "decisions": [
+          {
+            "step": 1,
+            "phase": "separate-hypotheses",
+            "compatible": [
+              "net",
+              "gross",
+              "discount-only",
+              "round",
+              "reverse",
+              "cap",
+              "threshold",
+              "percent"
+            ],
+            "pair": [
+              5000,
+              4999
+            ]
+          },
+          {
+            "step": 2,
+            "phase": "separate-hypotheses",
+            "compatible": [
+              "net",
+              "threshold"
+            ],
+            "pair": [
+              1,
+              1
+            ]
+          },
+          {
+            "step": 3,
+            "phase": "spread-challenge",
+            "compatible": [
+              "net"
+            ],
+            "pair": [
+              0,
+              10000
+            ]
+          },
+          {
+            "step": 4,
+            "phase": "spread-challenge",
+            "compatible": [
+              "net"
+            ],
+            "pair": [
+              10000,
+              10000
+            ]
+          }
+        ],
+        "observations": [
+          {
+            "amount": 5000,
+            "discount": 4999,
+            "output": 2500
+          },
+          {
+            "amount": 1,
+            "discount": 1,
+            "output": 0
+          },
+          {
+            "amount": 0,
+            "discount": 10000,
+            "output": 0
+          },
+          {
+            "amount": 10000,
+            "discount": 10000,
+            "output": 10000
+          }
+        ],
+        "receiptSha256": "cad1c3a8757775eb1260434a35b289c93dde7886059d6e6cf5674d436d730cbc"
+      }
+    }
+  },
+  "scenes": [
+    {
+      "kicker": "01 / 06   LOCAL WORKSPACE",
+      "title": "Investigate a silent SQL fault",
+      "subtitle": "Countertrace · Technical walkthrough",
+      "rows": [
+        "GET /",
+        "HTTP 200 · Workspace is available on loopback",
+        "Follow the SQL-aware lab to compare probe policies."
+      ]
+    },
+    {
+      "kicker": "02 / 06   FIXED SQL",
+      "title": "A rare product boundary",
+      "subtitle": "The same SQLite expression is tested by both policies.",
+      "rows": [
+        "case when a*d=15000000 and d=2500 then 0 else a*(10000-d)/10000 end",
+        "GET /product-lab?case=discount&budget=8",
+        "HTTP 200 · 8 v2 observations, no violation found"
+      ]
+    },
+    {
+      "kicker": "03 / 06   COUNTEREXAMPLE",
+      "title": "The first v4 probe exposes the fault",
+      "subtitle": "Values below come from the local SQLite execution.",
+      "rows": [
+        "Amount 6000 cents · Discount 2500 basis points",
+        "Actual 0 cents · Expected 4500 cents",
+        "1 observation · Contract violation found"
+      ]
+    },
+    {
+      "kicker": "04 / 06   SQUARE EXTENSION",
+      "title": "The next policy finds a square fault",
+      "subtitle": "A sampled match remains inconclusive.",
+      "rows": [
+        "GET /product-lab?case=square&budget=8",
+        "HTTP 200 · 8 v4 observations, no violation",
+        "V5: 1 observation · actual 0 · expected 4500"
+      ]
+    },
+    {
+      "kicker": "05 / 06   POLICY COMPARISON",
+      "title": "Inspect the agent decisions",
+      "subtitle": "A trained ranking policy is compared with an auditable policy.",
+      "rows": [
+        "GET /policy-lab?case=only-large&budget=8 · HTTP 200",
+        "Learned: sampled-match · 8 observations",
+        "Auditable: violation · 4 observations"
+      ]
+    },
+    {
+      "kicker": "06 / 06   REPRODUCE",
+      "title": "Run the local workspace",
+      "subtitle": "The package includes the source, tests and recorded evidence.",
+      "rows": [
+        "node extras/countertrace-workspace.mjs",
+        "Open http://127.0.0.1:4290",
+        "Controlled local cases · No hosted deployment or production validation"
+      ]
+    }
+  ]
+}

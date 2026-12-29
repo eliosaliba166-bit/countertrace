@@ -1,0 +1,175 @@
+{
+  "generatedUtc": "2026-12-27T19:13:43.014Z",
+  "environment": {
+    "platform": "win32 x64",
+    "node": "v24.16.0",
+    "machineCaveat": "One laptop; ordinary background load, not isolated."
+  },
+  "sizes": [
+    100,
+    1000,
+    10000,
+    100000
+  ],
+  "trials": 5,
+  "cli": [
+    {
+      "domainCandidates": 100,
+      "engine": "CLI / node:sqlite",
+      "trials": 5,
+      "samplesMs": [
+        351.179,
+        328.344,
+        343.051,
+        356.625,
+        341.502
+      ],
+      "p50Ms": 343.051,
+      "p95Ms": 356.625,
+      "state": "VERIFIED_WITHIN_BOUNDS",
+      "observations": 100,
+      "reason": null,
+      "exitCode": 0,
+      "peakMemory": "not measured",
+      "scope": "Exhaustive one-column integer identity contract in a fresh CLI process per trial."
+    },
+    {
+      "domainCandidates": 1000,
+      "engine": "CLI / node:sqlite",
+      "trials": 5,
+      "samplesMs": [
+        402.03,
+        388.122,
+        387.692,
+        358.307,
+        356.19
+      ],
+      "p50Ms": 387.692,
+      "p95Ms": 402.03,
+      "state": "VERIFIED_WITHIN_BOUNDS",
+      "observations": 1000,
+      "reason": null,
+      "exitCode": 0,
+      "peakMemory": "not measured",
+      "scope": "Exhaustive one-column integer identity contract in a fresh CLI process per trial."
+    },
+    {
+      "domainCandidates": 10000,
+      "engine": "CLI / node:sqlite",
+      "trials": 5,
+      "samplesMs": [
+        457.122,
+        455.489,
+        476.336,
+        501.844,
+        468.007
+      ],
+      "p50Ms": 468.007,
+      "p95Ms": 501.844,
+      "state": "VERIFIED_WITHIN_BOUNDS",
+      "observations": 10000,
+      "reason": null,
+      "exitCode": 0,
+      "peakMemory": "not measured",
+      "scope": "Exhaustive one-column integer identity contract in a fresh CLI process per trial."
+    },
+    {
+      "domainCandidates": 100000,
+      "engine": "CLI / node:sqlite",
+      "trials": 5,
+      "samplesMs": [
+        341.484,
+        348.038,
+        355.432,
+        369.871,
+        336.86
+      ],
+      "p50Ms": 348.038,
+      "p95Ms": 369.871,
+      "state": "ABSTAINED",
+      "observations": 0,
+      "reason": "resource limit reached: exhaustive candidate limit is 10,000",
+      "exitCode": 2,
+      "peakMemory": "not measured",
+      "scope": "Exhaustive one-column integer identity contract in a fresh CLI process per trial."
+    }
+  ],
+  "browserWorker": [
+    {
+      "domainCandidates": 100,
+      "engine": "Browser Web Worker / SQLite WASM",
+      "trials": 5,
+      "samplesMs": [
+        150.7,
+        130.8,
+        155.4,
+        145.4,
+        144.3
+      ],
+      "p50Ms": 145.4,
+      "p95Ms": 155.4,
+      "state": "domain-match",
+      "observations": 100,
+      "reason": null,
+      "peakMemory": "not measured",
+      "scope": "Exhaustive one-column integer identity contract in a new same-origin Worker per trial."
+    },
+    {
+      "domainCandidates": 1000,
+      "engine": "Browser Web Worker / SQLite WASM",
+      "trials": 5,
+      "samplesMs": [
+        170.5,
+        166.5,
+        149.8,
+        145.5,
+        157.3
+      ],
+      "p50Ms": 157.3,
+      "p95Ms": 170.5,
+      "state": "domain-match",
+      "observations": 1000,
+      "reason": null,
+      "peakMemory": "not measured",
+      "scope": "Exhaustive one-column integer identity contract in a new same-origin Worker per trial."
+    },
+    {
+      "domainCandidates": 10000,
+      "engine": "Browser Web Worker / SQLite WASM",
+      "trials": 5,
+      "samplesMs": [
+        292.6,
+        251,
+        250,
+        229.1,
+        216.9
+      ],
+      "p50Ms": 250,
+      "p95Ms": 292.6,
+      "state": "domain-match",
+      "observations": 10000,
+      "reason": null,
+      "peakMemory": "not measured",
+      "scope": "Exhaustive one-column integer identity contract in a new same-origin Worker per trial."
+    },
+    {
+      "domainCandidates": 100000,
+      "engine": "Browser Web Worker / SQLite WASM",
+      "trials": 5,
+      "samplesMs": [
+        56.6,
+        62.9,
+        51.4,
+        50.6,
+        51.2
+      ],
+      "p50Ms": 51.4,
+      "p95Ms": 62.9,
+      "state": "abstained",
+      "observations": 0,
+      "reason": "resource limit reached: exhaustive candidate limit is 10,000",
+      "peakMemory": "not measured",
+      "scope": "Exhaustive one-column integer identity contract in a new same-origin Worker per trial."
+    }
+  ]
+}

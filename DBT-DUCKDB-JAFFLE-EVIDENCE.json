@@ -1,0 +1,68 @@
+{
+  "scope": "Actual local dbt/DuckDB build on pinned Jaffle SQL with authored mutations and synthetic domain rows.",
+  "versions": {
+    "dbt-core": "1.10.0",
+    "dbt-duckdb": "1.9.6",
+    "duckdb": "1.3.2"
+  },
+  "sqlSha256": "eb899938258d1fba27fca716a7c334119912a2f9601282026097a7b6ce8cfcd2",
+  "seedSha256": "03fd407f3135f84456431a923f22fc185a2154079e210c20b690e3ab11687d11",
+  "sourceSha256": "465fdbe4c63ac128368b35f700f020640917af6b95c45c123bc2fa8ac63393ef",
+  "scratchDirectoryName": "countertrace-dbt-duckdb-qp_vnn44",
+  "rows": [
+    {
+      "case": "identity",
+      "dbtExit": 0,
+      "statuses": {
+        "seed.ct_jaffle.raw_payments": "success",
+        "model.ct_jaffle.stg_payments": "success",
+        "test.ct_jaffle.amount_matches_raw": "pass",
+        "test.ct_jaffle.row_count_matches": "pass"
+      },
+      "manifestSha256": "6532cc5ca92d68c4639da64c4ec09cd9eddbb7ebc27cc703a1c751772368044a",
+      "resultsSha256": "3bcfe441fc6c35fa0b3878aae2e7e151d6783c85c231c834366954360a8f24db",
+      "domainSha256": "b4a57d6e4a1fef49fc2f9a402024d1280e8cfad08a64f76f82ed7e758bed42a9",
+      "domainRows": 3001,
+      "identityMismatches": 0,
+      "firstMismatch": null
+    },
+    {
+      "case": "tenfold",
+      "dbtExit": 1,
+      "statuses": {
+        "seed.ct_jaffle.raw_payments": "success",
+        "model.ct_jaffle.stg_payments": "success",
+        "test.ct_jaffle.amount_matches_raw": "fail",
+        "test.ct_jaffle.row_count_matches": "pass"
+      },
+      "manifestSha256": "d3bc0406575a96dd1a7e68276c0c1bf476ddf4859f5cba85a32b7fa6829636c6",
+      "resultsSha256": "4b2494541525d7cd5354a35849fbc1c3442a621f75079ed9232c3fd70a0348d2",
+      "domainSha256": "1dc643dc746fbf95182100ac6941d337a302ae8a005cc0baaf5eba909e9f8706",
+      "domainRows": 3001,
+      "identityMismatches": 3000,
+      "firstMismatch": [
+        1,
+        10
+      ]
+    },
+    {
+      "case": "unknown_holdout",
+      "dbtExit": 1,
+      "statuses": {
+        "seed.ct_jaffle.raw_payments": "success",
+        "model.ct_jaffle.stg_payments": "success",
+        "test.ct_jaffle.amount_matches_raw": "fail",
+        "test.ct_jaffle.row_count_matches": "pass"
+      },
+      "manifestSha256": "98edf687124ae382f7e2c2dfeecb6a6849a7c3f28da7037f6b4bb177775806c6",
+      "resultsSha256": "5495db1b9a46afd7e926f876c924dffb8cda298d0da5886856328e337dcb8af6",
+      "domainSha256": "f4955cfdff80484ddcea4972c6b562f281fab66339ca7b2fcbc5c56f7af3d868",
+      "domainRows": 3001,
+      "identityMismatches": 1,
+      "firstMismatch": [
+        1234,
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "scope": "Actual loopback HTTP responses captured from the local showcase. Browser frames replay these responses through current page handlers with a recording-only focused layout.",
+  "sourceSha256": "f97a27135d62c07745e309683c26bb2c8ffd8b0769113ee852c59f82aabd2589",
+  "responseSha256": "b67ff92aba01533c7852851a01fedfdecef46b39dd1804189f1755e67c947eaf",
+  "scenes": [
+    {
+      "caption": "Countertrace · Local SQL incident review"
+    },
+    {
+      "scenario": "scale",
+      "target": "#result",
+      "caption": "Detect · 98 of 99 orders violate the monetary contract."
+    },
+    {
+      "scenario": "scale",
+      "target": "#evidence",
+      "details": true,
+      "caption": "Inspect · Compare candidate divisors and held-out evidence."
+    },
+    {
+      "scenario": "scale",
+      "target": "#flow",
+      "caption": "Replay · The isolated correction passes and the original state is restored."
+    },
+    {
+      "scenario": "conditional",
+      "target": "#result",
+      "caption": "Guardrail · Unsupported conditional SQL triggers abstention."
+    },
+    {
+      "scenario": "downstream",
+      "target": "#result",
+      "caption": "Boundary · A downstream error requires manual review."
+    },
+    {
+      "scenario": "healthy",
+      "target": "#result",
+      "caption": "Control · Matching sampled contracts require no correction."
+    }
+  ]
+}

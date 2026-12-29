@@ -1,0 +1,1330 @@
+{
+  "scope": "Exploratory static lineage comparison on the same 15 inspected tasks. SQLGlot projection and bounded predicate references. No SQL execution or causal proof. Expanded candidates can displace correct table or model leads.",
+  "parser": "sqlglot 26.33.0",
+  "base": {
+    "total": 15,
+    "top1": 3,
+    "top3": 8,
+    "mrr": 0.40841269841269845
+  },
+  "expanded": {
+    "total": 15,
+    "top1": 3,
+    "top3": 8,
+    "mrr": 0.4123015873015873
+  },
+  "relevance": {
+    "total": 15,
+    "top1": 3,
+    "top3": 11,
+    "mrr": 0.4444444444444445
+  },
+  "predicates": {
+    "total": 15,
+    "top1": 4,
+    "top3": 12,
+    "mrr": 0.49444444444444435
+  },
+  "rows": [
+    {
+      "id": "ecom::null_injection",
+      "gold": "table:raw_payments",
+      "baseRank": 7,
+      "columnRank": 8,
+      "relevanceRank": 3,
+      "predicateRank": 3,
+      "evidence": [
+        {
+          "node": "column.dt.raw_payments.amount_cents",
+          "source": "source.dt.raw_payments",
+          "tests": [
+            "fct_orders__paid_amount_not_null"
+          ],
+          "outputs": [
+            "fct_orders.paid_amount"
+          ]
+        }
+      ],
+      "ranking": [
+        "model.dt.fct_orders",
+        "model.dt.stg_customers",
+        "model.dt.stg_orders",
+        "model.dt.stg_payments",
+        "source.dt.raw_customers",
+        "source.dt.raw_orders",
+        "column.dt.raw_payments.amount_cents",
+        "source.dt.raw_payments"
+      ],
+      "relevance": {
+        "ranking": [
+          "model.dt.fct_orders",
+          "model.dt.stg_payments",
+          "source.dt.raw_payments",
+          "model.dt.stg_customers",
+          "model.dt.stg_orders",
+          "source.dt.raw_customers",
+          "source.dt.raw_orders"
+        ],
+        "evidence": [
+          {
+            "node": "model.dt.fct_orders",
+            "outputs": [
+              "fct_orders__paid_amount_not_null:paid_amount"
+            ]
+          },
+          {
+            "node": "model.dt.stg_payments",
+            "outputs": [
+              "fct_orders__paid_amount_not_null:paid_amount"
+            ]
+          },
+          {
+            "node": "source.dt.raw_payments",
+            "outputs": [
+              "fct_orders__paid_amount_not_null:paid_amount"
+            ]
+          }
+        ]
+      },
+      "predicates": {
+        "ranking": [
+          "model.dt.fct_orders",
+          "model.dt.stg_payments",
+          "source.dt.raw_payments",
+          "model.dt.stg_customers",
+          "model.dt.stg_orders",
+          "source.dt.raw_customers",
+          "source.dt.raw_orders"
+        ],
+        "evidence": []
+      }
+    },
+    {
+      "id": "ecom::duplicate_pk",
+      "gold": "table:raw_orders",
+      "baseRank": 6,
+      "columnRank": 7,
+      "relevanceRank": 3,
+      "predicateRank": 3,
+      "evidence": [
+        {
+          "node": "column.dt.raw_orders.order_id",
+          "source": "source.dt.raw_orders",
+          "tests": [
+            "fct_orders__unique_order_id"
+          ],
+          "outputs": [
+            "fct_orders.order_id"
+          ]
+        }
+      ],
+      "ranking": [
+        "model.dt.fct_orders",
+        "model.dt.stg_customers",
+        "model.dt.stg_orders",
+        "model.dt.stg_payments",
+        "source.dt.raw_customers",
+        "column.dt.raw_orders.order_id",
+        "source.dt.raw_orders",
+        "source.dt.raw_payments"
+      ],
+      "relevance": {
+        "ranking": [
+          "model.dt.fct_orders",
+          "model.dt.stg_orders",
+          "source.dt.raw_orders",
+          "model.dt.stg_customers",
+          "model.dt.stg_payments",
+          "source.dt.raw_customers",
+          "source.dt.raw_payments"
+        ],
+        "evidence": [
+          {
+            "node": "model.dt.fct_orders",
+            "outputs": [
+              "fct_orders__unique_order_id:order_id"
+            ]
+          },
+          {
+            "node": "model.dt.stg_orders",
+            "outputs": [
+              "fct_orders__unique_order_id:order_id"
+            ]
+          },
+          {
+            "node": "source.dt.raw_orders",
+            "outputs": [
+              "fct_orders__unique_order_id:order_id"
+            ]
+          }
+        ]
+      },
+      "predicates": {
+        "ranking": [
+          "model.dt.fct_orders",
+          "model.dt.stg_orders",
+          "source.dt.raw_orders",
+          "model.dt.stg_customers",
+          "model.dt.stg_payments",
+          "source.dt.raw_customers",
+          "source.dt.raw_payments"
+        ],
+        "evidence": [
+          {
+            "node": "model.dt.fct_orders",
+            "tests": [
+              {
+                "test": "fct_orders__unique_order_id",
+                "kind": "cardinality",
+                "clauses": [
+                  "join"
+                ]
+              }
+            ]
+          },
+          {
+            "node": "model.dt.stg_orders",
+            "tests": [
+              {
+                "test": "fct_orders__unique_order_id",
+                "kind": "cardinality",
+                "clauses": [
+                  "filter"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ecom::incorrect_join_key",
+      "gold": "model:fct_orders",
+      "baseRank": 1,
+      "columnRank": 1,
+      "relevanceRank": 1,
+      "predicateRank": 1,
+      "evidence": [
+        {
+          "node": "column.dt.raw_orders.amount",
+          "source": "source.dt.raw_orders",
+          "tests": [
+            "fct_orders__paid_matches_order"
+          ],
+          "outputs": [
+            "fct_orders.order_amount"
+          ]
+        },
+        {
+          "node": "column.dt.raw_payments.amount_cents",
+          "source": "source.dt.raw_payments",
+          "tests": [
+            "fct_orders__paid_matches_order"
+          ],
+          "outputs": [
+            "fct_orders.paid_amount"
+          ]
+        }
+      ],
+      "ranking": [
+        "model.dt.fct_orders",
+        "model.dt.stg_customers",
+        "model.dt.stg_orders",
+        "model.dt.stg_payments",
+        "source.dt.raw_customers",
+        "column.dt.raw_orders.amount",
+        "source.dt.raw_orders",
+        "column.dt.raw_payments.amount_cents",
+        "source.dt.raw_payments"
+      ],
+      "relevance": {
+        "ranking": [
+          "model.dt.fct_orders",
+          "model.dt.stg_orders",
+          "model.dt.stg_payments",
+          "source.dt.raw_orders",
+          "source.dt.raw_payments",
+          "model.dt.stg_customers",
+          "source.dt.raw_customers"
+        ],
+        "evidence": [
+          {
+            "node": "model.dt.fct_orders",
+            "outputs": [
+              "fct_orders__paid_matches_order:order_amount",
+              "fct_orders__paid_matches_order:paid_amount"
+            ]
+          },
+          {
+            "node": "model.dt.stg_orders",
+            "outputs": [
+              "fct_orders__paid_matches_order:order_amount"
+            ]
+          },
+          {
+            "node": "source.dt.raw_orders",
+            "outputs": [
+              "fct_orders__paid_matches_order:order_amount"
+            ]
+          },
+          {
+            "node": "model.dt.stg_payments",
+            "outputs": [
+              "fct_orders__paid_matches_order:paid_amount"
+            ]
+          },
+          {
+            "node": "source.dt.raw_payments",
+            "outputs": [
+              "fct_orders__paid_matches_order:paid_amount"
+            ]
+          }
+        ]
+      },
+      "predicates": {
+        "ranking": [
+          "model.dt.fct_orders",
+          "model.dt.stg_orders",
+          "model.dt.stg_payments",
+          "source.dt.raw_orders",
+          "source.dt.raw_payments",
+          "model.dt.stg_customers",
+          "source.dt.raw_customers"
+        ],
+        "evidence": [
+          {
+            "node": "model.dt.fct_orders",
+            "tests": [
+              {
+                "test": "fct_orders__paid_matches_order",
+                "kind": "comparison",
+                "clauses": [
+                  "join"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ecom::off_by_one_temporal",
+      "gold": "model:stg_orders",
+      "baseRank": 2,
+      "columnRank": 2,
+      "relevanceRank": 2,
+      "predicateRank": 1,
+      "evidence": [],
+      "ranking": [
+        "model.dt.stg_customers",
+        "model.dt.stg_orders",
+        "source.dt.raw_customers",
+        "source.dt.raw_orders",
+        "model.dt.dim_customers",
+        "model.dt.fct_orders",
+        "model.dt.stg_payments",
+        "source.dt.raw_payments"
+      ],
+      "relevance": {
+        "ranking": [
+          "model.dt.stg_customers",
+          "model.dt.stg_orders",
+          "source.dt.raw_customers",
+          "source.dt.raw_orders",
+          "model.dt.dim_customers",
+          "model.dt.fct_orders",
+          "model.dt.stg_payments",
+          "source.dt.raw_payments"
+        ],
+        "evidence": []
+      },
+      "predicates": {
+        "ranking": [
+          "model.dt.stg_orders",
+          "model.dt.dim_customers",
+          "model.dt.fct_orders",
+          "model.dt.stg_customers",
+          "source.dt.raw_customers",
+          "source.dt.raw_orders",
+          "model.dt.stg_payments",
+          "source.dt.raw_payments"
+        ],
+        "evidence": [
+          {
+            "node": "model.dt.dim_customers",
+            "tests": [
+              {
+                "test": "dim_customers",
+                "kind": "drift",
+                "clauses": [
+                  "join"
+                ]
+              }
+            ]
+          },
+          {
+            "node": "model.dt.stg_orders",
+            "tests": [
+              {
+                "test": "dim_customers",
+                "kind": "drift",
+                "clauses": [
+                  "filter"
+                ]
+              },
+              {
+                "test": "fct_orders",
+                "kind": "drift",
+                "clauses": [
+                  "filter"
+                ]
+              }
+            ]
+          },
+          {
+            "node": "model.dt.fct_orders",
+            "tests": [
+              {
+                "test": "fct_orders",
+                "kind": "drift",
+                "clauses": [
+                  "join"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ecom::column_rename",
+      "gold": "model:stg_customers",
+      "baseRank": 2,
+      "columnRank": 2,
+      "relevanceRank": 2,
+      "predicateRank": 2,
+      "evidence": [],
+      "ranking": [
+        "model.dt.fct_orders",
+        "model.dt.stg_customers",
+        "model.dt.stg_orders",
+        "model.dt.stg_payments",
+        "source.dt.raw_customers",
+        "source.dt.raw_orders",
+        "source.dt.raw_payments"
+      ],
+      "relevance": {
+        "ranking": [
+          "model.dt.fct_orders",
+          "model.dt.stg_customers",
+          "model.dt.stg_orders",
+          "model.dt.stg_payments",
+          "source.dt.raw_customers",
+          "source.dt.raw_orders",
+          "source.dt.raw_payments"
+        ],
+        "evidence": []
+      },
+      "predicates": {
+        "ranking": [
+          "model.dt.fct_orders",
+          "model.dt.stg_customers",
+          "model.dt.stg_orders",
+          "model.dt.stg_payments",
+          "source.dt.raw_customers",
+          "source.dt.raw_orders",
+          "source.dt.raw_payments"
+        ],
+        "evidence": []
+      }
+    },
+    {
+      "id": "retails::null_injection",
+      "gold": "table:customer",
+      "baseRank": 5,
+      "columnRank": 6,
+      "relevanceRank": 3,
+      "predicateRank": 3,
+      "evidence": [
+        {
+          "node": "column.dt.customer.c_name",
+          "source": "source.dt.customer",
+          "tests": [
+            "fct_customer__no_null_name"
+          ],
+          "outputs": [
+            "fct_customer.c_name"
+          ]
+        }
+      ],
+      "ranking": [
+        "model.dt.fct_customer",
+        "model.dt.stg_customer",
+        "model.dt.stg_nation",
+        "model.dt.stg_orders",
+        "column.dt.customer.c_name",
+        "source.dt.customer",
+        "source.dt.nation",
+        "source.dt.orders"
+      ],
+      "relevance": {
+        "ranking": [
+          "model.dt.fct_customer",
+          "model.dt.stg_customer",
+          "source.dt.customer",
+          "model.dt.stg_nation",
+          "model.dt.stg_orders",
+          "source.dt.nation",
+          "source.dt.orders"
+        ],
+        "evidence": [
+          {
+            "node": "model.dt.fct_customer",
+            "outputs": [
+              "fct_customer__no_null_name:c_name"
+            ]
+          },
+          {
+            "node": "model.dt.stg_customer",
+            "outputs": [
+              "fct_customer__no_null_name:c_name"
+            ]
+          },
+          {
+            "node": "source.dt.customer",
+            "outputs": [
+              "fct_customer__no_null_name:c_name"
+            ]
+          }
+        ]
+      },
+      "predicates": {
+        "ranking": [
+          "model.dt.fct_customer",
+          "model.dt.stg_customer",
+          "source.dt.customer",
+          "model.dt.stg_nation",
+          "model.dt.stg_orders",
+          "source.dt.nation",
+          "source.dt.orders"
+        ],
+        "evidence": []
+      }
+    },
+    {
+      "id": "retails::duplicate_pk",
+      "gold": "table:customer",
+      "baseRank": 3,
+      "columnRank": 3,
+      "relevanceRank": 3,
+      "predicateRank": 6,
+      "evidence": [],
+      "ranking": [
+        "model.dt.stg_customer",
+        "model.dt.stg_nation",
+        "source.dt.customer",
+        "source.dt.nation",
+        "model.dt.dim_nation",
+        "model.dt.fct_customer",
+        "model.dt.stg_orders",
+        "model.dt.stg_supplier",
+        "source.dt.region",
+        "source.dt.orders",
+        "source.dt.supplier"
+      ],
+      "relevance": {
+        "ranking": [
+          "model.dt.stg_customer",
+          "model.dt.stg_nation",
+          "source.dt.customer",
+          "source.dt.nation",
+          "model.dt.dim_nation",
+          "model.dt.fct_customer",
+          "model.dt.stg_orders",
+          "model.dt.stg_supplier",
+          "source.dt.region",
+          "source.dt.orders",
+          "source.dt.supplier"
+        ],
+        "evidence": []
+      },
+      "predicates": {
+        "ranking": [
+          "model.dt.dim_nation",
+          "model.dt.fct_customer",
+          "model.dt.stg_orders",
+          "model.dt.stg_customer",
+          "model.dt.stg_nation",
+          "source.dt.customer",
+          "source.dt.nation",
+          "model.dt.stg_supplier",
+          "source.dt.region",
+          "source.dt.orders",
+          "source.dt.supplier"
+        ],
+        "evidence": [
+          {
+            "node": "model.dt.dim_nation",
+            "tests": [
+              {
+                "test": "dim_nation",
+                "kind": "drift",
+                "clauses": [
+                  "join"
+                ]
+              }
+            ]
+          },
+          {
+            "node": "model.dt.fct_customer",
+            "tests": [
+              {
+                "test": "fct_customer",
+                "kind": "drift",
+                "clauses": [
+                  "join"
+                ]
+              }
+            ]
+          },
+          {
+            "node": "model.dt.stg_orders",
+            "tests": [
+              {
+                "test": "fct_customer",
+                "kind": "drift",
+                "clauses": [
+                  "filter"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "retails::incorrect_join_key",
+      "gold": "model:fct_customer",
+      "baseRank": 1,
+      "columnRank": 1,
+      "relevanceRank": 1,
+      "predicateRank": 1,
+      "evidence": [
+        {
+          "node": "column.dt.customer.c_custkey",
+          "source": "source.dt.customer",
+          "tests": [
+            "fct_customer__unique_custkey"
+          ],
+          "outputs": [
+            "fct_customer.c_custkey"
+          ]
+        }
+      ],
+      "ranking": [
+        "model.dt.fct_customer",
+        "model.dt.stg_customer",
+        "model.dt.stg_nation",
+        "model.dt.stg_orders",
+        "column.dt.customer.c_custkey",
+        "source.dt.customer",
+        "source.dt.nation",
+        "source.dt.orders"
+      ],
+      "relevance": {
+        "ranking": [
+          "model.dt.fct_customer",
+          "model.dt.stg_customer",
+          "source.dt.customer",
+          "model.dt.stg_nation",
+          "model.dt.stg_orders",
+          "source.dt.nation",
+          "source.dt.orders"
+        ],
+        "evidence": [
+          {
+            "node": "model.dt.fct_customer",
+            "outputs": [
+              "fct_customer__unique_custkey:c_custkey"
+            ]
+          },
+          {
+            "node": "model.dt.stg_customer",
+            "outputs": [
+              "fct_customer__unique_custkey:c_custkey"
+            ]
+          },
+          {
+            "node": "source.dt.customer",
+            "outputs": [
+              "fct_customer__unique_custkey:c_custkey"
+            ]
+          }
+        ]
+      },
+      "predicates": {
+        "ranking": [
+          "model.dt.fct_customer",
+          "model.dt.stg_orders",
+          "model.dt.stg_customer",
+          "source.dt.customer",
+          "model.dt.stg_nation",
+          "source.dt.nation",
+          "source.dt.orders"
+        ],
+        "evidence": [
+          {
+            "node": "model.dt.fct_customer",
+            "tests": [
+              {
+                "test": "fct_customer__unique_custkey",
+                "kind": "cardinality",
+                "clauses": [
+                  "join"
+                ]
+              },
+              {
+                "test": "fct_customer__row_count",
+                "kind": "cardinality",
+                "clauses": [
+                  "join"
+                ]
+              }
+            ]
+          },
+          {
+            "node": "model.dt.stg_orders",
+            "tests": [
+              {
+                "test": "fct_customer__unique_custkey",
+                "kind": "cardinality",
+                "clauses": [
+                  "filter"
+                ]
+              },
+              {
+                "test": "fct_customer__row_count",
+                "kind": "cardinality",
+                "clauses": [
+                  "filter"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "retails::off_by_one_temporal",
+      "gold": "model:stg_orders",
+      "baseRank": 4,
+      "columnRank": 4,
+      "relevanceRank": 4,
+      "predicateRank": 2,
+      "evidence": [],
+      "ranking": [
+        "model.dt.fct_customer",
+        "model.dt.stg_customer",
+        "model.dt.stg_nation",
+        "model.dt.stg_orders",
+        "source.dt.customer",
+        "source.dt.nation",
+        "source.dt.orders"
+      ],
+      "relevance": {
+        "ranking": [
+          "model.dt.fct_customer",
+          "model.dt.stg_customer",
+          "model.dt.stg_nation",
+          "model.dt.stg_orders",
+          "source.dt.customer",
+          "source.dt.nation",
+          "source.dt.orders"
+        ],
+        "evidence": []
+      },
+      "predicates": {
+        "ranking": [
+          "model.dt.fct_customer",
+          "model.dt.stg_orders",
+          "model.dt.stg_customer",
+          "model.dt.stg_nation",
+          "source.dt.customer",
+          "source.dt.nation",
+          "source.dt.orders"
+        ],
+        "evidence": [
+          {
+            "node": "model.dt.fct_customer",
+            "tests": [
+              {
+                "test": "fct_customer",
+                "kind": "drift",
+                "clauses": [
+                  "join"
+                ]
+              }
+            ]
+          },
+          {
+            "node": "model.dt.stg_orders",
+            "tests": [
+              {
+                "test": "fct_customer",
+                "kind": "drift",
+                "clauses": [
+                  "filter"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "retails::column_rename",
+      "gold": "model:stg_nation",
+      "baseRank": 3,
+      "columnRank": 3,
+      "relevanceRank": 3,
+      "predicateRank": 3,
+      "evidence": [],
+      "ranking": [
+        "model.dt.fct_customer",
+        "model.dt.stg_customer",
+        "model.dt.stg_nation",
+        "model.dt.stg_orders",
+        "source.dt.customer",
+        "source.dt.nation",
+        "source.dt.orders"
+      ],
+      "relevance": {
+        "ranking": [
+          "model.dt.fct_customer",
+          "model.dt.stg_customer",
+          "model.dt.stg_nation",
+          "model.dt.stg_orders",
+          "source.dt.customer",
+          "source.dt.nation",
+          "source.dt.orders"
+        ],
+        "evidence": []
+      },
+      "predicates": {
+        "ranking": [
+          "model.dt.fct_customer",
+          "model.dt.stg_customer",
+          "model.dt.stg_nation",
+          "model.dt.stg_orders",
+          "source.dt.customer",
+          "source.dt.nation",
+          "source.dt.orders"
+        ],
+        "evidence": []
+      }
+    },
+    {
+      "id": "warehouse::null_injection",
+      "gold": "column:raw_customers.country_code",
+      "baseRank": 0,
+      "columnRank": 6,
+      "relevanceRank": 0,
+      "predicateRank": 0,
+      "evidence": [
+        {
+          "node": "column.dt.raw_customers.country_code",
+          "source": "source.dt.raw_customers",
+          "tests": [
+            "fct_invoices__country_not_null"
+          ],
+          "outputs": [
+            "fct_invoices.country"
+          ]
+        }
+      ],
+      "ranking": [
+        "model.dt.fct_invoices",
+        "model.dt.int_invoice_payments",
+        "model.dt.stg_customers",
+        "model.dt.stg_invoices",
+        "model.dt.stg_payments",
+        "column.dt.raw_customers.country_code",
+        "source.dt.raw_customers",
+        "source.dt.raw_invoices",
+        "source.dt.raw_payments"
+      ],
+      "relevance": {
+        "ranking": [
+          "model.dt.fct_invoices",
+          "model.dt.stg_customers",
+          "source.dt.raw_customers",
+          "model.dt.int_invoice_payments",
+          "model.dt.stg_invoices",
+          "model.dt.stg_payments",
+          "source.dt.raw_invoices",
+          "source.dt.raw_payments"
+        ],
+        "evidence": [
+          {
+            "node": "model.dt.fct_invoices",
+            "outputs": [
+              "fct_invoices__country_not_null:country"
+            ]
+          },
+          {
+            "node": "model.dt.stg_customers",
+            "outputs": [
+              "fct_invoices__country_not_null:country"
+            ]
+          },
+          {
+            "node": "source.dt.raw_customers",
+            "outputs": [
+              "fct_invoices__country_not_null:country"
+            ]
+          }
+        ]
+      },
+      "predicates": {
+        "ranking": [
+          "model.dt.fct_invoices",
+          "model.dt.stg_customers",
+          "source.dt.raw_customers",
+          "model.dt.int_invoice_payments",
+          "model.dt.stg_invoices",
+          "model.dt.stg_payments",
+          "source.dt.raw_invoices",
+          "source.dt.raw_payments"
+        ],
+        "evidence": []
+      }
+    },
+    {
+      "id": "warehouse::duplicate_pk",
+      "gold": "table:raw_payments",
+      "baseRank": 5,
+      "columnRank": 6,
+      "relevanceRank": 4,
+      "predicateRank": 4,
+      "evidence": [
+        {
+          "node": "column.dt.raw_invoices.amount_cents",
+          "source": "source.dt.raw_invoices",
+          "tests": [
+            "fct_invoices__paid_le_invoiced"
+          ],
+          "outputs": [
+            "fct_invoices.invoice_amount"
+          ]
+        },
+        {
+          "node": "column.dt.raw_payments.amount_cents",
+          "source": "source.dt.raw_payments",
+          "tests": [
+            "fct_invoices__paid_le_invoiced"
+          ],
+          "outputs": [
+            "fct_invoices.paid_amount"
+          ]
+        }
+      ],
+      "ranking": [
+        "model.dt.int_invoice_payments",
+        "model.dt.fct_invoices",
+        "model.dt.stg_customers",
+        "model.dt.stg_invoices",
+        "column.dt.raw_payments.amount_cents",
+        "source.dt.raw_payments",
+        "model.dt.stg_payments",
+        "source.dt.raw_customers",
+        "column.dt.raw_invoices.amount_cents",
+        "source.dt.raw_invoices"
+      ],
+      "relevance": {
+        "ranking": [
+          "model.dt.int_invoice_payments",
+          "model.dt.fct_invoices",
+          "model.dt.stg_invoices",
+          "source.dt.raw_payments",
+          "model.dt.stg_payments",
+          "source.dt.raw_invoices",
+          "model.dt.stg_customers",
+          "source.dt.raw_customers"
+        ],
+        "evidence": [
+          {
+            "node": "model.dt.fct_invoices",
+            "outputs": [
+              "fct_invoices__paid_le_invoiced:invoice_amount",
+              "fct_invoices__paid_le_invoiced:paid_amount"
+            ]
+          },
+          {
+            "node": "model.dt.int_invoice_payments",
+            "outputs": [
+              "fct_invoices__paid_le_invoiced:invoice_amount",
+              "fct_invoices__paid_le_invoiced:paid_amount"
+            ]
+          },
+          {
+            "node": "model.dt.stg_invoices",
+            "outputs": [
+              "fct_invoices__paid_le_invoiced:invoice_amount"
+            ]
+          },
+          {
+            "node": "source.dt.raw_invoices",
+            "outputs": [
+              "fct_invoices__paid_le_invoiced:invoice_amount"
+            ]
+          },
+          {
+            "node": "model.dt.stg_payments",
+            "outputs": [
+              "fct_invoices__paid_le_invoiced:paid_amount"
+            ]
+          },
+          {
+            "node": "source.dt.raw_payments",
+            "outputs": [
+              "fct_invoices__paid_le_invoiced:paid_amount"
+            ]
+          }
+        ]
+      },
+      "predicates": {
+        "ranking": [
+          "model.dt.int_invoice_payments",
+          "model.dt.fct_invoices",
+          "model.dt.stg_invoices",
+          "source.dt.raw_payments",
+          "model.dt.stg_payments",
+          "source.dt.raw_invoices",
+          "model.dt.stg_customers",
+          "source.dt.raw_customers"
+        ],
+        "evidence": [
+          {
+            "node": "model.dt.fct_invoices",
+            "tests": [
+              {
+                "test": "fct_invoices__paid_le_invoiced",
+                "kind": "comparison",
+                "clauses": [
+                  "join"
+                ]
+              }
+            ]
+          },
+          {
+            "node": "model.dt.int_invoice_payments",
+            "tests": [
+              {
+                "test": "fct_invoices__paid_le_invoiced",
+                "kind": "comparison",
+                "clauses": [
+                  "join"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "warehouse::incorrect_join_key",
+      "gold": "model:int_invoice_payments",
+      "baseRank": 1,
+      "columnRank": 1,
+      "relevanceRank": 1,
+      "predicateRank": 1,
+      "evidence": [
+        {
+          "node": "column.dt.raw_invoices.amount_cents",
+          "source": "source.dt.raw_invoices",
+          "tests": [
+            "fct_invoices__paid_le_invoiced"
+          ],
+          "outputs": [
+            "fct_invoices.invoice_amount"
+          ]
+        },
+        {
+          "node": "column.dt.raw_payments.amount_cents",
+          "source": "source.dt.raw_payments",
+          "tests": [
+            "fct_invoices__paid_le_invoiced"
+          ],
+          "outputs": [
+            "fct_invoices.paid_amount"
+          ]
+        }
+      ],
+      "ranking": [
+        "model.dt.int_invoice_payments",
+        "model.dt.fct_invoices",
+        "model.dt.stg_customers",
+        "model.dt.stg_invoices",
+        "column.dt.raw_payments.amount_cents",
+        "source.dt.raw_payments",
+        "model.dt.stg_payments",
+        "source.dt.raw_customers",
+        "column.dt.raw_invoices.amount_cents",
+        "source.dt.raw_invoices"
+      ],
+      "relevance": {
+        "ranking": [
+          "model.dt.int_invoice_payments",
+          "model.dt.fct_invoices",
+          "model.dt.stg_invoices",
+          "source.dt.raw_payments",
+          "model.dt.stg_payments",
+          "source.dt.raw_invoices",
+          "model.dt.stg_customers",
+          "source.dt.raw_customers"
+        ],
+        "evidence": [
+          {
+            "node": "model.dt.fct_invoices",
+            "outputs": [
+              "fct_invoices__paid_le_invoiced:invoice_amount",
+              "fct_invoices__paid_le_invoiced:paid_amount"
+            ]
+          },
+          {
+            "node": "model.dt.int_invoice_payments",
+            "outputs": [
+              "fct_invoices__paid_le_invoiced:invoice_amount",
+              "fct_invoices__paid_le_invoiced:paid_amount"
+            ]
+          },
+          {
+            "node": "model.dt.stg_invoices",
+            "outputs": [
+              "fct_invoices__paid_le_invoiced:invoice_amount"
+            ]
+          },
+          {
+            "node": "source.dt.raw_invoices",
+            "outputs": [
+              "fct_invoices__paid_le_invoiced:invoice_amount"
+            ]
+          },
+          {
+            "node": "model.dt.stg_payments",
+            "outputs": [
+              "fct_invoices__paid_le_invoiced:paid_amount"
+            ]
+          },
+          {
+            "node": "source.dt.raw_payments",
+            "outputs": [
+              "fct_invoices__paid_le_invoiced:paid_amount"
+            ]
+          }
+        ]
+      },
+      "predicates": {
+        "ranking": [
+          "model.dt.int_invoice_payments",
+          "model.dt.fct_invoices",
+          "model.dt.stg_invoices",
+          "source.dt.raw_payments",
+          "model.dt.stg_payments",
+          "source.dt.raw_invoices",
+          "model.dt.stg_customers",
+          "source.dt.raw_customers"
+        ],
+        "evidence": [
+          {
+            "node": "model.dt.fct_invoices",
+            "tests": [
+              {
+                "test": "fct_invoices__paid_le_invoiced",
+                "kind": "comparison",
+                "clauses": [
+                  "join"
+                ]
+              }
+            ]
+          },
+          {
+            "node": "model.dt.int_invoice_payments",
+            "tests": [
+              {
+                "test": "fct_invoices__paid_le_invoiced",
+                "kind": "comparison",
+                "clauses": [
+                  "join"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "warehouse::off_by_one_temporal",
+      "gold": "model:stg_invoices",
+      "baseRank": 6,
+      "columnRank": 6,
+      "relevanceRank": 6,
+      "predicateRank": 3,
+      "evidence": [],
+      "ranking": [
+        "model.dt.fct_invoices",
+        "model.dt.stg_customers",
+        "model.dt.int_invoice_payments",
+        "source.dt.raw_customers",
+        "model.dt.dim_customers",
+        "model.dt.stg_invoices",
+        "model.dt.stg_payments",
+        "source.dt.raw_invoices",
+        "source.dt.raw_payments"
+      ],
+      "relevance": {
+        "ranking": [
+          "model.dt.fct_invoices",
+          "model.dt.stg_customers",
+          "model.dt.int_invoice_payments",
+          "source.dt.raw_customers",
+          "model.dt.dim_customers",
+          "model.dt.stg_invoices",
+          "model.dt.stg_payments",
+          "source.dt.raw_invoices",
+          "source.dt.raw_payments"
+        ],
+        "evidence": []
+      },
+      "predicates": {
+        "ranking": [
+          "model.dt.fct_invoices",
+          "model.dt.int_invoice_payments",
+          "model.dt.stg_invoices",
+          "model.dt.dim_customers",
+          "model.dt.stg_customers",
+          "source.dt.raw_customers",
+          "model.dt.stg_payments",
+          "source.dt.raw_invoices",
+          "source.dt.raw_payments"
+        ],
+        "evidence": [
+          {
+            "node": "model.dt.dim_customers",
+            "tests": [
+              {
+                "test": "dim_customers",
+                "kind": "drift",
+                "clauses": [
+                  "join"
+                ]
+              }
+            ]
+          },
+          {
+            "node": "model.dt.fct_invoices",
+            "tests": [
+              {
+                "test": "dim_customers",
+                "kind": "drift",
+                "clauses": [
+                  "join"
+                ]
+              },
+              {
+                "test": "fct_invoices",
+                "kind": "drift",
+                "clauses": [
+                  "join"
+                ]
+              }
+            ]
+          },
+          {
+            "node": "model.dt.int_invoice_payments",
+            "tests": [
+              {
+                "test": "dim_customers",
+                "kind": "drift",
+                "clauses": [
+                  "join"
+                ]
+              },
+              {
+                "test": "fct_invoices",
+                "kind": "drift",
+                "clauses": [
+                  "join"
+                ]
+              }
+            ]
+          },
+          {
+            "node": "model.dt.stg_invoices",
+            "tests": [
+              {
+                "test": "dim_customers",
+                "kind": "drift",
+                "clauses": [
+                  "filter"
+                ]
+              },
+              {
+                "test": "fct_invoices",
+                "kind": "drift",
+                "clauses": [
+                  "filter"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "warehouse::column_rename",
+      "gold": "model:stg_customers",
+      "baseRank": 3,
+      "columnRank": 3,
+      "relevanceRank": 3,
+      "predicateRank": 3,
+      "evidence": [],
+      "ranking": [
+        "model.dt.fct_invoices",
+        "model.dt.int_invoice_payments",
+        "model.dt.stg_customers",
+        "model.dt.stg_invoices",
+        "model.dt.stg_payments",
+        "source.dt.raw_customers",
+        "source.dt.raw_invoices",
+        "source.dt.raw_payments"
+      ],
+      "relevance": {
+        "ranking": [
+          "model.dt.fct_invoices",
+          "model.dt.int_invoice_payments",
+          "model.dt.stg_customers",
+          "model.dt.stg_invoices",
+          "model.dt.stg_payments",
+          "source.dt.raw_customers",
+          "source.dt.raw_invoices",
+          "source.dt.raw_payments"
+        ],
+        "evidence": []
+      },
+      "predicates": {
+        "ranking": [
+          "model.dt.fct_invoices",
+          "model.dt.int_invoice_payments",
+          "model.dt.stg_customers",
+          "model.dt.stg_invoices",
+          "model.dt.stg_payments",
+          "source.dt.raw_customers",
+          "source.dt.raw_invoices",
+          "source.dt.raw_payments"
+        ],
+        "evidence": []
+      }
+    }
+  ]
+}

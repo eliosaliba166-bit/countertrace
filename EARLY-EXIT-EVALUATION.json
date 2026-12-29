@@ -1,0 +1,60 @@
+{
+  "scope": "Deterministic synthetic stages and the same three declared probes. Early exit stops after a violation. Agreement with this baseline does not cover other inputs, nondeterministic tools or capped runs.",
+  "seed": 412849,
+  "counts": {
+    "clean": {
+      "cases": 250,
+      "fullCalls": 5841,
+      "earlyCalls": 5841,
+      "fullFlagged": 0,
+      "earlyFlagged": 0,
+      "mismatches": 0,
+      "cappedPartialStages": 1447
+    },
+    "endpoint": {
+      "cases": 250,
+      "fullCalls": 6174,
+      "earlyCalls": 4686,
+      "fullFlagged": 744,
+      "earlyFlagged": 744,
+      "mismatches": 0,
+      "cappedPartialStages": 1243
+    },
+    "midpoint": {
+      "cases": 250,
+      "fullCalls": 6054,
+      "earlyCalls": 6054,
+      "fullFlagged": 695,
+      "earlyFlagged": 695,
+      "mismatches": 0,
+      "cappedPartialStages": 1518
+    },
+    "mixed": {
+      "cases": 250,
+      "fullCalls": 5994,
+      "earlyCalls": 5281,
+      "fullFlagged": 702,
+      "earlyFlagged": 702,
+      "mismatches": 0,
+      "cappedPartialStages": 1331
+    },
+    "dense": {
+      "cases": 250,
+      "fullCalls": 5916,
+      "earlyCalls": 4001,
+      "fullFlagged": 1972,
+      "earlyFlagged": 1972,
+      "mismatches": 0,
+      "cappedPartialStages": 1039
+    },
+    "outside probes": {
+      "cases": 250,
+      "fullCalls": 6273,
+      "earlyCalls": 6273,
+      "fullFlagged": 0,
+      "earlyFlagged": 0,
+      "mismatches": 0,
+      "cappedPartialStages": 1591
+    }
+  }
+}

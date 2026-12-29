@@ -1,0 +1,50 @@
+{
+  "scope": "Synthetic affine observations with bounded perturbations. The prior policy is reconstructed from its fit-only condition. Counts are not production rates.",
+  "counts": {
+    "contracts": 36,
+    "previewAvailable": 31,
+    "previewAbstained": 5,
+    "attempts": 155,
+    "oldFitAcceptedWrong": 45,
+    "newAcceptedWrong": 0,
+    "newAcceptedCorrect": 83,
+    "newRejected": 72
+  },
+  "examples": [
+    {
+      "slope": 1e-8,
+      "intercept": 1,
+      "perturbation": 1e-9,
+      "naive": 2.600000023841858,
+      "target": 2.5
+    },
+    {
+      "slope": 1e-8,
+      "intercept": 1,
+      "perturbation": 1e-8,
+      "naive": 3.5,
+      "target": 2.5
+    },
+    {
+      "slope": 1e-8,
+      "intercept": 1,
+      "perturbation": 5e-8,
+      "naive": 7.5,
+      "target": 2.5
+    },
+    {
+      "slope": 1e-8,
+      "intercept": 1,
+      "perturbation": -5e-8,
+      "naive": -2.5,
+      "target": 2.5
+    },
+    {
+      "slope": 1e-7,
+      "intercept": 1,
+      "perturbation": 1e-9,
+      "naive": 2.510000003501773,
+      "target": 2.5
+    }
+  ]
+}

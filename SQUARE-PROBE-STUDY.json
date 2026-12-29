@@ -1,0 +1,3710 @@
+{
+  "scope": "Seeded synthetic study. Square failures informed v5; same author and grammar.",
+  "freezeSha256": "6db8ba97a155b7ae9706faa6bb11fe1190991577d6a6729a1bdb9a8df06cc29a",
+  "summary": [
+    {
+      "budget": 4,
+      "family": "clean",
+      "cases": 1,
+      "v4": {
+        "detected": 0,
+        "calls": 4
+      },
+      "v5": {
+        "detected": 0,
+        "calls": 4
+      }
+    },
+    {
+      "budget": 4,
+      "family": "amount-square",
+      "cases": 12,
+      "v4": {
+        "detected": 0,
+        "calls": 48
+      },
+      "v5": {
+        "detected": 12,
+        "calls": 12
+      }
+    },
+    {
+      "budget": 4,
+      "family": "discount-square",
+      "cases": 12,
+      "v4": {
+        "detected": 0,
+        "calls": 48
+      },
+      "v5": {
+        "detected": 12,
+        "calls": 12
+      }
+    },
+    {
+      "budget": 4,
+      "family": "square-range",
+      "cases": 12,
+      "v4": {
+        "detected": 0,
+        "calls": 48
+      },
+      "v5": {
+        "detected": 12,
+        "calls": 12
+      }
+    },
+    {
+      "budget": 4,
+      "family": "product",
+      "cases": 12,
+      "v4": {
+        "detected": 12,
+        "calls": 12
+      },
+      "v5": {
+        "detected": 12,
+        "calls": 12
+      }
+    },
+    {
+      "budget": 4,
+      "family": "cube-control",
+      "cases": 12,
+      "v4": {
+        "detected": 0,
+        "calls": 48
+      },
+      "v5": {
+        "detected": 0,
+        "calls": 48
+      }
+    },
+    {
+      "budget": 8,
+      "family": "clean",
+      "cases": 1,
+      "v4": {
+        "detected": 0,
+        "calls": 8
+      },
+      "v5": {
+        "detected": 0,
+        "calls": 8
+      }
+    },
+    {
+      "budget": 8,
+      "family": "amount-square",
+      "cases": 12,
+      "v4": {
+        "detected": 0,
+        "calls": 96
+      },
+      "v5": {
+        "detected": 12,
+        "calls": 12
+      }
+    },
+    {
+      "budget": 8,
+      "family": "discount-square",
+      "cases": 12,
+      "v4": {
+        "detected": 0,
+        "calls": 96
+      },
+      "v5": {
+        "detected": 12,
+        "calls": 12
+      }
+    },
+    {
+      "budget": 8,
+      "family": "square-range",
+      "cases": 12,
+      "v4": {
+        "detected": 0,
+        "calls": 96
+      },
+      "v5": {
+        "detected": 12,
+        "calls": 12
+      }
+    },
+    {
+      "budget": 8,
+      "family": "product",
+      "cases": 12,
+      "v4": {
+        "detected": 12,
+        "calls": 12
+      },
+      "v5": {
+        "detected": 12,
+        "calls": 12
+      }
+    },
+    {
+      "budget": 8,
+      "family": "cube-control",
+      "cases": 12,
+      "v4": {
+        "detected": 0,
+        "calls": 96
+      },
+      "v5": {
+        "detected": 0,
+        "calls": 96
+      }
+    },
+    {
+      "budget": 16,
+      "family": "clean",
+      "cases": 1,
+      "v4": {
+        "detected": 0,
+        "calls": 16
+      },
+      "v5": {
+        "detected": 0,
+        "calls": 16
+      }
+    },
+    {
+      "budget": 16,
+      "family": "amount-square",
+      "cases": 12,
+      "v4": {
+        "detected": 0,
+        "calls": 192
+      },
+      "v5": {
+        "detected": 12,
+        "calls": 12
+      }
+    },
+    {
+      "budget": 16,
+      "family": "discount-square",
+      "cases": 12,
+      "v4": {
+        "detected": 0,
+        "calls": 192
+      },
+      "v5": {
+        "detected": 12,
+        "calls": 12
+      }
+    },
+    {
+      "budget": 16,
+      "family": "square-range",
+      "cases": 12,
+      "v4": {
+        "detected": 0,
+        "calls": 192
+      },
+      "v5": {
+        "detected": 12,
+        "calls": 12
+      }
+    },
+    {
+      "budget": 16,
+      "family": "product",
+      "cases": 12,
+      "v4": {
+        "detected": 12,
+        "calls": 12
+      },
+      "v5": {
+        "detected": 12,
+        "calls": 12
+      }
+    },
+    {
+      "budget": 16,
+      "family": "cube-control",
+      "cases": 12,
+      "v4": {
+        "detected": 0,
+        "calls": 192
+      },
+      "v5": {
+        "detected": 0,
+        "calls": 192
+      }
+    }
+  ],
+  "rows": [
+    {
+      "id": "clean",
+      "family": "clean",
+      "fault": false,
+      "budget": 4,
+      "v4": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v5": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      }
+    },
+    {
+      "id": "clean",
+      "family": "clean",
+      "fault": false,
+      "budget": 8,
+      "v4": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v5": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      }
+    },
+    {
+      "id": "clean",
+      "family": "clean",
+      "fault": false,
+      "budget": 16,
+      "v4": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v5": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      }
+    },
+    {
+      "id": "amount-square-0",
+      "family": "amount-square",
+      "fault": true,
+      "budget": 4,
+      "v4": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2186,
+          6188
+        ]
+      }
+    },
+    {
+      "id": "amount-square-0",
+      "family": "amount-square",
+      "fault": true,
+      "budget": 8,
+      "v4": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2186,
+          6188
+        ]
+      }
+    },
+    {
+      "id": "amount-square-0",
+      "family": "amount-square",
+      "fault": true,
+      "budget": 16,
+      "v4": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2186,
+          6188
+        ]
+      }
+    },
+    {
+      "id": "discount-square-0",
+      "family": "discount-square",
+      "fault": true,
+      "budget": 4,
+      "v4": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2186,
+          6188
+        ]
+      }
+    },
+    {
+      "id": "discount-square-0",
+      "family": "discount-square",
+      "fault": true,
+      "budget": 8,
+      "v4": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2186,
+          6188
+        ]
+      }
+    },
+    {
+      "id": "discount-square-0",
+      "family": "discount-square",
+      "fault": true,
+      "budget": 16,
+      "v4": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2186,
+          6188
+        ]
+      }
+    },
+    {
+      "id": "square-range-0",
+      "family": "square-range",
+      "fault": true,
+      "budget": 4,
+      "v4": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2186,
+          6187
+        ]
+      }
+    },
+    {
+      "id": "square-range-0",
+      "family": "square-range",
+      "fault": true,
+      "budget": 8,
+      "v4": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2186,
+          6187
+        ]
+      }
+    },
+    {
+      "id": "square-range-0",
+      "family": "square-range",
+      "fault": true,
+      "budget": 16,
+      "v4": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2186,
+          6187
+        ]
+      }
+    },
+    {
+      "id": "product-0",
+      "family": "product",
+      "fault": true,
+      "budget": 4,
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2186,
+          6188
+        ]
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2186,
+          6188
+        ]
+      }
+    },
+    {
+      "id": "product-0",
+      "family": "product",
+      "fault": true,
+      "budget": 8,
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2186,
+          6188
+        ]
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2186,
+          6188
+        ]
+      }
+    },
+    {
+      "id": "product-0",
+      "family": "product",
+      "fault": true,
+      "budget": 16,
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2186,
+          6188
+        ]
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2186,
+          6188
+        ]
+      }
+    },
+    {
+      "id": "cube-control-0",
+      "family": "cube-control",
+      "fault": true,
+      "budget": 4,
+      "v4": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v5": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      }
+    },
+    {
+      "id": "cube-control-0",
+      "family": "cube-control",
+      "fault": true,
+      "budget": 8,
+      "v4": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v5": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      }
+    },
+    {
+      "id": "cube-control-0",
+      "family": "cube-control",
+      "fault": true,
+      "budget": 16,
+      "v4": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v5": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      }
+    },
+    {
+      "id": "amount-square-1",
+      "family": "amount-square",
+      "fault": true,
+      "budget": 4,
+      "v4": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2683,
+          4334
+        ]
+      }
+    },
+    {
+      "id": "amount-square-1",
+      "family": "amount-square",
+      "fault": true,
+      "budget": 8,
+      "v4": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2683,
+          4334
+        ]
+      }
+    },
+    {
+      "id": "amount-square-1",
+      "family": "amount-square",
+      "fault": true,
+      "budget": 16,
+      "v4": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2683,
+          4334
+        ]
+      }
+    },
+    {
+      "id": "discount-square-1",
+      "family": "discount-square",
+      "fault": true,
+      "budget": 4,
+      "v4": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2683,
+          4334
+        ]
+      }
+    },
+    {
+      "id": "discount-square-1",
+      "family": "discount-square",
+      "fault": true,
+      "budget": 8,
+      "v4": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2683,
+          4334
+        ]
+      }
+    },
+    {
+      "id": "discount-square-1",
+      "family": "discount-square",
+      "fault": true,
+      "budget": 16,
+      "v4": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2683,
+          4334
+        ]
+      }
+    },
+    {
+      "id": "square-range-1",
+      "family": "square-range",
+      "fault": true,
+      "budget": 4,
+      "v4": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2683,
+          4333
+        ]
+      }
+    },
+    {
+      "id": "square-range-1",
+      "family": "square-range",
+      "fault": true,
+      "budget": 8,
+      "v4": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2683,
+          4333
+        ]
+      }
+    },
+    {
+      "id": "square-range-1",
+      "family": "square-range",
+      "fault": true,
+      "budget": 16,
+      "v4": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2683,
+          4333
+        ]
+      }
+    },
+    {
+      "id": "product-1",
+      "family": "product",
+      "fault": true,
+      "budget": 4,
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2683,
+          4334
+        ]
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2683,
+          4334
+        ]
+      }
+    },
+    {
+      "id": "product-1",
+      "family": "product",
+      "fault": true,
+      "budget": 8,
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2683,
+          4334
+        ]
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2683,
+          4334
+        ]
+      }
+    },
+    {
+      "id": "product-1",
+      "family": "product",
+      "fault": true,
+      "budget": 16,
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2683,
+          4334
+        ]
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2683,
+          4334
+        ]
+      }
+    },
+    {
+      "id": "cube-control-1",
+      "family": "cube-control",
+      "fault": true,
+      "budget": 4,
+      "v4": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v5": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      }
+    },
+    {
+      "id": "cube-control-1",
+      "family": "cube-control",
+      "fault": true,
+      "budget": 8,
+      "v4": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v5": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      }
+    },
+    {
+      "id": "cube-control-1",
+      "family": "cube-control",
+      "fault": true,
+      "budget": 16,
+      "v4": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v5": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      }
+    },
+    {
+      "id": "amount-square-2",
+      "family": "amount-square",
+      "fault": true,
+      "budget": 4,
+      "v4": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7777,
+          7902
+        ]
+      }
+    },
+    {
+      "id": "amount-square-2",
+      "family": "amount-square",
+      "fault": true,
+      "budget": 8,
+      "v4": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7777,
+          7902
+        ]
+      }
+    },
+    {
+      "id": "amount-square-2",
+      "family": "amount-square",
+      "fault": true,
+      "budget": 16,
+      "v4": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7777,
+          7902
+        ]
+      }
+    },
+    {
+      "id": "discount-square-2",
+      "family": "discount-square",
+      "fault": true,
+      "budget": 4,
+      "v4": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7777,
+          7902
+        ]
+      }
+    },
+    {
+      "id": "discount-square-2",
+      "family": "discount-square",
+      "fault": true,
+      "budget": 8,
+      "v4": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7777,
+          7902
+        ]
+      }
+    },
+    {
+      "id": "discount-square-2",
+      "family": "discount-square",
+      "fault": true,
+      "budget": 16,
+      "v4": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7777,
+          7902
+        ]
+      }
+    },
+    {
+      "id": "square-range-2",
+      "family": "square-range",
+      "fault": true,
+      "budget": 4,
+      "v4": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7777,
+          7901
+        ]
+      }
+    },
+    {
+      "id": "square-range-2",
+      "family": "square-range",
+      "fault": true,
+      "budget": 8,
+      "v4": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7777,
+          7901
+        ]
+      }
+    },
+    {
+      "id": "square-range-2",
+      "family": "square-range",
+      "fault": true,
+      "budget": 16,
+      "v4": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7777,
+          7901
+        ]
+      }
+    },
+    {
+      "id": "product-2",
+      "family": "product",
+      "fault": true,
+      "budget": 4,
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7777,
+          7902
+        ]
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7777,
+          7902
+        ]
+      }
+    },
+    {
+      "id": "product-2",
+      "family": "product",
+      "fault": true,
+      "budget": 8,
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7777,
+          7902
+        ]
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7777,
+          7902
+        ]
+      }
+    },
+    {
+      "id": "product-2",
+      "family": "product",
+      "fault": true,
+      "budget": 16,
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7777,
+          7902
+        ]
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7777,
+          7902
+        ]
+      }
+    },
+    {
+      "id": "cube-control-2",
+      "family": "cube-control",
+      "fault": true,
+      "budget": 4,
+      "v4": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v5": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      }
+    },
+    {
+      "id": "cube-control-2",
+      "family": "cube-control",
+      "fault": true,
+      "budget": 8,
+      "v4": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v5": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      }
+    },
+    {
+      "id": "cube-control-2",
+      "family": "cube-control",
+      "fault": true,
+      "budget": 16,
+      "v4": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v5": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      }
+    },
+    {
+      "id": "amount-square-3",
+      "family": "amount-square",
+      "fault": true,
+      "budget": 4,
+      "v4": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4761,
+          7224
+        ]
+      }
+    },
+    {
+      "id": "amount-square-3",
+      "family": "amount-square",
+      "fault": true,
+      "budget": 8,
+      "v4": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4761,
+          7224
+        ]
+      }
+    },
+    {
+      "id": "amount-square-3",
+      "family": "amount-square",
+      "fault": true,
+      "budget": 16,
+      "v4": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4761,
+          7224
+        ]
+      }
+    },
+    {
+      "id": "discount-square-3",
+      "family": "discount-square",
+      "fault": true,
+      "budget": 4,
+      "v4": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4761,
+          7224
+        ]
+      }
+    },
+    {
+      "id": "discount-square-3",
+      "family": "discount-square",
+      "fault": true,
+      "budget": 8,
+      "v4": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4761,
+          7224
+        ]
+      }
+    },
+    {
+      "id": "discount-square-3",
+      "family": "discount-square",
+      "fault": true,
+      "budget": 16,
+      "v4": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4761,
+          7224
+        ]
+      }
+    },
+    {
+      "id": "square-range-3",
+      "family": "square-range",
+      "fault": true,
+      "budget": 4,
+      "v4": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4761,
+          7223
+        ]
+      }
+    },
+    {
+      "id": "square-range-3",
+      "family": "square-range",
+      "fault": true,
+      "budget": 8,
+      "v4": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4761,
+          7223
+        ]
+      }
+    },
+    {
+      "id": "square-range-3",
+      "family": "square-range",
+      "fault": true,
+      "budget": 16,
+      "v4": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4761,
+          7223
+        ]
+      }
+    },
+    {
+      "id": "product-3",
+      "family": "product",
+      "fault": true,
+      "budget": 4,
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4761,
+          7224
+        ]
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4761,
+          7224
+        ]
+      }
+    },
+    {
+      "id": "product-3",
+      "family": "product",
+      "fault": true,
+      "budget": 8,
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4761,
+          7224
+        ]
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4761,
+          7224
+        ]
+      }
+    },
+    {
+      "id": "product-3",
+      "family": "product",
+      "fault": true,
+      "budget": 16,
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4761,
+          7224
+        ]
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4761,
+          7224
+        ]
+      }
+    },
+    {
+      "id": "cube-control-3",
+      "family": "cube-control",
+      "fault": true,
+      "budget": 4,
+      "v4": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v5": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      }
+    },
+    {
+      "id": "cube-control-3",
+      "family": "cube-control",
+      "fault": true,
+      "budget": 8,
+      "v4": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v5": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      }
+    },
+    {
+      "id": "cube-control-3",
+      "family": "cube-control",
+      "fault": true,
+      "budget": 16,
+      "v4": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v5": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      }
+    },
+    {
+      "id": "amount-square-4",
+      "family": "amount-square",
+      "fault": true,
+      "budget": 4,
+      "v4": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2285,
+          8160
+        ]
+      }
+    },
+    {
+      "id": "amount-square-4",
+      "family": "amount-square",
+      "fault": true,
+      "budget": 8,
+      "v4": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2285,
+          8160
+        ]
+      }
+    },
+    {
+      "id": "amount-square-4",
+      "family": "amount-square",
+      "fault": true,
+      "budget": 16,
+      "v4": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2285,
+          8160
+        ]
+      }
+    },
+    {
+      "id": "discount-square-4",
+      "family": "discount-square",
+      "fault": true,
+      "budget": 4,
+      "v4": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2285,
+          8160
+        ]
+      }
+    },
+    {
+      "id": "discount-square-4",
+      "family": "discount-square",
+      "fault": true,
+      "budget": 8,
+      "v4": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2285,
+          8160
+        ]
+      }
+    },
+    {
+      "id": "discount-square-4",
+      "family": "discount-square",
+      "fault": true,
+      "budget": 16,
+      "v4": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2285,
+          8160
+        ]
+      }
+    },
+    {
+      "id": "square-range-4",
+      "family": "square-range",
+      "fault": true,
+      "budget": 4,
+      "v4": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2285,
+          8159
+        ]
+      }
+    },
+    {
+      "id": "square-range-4",
+      "family": "square-range",
+      "fault": true,
+      "budget": 8,
+      "v4": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2285,
+          8159
+        ]
+      }
+    },
+    {
+      "id": "square-range-4",
+      "family": "square-range",
+      "fault": true,
+      "budget": 16,
+      "v4": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2285,
+          8159
+        ]
+      }
+    },
+    {
+      "id": "product-4",
+      "family": "product",
+      "fault": true,
+      "budget": 4,
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2285,
+          8160
+        ]
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2285,
+          8160
+        ]
+      }
+    },
+    {
+      "id": "product-4",
+      "family": "product",
+      "fault": true,
+      "budget": 8,
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2285,
+          8160
+        ]
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2285,
+          8160
+        ]
+      }
+    },
+    {
+      "id": "product-4",
+      "family": "product",
+      "fault": true,
+      "budget": 16,
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2285,
+          8160
+        ]
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2285,
+          8160
+        ]
+      }
+    },
+    {
+      "id": "cube-control-4",
+      "family": "cube-control",
+      "fault": true,
+      "budget": 4,
+      "v4": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v5": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      }
+    },
+    {
+      "id": "cube-control-4",
+      "family": "cube-control",
+      "fault": true,
+      "budget": 8,
+      "v4": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v5": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      }
+    },
+    {
+      "id": "cube-control-4",
+      "family": "cube-control",
+      "fault": true,
+      "budget": 16,
+      "v4": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v5": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      }
+    },
+    {
+      "id": "amount-square-5",
+      "family": "amount-square",
+      "fault": true,
+      "budget": 4,
+      "v4": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3199,
+          2431
+        ]
+      }
+    },
+    {
+      "id": "amount-square-5",
+      "family": "amount-square",
+      "fault": true,
+      "budget": 8,
+      "v4": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3199,
+          2431
+        ]
+      }
+    },
+    {
+      "id": "amount-square-5",
+      "family": "amount-square",
+      "fault": true,
+      "budget": 16,
+      "v4": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3199,
+          2431
+        ]
+      }
+    },
+    {
+      "id": "discount-square-5",
+      "family": "discount-square",
+      "fault": true,
+      "budget": 4,
+      "v4": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3199,
+          2431
+        ]
+      }
+    },
+    {
+      "id": "discount-square-5",
+      "family": "discount-square",
+      "fault": true,
+      "budget": 8,
+      "v4": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3199,
+          2431
+        ]
+      }
+    },
+    {
+      "id": "discount-square-5",
+      "family": "discount-square",
+      "fault": true,
+      "budget": 16,
+      "v4": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3199,
+          2431
+        ]
+      }
+    },
+    {
+      "id": "square-range-5",
+      "family": "square-range",
+      "fault": true,
+      "budget": 4,
+      "v4": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3199,
+          2430
+        ]
+      }
+    },
+    {
+      "id": "square-range-5",
+      "family": "square-range",
+      "fault": true,
+      "budget": 8,
+      "v4": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3199,
+          2430
+        ]
+      }
+    },
+    {
+      "id": "square-range-5",
+      "family": "square-range",
+      "fault": true,
+      "budget": 16,
+      "v4": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3199,
+          2430
+        ]
+      }
+    },
+    {
+      "id": "product-5",
+      "family": "product",
+      "fault": true,
+      "budget": 4,
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3199,
+          2431
+        ]
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3199,
+          2431
+        ]
+      }
+    },
+    {
+      "id": "product-5",
+      "family": "product",
+      "fault": true,
+      "budget": 8,
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3199,
+          2431
+        ]
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3199,
+          2431
+        ]
+      }
+    },
+    {
+      "id": "product-5",
+      "family": "product",
+      "fault": true,
+      "budget": 16,
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3199,
+          2431
+        ]
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3199,
+          2431
+        ]
+      }
+    },
+    {
+      "id": "cube-control-5",
+      "family": "cube-control",
+      "fault": true,
+      "budget": 4,
+      "v4": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v5": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      }
+    },
+    {
+      "id": "cube-control-5",
+      "family": "cube-control",
+      "fault": true,
+      "budget": 8,
+      "v4": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v5": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      }
+    },
+    {
+      "id": "cube-control-5",
+      "family": "cube-control",
+      "fault": true,
+      "budget": 16,
+      "v4": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v5": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      }
+    },
+    {
+      "id": "amount-square-6",
+      "family": "amount-square",
+      "fault": true,
+      "budget": 4,
+      "v4": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          929,
+          3657
+        ]
+      }
+    },
+    {
+      "id": "amount-square-6",
+      "family": "amount-square",
+      "fault": true,
+      "budget": 8,
+      "v4": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          929,
+          3657
+        ]
+      }
+    },
+    {
+      "id": "amount-square-6",
+      "family": "amount-square",
+      "fault": true,
+      "budget": 16,
+      "v4": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          929,
+          3657
+        ]
+      }
+    },
+    {
+      "id": "discount-square-6",
+      "family": "discount-square",
+      "fault": true,
+      "budget": 4,
+      "v4": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          929,
+          3657
+        ]
+      }
+    },
+    {
+      "id": "discount-square-6",
+      "family": "discount-square",
+      "fault": true,
+      "budget": 8,
+      "v4": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          929,
+          3657
+        ]
+      }
+    },
+    {
+      "id": "discount-square-6",
+      "family": "discount-square",
+      "fault": true,
+      "budget": 16,
+      "v4": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          929,
+          3657
+        ]
+      }
+    },
+    {
+      "id": "square-range-6",
+      "family": "square-range",
+      "fault": true,
+      "budget": 4,
+      "v4": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          929,
+          3656
+        ]
+      }
+    },
+    {
+      "id": "square-range-6",
+      "family": "square-range",
+      "fault": true,
+      "budget": 8,
+      "v4": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          929,
+          3656
+        ]
+      }
+    },
+    {
+      "id": "square-range-6",
+      "family": "square-range",
+      "fault": true,
+      "budget": 16,
+      "v4": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          929,
+          3656
+        ]
+      }
+    },
+    {
+      "id": "product-6",
+      "family": "product",
+      "fault": true,
+      "budget": 4,
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          929,
+          3657
+        ]
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          929,
+          3657
+        ]
+      }
+    },
+    {
+      "id": "product-6",
+      "family": "product",
+      "fault": true,
+      "budget": 8,
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          929,
+          3657
+        ]
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          929,
+          3657
+        ]
+      }
+    },
+    {
+      "id": "product-6",
+      "family": "product",
+      "fault": true,
+      "budget": 16,
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          929,
+          3657
+        ]
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          929,
+          3657
+        ]
+      }
+    },
+    {
+      "id": "cube-control-6",
+      "family": "cube-control",
+      "fault": true,
+      "budget": 4,
+      "v4": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v5": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      }
+    },
+    {
+      "id": "cube-control-6",
+      "family": "cube-control",
+      "fault": true,
+      "budget": 8,
+      "v4": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v5": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      }
+    },
+    {
+      "id": "cube-control-6",
+      "family": "cube-control",
+      "fault": true,
+      "budget": 16,
+      "v4": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v5": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      }
+    },
+    {
+      "id": "amount-square-7",
+      "family": "amount-square",
+      "fault": true,
+      "budget": 4,
+      "v4": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4247,
+          1399
+        ]
+      }
+    },
+    {
+      "id": "amount-square-7",
+      "family": "amount-square",
+      "fault": true,
+      "budget": 8,
+      "v4": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4247,
+          1399
+        ]
+      }
+    },
+    {
+      "id": "amount-square-7",
+      "family": "amount-square",
+      "fault": true,
+      "budget": 16,
+      "v4": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4247,
+          1399
+        ]
+      }
+    },
+    {
+      "id": "discount-square-7",
+      "family": "discount-square",
+      "fault": true,
+      "budget": 4,
+      "v4": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4247,
+          1399
+        ]
+      }
+    },
+    {
+      "id": "discount-square-7",
+      "family": "discount-square",
+      "fault": true,
+      "budget": 8,
+      "v4": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4247,
+          1399
+        ]
+      }
+    },
+    {
+      "id": "discount-square-7",
+      "family": "discount-square",
+      "fault": true,
+      "budget": 16,
+      "v4": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4247,
+          1399
+        ]
+      }
+    },
+    {
+      "id": "square-range-7",
+      "family": "square-range",
+      "fault": true,
+      "budget": 4,
+      "v4": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4247,
+          1398
+        ]
+      }
+    },
+    {
+      "id": "square-range-7",
+      "family": "square-range",
+      "fault": true,
+      "budget": 8,
+      "v4": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4247,
+          1398
+        ]
+      }
+    },
+    {
+      "id": "square-range-7",
+      "family": "square-range",
+      "fault": true,
+      "budget": 16,
+      "v4": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4247,
+          1398
+        ]
+      }
+    },
+    {
+      "id": "product-7",
+      "family": "product",
+      "fault": true,
+      "budget": 4,
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4247,
+          1399
+        ]
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4247,
+          1399
+        ]
+      }
+    },
+    {
+      "id": "product-7",
+      "family": "product",
+      "fault": true,
+      "budget": 8,
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4247,
+          1399
+        ]
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4247,
+          1399
+        ]
+      }
+    },
+    {
+      "id": "product-7",
+      "family": "product",
+      "fault": true,
+      "budget": 16,
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4247,
+          1399
+        ]
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4247,
+          1399
+        ]
+      }
+    },
+    {
+      "id": "cube-control-7",
+      "family": "cube-control",
+      "fault": true,
+      "budget": 4,
+      "v4": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v5": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      }
+    },
+    {
+      "id": "cube-control-7",
+      "family": "cube-control",
+      "fault": true,
+      "budget": 8,
+      "v4": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v5": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      }
+    },
+    {
+      "id": "cube-control-7",
+      "family": "cube-control",
+      "fault": true,
+      "budget": 16,
+      "v4": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v5": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      }
+    },
+    {
+      "id": "amount-square-8",
+      "family": "amount-square",
+      "fault": true,
+      "budget": 4,
+      "v4": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4651,
+          4650
+        ]
+      }
+    },
+    {
+      "id": "amount-square-8",
+      "family": "amount-square",
+      "fault": true,
+      "budget": 8,
+      "v4": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4651,
+          4650
+        ]
+      }
+    },
+    {
+      "id": "amount-square-8",
+      "family": "amount-square",
+      "fault": true,
+      "budget": 16,
+      "v4": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4651,
+          4650
+        ]
+      }
+    },
+    {
+      "id": "discount-square-8",
+      "family": "discount-square",
+      "fault": true,
+      "budget": 4,
+      "v4": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4651,
+          4650
+        ]
+      }
+    },
+    {
+      "id": "discount-square-8",
+      "family": "discount-square",
+      "fault": true,
+      "budget": 8,
+      "v4": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4651,
+          4650
+        ]
+      }
+    },
+    {
+      "id": "discount-square-8",
+      "family": "discount-square",
+      "fault": true,
+      "budget": 16,
+      "v4": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4651,
+          4650
+        ]
+      }
+    },
+    {
+      "id": "square-range-8",
+      "family": "square-range",
+      "fault": true,
+      "budget": 4,
+      "v4": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4651,
+          4649
+        ]
+      }
+    },
+    {
+      "id": "square-range-8",
+      "family": "square-range",
+      "fault": true,
+      "budget": 8,
+      "v4": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4651,
+          4649
+        ]
+      }
+    },
+    {
+      "id": "square-range-8",
+      "family": "square-range",
+      "fault": true,
+      "budget": 16,
+      "v4": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4651,
+          4649
+        ]
+      }
+    },
+    {
+      "id": "product-8",
+      "family": "product",
+      "fault": true,
+      "budget": 4,
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4651,
+          4650
+        ]
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4651,
+          4650
+        ]
+      }
+    },
+    {
+      "id": "product-8",
+      "family": "product",
+      "fault": true,
+      "budget": 8,
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4651,
+          4650
+        ]
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4651,
+          4650
+        ]
+      }
+    },
+    {
+      "id": "product-8",
+      "family": "product",
+      "fault": true,
+      "budget": 16,
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4651,
+          4650
+        ]
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4651,
+          4650
+        ]
+      }
+    },
+    {
+      "id": "cube-control-8",
+      "family": "cube-control",
+      "fault": true,
+      "budget": 4,
+      "v4": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v5": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      }
+    },
+    {
+      "id": "cube-control-8",
+      "family": "cube-control",
+      "fault": true,
+      "budget": 8,
+      "v4": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v5": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      }
+    },
+    {
+      "id": "cube-control-8",
+      "family": "cube-control",
+      "fault": true,
+      "budget": 16,
+      "v4": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v5": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      }
+    },
+    {
+      "id": "amount-square-9",
+      "family": "amount-square",
+      "fault": true,
+      "budget": 4,
+      "v4": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2737,
+          2553
+        ]
+      }
+    },
+    {
+      "id": "amount-square-9",
+      "family": "amount-square",
+      "fault": true,
+      "budget": 8,
+      "v4": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2737,
+          2553
+        ]
+      }
+    },
+    {
+      "id": "amount-square-9",
+      "family": "amount-square",
+      "fault": true,
+      "budget": 16,
+      "v4": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2737,
+          2553
+        ]
+      }
+    },
+    {
+      "id": "discount-square-9",
+      "family": "discount-square",
+      "fault": true,
+      "budget": 4,
+      "v4": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2737,
+          2553
+        ]
+      }
+    },
+    {
+      "id": "discount-square-9",
+      "family": "discount-square",
+      "fault": true,
+      "budget": 8,
+      "v4": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2737,
+          2553
+        ]
+      }
+    },
+    {
+      "id": "discount-square-9",
+      "family": "discount-square",
+      "fault": true,
+      "budget": 16,
+      "v4": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2737,
+          2553
+        ]
+      }
+    },
+    {
+      "id": "square-range-9",
+      "family": "square-range",
+      "fault": true,
+      "budget": 4,
+      "v4": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2737,
+          2552
+        ]
+      }
+    },
+    {
+      "id": "square-range-9",
+      "family": "square-range",
+      "fault": true,
+      "budget": 8,
+      "v4": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2737,
+          2552
+        ]
+      }
+    },
+    {
+      "id": "square-range-9",
+      "family": "square-range",
+      "fault": true,
+      "budget": 16,
+      "v4": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2737,
+          2552
+        ]
+      }
+    },
+    {
+      "id": "product-9",
+      "family": "product",
+      "fault": true,
+      "budget": 4,
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2737,
+          2553
+        ]
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2737,
+          2553
+        ]
+      }
+    },
+    {
+      "id": "product-9",
+      "family": "product",
+      "fault": true,
+      "budget": 8,
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2737,
+          2553
+        ]
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2737,
+          2553
+        ]
+      }
+    },
+    {
+      "id": "product-9",
+      "family": "product",
+      "fault": true,
+      "budget": 16,
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2737,
+          2553
+        ]
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2737,
+          2553
+        ]
+      }
+    },
+    {
+      "id": "cube-control-9",
+      "family": "cube-control",
+      "fault": true,
+      "budget": 4,
+      "v4": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v5": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      }
+    },
+    {
+      "id": "cube-control-9",
+      "family": "cube-control",
+      "fault": true,
+      "budget": 8,
+      "v4": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v5": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      }
+    },
+    {
+      "id": "cube-control-9",
+      "family": "cube-control",
+      "fault": true,
+      "budget": 16,
+      "v4": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v5": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      }
+    },
+    {
+      "id": "amount-square-10",
+      "family": "amount-square",
+      "fault": true,
+      "budget": 4,
+      "v4": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          5783,
+          1501
+        ]
+      }
+    },
+    {
+      "id": "amount-square-10",
+      "family": "amount-square",
+      "fault": true,
+      "budget": 8,
+      "v4": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          5783,
+          1501
+        ]
+      }
+    },
+    {
+      "id": "amount-square-10",
+      "family": "amount-square",
+      "fault": true,
+      "budget": 16,
+      "v4": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          5783,
+          1501
+        ]
+      }
+    },
+    {
+      "id": "discount-square-10",
+      "family": "discount-square",
+      "fault": true,
+      "budget": 4,
+      "v4": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          5783,
+          1501
+        ]
+      }
+    },
+    {
+      "id": "discount-square-10",
+      "family": "discount-square",
+      "fault": true,
+      "budget": 8,
+      "v4": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          5783,
+          1501
+        ]
+      }
+    },
+    {
+      "id": "discount-square-10",
+      "family": "discount-square",
+      "fault": true,
+      "budget": 16,
+      "v4": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          5783,
+          1501
+        ]
+      }
+    },
+    {
+      "id": "square-range-10",
+      "family": "square-range",
+      "fault": true,
+      "budget": 4,
+      "v4": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          5783,
+          1500
+        ]
+      }
+    },
+    {
+      "id": "square-range-10",
+      "family": "square-range",
+      "fault": true,
+      "budget": 8,
+      "v4": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          5783,
+          1500
+        ]
+      }
+    },
+    {
+      "id": "square-range-10",
+      "family": "square-range",
+      "fault": true,
+      "budget": 16,
+      "v4": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          5783,
+          1500
+        ]
+      }
+    },
+    {
+      "id": "product-10",
+      "family": "product",
+      "fault": true,
+      "budget": 4,
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          5783,
+          1501
+        ]
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          5783,
+          1501
+        ]
+      }
+    },
+    {
+      "id": "product-10",
+      "family": "product",
+      "fault": true,
+      "budget": 8,
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          5783,
+          1501
+        ]
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          5783,
+          1501
+        ]
+      }
+    },
+    {
+      "id": "product-10",
+      "family": "product",
+      "fault": true,
+      "budget": 16,
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          5783,
+          1501
+        ]
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          5783,
+          1501
+        ]
+      }
+    },
+    {
+      "id": "cube-control-10",
+      "family": "cube-control",
+      "fault": true,
+      "budget": 4,
+      "v4": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v5": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      }
+    },
+    {
+      "id": "cube-control-10",
+      "family": "cube-control",
+      "fault": true,
+      "budget": 8,
+      "v4": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v5": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      }
+    },
+    {
+      "id": "cube-control-10",
+      "family": "cube-control",
+      "fault": true,
+      "budget": 16,
+      "v4": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v5": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      }
+    },
+    {
+      "id": "amount-square-11",
+      "family": "amount-square",
+      "fault": true,
+      "budget": 4,
+      "v4": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3742,
+          1785
+        ]
+      }
+    },
+    {
+      "id": "amount-square-11",
+      "family": "amount-square",
+      "fault": true,
+      "budget": 8,
+      "v4": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3742,
+          1785
+        ]
+      }
+    },
+    {
+      "id": "amount-square-11",
+      "family": "amount-square",
+      "fault": true,
+      "budget": 16,
+      "v4": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3742,
+          1785
+        ]
+      }
+    },
+    {
+      "id": "discount-square-11",
+      "family": "discount-square",
+      "fault": true,
+      "budget": 4,
+      "v4": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3742,
+          1785
+        ]
+      }
+    },
+    {
+      "id": "discount-square-11",
+      "family": "discount-square",
+      "fault": true,
+      "budget": 8,
+      "v4": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3742,
+          1785
+        ]
+      }
+    },
+    {
+      "id": "discount-square-11",
+      "family": "discount-square",
+      "fault": true,
+      "budget": 16,
+      "v4": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3742,
+          1785
+        ]
+      }
+    },
+    {
+      "id": "square-range-11",
+      "family": "square-range",
+      "fault": true,
+      "budget": 4,
+      "v4": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3742,
+          1784
+        ]
+      }
+    },
+    {
+      "id": "square-range-11",
+      "family": "square-range",
+      "fault": true,
+      "budget": 8,
+      "v4": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3742,
+          1784
+        ]
+      }
+    },
+    {
+      "id": "square-range-11",
+      "family": "square-range",
+      "fault": true,
+      "budget": 16,
+      "v4": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3742,
+          1784
+        ]
+      }
+    },
+    {
+      "id": "product-11",
+      "family": "product",
+      "fault": true,
+      "budget": 4,
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3742,
+          1785
+        ]
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3742,
+          1785
+        ]
+      }
+    },
+    {
+      "id": "product-11",
+      "family": "product",
+      "fault": true,
+      "budget": 8,
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3742,
+          1785
+        ]
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3742,
+          1785
+        ]
+      }
+    },
+    {
+      "id": "product-11",
+      "family": "product",
+      "fault": true,
+      "budget": 16,
+      "v4": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3742,
+          1785
+        ]
+      },
+      "v5": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3742,
+          1785
+        ]
+      }
+    },
+    {
+      "id": "cube-control-11",
+      "family": "cube-control",
+      "fault": true,
+      "budget": 4,
+      "v4": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "v5": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      }
+    },
+    {
+      "id": "cube-control-11",
+      "family": "cube-control",
+      "fault": true,
+      "budget": 8,
+      "v4": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "v5": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      }
+    },
+    {
+      "id": "cube-control-11",
+      "family": "cube-control",
+      "fault": true,
+      "budget": 16,
+      "v4": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "v5": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "scope": "Seeded synthetic deterministic functions. Planning optimizes a finite hypothesis set, not arbitrary faults.",
+  "seed": 730125,
+  "cases": 1440,
+  "strategies": {
+    "active": {
+      "calls": 9045,
+      "steps": 1845,
+      "falsePasses": 186,
+      "falseAlarms": 0,
+      "repairs": 720
+    },
+    "fixed": {
+      "calls": 9720,
+      "steps": 1800,
+      "falsePasses": 186,
+      "falseAlarms": 0,
+      "repairs": 720
+    },
+    "planned": {
+      "calls": 9045,
+      "steps": 2025,
+      "falsePasses": 186,
+      "falseAlarms": 0,
+      "repairs": 720
+    }
+  },
+  "plannedStatusDifferences": 0,
+  "plannedMoreCalls": 0,
+  "plannedFewerCalls": 0
+}

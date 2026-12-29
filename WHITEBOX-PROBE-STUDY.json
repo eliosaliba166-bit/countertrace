@@ -1,0 +1,5249 @@
+{
+  "scope": "SQL-aware static predicate boundary extraction versus a black-box agent on authored SQLite expressions. The retrospective cohort was inspected previously. New-authored cases are still synthetic and not independent incidents. Static extraction cannot solve arbitrary predicates.",
+  "freezeSha256": "f6467d55c1cb5518e5162ac8a89ff68ff7d690015e0d6f908c46cfc41c62e059",
+  "summary": [
+    {
+      "cohort": "retrospective",
+      "budget": 4,
+      "faults": 42,
+      "whitebox": {
+        "detected": 36,
+        "calls": 69
+      },
+      "audited": {
+        "detected": 30,
+        "calls": 82
+      },
+      "falseAlarms": 0
+    },
+    {
+      "cohort": "retrospective",
+      "budget": 8,
+      "faults": 42,
+      "whitebox": {
+        "detected": 42,
+        "calls": 75
+      },
+      "audited": {
+        "detected": 30,
+        "calls": 130
+      },
+      "falseAlarms": 0
+    },
+    {
+      "cohort": "retrospective",
+      "budget": 16,
+      "faults": 42,
+      "whitebox": {
+        "detected": 42,
+        "calls": 75
+      },
+      "audited": {
+        "detected": 30,
+        "calls": 226
+      },
+      "falseAlarms": 0
+    },
+    {
+      "cohort": "new-authored",
+      "budget": 4,
+      "faults": 30,
+      "whitebox": {
+        "detected": 12,
+        "calls": 88
+      },
+      "audited": {
+        "detected": 6,
+        "calls": 115
+      },
+      "falseAlarms": 0
+    },
+    {
+      "cohort": "new-authored",
+      "budget": 8,
+      "faults": 30,
+      "whitebox": {
+        "detected": 19,
+        "calls": 143
+      },
+      "audited": {
+        "detected": 6,
+        "calls": 215
+      },
+      "falseAlarms": 0
+    },
+    {
+      "cohort": "new-authored",
+      "budget": 16,
+      "faults": 30,
+      "whitebox": {
+        "detected": 19,
+        "calls": 239
+      },
+      "audited": {
+        "detected": 6,
+        "calls": 415
+      },
+      "falseAlarms": 0
+    }
+  ],
+  "rows": [
+    {
+      "cohort": "retrospective",
+      "id": "joint-gate-1",
+      "fault": true,
+      "budget": 4,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          1200,
+          900
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundaries": {
+        "a": [
+          1200
+        ],
+        "d": [
+          900
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "joint-gate-1",
+      "fault": true,
+      "budget": 8,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          1200,
+          900
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundaries": {
+        "a": [
+          1200
+        ],
+        "d": [
+          900
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "joint-gate-1",
+      "fault": true,
+      "budget": 16,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          1200,
+          900
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundaries": {
+        "a": [
+          1200
+        ],
+        "d": [
+          900
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "discount-band-1",
+      "fault": true,
+      "budget": 4,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          10000,
+          900
+        ]
+      },
+      "audited": {
+        "detected": false,
+        "calls": 4
+      },
+      "boundaries": {
+        "a": [],
+        "d": [
+          900,
+          1000
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "discount-band-1",
+      "fault": true,
+      "budget": 8,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          10000,
+          900
+        ]
+      },
+      "audited": {
+        "detected": false,
+        "calls": 8
+      },
+      "boundaries": {
+        "a": [],
+        "d": [
+          900,
+          1000
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "discount-band-1",
+      "fault": true,
+      "budget": 16,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          10000,
+          900
+        ]
+      },
+      "audited": {
+        "detected": false,
+        "calls": 16
+      },
+      "boundaries": {
+        "a": [],
+        "d": [
+          900,
+          1000
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "minimum-net-1",
+      "fault": true,
+      "budget": 4,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          10000,
+          10000
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 2
+      },
+      "boundaries": {
+        "a": [],
+        "d": []
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "minimum-net-1",
+      "fault": true,
+      "budget": 8,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          10000,
+          10000
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 2
+      },
+      "boundaries": {
+        "a": [],
+        "d": []
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "minimum-net-1",
+      "fault": true,
+      "budget": 16,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          10000,
+          10000
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 2
+      },
+      "boundaries": {
+        "a": [],
+        "d": []
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "round-discount-1",
+      "fault": true,
+      "budget": 4,
+      "whitebox": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundaries": {
+        "a": [],
+        "d": []
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "round-discount-1",
+      "fault": true,
+      "budget": 8,
+      "whitebox": {
+        "detected": true,
+        "calls": 5,
+        "witness": [
+          9999,
+          9999
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundaries": {
+        "a": [],
+        "d": []
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "round-discount-1",
+      "fault": true,
+      "budget": 16,
+      "whitebox": {
+        "detected": true,
+        "calls": 5,
+        "witness": [
+          9999,
+          9999
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundaries": {
+        "a": [],
+        "d": []
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "amount-cap-1",
+      "fault": true,
+      "budget": 4,
+      "whitebox": {
+        "detected": true,
+        "calls": 2,
+        "witness": [
+          10000,
+          9999
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundaries": {
+        "a": [],
+        "d": []
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "amount-cap-1",
+      "fault": true,
+      "budget": 8,
+      "whitebox": {
+        "detected": true,
+        "calls": 2,
+        "witness": [
+          10000,
+          9999
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundaries": {
+        "a": [],
+        "d": []
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "amount-cap-1",
+      "fault": true,
+      "budget": 16,
+      "whitebox": {
+        "detected": true,
+        "calls": 2,
+        "witness": [
+          10000,
+          9999
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundaries": {
+        "a": [],
+        "d": []
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "quantized-discount-1",
+      "fault": true,
+      "budget": 4,
+      "whitebox": {
+        "detected": true,
+        "calls": 2,
+        "witness": [
+          10000,
+          9999
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundaries": {
+        "a": [],
+        "d": []
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "quantized-discount-1",
+      "fault": true,
+      "budget": 8,
+      "whitebox": {
+        "detected": true,
+        "calls": 2,
+        "witness": [
+          10000,
+          9999
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundaries": {
+        "a": [],
+        "d": []
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "quantized-discount-1",
+      "fault": true,
+      "budget": 16,
+      "whitebox": {
+        "detected": true,
+        "calls": 2,
+        "witness": [
+          10000,
+          9999
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundaries": {
+        "a": [],
+        "d": []
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "single-pair-1",
+      "fault": true,
+      "budget": 4,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7113,
+          8137
+        ]
+      },
+      "audited": {
+        "detected": false,
+        "calls": 4
+      },
+      "boundaries": {
+        "a": [
+          7113
+        ],
+        "d": [
+          8137
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "single-pair-1",
+      "fault": true,
+      "budget": 8,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7113,
+          8137
+        ]
+      },
+      "audited": {
+        "detected": false,
+        "calls": 8
+      },
+      "boundaries": {
+        "a": [
+          7113
+        ],
+        "d": [
+          8137
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "single-pair-1",
+      "fault": true,
+      "budget": 16,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7113,
+          8137
+        ]
+      },
+      "audited": {
+        "detected": false,
+        "calls": 16
+      },
+      "boundaries": {
+        "a": [
+          7113
+        ],
+        "d": [
+          8137
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "joint-gate-2",
+      "fault": true,
+      "budget": 4,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          1900,
+          1500
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundaries": {
+        "a": [
+          1900
+        ],
+        "d": [
+          1500
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "joint-gate-2",
+      "fault": true,
+      "budget": 8,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          1900,
+          1500
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundaries": {
+        "a": [
+          1900
+        ],
+        "d": [
+          1500
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "joint-gate-2",
+      "fault": true,
+      "budget": 16,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          1900,
+          1500
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundaries": {
+        "a": [
+          1900
+        ],
+        "d": [
+          1500
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "discount-band-2",
+      "fault": true,
+      "budget": 4,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          10000,
+          1500
+        ]
+      },
+      "audited": {
+        "detected": false,
+        "calls": 4
+      },
+      "boundaries": {
+        "a": [],
+        "d": [
+          1500,
+          1600
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "discount-band-2",
+      "fault": true,
+      "budget": 8,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          10000,
+          1500
+        ]
+      },
+      "audited": {
+        "detected": false,
+        "calls": 8
+      },
+      "boundaries": {
+        "a": [],
+        "d": [
+          1500,
+          1600
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "discount-band-2",
+      "fault": true,
+      "budget": 16,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          10000,
+          1500
+        ]
+      },
+      "audited": {
+        "detected": false,
+        "calls": 16
+      },
+      "boundaries": {
+        "a": [],
+        "d": [
+          1500,
+          1600
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "minimum-net-2",
+      "fault": true,
+      "budget": 4,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          10000,
+          10000
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 2
+      },
+      "boundaries": {
+        "a": [],
+        "d": []
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "minimum-net-2",
+      "fault": true,
+      "budget": 8,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          10000,
+          10000
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 2
+      },
+      "boundaries": {
+        "a": [],
+        "d": []
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "minimum-net-2",
+      "fault": true,
+      "budget": 16,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          10000,
+          10000
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 2
+      },
+      "boundaries": {
+        "a": [],
+        "d": []
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "round-discount-2",
+      "fault": true,
+      "budget": 4,
+      "whitebox": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundaries": {
+        "a": [],
+        "d": []
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "round-discount-2",
+      "fault": true,
+      "budget": 8,
+      "whitebox": {
+        "detected": true,
+        "calls": 5,
+        "witness": [
+          9999,
+          9999
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundaries": {
+        "a": [],
+        "d": []
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "round-discount-2",
+      "fault": true,
+      "budget": 16,
+      "whitebox": {
+        "detected": true,
+        "calls": 5,
+        "witness": [
+          9999,
+          9999
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundaries": {
+        "a": [],
+        "d": []
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "amount-cap-2",
+      "fault": true,
+      "budget": 4,
+      "whitebox": {
+        "detected": true,
+        "calls": 2,
+        "witness": [
+          10000,
+          9999
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundaries": {
+        "a": [],
+        "d": []
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "amount-cap-2",
+      "fault": true,
+      "budget": 8,
+      "whitebox": {
+        "detected": true,
+        "calls": 2,
+        "witness": [
+          10000,
+          9999
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundaries": {
+        "a": [],
+        "d": []
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "amount-cap-2",
+      "fault": true,
+      "budget": 16,
+      "whitebox": {
+        "detected": true,
+        "calls": 2,
+        "witness": [
+          10000,
+          9999
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundaries": {
+        "a": [],
+        "d": []
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "quantized-discount-2",
+      "fault": true,
+      "budget": 4,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          10000,
+          10000
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundaries": {
+        "a": [],
+        "d": []
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "quantized-discount-2",
+      "fault": true,
+      "budget": 8,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          10000,
+          10000
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundaries": {
+        "a": [],
+        "d": []
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "quantized-discount-2",
+      "fault": true,
+      "budget": 16,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          10000,
+          10000
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundaries": {
+        "a": [],
+        "d": []
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "single-pair-2",
+      "fault": true,
+      "budget": 4,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7226,
+          8274
+        ]
+      },
+      "audited": {
+        "detected": false,
+        "calls": 4
+      },
+      "boundaries": {
+        "a": [
+          7226
+        ],
+        "d": [
+          8274
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "single-pair-2",
+      "fault": true,
+      "budget": 8,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7226,
+          8274
+        ]
+      },
+      "audited": {
+        "detected": false,
+        "calls": 8
+      },
+      "boundaries": {
+        "a": [
+          7226
+        ],
+        "d": [
+          8274
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "single-pair-2",
+      "fault": true,
+      "budget": 16,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7226,
+          8274
+        ]
+      },
+      "audited": {
+        "detected": false,
+        "calls": 16
+      },
+      "boundaries": {
+        "a": [
+          7226
+        ],
+        "d": [
+          8274
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "joint-gate-3",
+      "fault": true,
+      "budget": 4,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2600,
+          2100
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundaries": {
+        "a": [
+          2600
+        ],
+        "d": [
+          2100
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "joint-gate-3",
+      "fault": true,
+      "budget": 8,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2600,
+          2100
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundaries": {
+        "a": [
+          2600
+        ],
+        "d": [
+          2100
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "joint-gate-3",
+      "fault": true,
+      "budget": 16,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2600,
+          2100
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundaries": {
+        "a": [
+          2600
+        ],
+        "d": [
+          2100
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "discount-band-3",
+      "fault": true,
+      "budget": 4,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          10000,
+          2100
+        ]
+      },
+      "audited": {
+        "detected": false,
+        "calls": 4
+      },
+      "boundaries": {
+        "a": [],
+        "d": [
+          2100,
+          2200
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "discount-band-3",
+      "fault": true,
+      "budget": 8,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          10000,
+          2100
+        ]
+      },
+      "audited": {
+        "detected": false,
+        "calls": 8
+      },
+      "boundaries": {
+        "a": [],
+        "d": [
+          2100,
+          2200
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "discount-band-3",
+      "fault": true,
+      "budget": 16,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          10000,
+          2100
+        ]
+      },
+      "audited": {
+        "detected": false,
+        "calls": 16
+      },
+      "boundaries": {
+        "a": [],
+        "d": [
+          2100,
+          2200
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "minimum-net-3",
+      "fault": true,
+      "budget": 4,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          10000,
+          10000
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundaries": {
+        "a": [],
+        "d": []
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "minimum-net-3",
+      "fault": true,
+      "budget": 8,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          10000,
+          10000
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundaries": {
+        "a": [],
+        "d": []
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "minimum-net-3",
+      "fault": true,
+      "budget": 16,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          10000,
+          10000
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundaries": {
+        "a": [],
+        "d": []
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "round-discount-3",
+      "fault": true,
+      "budget": 4,
+      "whitebox": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundaries": {
+        "a": [],
+        "d": []
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "round-discount-3",
+      "fault": true,
+      "budget": 8,
+      "whitebox": {
+        "detected": true,
+        "calls": 5,
+        "witness": [
+          9999,
+          9999
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundaries": {
+        "a": [],
+        "d": []
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "round-discount-3",
+      "fault": true,
+      "budget": 16,
+      "whitebox": {
+        "detected": true,
+        "calls": 5,
+        "witness": [
+          9999,
+          9999
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundaries": {
+        "a": [],
+        "d": []
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "amount-cap-3",
+      "fault": true,
+      "budget": 4,
+      "whitebox": {
+        "detected": true,
+        "calls": 2,
+        "witness": [
+          10000,
+          9999
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundaries": {
+        "a": [],
+        "d": []
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "amount-cap-3",
+      "fault": true,
+      "budget": 8,
+      "whitebox": {
+        "detected": true,
+        "calls": 2,
+        "witness": [
+          10000,
+          9999
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundaries": {
+        "a": [],
+        "d": []
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "amount-cap-3",
+      "fault": true,
+      "budget": 16,
+      "whitebox": {
+        "detected": true,
+        "calls": 2,
+        "witness": [
+          10000,
+          9999
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundaries": {
+        "a": [],
+        "d": []
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "quantized-discount-3",
+      "fault": true,
+      "budget": 4,
+      "whitebox": {
+        "detected": true,
+        "calls": 2,
+        "witness": [
+          10000,
+          9999
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundaries": {
+        "a": [],
+        "d": []
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "quantized-discount-3",
+      "fault": true,
+      "budget": 8,
+      "whitebox": {
+        "detected": true,
+        "calls": 2,
+        "witness": [
+          10000,
+          9999
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundaries": {
+        "a": [],
+        "d": []
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "quantized-discount-3",
+      "fault": true,
+      "budget": 16,
+      "whitebox": {
+        "detected": true,
+        "calls": 2,
+        "witness": [
+          10000,
+          9999
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundaries": {
+        "a": [],
+        "d": []
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "single-pair-3",
+      "fault": true,
+      "budget": 4,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7339,
+          8411
+        ]
+      },
+      "audited": {
+        "detected": false,
+        "calls": 4
+      },
+      "boundaries": {
+        "a": [
+          7339
+        ],
+        "d": [
+          8411
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "single-pair-3",
+      "fault": true,
+      "budget": 8,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7339,
+          8411
+        ]
+      },
+      "audited": {
+        "detected": false,
+        "calls": 8
+      },
+      "boundaries": {
+        "a": [
+          7339
+        ],
+        "d": [
+          8411
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "single-pair-3",
+      "fault": true,
+      "budget": 16,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7339,
+          8411
+        ]
+      },
+      "audited": {
+        "detected": false,
+        "calls": 16
+      },
+      "boundaries": {
+        "a": [
+          7339
+        ],
+        "d": [
+          8411
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "joint-gate-4",
+      "fault": true,
+      "budget": 4,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3300,
+          2700
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundaries": {
+        "a": [
+          3300
+        ],
+        "d": [
+          2700
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "joint-gate-4",
+      "fault": true,
+      "budget": 8,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3300,
+          2700
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundaries": {
+        "a": [
+          3300
+        ],
+        "d": [
+          2700
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "joint-gate-4",
+      "fault": true,
+      "budget": 16,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3300,
+          2700
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundaries": {
+        "a": [
+          3300
+        ],
+        "d": [
+          2700
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "discount-band-4",
+      "fault": true,
+      "budget": 4,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          10000,
+          2700
+        ]
+      },
+      "audited": {
+        "detected": false,
+        "calls": 4
+      },
+      "boundaries": {
+        "a": [],
+        "d": [
+          2700,
+          2800
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "discount-band-4",
+      "fault": true,
+      "budget": 8,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          10000,
+          2700
+        ]
+      },
+      "audited": {
+        "detected": false,
+        "calls": 8
+      },
+      "boundaries": {
+        "a": [],
+        "d": [
+          2700,
+          2800
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "discount-band-4",
+      "fault": true,
+      "budget": 16,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          10000,
+          2700
+        ]
+      },
+      "audited": {
+        "detected": false,
+        "calls": 16
+      },
+      "boundaries": {
+        "a": [],
+        "d": [
+          2700,
+          2800
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "minimum-net-4",
+      "fault": true,
+      "budget": 4,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          10000,
+          10000
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundaries": {
+        "a": [],
+        "d": []
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "minimum-net-4",
+      "fault": true,
+      "budget": 8,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          10000,
+          10000
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundaries": {
+        "a": [],
+        "d": []
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "minimum-net-4",
+      "fault": true,
+      "budget": 16,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          10000,
+          10000
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundaries": {
+        "a": [],
+        "d": []
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "round-discount-4",
+      "fault": true,
+      "budget": 4,
+      "whitebox": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundaries": {
+        "a": [],
+        "d": []
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "round-discount-4",
+      "fault": true,
+      "budget": 8,
+      "whitebox": {
+        "detected": true,
+        "calls": 5,
+        "witness": [
+          9999,
+          9999
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundaries": {
+        "a": [],
+        "d": []
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "round-discount-4",
+      "fault": true,
+      "budget": 16,
+      "whitebox": {
+        "detected": true,
+        "calls": 5,
+        "witness": [
+          9999,
+          9999
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundaries": {
+        "a": [],
+        "d": []
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "amount-cap-4",
+      "fault": true,
+      "budget": 4,
+      "whitebox": {
+        "detected": true,
+        "calls": 2,
+        "witness": [
+          10000,
+          9999
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundaries": {
+        "a": [],
+        "d": []
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "amount-cap-4",
+      "fault": true,
+      "budget": 8,
+      "whitebox": {
+        "detected": true,
+        "calls": 2,
+        "witness": [
+          10000,
+          9999
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundaries": {
+        "a": [],
+        "d": []
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "amount-cap-4",
+      "fault": true,
+      "budget": 16,
+      "whitebox": {
+        "detected": true,
+        "calls": 2,
+        "witness": [
+          10000,
+          9999
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundaries": {
+        "a": [],
+        "d": []
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "quantized-discount-4",
+      "fault": true,
+      "budget": 4,
+      "whitebox": {
+        "detected": true,
+        "calls": 2,
+        "witness": [
+          10000,
+          9999
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundaries": {
+        "a": [],
+        "d": []
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "quantized-discount-4",
+      "fault": true,
+      "budget": 8,
+      "whitebox": {
+        "detected": true,
+        "calls": 2,
+        "witness": [
+          10000,
+          9999
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundaries": {
+        "a": [],
+        "d": []
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "quantized-discount-4",
+      "fault": true,
+      "budget": 16,
+      "whitebox": {
+        "detected": true,
+        "calls": 2,
+        "witness": [
+          10000,
+          9999
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundaries": {
+        "a": [],
+        "d": []
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "single-pair-4",
+      "fault": true,
+      "budget": 4,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7452,
+          8548
+        ]
+      },
+      "audited": {
+        "detected": false,
+        "calls": 4
+      },
+      "boundaries": {
+        "a": [
+          7452
+        ],
+        "d": [
+          8548
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "single-pair-4",
+      "fault": true,
+      "budget": 8,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7452,
+          8548
+        ]
+      },
+      "audited": {
+        "detected": false,
+        "calls": 8
+      },
+      "boundaries": {
+        "a": [
+          7452
+        ],
+        "d": [
+          8548
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "single-pair-4",
+      "fault": true,
+      "budget": 16,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7452,
+          8548
+        ]
+      },
+      "audited": {
+        "detected": false,
+        "calls": 16
+      },
+      "boundaries": {
+        "a": [
+          7452
+        ],
+        "d": [
+          8548
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "joint-gate-5",
+      "fault": true,
+      "budget": 4,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4000,
+          3300
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundaries": {
+        "a": [
+          4000
+        ],
+        "d": [
+          3300
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "joint-gate-5",
+      "fault": true,
+      "budget": 8,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4000,
+          3300
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundaries": {
+        "a": [
+          4000
+        ],
+        "d": [
+          3300
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "joint-gate-5",
+      "fault": true,
+      "budget": 16,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4000,
+          3300
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundaries": {
+        "a": [
+          4000
+        ],
+        "d": [
+          3300
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "discount-band-5",
+      "fault": true,
+      "budget": 4,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          10000,
+          3300
+        ]
+      },
+      "audited": {
+        "detected": false,
+        "calls": 4
+      },
+      "boundaries": {
+        "a": [],
+        "d": [
+          3300,
+          3400
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "discount-band-5",
+      "fault": true,
+      "budget": 8,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          10000,
+          3300
+        ]
+      },
+      "audited": {
+        "detected": false,
+        "calls": 8
+      },
+      "boundaries": {
+        "a": [],
+        "d": [
+          3300,
+          3400
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "discount-band-5",
+      "fault": true,
+      "budget": 16,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          10000,
+          3300
+        ]
+      },
+      "audited": {
+        "detected": false,
+        "calls": 16
+      },
+      "boundaries": {
+        "a": [],
+        "d": [
+          3300,
+          3400
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "minimum-net-5",
+      "fault": true,
+      "budget": 4,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          10000,
+          10000
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundaries": {
+        "a": [],
+        "d": []
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "minimum-net-5",
+      "fault": true,
+      "budget": 8,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          10000,
+          10000
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundaries": {
+        "a": [],
+        "d": []
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "minimum-net-5",
+      "fault": true,
+      "budget": 16,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          10000,
+          10000
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundaries": {
+        "a": [],
+        "d": []
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "round-discount-5",
+      "fault": true,
+      "budget": 4,
+      "whitebox": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "audited": {
+        "detected": true,
+        "calls": 2
+      },
+      "boundaries": {
+        "a": [],
+        "d": []
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "round-discount-5",
+      "fault": true,
+      "budget": 8,
+      "whitebox": {
+        "detected": true,
+        "calls": 5,
+        "witness": [
+          9999,
+          9999
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 2
+      },
+      "boundaries": {
+        "a": [],
+        "d": []
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "round-discount-5",
+      "fault": true,
+      "budget": 16,
+      "whitebox": {
+        "detected": true,
+        "calls": 5,
+        "witness": [
+          9999,
+          9999
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 2
+      },
+      "boundaries": {
+        "a": [],
+        "d": []
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "amount-cap-5",
+      "fault": true,
+      "budget": 4,
+      "whitebox": {
+        "detected": true,
+        "calls": 2,
+        "witness": [
+          10000,
+          9999
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundaries": {
+        "a": [],
+        "d": []
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "amount-cap-5",
+      "fault": true,
+      "budget": 8,
+      "whitebox": {
+        "detected": true,
+        "calls": 2,
+        "witness": [
+          10000,
+          9999
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundaries": {
+        "a": [],
+        "d": []
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "amount-cap-5",
+      "fault": true,
+      "budget": 16,
+      "whitebox": {
+        "detected": true,
+        "calls": 2,
+        "witness": [
+          10000,
+          9999
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundaries": {
+        "a": [],
+        "d": []
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "quantized-discount-5",
+      "fault": true,
+      "budget": 4,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          10000,
+          10000
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundaries": {
+        "a": [],
+        "d": []
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "quantized-discount-5",
+      "fault": true,
+      "budget": 8,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          10000,
+          10000
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundaries": {
+        "a": [],
+        "d": []
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "quantized-discount-5",
+      "fault": true,
+      "budget": 16,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          10000,
+          10000
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundaries": {
+        "a": [],
+        "d": []
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "single-pair-5",
+      "fault": true,
+      "budget": 4,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7565,
+          8685
+        ]
+      },
+      "audited": {
+        "detected": false,
+        "calls": 4
+      },
+      "boundaries": {
+        "a": [
+          7565
+        ],
+        "d": [
+          8685
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "single-pair-5",
+      "fault": true,
+      "budget": 8,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7565,
+          8685
+        ]
+      },
+      "audited": {
+        "detected": false,
+        "calls": 8
+      },
+      "boundaries": {
+        "a": [
+          7565
+        ],
+        "d": [
+          8685
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "single-pair-5",
+      "fault": true,
+      "budget": 16,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7565,
+          8685
+        ]
+      },
+      "audited": {
+        "detected": false,
+        "calls": 16
+      },
+      "boundaries": {
+        "a": [
+          7565
+        ],
+        "d": [
+          8685
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "joint-gate-6",
+      "fault": true,
+      "budget": 4,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4700,
+          3900
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundaries": {
+        "a": [
+          4700
+        ],
+        "d": [
+          3900
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "joint-gate-6",
+      "fault": true,
+      "budget": 8,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4700,
+          3900
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundaries": {
+        "a": [
+          4700
+        ],
+        "d": [
+          3900
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "joint-gate-6",
+      "fault": true,
+      "budget": 16,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4700,
+          3900
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundaries": {
+        "a": [
+          4700
+        ],
+        "d": [
+          3900
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "discount-band-6",
+      "fault": true,
+      "budget": 4,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          10000,
+          3900
+        ]
+      },
+      "audited": {
+        "detected": false,
+        "calls": 4
+      },
+      "boundaries": {
+        "a": [],
+        "d": [
+          3900,
+          4000
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "discount-band-6",
+      "fault": true,
+      "budget": 8,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          10000,
+          3900
+        ]
+      },
+      "audited": {
+        "detected": false,
+        "calls": 8
+      },
+      "boundaries": {
+        "a": [],
+        "d": [
+          3900,
+          4000
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "discount-band-6",
+      "fault": true,
+      "budget": 16,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          10000,
+          3900
+        ]
+      },
+      "audited": {
+        "detected": false,
+        "calls": 16
+      },
+      "boundaries": {
+        "a": [],
+        "d": [
+          3900,
+          4000
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "minimum-net-6",
+      "fault": true,
+      "budget": 4,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          10000,
+          10000
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundaries": {
+        "a": [],
+        "d": []
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "minimum-net-6",
+      "fault": true,
+      "budget": 8,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          10000,
+          10000
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundaries": {
+        "a": [],
+        "d": []
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "minimum-net-6",
+      "fault": true,
+      "budget": 16,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          10000,
+          10000
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundaries": {
+        "a": [],
+        "d": []
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "round-discount-6",
+      "fault": true,
+      "budget": 4,
+      "whitebox": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "audited": {
+        "detected": true,
+        "calls": 2
+      },
+      "boundaries": {
+        "a": [],
+        "d": []
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "round-discount-6",
+      "fault": true,
+      "budget": 8,
+      "whitebox": {
+        "detected": true,
+        "calls": 5,
+        "witness": [
+          9999,
+          9999
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 2
+      },
+      "boundaries": {
+        "a": [],
+        "d": []
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "round-discount-6",
+      "fault": true,
+      "budget": 16,
+      "whitebox": {
+        "detected": true,
+        "calls": 5,
+        "witness": [
+          9999,
+          9999
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 2
+      },
+      "boundaries": {
+        "a": [],
+        "d": []
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "amount-cap-6",
+      "fault": true,
+      "budget": 4,
+      "whitebox": {
+        "detected": true,
+        "calls": 2,
+        "witness": [
+          10000,
+          9999
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundaries": {
+        "a": [],
+        "d": []
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "amount-cap-6",
+      "fault": true,
+      "budget": 8,
+      "whitebox": {
+        "detected": true,
+        "calls": 2,
+        "witness": [
+          10000,
+          9999
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundaries": {
+        "a": [],
+        "d": []
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "amount-cap-6",
+      "fault": true,
+      "budget": 16,
+      "whitebox": {
+        "detected": true,
+        "calls": 2,
+        "witness": [
+          10000,
+          9999
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundaries": {
+        "a": [],
+        "d": []
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "quantized-discount-6",
+      "fault": true,
+      "budget": 4,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          10000,
+          10000
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundaries": {
+        "a": [],
+        "d": []
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "quantized-discount-6",
+      "fault": true,
+      "budget": 8,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          10000,
+          10000
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundaries": {
+        "a": [],
+        "d": []
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "quantized-discount-6",
+      "fault": true,
+      "budget": 16,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          10000,
+          10000
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundaries": {
+        "a": [],
+        "d": []
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "single-pair-6",
+      "fault": true,
+      "budget": 4,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7678,
+          8822
+        ]
+      },
+      "audited": {
+        "detected": false,
+        "calls": 4
+      },
+      "boundaries": {
+        "a": [
+          7678
+        ],
+        "d": [
+          8822
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "single-pair-6",
+      "fault": true,
+      "budget": 8,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7678,
+          8822
+        ]
+      },
+      "audited": {
+        "detected": false,
+        "calls": 8
+      },
+      "boundaries": {
+        "a": [
+          7678
+        ],
+        "d": [
+          8822
+        ]
+      }
+    },
+    {
+      "cohort": "retrospective",
+      "id": "single-pair-6",
+      "fault": true,
+      "budget": 16,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          7678,
+          8822
+        ]
+      },
+      "audited": {
+        "detected": false,
+        "calls": 16
+      },
+      "boundaries": {
+        "a": [
+          7678
+        ],
+        "d": [
+          8822
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "clean",
+      "fault": false,
+      "budget": 4,
+      "whitebox": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "audited": {
+        "detected": false,
+        "calls": 4
+      },
+      "boundaries": {
+        "a": [],
+        "d": []
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "clean",
+      "fault": false,
+      "budget": 8,
+      "whitebox": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "audited": {
+        "detected": false,
+        "calls": 8
+      },
+      "boundaries": {
+        "a": [],
+        "d": []
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "clean",
+      "fault": false,
+      "budget": 16,
+      "whitebox": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "audited": {
+        "detected": false,
+        "calls": 16
+      },
+      "boundaries": {
+        "a": [],
+        "d": []
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "range-1",
+      "fault": true,
+      "budget": 4,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2831,
+          1911
+        ]
+      },
+      "audited": {
+        "detected": false,
+        "calls": 4
+      },
+      "boundaries": {
+        "a": [
+          2831,
+          2851
+        ],
+        "d": [
+          1911,
+          1941
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "range-1",
+      "fault": true,
+      "budget": 8,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2831,
+          1911
+        ]
+      },
+      "audited": {
+        "detected": false,
+        "calls": 8
+      },
+      "boundaries": {
+        "a": [
+          2831,
+          2851
+        ],
+        "d": [
+          1911,
+          1941
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "range-1",
+      "fault": true,
+      "budget": 16,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2831,
+          1911
+        ]
+      },
+      "audited": {
+        "detected": false,
+        "calls": 16
+      },
+      "boundaries": {
+        "a": [
+          2831,
+          2851
+        ],
+        "d": [
+          1911,
+          1941
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "point-1",
+      "fault": true,
+      "budget": 4,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2831,
+          1911
+        ]
+      },
+      "audited": {
+        "detected": false,
+        "calls": 4
+      },
+      "boundaries": {
+        "a": [
+          2831
+        ],
+        "d": [
+          1911
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "point-1",
+      "fault": true,
+      "budget": 8,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2831,
+          1911
+        ]
+      },
+      "audited": {
+        "detected": false,
+        "calls": 8
+      },
+      "boundaries": {
+        "a": [
+          2831
+        ],
+        "d": [
+          1911
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "point-1",
+      "fault": true,
+      "budget": 16,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          2831,
+          1911
+        ]
+      },
+      "audited": {
+        "detected": false,
+        "calls": 16
+      },
+      "boundaries": {
+        "a": [
+          2831
+        ],
+        "d": [
+          1911
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "threshold-1",
+      "fault": true,
+      "budget": 4,
+      "whitebox": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundaries": {
+        "a": [
+          2831
+        ],
+        "d": [
+          1911
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "threshold-1",
+      "fault": true,
+      "budget": 8,
+      "whitebox": {
+        "detected": true,
+        "calls": 5,
+        "witness": [
+          2832,
+          1911
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundaries": {
+        "a": [
+          2831
+        ],
+        "d": [
+          1911
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "threshold-1",
+      "fault": true,
+      "budget": 16,
+      "whitebox": {
+        "detected": true,
+        "calls": 5,
+        "witness": [
+          2832,
+          1911
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundaries": {
+        "a": [
+          2831
+        ],
+        "d": [
+          1911
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "sum-gate-1",
+      "fault": true,
+      "budget": 4,
+      "whitebox": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "audited": {
+        "detected": false,
+        "calls": 4
+      },
+      "boundaries": {
+        "a": [],
+        "d": []
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "sum-gate-1",
+      "fault": true,
+      "budget": 8,
+      "whitebox": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "audited": {
+        "detected": false,
+        "calls": 8
+      },
+      "boundaries": {
+        "a": [],
+        "d": []
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "sum-gate-1",
+      "fault": true,
+      "budget": 16,
+      "whitebox": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "audited": {
+        "detected": false,
+        "calls": 16
+      },
+      "boundaries": {
+        "a": [],
+        "d": []
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "mod-gate-1",
+      "fault": true,
+      "budget": 4,
+      "whitebox": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "audited": {
+        "detected": false,
+        "calls": 4
+      },
+      "boundaries": {
+        "a": [],
+        "d": [
+          1911
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "mod-gate-1",
+      "fault": true,
+      "budget": 8,
+      "whitebox": {
+        "detected": true,
+        "calls": 5,
+        "witness": [
+          5000,
+          1911
+        ]
+      },
+      "audited": {
+        "detected": false,
+        "calls": 8
+      },
+      "boundaries": {
+        "a": [],
+        "d": [
+          1911
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "mod-gate-1",
+      "fault": true,
+      "budget": 16,
+      "whitebox": {
+        "detected": true,
+        "calls": 5,
+        "witness": [
+          5000,
+          1911
+        ]
+      },
+      "audited": {
+        "detected": false,
+        "calls": 16
+      },
+      "boundaries": {
+        "a": [],
+        "d": [
+          1911
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "range-2",
+      "fault": true,
+      "budget": 4,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3562,
+          2722
+        ]
+      },
+      "audited": {
+        "detected": false,
+        "calls": 4
+      },
+      "boundaries": {
+        "a": [
+          3562,
+          3582
+        ],
+        "d": [
+          2722,
+          2752
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "range-2",
+      "fault": true,
+      "budget": 8,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3562,
+          2722
+        ]
+      },
+      "audited": {
+        "detected": false,
+        "calls": 8
+      },
+      "boundaries": {
+        "a": [
+          3562,
+          3582
+        ],
+        "d": [
+          2722,
+          2752
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "range-2",
+      "fault": true,
+      "budget": 16,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3562,
+          2722
+        ]
+      },
+      "audited": {
+        "detected": false,
+        "calls": 16
+      },
+      "boundaries": {
+        "a": [
+          3562,
+          3582
+        ],
+        "d": [
+          2722,
+          2752
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "point-2",
+      "fault": true,
+      "budget": 4,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3562,
+          2722
+        ]
+      },
+      "audited": {
+        "detected": false,
+        "calls": 4
+      },
+      "boundaries": {
+        "a": [
+          3562
+        ],
+        "d": [
+          2722
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "point-2",
+      "fault": true,
+      "budget": 8,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3562,
+          2722
+        ]
+      },
+      "audited": {
+        "detected": false,
+        "calls": 8
+      },
+      "boundaries": {
+        "a": [
+          3562
+        ],
+        "d": [
+          2722
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "point-2",
+      "fault": true,
+      "budget": 16,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          3562,
+          2722
+        ]
+      },
+      "audited": {
+        "detected": false,
+        "calls": 16
+      },
+      "boundaries": {
+        "a": [
+          3562
+        ],
+        "d": [
+          2722
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "threshold-2",
+      "fault": true,
+      "budget": 4,
+      "whitebox": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundaries": {
+        "a": [
+          3562
+        ],
+        "d": [
+          2722
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "threshold-2",
+      "fault": true,
+      "budget": 8,
+      "whitebox": {
+        "detected": true,
+        "calls": 5,
+        "witness": [
+          3563,
+          2722
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundaries": {
+        "a": [
+          3562
+        ],
+        "d": [
+          2722
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "threshold-2",
+      "fault": true,
+      "budget": 16,
+      "whitebox": {
+        "detected": true,
+        "calls": 5,
+        "witness": [
+          3563,
+          2722
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundaries": {
+        "a": [
+          3562
+        ],
+        "d": [
+          2722
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "sum-gate-2",
+      "fault": true,
+      "budget": 4,
+      "whitebox": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "audited": {
+        "detected": false,
+        "calls": 4
+      },
+      "boundaries": {
+        "a": [],
+        "d": []
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "sum-gate-2",
+      "fault": true,
+      "budget": 8,
+      "whitebox": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "audited": {
+        "detected": false,
+        "calls": 8
+      },
+      "boundaries": {
+        "a": [],
+        "d": []
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "sum-gate-2",
+      "fault": true,
+      "budget": 16,
+      "whitebox": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "audited": {
+        "detected": false,
+        "calls": 16
+      },
+      "boundaries": {
+        "a": [],
+        "d": []
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "mod-gate-2",
+      "fault": true,
+      "budget": 4,
+      "whitebox": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "audited": {
+        "detected": false,
+        "calls": 4
+      },
+      "boundaries": {
+        "a": [],
+        "d": [
+          2722
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "mod-gate-2",
+      "fault": true,
+      "budget": 8,
+      "whitebox": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "audited": {
+        "detected": false,
+        "calls": 8
+      },
+      "boundaries": {
+        "a": [],
+        "d": [
+          2722
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "mod-gate-2",
+      "fault": true,
+      "budget": 16,
+      "whitebox": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "audited": {
+        "detected": false,
+        "calls": 16
+      },
+      "boundaries": {
+        "a": [],
+        "d": [
+          2722
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "range-3",
+      "fault": true,
+      "budget": 4,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4293,
+          3533
+        ]
+      },
+      "audited": {
+        "detected": false,
+        "calls": 4
+      },
+      "boundaries": {
+        "a": [
+          4293,
+          4313
+        ],
+        "d": [
+          3533,
+          3563
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "range-3",
+      "fault": true,
+      "budget": 8,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4293,
+          3533
+        ]
+      },
+      "audited": {
+        "detected": false,
+        "calls": 8
+      },
+      "boundaries": {
+        "a": [
+          4293,
+          4313
+        ],
+        "d": [
+          3533,
+          3563
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "range-3",
+      "fault": true,
+      "budget": 16,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4293,
+          3533
+        ]
+      },
+      "audited": {
+        "detected": false,
+        "calls": 16
+      },
+      "boundaries": {
+        "a": [
+          4293,
+          4313
+        ],
+        "d": [
+          3533,
+          3563
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "point-3",
+      "fault": true,
+      "budget": 4,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4293,
+          3533
+        ]
+      },
+      "audited": {
+        "detected": false,
+        "calls": 4
+      },
+      "boundaries": {
+        "a": [
+          4293
+        ],
+        "d": [
+          3533
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "point-3",
+      "fault": true,
+      "budget": 8,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4293,
+          3533
+        ]
+      },
+      "audited": {
+        "detected": false,
+        "calls": 8
+      },
+      "boundaries": {
+        "a": [
+          4293
+        ],
+        "d": [
+          3533
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "point-3",
+      "fault": true,
+      "budget": 16,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          4293,
+          3533
+        ]
+      },
+      "audited": {
+        "detected": false,
+        "calls": 16
+      },
+      "boundaries": {
+        "a": [
+          4293
+        ],
+        "d": [
+          3533
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "threshold-3",
+      "fault": true,
+      "budget": 4,
+      "whitebox": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundaries": {
+        "a": [
+          4293
+        ],
+        "d": [
+          3533
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "threshold-3",
+      "fault": true,
+      "budget": 8,
+      "whitebox": {
+        "detected": true,
+        "calls": 5,
+        "witness": [
+          4294,
+          3533
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundaries": {
+        "a": [
+          4293
+        ],
+        "d": [
+          3533
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "threshold-3",
+      "fault": true,
+      "budget": 16,
+      "whitebox": {
+        "detected": true,
+        "calls": 5,
+        "witness": [
+          4294,
+          3533
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundaries": {
+        "a": [
+          4293
+        ],
+        "d": [
+          3533
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "sum-gate-3",
+      "fault": true,
+      "budget": 4,
+      "whitebox": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "audited": {
+        "detected": false,
+        "calls": 4
+      },
+      "boundaries": {
+        "a": [],
+        "d": []
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "sum-gate-3",
+      "fault": true,
+      "budget": 8,
+      "whitebox": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "audited": {
+        "detected": false,
+        "calls": 8
+      },
+      "boundaries": {
+        "a": [],
+        "d": []
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "sum-gate-3",
+      "fault": true,
+      "budget": 16,
+      "whitebox": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "audited": {
+        "detected": false,
+        "calls": 16
+      },
+      "boundaries": {
+        "a": [],
+        "d": []
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "mod-gate-3",
+      "fault": true,
+      "budget": 4,
+      "whitebox": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "audited": {
+        "detected": false,
+        "calls": 4
+      },
+      "boundaries": {
+        "a": [],
+        "d": [
+          3533
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "mod-gate-3",
+      "fault": true,
+      "budget": 8,
+      "whitebox": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "audited": {
+        "detected": false,
+        "calls": 8
+      },
+      "boundaries": {
+        "a": [],
+        "d": [
+          3533
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "mod-gate-3",
+      "fault": true,
+      "budget": 16,
+      "whitebox": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "audited": {
+        "detected": false,
+        "calls": 16
+      },
+      "boundaries": {
+        "a": [],
+        "d": [
+          3533
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "range-4",
+      "fault": true,
+      "budget": 4,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          5024,
+          4344
+        ]
+      },
+      "audited": {
+        "detected": false,
+        "calls": 4
+      },
+      "boundaries": {
+        "a": [
+          5024,
+          5044
+        ],
+        "d": [
+          4344,
+          4374
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "range-4",
+      "fault": true,
+      "budget": 8,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          5024,
+          4344
+        ]
+      },
+      "audited": {
+        "detected": false,
+        "calls": 8
+      },
+      "boundaries": {
+        "a": [
+          5024,
+          5044
+        ],
+        "d": [
+          4344,
+          4374
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "range-4",
+      "fault": true,
+      "budget": 16,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          5024,
+          4344
+        ]
+      },
+      "audited": {
+        "detected": false,
+        "calls": 16
+      },
+      "boundaries": {
+        "a": [
+          5024,
+          5044
+        ],
+        "d": [
+          4344,
+          4374
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "point-4",
+      "fault": true,
+      "budget": 4,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          5024,
+          4344
+        ]
+      },
+      "audited": {
+        "detected": false,
+        "calls": 4
+      },
+      "boundaries": {
+        "a": [
+          5024
+        ],
+        "d": [
+          4344
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "point-4",
+      "fault": true,
+      "budget": 8,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          5024,
+          4344
+        ]
+      },
+      "audited": {
+        "detected": false,
+        "calls": 8
+      },
+      "boundaries": {
+        "a": [
+          5024
+        ],
+        "d": [
+          4344
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "point-4",
+      "fault": true,
+      "budget": 16,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          5024,
+          4344
+        ]
+      },
+      "audited": {
+        "detected": false,
+        "calls": 16
+      },
+      "boundaries": {
+        "a": [
+          5024
+        ],
+        "d": [
+          4344
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "threshold-4",
+      "fault": true,
+      "budget": 4,
+      "whitebox": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "audited": {
+        "detected": true,
+        "calls": 4
+      },
+      "boundaries": {
+        "a": [
+          5024
+        ],
+        "d": [
+          4344
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "threshold-4",
+      "fault": true,
+      "budget": 8,
+      "whitebox": {
+        "detected": true,
+        "calls": 5,
+        "witness": [
+          5025,
+          4344
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 4
+      },
+      "boundaries": {
+        "a": [
+          5024
+        ],
+        "d": [
+          4344
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "threshold-4",
+      "fault": true,
+      "budget": 16,
+      "whitebox": {
+        "detected": true,
+        "calls": 5,
+        "witness": [
+          5025,
+          4344
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 4
+      },
+      "boundaries": {
+        "a": [
+          5024
+        ],
+        "d": [
+          4344
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "sum-gate-4",
+      "fault": true,
+      "budget": 4,
+      "whitebox": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "audited": {
+        "detected": false,
+        "calls": 4
+      },
+      "boundaries": {
+        "a": [],
+        "d": []
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "sum-gate-4",
+      "fault": true,
+      "budget": 8,
+      "whitebox": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "audited": {
+        "detected": false,
+        "calls": 8
+      },
+      "boundaries": {
+        "a": [],
+        "d": []
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "sum-gate-4",
+      "fault": true,
+      "budget": 16,
+      "whitebox": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "audited": {
+        "detected": false,
+        "calls": 16
+      },
+      "boundaries": {
+        "a": [],
+        "d": []
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "mod-gate-4",
+      "fault": true,
+      "budget": 4,
+      "whitebox": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "audited": {
+        "detected": false,
+        "calls": 4
+      },
+      "boundaries": {
+        "a": [],
+        "d": [
+          4344
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "mod-gate-4",
+      "fault": true,
+      "budget": 8,
+      "whitebox": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "audited": {
+        "detected": false,
+        "calls": 8
+      },
+      "boundaries": {
+        "a": [],
+        "d": [
+          4344
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "mod-gate-4",
+      "fault": true,
+      "budget": 16,
+      "whitebox": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "audited": {
+        "detected": false,
+        "calls": 16
+      },
+      "boundaries": {
+        "a": [],
+        "d": [
+          4344
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "range-5",
+      "fault": true,
+      "budget": 4,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          5755,
+          5155
+        ]
+      },
+      "audited": {
+        "detected": false,
+        "calls": 4
+      },
+      "boundaries": {
+        "a": [
+          5755,
+          5775
+        ],
+        "d": [
+          5155,
+          5185
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "range-5",
+      "fault": true,
+      "budget": 8,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          5755,
+          5155
+        ]
+      },
+      "audited": {
+        "detected": false,
+        "calls": 8
+      },
+      "boundaries": {
+        "a": [
+          5755,
+          5775
+        ],
+        "d": [
+          5155,
+          5185
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "range-5",
+      "fault": true,
+      "budget": 16,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          5755,
+          5155
+        ]
+      },
+      "audited": {
+        "detected": false,
+        "calls": 16
+      },
+      "boundaries": {
+        "a": [
+          5755,
+          5775
+        ],
+        "d": [
+          5155,
+          5185
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "point-5",
+      "fault": true,
+      "budget": 4,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          5755,
+          5155
+        ]
+      },
+      "audited": {
+        "detected": false,
+        "calls": 4
+      },
+      "boundaries": {
+        "a": [
+          5755
+        ],
+        "d": [
+          5155
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "point-5",
+      "fault": true,
+      "budget": 8,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          5755,
+          5155
+        ]
+      },
+      "audited": {
+        "detected": false,
+        "calls": 8
+      },
+      "boundaries": {
+        "a": [
+          5755
+        ],
+        "d": [
+          5155
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "point-5",
+      "fault": true,
+      "budget": 16,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          5755,
+          5155
+        ]
+      },
+      "audited": {
+        "detected": false,
+        "calls": 16
+      },
+      "boundaries": {
+        "a": [
+          5755
+        ],
+        "d": [
+          5155
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "threshold-5",
+      "fault": true,
+      "budget": 4,
+      "whitebox": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "audited": {
+        "detected": true,
+        "calls": 4
+      },
+      "boundaries": {
+        "a": [
+          5755
+        ],
+        "d": [
+          5155
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "threshold-5",
+      "fault": true,
+      "budget": 8,
+      "whitebox": {
+        "detected": true,
+        "calls": 5,
+        "witness": [
+          5756,
+          5155
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 4
+      },
+      "boundaries": {
+        "a": [
+          5755
+        ],
+        "d": [
+          5155
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "threshold-5",
+      "fault": true,
+      "budget": 16,
+      "whitebox": {
+        "detected": true,
+        "calls": 5,
+        "witness": [
+          5756,
+          5155
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 4
+      },
+      "boundaries": {
+        "a": [
+          5755
+        ],
+        "d": [
+          5155
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "sum-gate-5",
+      "fault": true,
+      "budget": 4,
+      "whitebox": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "audited": {
+        "detected": false,
+        "calls": 4
+      },
+      "boundaries": {
+        "a": [],
+        "d": []
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "sum-gate-5",
+      "fault": true,
+      "budget": 8,
+      "whitebox": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "audited": {
+        "detected": false,
+        "calls": 8
+      },
+      "boundaries": {
+        "a": [],
+        "d": []
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "sum-gate-5",
+      "fault": true,
+      "budget": 16,
+      "whitebox": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "audited": {
+        "detected": false,
+        "calls": 16
+      },
+      "boundaries": {
+        "a": [],
+        "d": []
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "mod-gate-5",
+      "fault": true,
+      "budget": 4,
+      "whitebox": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "audited": {
+        "detected": false,
+        "calls": 4
+      },
+      "boundaries": {
+        "a": [],
+        "d": [
+          5155
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "mod-gate-5",
+      "fault": true,
+      "budget": 8,
+      "whitebox": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "audited": {
+        "detected": false,
+        "calls": 8
+      },
+      "boundaries": {
+        "a": [],
+        "d": [
+          5155
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "mod-gate-5",
+      "fault": true,
+      "budget": 16,
+      "whitebox": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "audited": {
+        "detected": false,
+        "calls": 16
+      },
+      "boundaries": {
+        "a": [],
+        "d": [
+          5155
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "range-6",
+      "fault": true,
+      "budget": 4,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6486,
+          5966
+        ]
+      },
+      "audited": {
+        "detected": false,
+        "calls": 4
+      },
+      "boundaries": {
+        "a": [
+          6486,
+          6506
+        ],
+        "d": [
+          5966,
+          5996
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "range-6",
+      "fault": true,
+      "budget": 8,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6486,
+          5966
+        ]
+      },
+      "audited": {
+        "detected": false,
+        "calls": 8
+      },
+      "boundaries": {
+        "a": [
+          6486,
+          6506
+        ],
+        "d": [
+          5966,
+          5996
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "range-6",
+      "fault": true,
+      "budget": 16,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6486,
+          5966
+        ]
+      },
+      "audited": {
+        "detected": false,
+        "calls": 16
+      },
+      "boundaries": {
+        "a": [
+          6486,
+          6506
+        ],
+        "d": [
+          5966,
+          5996
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "point-6",
+      "fault": true,
+      "budget": 4,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6486,
+          5966
+        ]
+      },
+      "audited": {
+        "detected": false,
+        "calls": 4
+      },
+      "boundaries": {
+        "a": [
+          6486
+        ],
+        "d": [
+          5966
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "point-6",
+      "fault": true,
+      "budget": 8,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6486,
+          5966
+        ]
+      },
+      "audited": {
+        "detected": false,
+        "calls": 8
+      },
+      "boundaries": {
+        "a": [
+          6486
+        ],
+        "d": [
+          5966
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "point-6",
+      "fault": true,
+      "budget": 16,
+      "whitebox": {
+        "detected": true,
+        "calls": 1,
+        "witness": [
+          6486,
+          5966
+        ]
+      },
+      "audited": {
+        "detected": false,
+        "calls": 16
+      },
+      "boundaries": {
+        "a": [
+          6486
+        ],
+        "d": [
+          5966
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "threshold-6",
+      "fault": true,
+      "budget": 4,
+      "whitebox": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "audited": {
+        "detected": true,
+        "calls": 4
+      },
+      "boundaries": {
+        "a": [
+          6486
+        ],
+        "d": [
+          5966
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "threshold-6",
+      "fault": true,
+      "budget": 8,
+      "whitebox": {
+        "detected": true,
+        "calls": 5,
+        "witness": [
+          6487,
+          5966
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 4
+      },
+      "boundaries": {
+        "a": [
+          6486
+        ],
+        "d": [
+          5966
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "threshold-6",
+      "fault": true,
+      "budget": 16,
+      "whitebox": {
+        "detected": true,
+        "calls": 5,
+        "witness": [
+          6487,
+          5966
+        ]
+      },
+      "audited": {
+        "detected": true,
+        "calls": 4
+      },
+      "boundaries": {
+        "a": [
+          6486
+        ],
+        "d": [
+          5966
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "sum-gate-6",
+      "fault": true,
+      "budget": 4,
+      "whitebox": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "audited": {
+        "detected": false,
+        "calls": 4
+      },
+      "boundaries": {
+        "a": [],
+        "d": []
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "sum-gate-6",
+      "fault": true,
+      "budget": 8,
+      "whitebox": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "audited": {
+        "detected": false,
+        "calls": 8
+      },
+      "boundaries": {
+        "a": [],
+        "d": []
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "sum-gate-6",
+      "fault": true,
+      "budget": 16,
+      "whitebox": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "audited": {
+        "detected": false,
+        "calls": 16
+      },
+      "boundaries": {
+        "a": [],
+        "d": []
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "mod-gate-6",
+      "fault": true,
+      "budget": 4,
+      "whitebox": {
+        "detected": false,
+        "calls": 4,
+        "witness": null
+      },
+      "audited": {
+        "detected": false,
+        "calls": 4
+      },
+      "boundaries": {
+        "a": [],
+        "d": [
+          5966
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "mod-gate-6",
+      "fault": true,
+      "budget": 8,
+      "whitebox": {
+        "detected": false,
+        "calls": 8,
+        "witness": null
+      },
+      "audited": {
+        "detected": false,
+        "calls": 8
+      },
+      "boundaries": {
+        "a": [],
+        "d": [
+          5966
+        ]
+      }
+    },
+    {
+      "cohort": "new-authored",
+      "id": "mod-gate-6",
+      "fault": true,
+      "budget": 16,
+      "whitebox": {
+        "detected": false,
+        "calls": 16,
+        "witness": null
+      },
+      "audited": {
+        "detected": false,
+        "calls": 16
+      },
+      "boundaries": {
+        "a": [],
+        "d": [
+          5966
+        ]
+      }
+    }
+  ]
+}

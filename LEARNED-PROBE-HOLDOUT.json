@@ -1,0 +1,3356 @@
+{
+  "scope": "Authored SQL mutation families held out from fitting, on the same finite probe pool. Not independent real incidents. Random trials are correlated replays. A violation requires an observed mismatch. No generalization or production superiority is established.",
+  "modelSha256": "0833aa0e8bbcbe441e3a88bc66d0e33015daebb5c51a77b2b3d9920d8367109d",
+  "testFamilies": [
+    "amount-cap",
+    "discount-band",
+    "joint-gate",
+    "minimum-net",
+    "quantized-discount",
+    "round-discount",
+    "single-pair"
+  ],
+  "summary": [
+    {
+      "budget": 4,
+      "cases": 42,
+      "learned": {
+        "detected": 30,
+        "calls": 104
+      },
+      "audited": {
+        "detected": 30,
+        "calls": 82
+      },
+      "boundary": {
+        "detected": 21,
+        "calls": 126
+      },
+      "random": {
+        "hits": 1011,
+        "trials": 2100,
+        "calls": 6322
+      }
+    },
+    {
+      "budget": 8,
+      "cases": 42,
+      "learned": {
+        "detected": 30,
+        "calls": 152
+      },
+      "audited": {
+        "detected": 30,
+        "calls": 130
+      },
+      "boundary": {
+        "detected": 30,
+        "calls": 183
+      },
+      "random": {
+        "hits": 1290,
+        "trials": 2100,
+        "calls": 10193
+      }
+    },
+    {
+      "budget": 16,
+      "cases": 42,
+      "learned": {
+        "detected": 30,
+        "calls": 248
+      },
+      "audited": {
+        "detected": 30,
+        "calls": 226
+      },
+      "boundary": {
+        "detected": 30,
+        "calls": 279
+      },
+      "random": {
+        "hits": 1440,
+        "trials": 2100,
+        "calls": 16024
+      }
+    }
+  ],
+  "rows": [
+    {
+      "id": "joint-gate-1",
+      "family": "joint-gate",
+      "budget": 4,
+      "witness": [
+        1200,
+        900
+      ],
+      "learned": {
+        "detected": true,
+        "calls": 3
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundary": {
+        "detected": true,
+        "calls": 2
+      },
+      "random": {
+        "trials": 50,
+        "hits": 20,
+        "calls": 166
+      }
+    },
+    {
+      "id": "joint-gate-1",
+      "family": "joint-gate",
+      "budget": 8,
+      "witness": [
+        1200,
+        900
+      ],
+      "learned": {
+        "detected": true,
+        "calls": 3
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundary": {
+        "detected": true,
+        "calls": 2
+      },
+      "random": {
+        "trials": 50,
+        "hits": 33,
+        "calls": 264
+      }
+    },
+    {
+      "id": "joint-gate-1",
+      "family": "joint-gate",
+      "budget": 16,
+      "witness": [
+        1200,
+        900
+      ],
+      "learned": {
+        "detected": true,
+        "calls": 3
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundary": {
+        "detected": true,
+        "calls": 2
+      },
+      "random": {
+        "trials": 50,
+        "hits": 48,
+        "calls": 349
+      }
+    },
+    {
+      "id": "discount-band-1",
+      "family": "discount-band",
+      "budget": 4,
+      "witness": [
+        10000,
+        900
+      ],
+      "learned": {
+        "detected": false,
+        "calls": 4
+      },
+      "audited": {
+        "detected": false,
+        "calls": 4
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 4
+      },
+      "random": {
+        "trials": 50,
+        "hits": 0,
+        "calls": 200
+      }
+    },
+    {
+      "id": "discount-band-1",
+      "family": "discount-band",
+      "budget": 8,
+      "witness": [
+        10000,
+        900
+      ],
+      "learned": {
+        "detected": false,
+        "calls": 8
+      },
+      "audited": {
+        "detected": false,
+        "calls": 8
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8
+      },
+      "random": {
+        "trials": 50,
+        "hits": 0,
+        "calls": 400
+      }
+    },
+    {
+      "id": "discount-band-1",
+      "family": "discount-band",
+      "budget": 16,
+      "witness": [
+        10000,
+        900
+      ],
+      "learned": {
+        "detected": false,
+        "calls": 16
+      },
+      "audited": {
+        "detected": false,
+        "calls": 16
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 16
+      },
+      "random": {
+        "trials": 50,
+        "hits": 0,
+        "calls": 800
+      }
+    },
+    {
+      "id": "minimum-net-1",
+      "family": "minimum-net",
+      "budget": 4,
+      "witness": [
+        0,
+        0
+      ],
+      "learned": {
+        "detected": true,
+        "calls": 1
+      },
+      "audited": {
+        "detected": true,
+        "calls": 2
+      },
+      "boundary": {
+        "detected": true,
+        "calls": 1
+      },
+      "random": {
+        "trials": 50,
+        "hits": 50,
+        "calls": 60
+      }
+    },
+    {
+      "id": "minimum-net-1",
+      "family": "minimum-net",
+      "budget": 8,
+      "witness": [
+        0,
+        0
+      ],
+      "learned": {
+        "detected": true,
+        "calls": 1
+      },
+      "audited": {
+        "detected": true,
+        "calls": 2
+      },
+      "boundary": {
+        "detected": true,
+        "calls": 1
+      },
+      "random": {
+        "trials": 50,
+        "hits": 50,
+        "calls": 60
+      }
+    },
+    {
+      "id": "minimum-net-1",
+      "family": "minimum-net",
+      "budget": 16,
+      "witness": [
+        0,
+        0
+      ],
+      "learned": {
+        "detected": true,
+        "calls": 1
+      },
+      "audited": {
+        "detected": true,
+        "calls": 2
+      },
+      "boundary": {
+        "detected": true,
+        "calls": 1
+      },
+      "random": {
+        "trials": 50,
+        "hits": 50,
+        "calls": 60
+      }
+    },
+    {
+      "id": "round-discount-1",
+      "family": "round-discount",
+      "budget": 4,
+      "witness": [
+        1,
+        1
+      ],
+      "learned": {
+        "detected": true,
+        "calls": 1
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 4
+      },
+      "random": {
+        "trials": 50,
+        "hits": 43,
+        "calls": 111
+      }
+    },
+    {
+      "id": "round-discount-1",
+      "family": "round-discount",
+      "budget": 8,
+      "witness": [
+        1,
+        1
+      ],
+      "learned": {
+        "detected": true,
+        "calls": 1
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundary": {
+        "detected": true,
+        "calls": 5
+      },
+      "random": {
+        "trials": 50,
+        "hits": 50,
+        "calls": 123
+      }
+    },
+    {
+      "id": "round-discount-1",
+      "family": "round-discount",
+      "budget": 16,
+      "witness": [
+        1,
+        1
+      ],
+      "learned": {
+        "detected": true,
+        "calls": 1
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundary": {
+        "detected": true,
+        "calls": 5
+      },
+      "random": {
+        "trials": 50,
+        "hits": 50,
+        "calls": 123
+      }
+    },
+    {
+      "id": "amount-cap-1",
+      "family": "amount-cap",
+      "budget": 4,
+      "witness": [
+        1201,
+        0
+      ],
+      "learned": {
+        "detected": true,
+        "calls": 3
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundary": {
+        "detected": true,
+        "calls": 3
+      },
+      "random": {
+        "trials": 50,
+        "hits": 33,
+        "calls": 144
+      }
+    },
+    {
+      "id": "amount-cap-1",
+      "family": "amount-cap",
+      "budget": 8,
+      "witness": [
+        1201,
+        0
+      ],
+      "learned": {
+        "detected": true,
+        "calls": 3
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundary": {
+        "detected": true,
+        "calls": 3
+      },
+      "random": {
+        "trials": 50,
+        "hits": 43,
+        "calls": 190
+      }
+    },
+    {
+      "id": "amount-cap-1",
+      "family": "amount-cap",
+      "budget": 16,
+      "witness": [
+        1201,
+        0
+      ],
+      "learned": {
+        "detected": true,
+        "calls": 3
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundary": {
+        "detected": true,
+        "calls": 3
+      },
+      "random": {
+        "trials": 50,
+        "hits": 49,
+        "calls": 221
+      }
+    },
+    {
+      "id": "quantized-discount-1",
+      "family": "quantized-discount",
+      "budget": 4,
+      "witness": [
+        10000,
+        1
+      ],
+      "learned": {
+        "detected": true,
+        "calls": 1
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 4
+      },
+      "random": {
+        "trials": 50,
+        "hits": 23,
+        "calls": 156
+      }
+    },
+    {
+      "id": "quantized-discount-1",
+      "family": "quantized-discount",
+      "budget": 8,
+      "witness": [
+        10000,
+        1
+      ],
+      "learned": {
+        "detected": true,
+        "calls": 1
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundary": {
+        "detected": true,
+        "calls": 5
+      },
+      "random": {
+        "trials": 50,
+        "hits": 39,
+        "calls": 239
+      }
+    },
+    {
+      "id": "quantized-discount-1",
+      "family": "quantized-discount",
+      "budget": 16,
+      "witness": [
+        10000,
+        1
+      ],
+      "learned": {
+        "detected": true,
+        "calls": 1
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundary": {
+        "detected": true,
+        "calls": 5
+      },
+      "random": {
+        "trials": 50,
+        "hits": 46,
+        "calls": 296
+      }
+    },
+    {
+      "id": "single-pair-1",
+      "family": "single-pair",
+      "budget": 4,
+      "witness": [
+        7113,
+        8137
+      ],
+      "learned": {
+        "detected": false,
+        "calls": 4
+      },
+      "audited": {
+        "detected": false,
+        "calls": 4
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 4
+      },
+      "random": {
+        "trials": 50,
+        "hits": 0,
+        "calls": 200
+      }
+    },
+    {
+      "id": "single-pair-1",
+      "family": "single-pair",
+      "budget": 8,
+      "witness": [
+        7113,
+        8137
+      ],
+      "learned": {
+        "detected": false,
+        "calls": 8
+      },
+      "audited": {
+        "detected": false,
+        "calls": 8
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8
+      },
+      "random": {
+        "trials": 50,
+        "hits": 0,
+        "calls": 400
+      }
+    },
+    {
+      "id": "single-pair-1",
+      "family": "single-pair",
+      "budget": 16,
+      "witness": [
+        7113,
+        8137
+      ],
+      "learned": {
+        "detected": false,
+        "calls": 16
+      },
+      "audited": {
+        "detected": false,
+        "calls": 16
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 16
+      },
+      "random": {
+        "trials": 50,
+        "hits": 0,
+        "calls": 800
+      }
+    },
+    {
+      "id": "joint-gate-2",
+      "family": "joint-gate",
+      "budget": 4,
+      "witness": [
+        1900,
+        1500
+      ],
+      "learned": {
+        "detected": true,
+        "calls": 3
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundary": {
+        "detected": true,
+        "calls": 2
+      },
+      "random": {
+        "trials": 50,
+        "hits": 23,
+        "calls": 163
+      }
+    },
+    {
+      "id": "joint-gate-2",
+      "family": "joint-gate",
+      "budget": 8,
+      "witness": [
+        1900,
+        1500
+      ],
+      "learned": {
+        "detected": true,
+        "calls": 3
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundary": {
+        "detected": true,
+        "calls": 2
+      },
+      "random": {
+        "trials": 50,
+        "hits": 41,
+        "calls": 242
+      }
+    },
+    {
+      "id": "joint-gate-2",
+      "family": "joint-gate",
+      "budget": 16,
+      "witness": [
+        1900,
+        1500
+      ],
+      "learned": {
+        "detected": true,
+        "calls": 3
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundary": {
+        "detected": true,
+        "calls": 2
+      },
+      "random": {
+        "trials": 50,
+        "hits": 47,
+        "calls": 288
+      }
+    },
+    {
+      "id": "discount-band-2",
+      "family": "discount-band",
+      "budget": 4,
+      "witness": [
+        10000,
+        1500
+      ],
+      "learned": {
+        "detected": false,
+        "calls": 4
+      },
+      "audited": {
+        "detected": false,
+        "calls": 4
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 4
+      },
+      "random": {
+        "trials": 50,
+        "hits": 0,
+        "calls": 200
+      }
+    },
+    {
+      "id": "discount-band-2",
+      "family": "discount-band",
+      "budget": 8,
+      "witness": [
+        10000,
+        1500
+      ],
+      "learned": {
+        "detected": false,
+        "calls": 8
+      },
+      "audited": {
+        "detected": false,
+        "calls": 8
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8
+      },
+      "random": {
+        "trials": 50,
+        "hits": 0,
+        "calls": 400
+      }
+    },
+    {
+      "id": "discount-band-2",
+      "family": "discount-band",
+      "budget": 16,
+      "witness": [
+        10000,
+        1500
+      ],
+      "learned": {
+        "detected": false,
+        "calls": 16
+      },
+      "audited": {
+        "detected": false,
+        "calls": 16
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 16
+      },
+      "random": {
+        "trials": 50,
+        "hits": 0,
+        "calls": 800
+      }
+    },
+    {
+      "id": "minimum-net-2",
+      "family": "minimum-net",
+      "budget": 4,
+      "witness": [
+        0,
+        0
+      ],
+      "learned": {
+        "detected": true,
+        "calls": 1
+      },
+      "audited": {
+        "detected": true,
+        "calls": 2
+      },
+      "boundary": {
+        "detected": true,
+        "calls": 1
+      },
+      "random": {
+        "trials": 50,
+        "hits": 49,
+        "calls": 65
+      }
+    },
+    {
+      "id": "minimum-net-2",
+      "family": "minimum-net",
+      "budget": 8,
+      "witness": [
+        0,
+        0
+      ],
+      "learned": {
+        "detected": true,
+        "calls": 1
+      },
+      "audited": {
+        "detected": true,
+        "calls": 2
+      },
+      "boundary": {
+        "detected": true,
+        "calls": 1
+      },
+      "random": {
+        "trials": 50,
+        "hits": 50,
+        "calls": 66
+      }
+    },
+    {
+      "id": "minimum-net-2",
+      "family": "minimum-net",
+      "budget": 16,
+      "witness": [
+        0,
+        0
+      ],
+      "learned": {
+        "detected": true,
+        "calls": 1
+      },
+      "audited": {
+        "detected": true,
+        "calls": 2
+      },
+      "boundary": {
+        "detected": true,
+        "calls": 1
+      },
+      "random": {
+        "trials": 50,
+        "hits": 50,
+        "calls": 66
+      }
+    },
+    {
+      "id": "round-discount-2",
+      "family": "round-discount",
+      "budget": 4,
+      "witness": [
+        1,
+        1
+      ],
+      "learned": {
+        "detected": true,
+        "calls": 1
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 4
+      },
+      "random": {
+        "trials": 50,
+        "hits": 45,
+        "calls": 116
+      }
+    },
+    {
+      "id": "round-discount-2",
+      "family": "round-discount",
+      "budget": 8,
+      "witness": [
+        1,
+        1
+      ],
+      "learned": {
+        "detected": true,
+        "calls": 1
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundary": {
+        "detected": true,
+        "calls": 5
+      },
+      "random": {
+        "trials": 50,
+        "hits": 48,
+        "calls": 130
+      }
+    },
+    {
+      "id": "round-discount-2",
+      "family": "round-discount",
+      "budget": 16,
+      "witness": [
+        1,
+        1
+      ],
+      "learned": {
+        "detected": true,
+        "calls": 1
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundary": {
+        "detected": true,
+        "calls": 5
+      },
+      "random": {
+        "trials": 50,
+        "hits": 50,
+        "calls": 137
+      }
+    },
+    {
+      "id": "amount-cap-2",
+      "family": "amount-cap",
+      "budget": 4,
+      "witness": [
+        1901,
+        0
+      ],
+      "learned": {
+        "detected": true,
+        "calls": 3
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundary": {
+        "detected": true,
+        "calls": 3
+      },
+      "random": {
+        "trials": 50,
+        "hits": 26,
+        "calls": 150
+      }
+    },
+    {
+      "id": "amount-cap-2",
+      "family": "amount-cap",
+      "budget": 8,
+      "witness": [
+        1901,
+        0
+      ],
+      "learned": {
+        "detected": true,
+        "calls": 3
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundary": {
+        "detected": true,
+        "calls": 3
+      },
+      "random": {
+        "trials": 50,
+        "hits": 45,
+        "calls": 211
+      }
+    },
+    {
+      "id": "amount-cap-2",
+      "family": "amount-cap",
+      "budget": 16,
+      "witness": [
+        1901,
+        0
+      ],
+      "learned": {
+        "detected": true,
+        "calls": 3
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundary": {
+        "detected": true,
+        "calls": 3
+      },
+      "random": {
+        "trials": 50,
+        "hits": 50,
+        "calls": 226
+      }
+    },
+    {
+      "id": "quantized-discount-2",
+      "family": "quantized-discount",
+      "budget": 4,
+      "witness": [
+        10000,
+        1
+      ],
+      "learned": {
+        "detected": true,
+        "calls": 3
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundary": {
+        "detected": true,
+        "calls": 2
+      },
+      "random": {
+        "trials": 50,
+        "hits": 33,
+        "calls": 140
+      }
+    },
+    {
+      "id": "quantized-discount-2",
+      "family": "quantized-discount",
+      "budget": 8,
+      "witness": [
+        10000,
+        1
+      ],
+      "learned": {
+        "detected": true,
+        "calls": 3
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundary": {
+        "detected": true,
+        "calls": 2
+      },
+      "random": {
+        "trials": 50,
+        "hits": 46,
+        "calls": 191
+      }
+    },
+    {
+      "id": "quantized-discount-2",
+      "family": "quantized-discount",
+      "budget": 16,
+      "witness": [
+        10000,
+        1
+      ],
+      "learned": {
+        "detected": true,
+        "calls": 3
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundary": {
+        "detected": true,
+        "calls": 2
+      },
+      "random": {
+        "trials": 50,
+        "hits": 50,
+        "calls": 206
+      }
+    },
+    {
+      "id": "single-pair-2",
+      "family": "single-pair",
+      "budget": 4,
+      "witness": [
+        7226,
+        8274
+      ],
+      "learned": {
+        "detected": false,
+        "calls": 4
+      },
+      "audited": {
+        "detected": false,
+        "calls": 4
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 4
+      },
+      "random": {
+        "trials": 50,
+        "hits": 0,
+        "calls": 200
+      }
+    },
+    {
+      "id": "single-pair-2",
+      "family": "single-pair",
+      "budget": 8,
+      "witness": [
+        7226,
+        8274
+      ],
+      "learned": {
+        "detected": false,
+        "calls": 8
+      },
+      "audited": {
+        "detected": false,
+        "calls": 8
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8
+      },
+      "random": {
+        "trials": 50,
+        "hits": 0,
+        "calls": 400
+      }
+    },
+    {
+      "id": "single-pair-2",
+      "family": "single-pair",
+      "budget": 16,
+      "witness": [
+        7226,
+        8274
+      ],
+      "learned": {
+        "detected": false,
+        "calls": 16
+      },
+      "audited": {
+        "detected": false,
+        "calls": 16
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 16
+      },
+      "random": {
+        "trials": 50,
+        "hits": 0,
+        "calls": 800
+      }
+    },
+    {
+      "id": "joint-gate-3",
+      "family": "joint-gate",
+      "budget": 4,
+      "witness": [
+        2600,
+        2100
+      ],
+      "learned": {
+        "detected": true,
+        "calls": 3
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundary": {
+        "detected": true,
+        "calls": 2
+      },
+      "random": {
+        "trials": 50,
+        "hits": 11,
+        "calls": 188
+      }
+    },
+    {
+      "id": "joint-gate-3",
+      "family": "joint-gate",
+      "budget": 8,
+      "witness": [
+        2600,
+        2100
+      ],
+      "learned": {
+        "detected": true,
+        "calls": 3
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundary": {
+        "detected": true,
+        "calls": 2
+      },
+      "random": {
+        "trials": 50,
+        "hits": 22,
+        "calls": 324
+      }
+    },
+    {
+      "id": "joint-gate-3",
+      "family": "joint-gate",
+      "budget": 16,
+      "witness": [
+        2600,
+        2100
+      ],
+      "learned": {
+        "detected": true,
+        "calls": 3
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundary": {
+        "detected": true,
+        "calls": 2
+      },
+      "random": {
+        "trials": 50,
+        "hits": 40,
+        "calls": 479
+      }
+    },
+    {
+      "id": "discount-band-3",
+      "family": "discount-band",
+      "budget": 4,
+      "witness": [
+        10000,
+        2100
+      ],
+      "learned": {
+        "detected": false,
+        "calls": 4
+      },
+      "audited": {
+        "detected": false,
+        "calls": 4
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 4
+      },
+      "random": {
+        "trials": 50,
+        "hits": 0,
+        "calls": 200
+      }
+    },
+    {
+      "id": "discount-band-3",
+      "family": "discount-band",
+      "budget": 8,
+      "witness": [
+        10000,
+        2100
+      ],
+      "learned": {
+        "detected": false,
+        "calls": 8
+      },
+      "audited": {
+        "detected": false,
+        "calls": 8
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8
+      },
+      "random": {
+        "trials": 50,
+        "hits": 0,
+        "calls": 400
+      }
+    },
+    {
+      "id": "discount-band-3",
+      "family": "discount-band",
+      "budget": 16,
+      "witness": [
+        10000,
+        2100
+      ],
+      "learned": {
+        "detected": false,
+        "calls": 16
+      },
+      "audited": {
+        "detected": false,
+        "calls": 16
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 16
+      },
+      "random": {
+        "trials": 50,
+        "hits": 0,
+        "calls": 800
+      }
+    },
+    {
+      "id": "minimum-net-3",
+      "family": "minimum-net",
+      "budget": 4,
+      "witness": [
+        0,
+        0
+      ],
+      "learned": {
+        "detected": true,
+        "calls": 1
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundary": {
+        "detected": true,
+        "calls": 1
+      },
+      "random": {
+        "trials": 50,
+        "hits": 49,
+        "calls": 63
+      }
+    },
+    {
+      "id": "minimum-net-3",
+      "family": "minimum-net",
+      "budget": 8,
+      "witness": [
+        0,
+        0
+      ],
+      "learned": {
+        "detected": true,
+        "calls": 1
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundary": {
+        "detected": true,
+        "calls": 1
+      },
+      "random": {
+        "trials": 50,
+        "hits": 50,
+        "calls": 64
+      }
+    },
+    {
+      "id": "minimum-net-3",
+      "family": "minimum-net",
+      "budget": 16,
+      "witness": [
+        0,
+        0
+      ],
+      "learned": {
+        "detected": true,
+        "calls": 1
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundary": {
+        "detected": true,
+        "calls": 1
+      },
+      "random": {
+        "trials": 50,
+        "hits": 50,
+        "calls": 64
+      }
+    },
+    {
+      "id": "round-discount-3",
+      "family": "round-discount",
+      "budget": 4,
+      "witness": [
+        1,
+        1
+      ],
+      "learned": {
+        "detected": true,
+        "calls": 1
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 4
+      },
+      "random": {
+        "trials": 50,
+        "hits": 44,
+        "calls": 122
+      }
+    },
+    {
+      "id": "round-discount-3",
+      "family": "round-discount",
+      "budget": 8,
+      "witness": [
+        1,
+        1
+      ],
+      "learned": {
+        "detected": true,
+        "calls": 1
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundary": {
+        "detected": true,
+        "calls": 5
+      },
+      "random": {
+        "trials": 50,
+        "hits": 50,
+        "calls": 132
+      }
+    },
+    {
+      "id": "round-discount-3",
+      "family": "round-discount",
+      "budget": 16,
+      "witness": [
+        1,
+        1
+      ],
+      "learned": {
+        "detected": true,
+        "calls": 1
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundary": {
+        "detected": true,
+        "calls": 5
+      },
+      "random": {
+        "trials": 50,
+        "hits": 50,
+        "calls": 132
+      }
+    },
+    {
+      "id": "amount-cap-3",
+      "family": "amount-cap",
+      "budget": 4,
+      "witness": [
+        2601,
+        0
+      ],
+      "learned": {
+        "detected": true,
+        "calls": 3
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundary": {
+        "detected": true,
+        "calls": 3
+      },
+      "random": {
+        "trials": 50,
+        "hits": 28,
+        "calls": 159
+      }
+    },
+    {
+      "id": "amount-cap-3",
+      "family": "amount-cap",
+      "budget": 8,
+      "witness": [
+        2601,
+        0
+      ],
+      "learned": {
+        "detected": true,
+        "calls": 3
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundary": {
+        "detected": true,
+        "calls": 3
+      },
+      "random": {
+        "trials": 50,
+        "hits": 46,
+        "calls": 214
+      }
+    },
+    {
+      "id": "amount-cap-3",
+      "family": "amount-cap",
+      "budget": 16,
+      "witness": [
+        2601,
+        0
+      ],
+      "learned": {
+        "detected": true,
+        "calls": 3
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundary": {
+        "detected": true,
+        "calls": 3
+      },
+      "random": {
+        "trials": 50,
+        "hits": 49,
+        "calls": 231
+      }
+    },
+    {
+      "id": "quantized-discount-3",
+      "family": "quantized-discount",
+      "budget": 4,
+      "witness": [
+        10000,
+        1
+      ],
+      "learned": {
+        "detected": true,
+        "calls": 1
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 4
+      },
+      "random": {
+        "trials": 50,
+        "hits": 26,
+        "calls": 154
+      }
+    },
+    {
+      "id": "quantized-discount-3",
+      "family": "quantized-discount",
+      "budget": 8,
+      "witness": [
+        10000,
+        1
+      ],
+      "learned": {
+        "detected": true,
+        "calls": 1
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundary": {
+        "detected": true,
+        "calls": 5
+      },
+      "random": {
+        "trials": 50,
+        "hits": 43,
+        "calls": 227
+      }
+    },
+    {
+      "id": "quantized-discount-3",
+      "family": "quantized-discount",
+      "budget": 16,
+      "witness": [
+        10000,
+        1
+      ],
+      "learned": {
+        "detected": true,
+        "calls": 1
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundary": {
+        "detected": true,
+        "calls": 5
+      },
+      "random": {
+        "trials": 50,
+        "hits": 50,
+        "calls": 255
+      }
+    },
+    {
+      "id": "single-pair-3",
+      "family": "single-pair",
+      "budget": 4,
+      "witness": [
+        7339,
+        8411
+      ],
+      "learned": {
+        "detected": false,
+        "calls": 4
+      },
+      "audited": {
+        "detected": false,
+        "calls": 4
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 4
+      },
+      "random": {
+        "trials": 50,
+        "hits": 0,
+        "calls": 200
+      }
+    },
+    {
+      "id": "single-pair-3",
+      "family": "single-pair",
+      "budget": 8,
+      "witness": [
+        7339,
+        8411
+      ],
+      "learned": {
+        "detected": false,
+        "calls": 8
+      },
+      "audited": {
+        "detected": false,
+        "calls": 8
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8
+      },
+      "random": {
+        "trials": 50,
+        "hits": 0,
+        "calls": 400
+      }
+    },
+    {
+      "id": "single-pair-3",
+      "family": "single-pair",
+      "budget": 16,
+      "witness": [
+        7339,
+        8411
+      ],
+      "learned": {
+        "detected": false,
+        "calls": 16
+      },
+      "audited": {
+        "detected": false,
+        "calls": 16
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 16
+      },
+      "random": {
+        "trials": 50,
+        "hits": 0,
+        "calls": 800
+      }
+    },
+    {
+      "id": "joint-gate-4",
+      "family": "joint-gate",
+      "budget": 4,
+      "witness": [
+        3300,
+        2700
+      ],
+      "learned": {
+        "detected": true,
+        "calls": 3
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundary": {
+        "detected": true,
+        "calls": 2
+      },
+      "random": {
+        "trials": 50,
+        "hits": 18,
+        "calls": 179
+      }
+    },
+    {
+      "id": "joint-gate-4",
+      "family": "joint-gate",
+      "budget": 8,
+      "witness": [
+        3300,
+        2700
+      ],
+      "learned": {
+        "detected": true,
+        "calls": 3
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundary": {
+        "detected": true,
+        "calls": 2
+      },
+      "random": {
+        "trials": 50,
+        "hits": 26,
+        "calls": 295
+      }
+    },
+    {
+      "id": "joint-gate-4",
+      "family": "joint-gate",
+      "budget": 16,
+      "witness": [
+        3300,
+        2700
+      ],
+      "learned": {
+        "detected": true,
+        "calls": 3
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundary": {
+        "detected": true,
+        "calls": 2
+      },
+      "random": {
+        "trials": 50,
+        "hits": 40,
+        "calls": 433
+      }
+    },
+    {
+      "id": "discount-band-4",
+      "family": "discount-band",
+      "budget": 4,
+      "witness": [
+        10000,
+        2700
+      ],
+      "learned": {
+        "detected": false,
+        "calls": 4
+      },
+      "audited": {
+        "detected": false,
+        "calls": 4
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 4
+      },
+      "random": {
+        "trials": 50,
+        "hits": 0,
+        "calls": 200
+      }
+    },
+    {
+      "id": "discount-band-4",
+      "family": "discount-band",
+      "budget": 8,
+      "witness": [
+        10000,
+        2700
+      ],
+      "learned": {
+        "detected": false,
+        "calls": 8
+      },
+      "audited": {
+        "detected": false,
+        "calls": 8
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8
+      },
+      "random": {
+        "trials": 50,
+        "hits": 0,
+        "calls": 400
+      }
+    },
+    {
+      "id": "discount-band-4",
+      "family": "discount-band",
+      "budget": 16,
+      "witness": [
+        10000,
+        2700
+      ],
+      "learned": {
+        "detected": false,
+        "calls": 16
+      },
+      "audited": {
+        "detected": false,
+        "calls": 16
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 16
+      },
+      "random": {
+        "trials": 50,
+        "hits": 0,
+        "calls": 800
+      }
+    },
+    {
+      "id": "minimum-net-4",
+      "family": "minimum-net",
+      "budget": 4,
+      "witness": [
+        0,
+        0
+      ],
+      "learned": {
+        "detected": true,
+        "calls": 1
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundary": {
+        "detected": true,
+        "calls": 1
+      },
+      "random": {
+        "trials": 50,
+        "hits": 50,
+        "calls": 63
+      }
+    },
+    {
+      "id": "minimum-net-4",
+      "family": "minimum-net",
+      "budget": 8,
+      "witness": [
+        0,
+        0
+      ],
+      "learned": {
+        "detected": true,
+        "calls": 1
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundary": {
+        "detected": true,
+        "calls": 1
+      },
+      "random": {
+        "trials": 50,
+        "hits": 50,
+        "calls": 63
+      }
+    },
+    {
+      "id": "minimum-net-4",
+      "family": "minimum-net",
+      "budget": 16,
+      "witness": [
+        0,
+        0
+      ],
+      "learned": {
+        "detected": true,
+        "calls": 1
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundary": {
+        "detected": true,
+        "calls": 1
+      },
+      "random": {
+        "trials": 50,
+        "hits": 50,
+        "calls": 63
+      }
+    },
+    {
+      "id": "round-discount-4",
+      "family": "round-discount",
+      "budget": 4,
+      "witness": [
+        1,
+        1
+      ],
+      "learned": {
+        "detected": true,
+        "calls": 1
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 4
+      },
+      "random": {
+        "trials": 50,
+        "hits": 40,
+        "calls": 123
+      }
+    },
+    {
+      "id": "round-discount-4",
+      "family": "round-discount",
+      "budget": 8,
+      "witness": [
+        1,
+        1
+      ],
+      "learned": {
+        "detected": true,
+        "calls": 1
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundary": {
+        "detected": true,
+        "calls": 5
+      },
+      "random": {
+        "trials": 50,
+        "hits": 47,
+        "calls": 149
+      }
+    },
+    {
+      "id": "round-discount-4",
+      "family": "round-discount",
+      "budget": 16,
+      "witness": [
+        1,
+        1
+      ],
+      "learned": {
+        "detected": true,
+        "calls": 1
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundary": {
+        "detected": true,
+        "calls": 5
+      },
+      "random": {
+        "trials": 50,
+        "hits": 50,
+        "calls": 156
+      }
+    },
+    {
+      "id": "amount-cap-4",
+      "family": "amount-cap",
+      "budget": 4,
+      "witness": [
+        3301,
+        0
+      ],
+      "learned": {
+        "detected": true,
+        "calls": 3
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundary": {
+        "detected": true,
+        "calls": 3
+      },
+      "random": {
+        "trials": 50,
+        "hits": 30,
+        "calls": 138
+      }
+    },
+    {
+      "id": "amount-cap-4",
+      "family": "amount-cap",
+      "budget": 8,
+      "witness": [
+        3301,
+        0
+      ],
+      "learned": {
+        "detected": true,
+        "calls": 3
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundary": {
+        "detected": true,
+        "calls": 3
+      },
+      "random": {
+        "trials": 50,
+        "hits": 43,
+        "calls": 192
+      }
+    },
+    {
+      "id": "amount-cap-4",
+      "family": "amount-cap",
+      "budget": 16,
+      "witness": [
+        3301,
+        0
+      ],
+      "learned": {
+        "detected": true,
+        "calls": 3
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundary": {
+        "detected": true,
+        "calls": 3
+      },
+      "random": {
+        "trials": 50,
+        "hits": 49,
+        "calls": 224
+      }
+    },
+    {
+      "id": "quantized-discount-4",
+      "family": "quantized-discount",
+      "budget": 4,
+      "witness": [
+        10000,
+        1
+      ],
+      "learned": {
+        "detected": true,
+        "calls": 1
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 4
+      },
+      "random": {
+        "trials": 50,
+        "hits": 30,
+        "calls": 154
+      }
+    },
+    {
+      "id": "quantized-discount-4",
+      "family": "quantized-discount",
+      "budget": 8,
+      "witness": [
+        10000,
+        1
+      ],
+      "learned": {
+        "detected": true,
+        "calls": 1
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundary": {
+        "detected": true,
+        "calls": 5
+      },
+      "random": {
+        "trials": 50,
+        "hits": 41,
+        "calls": 213
+      }
+    },
+    {
+      "id": "quantized-discount-4",
+      "family": "quantized-discount",
+      "budget": 16,
+      "witness": [
+        10000,
+        1
+      ],
+      "learned": {
+        "detected": true,
+        "calls": 1
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundary": {
+        "detected": true,
+        "calls": 5
+      },
+      "random": {
+        "trials": 50,
+        "hits": 50,
+        "calls": 247
+      }
+    },
+    {
+      "id": "single-pair-4",
+      "family": "single-pair",
+      "budget": 4,
+      "witness": [
+        7452,
+        8548
+      ],
+      "learned": {
+        "detected": false,
+        "calls": 4
+      },
+      "audited": {
+        "detected": false,
+        "calls": 4
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 4
+      },
+      "random": {
+        "trials": 50,
+        "hits": 0,
+        "calls": 200
+      }
+    },
+    {
+      "id": "single-pair-4",
+      "family": "single-pair",
+      "budget": 8,
+      "witness": [
+        7452,
+        8548
+      ],
+      "learned": {
+        "detected": false,
+        "calls": 8
+      },
+      "audited": {
+        "detected": false,
+        "calls": 8
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8
+      },
+      "random": {
+        "trials": 50,
+        "hits": 0,
+        "calls": 400
+      }
+    },
+    {
+      "id": "single-pair-4",
+      "family": "single-pair",
+      "budget": 16,
+      "witness": [
+        7452,
+        8548
+      ],
+      "learned": {
+        "detected": false,
+        "calls": 16
+      },
+      "audited": {
+        "detected": false,
+        "calls": 16
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 16
+      },
+      "random": {
+        "trials": 50,
+        "hits": 0,
+        "calls": 800
+      }
+    },
+    {
+      "id": "joint-gate-5",
+      "family": "joint-gate",
+      "budget": 4,
+      "witness": [
+        4000,
+        3300
+      ],
+      "learned": {
+        "detected": true,
+        "calls": 3
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundary": {
+        "detected": true,
+        "calls": 2
+      },
+      "random": {
+        "trials": 50,
+        "hits": 11,
+        "calls": 181
+      }
+    },
+    {
+      "id": "joint-gate-5",
+      "family": "joint-gate",
+      "budget": 8,
+      "witness": [
+        4000,
+        3300
+      ],
+      "learned": {
+        "detected": true,
+        "calls": 3
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundary": {
+        "detected": true,
+        "calls": 2
+      },
+      "random": {
+        "trials": 50,
+        "hits": 23,
+        "calls": 317
+      }
+    },
+    {
+      "id": "joint-gate-5",
+      "family": "joint-gate",
+      "budget": 16,
+      "witness": [
+        4000,
+        3300
+      ],
+      "learned": {
+        "detected": true,
+        "calls": 3
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundary": {
+        "detected": true,
+        "calls": 2
+      },
+      "random": {
+        "trials": 50,
+        "hits": 35,
+        "calls": 487
+      }
+    },
+    {
+      "id": "discount-band-5",
+      "family": "discount-band",
+      "budget": 4,
+      "witness": [
+        10000,
+        3300
+      ],
+      "learned": {
+        "detected": false,
+        "calls": 4
+      },
+      "audited": {
+        "detected": false,
+        "calls": 4
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 4
+      },
+      "random": {
+        "trials": 50,
+        "hits": 0,
+        "calls": 200
+      }
+    },
+    {
+      "id": "discount-band-5",
+      "family": "discount-band",
+      "budget": 8,
+      "witness": [
+        10000,
+        3300
+      ],
+      "learned": {
+        "detected": false,
+        "calls": 8
+      },
+      "audited": {
+        "detected": false,
+        "calls": 8
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8
+      },
+      "random": {
+        "trials": 50,
+        "hits": 0,
+        "calls": 400
+      }
+    },
+    {
+      "id": "discount-band-5",
+      "family": "discount-band",
+      "budget": 16,
+      "witness": [
+        10000,
+        3300
+      ],
+      "learned": {
+        "detected": false,
+        "calls": 16
+      },
+      "audited": {
+        "detected": false,
+        "calls": 16
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 16
+      },
+      "random": {
+        "trials": 50,
+        "hits": 0,
+        "calls": 800
+      }
+    },
+    {
+      "id": "minimum-net-5",
+      "family": "minimum-net",
+      "budget": 4,
+      "witness": [
+        0,
+        0
+      ],
+      "learned": {
+        "detected": true,
+        "calls": 1
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundary": {
+        "detected": true,
+        "calls": 1
+      },
+      "random": {
+        "trials": 50,
+        "hits": 50,
+        "calls": 60
+      }
+    },
+    {
+      "id": "minimum-net-5",
+      "family": "minimum-net",
+      "budget": 8,
+      "witness": [
+        0,
+        0
+      ],
+      "learned": {
+        "detected": true,
+        "calls": 1
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundary": {
+        "detected": true,
+        "calls": 1
+      },
+      "random": {
+        "trials": 50,
+        "hits": 50,
+        "calls": 60
+      }
+    },
+    {
+      "id": "minimum-net-5",
+      "family": "minimum-net",
+      "budget": 16,
+      "witness": [
+        0,
+        0
+      ],
+      "learned": {
+        "detected": true,
+        "calls": 1
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundary": {
+        "detected": true,
+        "calls": 1
+      },
+      "random": {
+        "trials": 50,
+        "hits": 50,
+        "calls": 60
+      }
+    },
+    {
+      "id": "round-discount-5",
+      "family": "round-discount",
+      "budget": 4,
+      "witness": [
+        1,
+        1
+      ],
+      "learned": {
+        "detected": true,
+        "calls": 1
+      },
+      "audited": {
+        "detected": true,
+        "calls": 2
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 4
+      },
+      "random": {
+        "trials": 50,
+        "hits": 37,
+        "calls": 141
+      }
+    },
+    {
+      "id": "round-discount-5",
+      "family": "round-discount",
+      "budget": 8,
+      "witness": [
+        1,
+        1
+      ],
+      "learned": {
+        "detected": true,
+        "calls": 1
+      },
+      "audited": {
+        "detected": true,
+        "calls": 2
+      },
+      "boundary": {
+        "detected": true,
+        "calls": 5
+      },
+      "random": {
+        "trials": 50,
+        "hits": 44,
+        "calls": 186
+      }
+    },
+    {
+      "id": "round-discount-5",
+      "family": "round-discount",
+      "budget": 16,
+      "witness": [
+        1,
+        1
+      ],
+      "learned": {
+        "detected": true,
+        "calls": 1
+      },
+      "audited": {
+        "detected": true,
+        "calls": 2
+      },
+      "boundary": {
+        "detected": true,
+        "calls": 5
+      },
+      "random": {
+        "trials": 50,
+        "hits": 50,
+        "calls": 205
+      }
+    },
+    {
+      "id": "amount-cap-5",
+      "family": "amount-cap",
+      "budget": 4,
+      "witness": [
+        4001,
+        0
+      ],
+      "learned": {
+        "detected": true,
+        "calls": 3
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundary": {
+        "detected": true,
+        "calls": 3
+      },
+      "random": {
+        "trials": 50,
+        "hits": 33,
+        "calls": 140
+      }
+    },
+    {
+      "id": "amount-cap-5",
+      "family": "amount-cap",
+      "budget": 8,
+      "witness": [
+        4001,
+        0
+      ],
+      "learned": {
+        "detected": true,
+        "calls": 3
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundary": {
+        "detected": true,
+        "calls": 3
+      },
+      "random": {
+        "trials": 50,
+        "hits": 49,
+        "calls": 180
+      }
+    },
+    {
+      "id": "amount-cap-5",
+      "family": "amount-cap",
+      "budget": 16,
+      "witness": [
+        4001,
+        0
+      ],
+      "learned": {
+        "detected": true,
+        "calls": 3
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundary": {
+        "detected": true,
+        "calls": 3
+      },
+      "random": {
+        "trials": 50,
+        "hits": 50,
+        "calls": 181
+      }
+    },
+    {
+      "id": "quantized-discount-5",
+      "family": "quantized-discount",
+      "budget": 4,
+      "witness": [
+        10000,
+        1
+      ],
+      "learned": {
+        "detected": true,
+        "calls": 1
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundary": {
+        "detected": true,
+        "calls": 2
+      },
+      "random": {
+        "trials": 50,
+        "hits": 40,
+        "calls": 131
+      }
+    },
+    {
+      "id": "quantized-discount-5",
+      "family": "quantized-discount",
+      "budget": 8,
+      "witness": [
+        10000,
+        1
+      ],
+      "learned": {
+        "detected": true,
+        "calls": 1
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundary": {
+        "detected": true,
+        "calls": 2
+      },
+      "random": {
+        "trials": 50,
+        "hits": 46,
+        "calls": 161
+      }
+    },
+    {
+      "id": "quantized-discount-5",
+      "family": "quantized-discount",
+      "budget": 16,
+      "witness": [
+        10000,
+        1
+      ],
+      "learned": {
+        "detected": true,
+        "calls": 1
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundary": {
+        "detected": true,
+        "calls": 2
+      },
+      "random": {
+        "trials": 50,
+        "hits": 50,
+        "calls": 175
+      }
+    },
+    {
+      "id": "single-pair-5",
+      "family": "single-pair",
+      "budget": 4,
+      "witness": [
+        7565,
+        8685
+      ],
+      "learned": {
+        "detected": false,
+        "calls": 4
+      },
+      "audited": {
+        "detected": false,
+        "calls": 4
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 4
+      },
+      "random": {
+        "trials": 50,
+        "hits": 0,
+        "calls": 200
+      }
+    },
+    {
+      "id": "single-pair-5",
+      "family": "single-pair",
+      "budget": 8,
+      "witness": [
+        7565,
+        8685
+      ],
+      "learned": {
+        "detected": false,
+        "calls": 8
+      },
+      "audited": {
+        "detected": false,
+        "calls": 8
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8
+      },
+      "random": {
+        "trials": 50,
+        "hits": 0,
+        "calls": 400
+      }
+    },
+    {
+      "id": "single-pair-5",
+      "family": "single-pair",
+      "budget": 16,
+      "witness": [
+        7565,
+        8685
+      ],
+      "learned": {
+        "detected": false,
+        "calls": 16
+      },
+      "audited": {
+        "detected": false,
+        "calls": 16
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 16
+      },
+      "random": {
+        "trials": 50,
+        "hits": 0,
+        "calls": 800
+      }
+    },
+    {
+      "id": "joint-gate-6",
+      "family": "joint-gate",
+      "budget": 4,
+      "witness": [
+        4700,
+        3900
+      ],
+      "learned": {
+        "detected": true,
+        "calls": 3
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundary": {
+        "detected": true,
+        "calls": 2
+      },
+      "random": {
+        "trials": 50,
+        "hits": 16,
+        "calls": 176
+      }
+    },
+    {
+      "id": "joint-gate-6",
+      "family": "joint-gate",
+      "budget": 8,
+      "witness": [
+        4700,
+        3900
+      ],
+      "learned": {
+        "detected": true,
+        "calls": 3
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundary": {
+        "detected": true,
+        "calls": 2
+      },
+      "random": {
+        "trials": 50,
+        "hits": 26,
+        "calls": 300
+      }
+    },
+    {
+      "id": "joint-gate-6",
+      "family": "joint-gate",
+      "budget": 16,
+      "witness": [
+        4700,
+        3900
+      ],
+      "learned": {
+        "detected": true,
+        "calls": 3
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundary": {
+        "detected": true,
+        "calls": 2
+      },
+      "random": {
+        "trials": 50,
+        "hits": 38,
+        "calls": 429
+      }
+    },
+    {
+      "id": "discount-band-6",
+      "family": "discount-band",
+      "budget": 4,
+      "witness": [
+        10000,
+        3900
+      ],
+      "learned": {
+        "detected": false,
+        "calls": 4
+      },
+      "audited": {
+        "detected": false,
+        "calls": 4
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 4
+      },
+      "random": {
+        "trials": 50,
+        "hits": 0,
+        "calls": 200
+      }
+    },
+    {
+      "id": "discount-band-6",
+      "family": "discount-band",
+      "budget": 8,
+      "witness": [
+        10000,
+        3900
+      ],
+      "learned": {
+        "detected": false,
+        "calls": 8
+      },
+      "audited": {
+        "detected": false,
+        "calls": 8
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8
+      },
+      "random": {
+        "trials": 50,
+        "hits": 0,
+        "calls": 400
+      }
+    },
+    {
+      "id": "discount-band-6",
+      "family": "discount-band",
+      "budget": 16,
+      "witness": [
+        10000,
+        3900
+      ],
+      "learned": {
+        "detected": false,
+        "calls": 16
+      },
+      "audited": {
+        "detected": false,
+        "calls": 16
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 16
+      },
+      "random": {
+        "trials": 50,
+        "hits": 0,
+        "calls": 800
+      }
+    },
+    {
+      "id": "minimum-net-6",
+      "family": "minimum-net",
+      "budget": 4,
+      "witness": [
+        0,
+        0
+      ],
+      "learned": {
+        "detected": true,
+        "calls": 1
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundary": {
+        "detected": true,
+        "calls": 1
+      },
+      "random": {
+        "trials": 50,
+        "hits": 50,
+        "calls": 59
+      }
+    },
+    {
+      "id": "minimum-net-6",
+      "family": "minimum-net",
+      "budget": 8,
+      "witness": [
+        0,
+        0
+      ],
+      "learned": {
+        "detected": true,
+        "calls": 1
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundary": {
+        "detected": true,
+        "calls": 1
+      },
+      "random": {
+        "trials": 50,
+        "hits": 50,
+        "calls": 59
+      }
+    },
+    {
+      "id": "minimum-net-6",
+      "family": "minimum-net",
+      "budget": 16,
+      "witness": [
+        0,
+        0
+      ],
+      "learned": {
+        "detected": true,
+        "calls": 1
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundary": {
+        "detected": true,
+        "calls": 1
+      },
+      "random": {
+        "trials": 50,
+        "hits": 50,
+        "calls": 59
+      }
+    },
+    {
+      "id": "round-discount-6",
+      "family": "round-discount",
+      "budget": 4,
+      "witness": [
+        1,
+        1
+      ],
+      "learned": {
+        "detected": true,
+        "calls": 1
+      },
+      "audited": {
+        "detected": true,
+        "calls": 2
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 4
+      },
+      "random": {
+        "trials": 50,
+        "hits": 34,
+        "calls": 145
+      }
+    },
+    {
+      "id": "round-discount-6",
+      "family": "round-discount",
+      "budget": 8,
+      "witness": [
+        1,
+        1
+      ],
+      "learned": {
+        "detected": true,
+        "calls": 1
+      },
+      "audited": {
+        "detected": true,
+        "calls": 2
+      },
+      "boundary": {
+        "detected": true,
+        "calls": 5
+      },
+      "random": {
+        "trials": 50,
+        "hits": 48,
+        "calls": 183
+      }
+    },
+    {
+      "id": "round-discount-6",
+      "family": "round-discount",
+      "budget": 16,
+      "witness": [
+        1,
+        1
+      ],
+      "learned": {
+        "detected": true,
+        "calls": 1
+      },
+      "audited": {
+        "detected": true,
+        "calls": 2
+      },
+      "boundary": {
+        "detected": true,
+        "calls": 5
+      },
+      "random": {
+        "trials": 50,
+        "hits": 50,
+        "calls": 190
+      }
+    },
+    {
+      "id": "amount-cap-6",
+      "family": "amount-cap",
+      "budget": 4,
+      "witness": [
+        4701,
+        0
+      ],
+      "learned": {
+        "detected": true,
+        "calls": 3
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundary": {
+        "detected": true,
+        "calls": 3
+      },
+      "random": {
+        "trials": 50,
+        "hits": 34,
+        "calls": 147
+      }
+    },
+    {
+      "id": "amount-cap-6",
+      "family": "amount-cap",
+      "budget": 8,
+      "witness": [
+        4701,
+        0
+      ],
+      "learned": {
+        "detected": true,
+        "calls": 3
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundary": {
+        "detected": true,
+        "calls": 3
+      },
+      "random": {
+        "trials": 50,
+        "hits": 46,
+        "calls": 193
+      }
+    },
+    {
+      "id": "amount-cap-6",
+      "family": "amount-cap",
+      "budget": 16,
+      "witness": [
+        4701,
+        0
+      ],
+      "learned": {
+        "detected": true,
+        "calls": 3
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundary": {
+        "detected": true,
+        "calls": 3
+      },
+      "random": {
+        "trials": 50,
+        "hits": 50,
+        "calls": 203
+      }
+    },
+    {
+      "id": "quantized-discount-6",
+      "family": "quantized-discount",
+      "budget": 4,
+      "witness": [
+        10000,
+        1
+      ],
+      "learned": {
+        "detected": true,
+        "calls": 1
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundary": {
+        "detected": true,
+        "calls": 2
+      },
+      "random": {
+        "trials": 50,
+        "hits": 35,
+        "calls": 128
+      }
+    },
+    {
+      "id": "quantized-discount-6",
+      "family": "quantized-discount",
+      "budget": 8,
+      "witness": [
+        10000,
+        1
+      ],
+      "learned": {
+        "detected": true,
+        "calls": 1
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundary": {
+        "detected": true,
+        "calls": 2
+      },
+      "random": {
+        "trials": 50,
+        "hits": 45,
+        "calls": 165
+      }
+    },
+    {
+      "id": "quantized-discount-6",
+      "family": "quantized-discount",
+      "budget": 16,
+      "witness": [
+        10000,
+        1
+      ],
+      "learned": {
+        "detected": true,
+        "calls": 1
+      },
+      "audited": {
+        "detected": true,
+        "calls": 1
+      },
+      "boundary": {
+        "detected": true,
+        "calls": 2
+      },
+      "random": {
+        "trials": 50,
+        "hits": 49,
+        "calls": 179
+      }
+    },
+    {
+      "id": "single-pair-6",
+      "family": "single-pair",
+      "budget": 4,
+      "witness": [
+        7678,
+        8822
+      ],
+      "learned": {
+        "detected": false,
+        "calls": 4
+      },
+      "audited": {
+        "detected": false,
+        "calls": 4
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 4
+      },
+      "random": {
+        "trials": 50,
+        "hits": 0,
+        "calls": 200
+      }
+    },
+    {
+      "id": "single-pair-6",
+      "family": "single-pair",
+      "budget": 8,
+      "witness": [
+        7678,
+        8822
+      ],
+      "learned": {
+        "detected": false,
+        "calls": 8
+      },
+      "audited": {
+        "detected": false,
+        "calls": 8
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 8
+      },
+      "random": {
+        "trials": 50,
+        "hits": 0,
+        "calls": 400
+      }
+    },
+    {
+      "id": "single-pair-6",
+      "family": "single-pair",
+      "budget": 16,
+      "witness": [
+        7678,
+        8822
+      ],
+      "learned": {
+        "detected": false,
+        "calls": 16
+      },
+      "audited": {
+        "detected": false,
+        "calls": 16
+      },
+      "boundary": {
+        "detected": false,
+        "calls": 16
+      },
+      "random": {
+        "trials": 50,
+        "hits": 0,
+        "calls": 800
+      }
+    }
+  ]
+}

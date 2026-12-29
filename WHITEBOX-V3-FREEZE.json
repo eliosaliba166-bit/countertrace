@@ -1,0 +1,13 @@
+{
+  "scope": "Authored synthetic cases. Product controls informed the v3 design.",
+  "sources": {
+    "evaluate-whitebox-v3.mjs": "d30ce6436cfa050e0d35c4ab31a5885fefb5aa7bb9158b8ec83a10ad355a3d8a",
+    "whitebox-v3-corpus.mjs": "4149dab682a557c4a4c5dac70c33baea81ea5f62673959c0483cfd38f71bc94e",
+    "whitebox-v2-corpus.mjs": "e546a9d648c54f6e0319ba1f7276d81dd18e9b2d131195317ec25ee51ffd17ad",
+    "sql-boundary-candidates-v2.py": "166777c6b5d7791deccde1f3947dbde03754761752537e031d22af8c825103b4",
+    "sql-boundary-candidates-v3.py": "c425ca157e3eb240e2ac2fa36cccb0221d7a32dfd6ab9ab1bf94b7592dc58b09",
+    "generated-probe-sql.mjs": "914473fb8f3d3a160f67bf3c1fb519b80b2d0de4e7cbab85d6c7ee367a603bd7",
+    "two-column-investigator.mjs": "9c3351034396d4c013ee2b16758924dc52d72f9963a20f44602c60590bbad32a"
+  },
+  "casesSha256": "6aefcef1e452676272aacdfbfe3fb9d5cd1a5dffa38f3799da9a26ae9c5db081"
+}

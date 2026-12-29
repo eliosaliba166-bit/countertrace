@@ -1,0 +1,42 @@
+{
+  "source": "https://github.com/dbt-labs/jaffle_shop_duckdb",
+  "blobs": {
+    "LICENSE": "8dada3edaf50dbc082c9a125058f25def75e625a",
+    "models-staging-stg_payments.sql": "700cf7f4f657b7c42c679699d0005f97cec52f4b",
+    "seeds-raw_payments.csv": "a587baab5955d158a8892e0f79c3ace43d372828"
+  },
+  "seedRows": 113,
+  "scope": "Pinned upstream SQL executed in SQLite with REAL amounts and a resolved Jinja reference. Faults are local mutations. The pinned seed is a reference for this replay only. No dbt or DuckDB execution.",
+  "cases": {
+    "clean": {
+      "finding": "no differences observed",
+      "sourceDifferences": 0,
+      "transformDifferences": 0,
+      "finalDifferences": 0
+    },
+    "source": {
+      "finding": "source differs from reference",
+      "sourceDifferences": 1,
+      "transformDifferences": 0,
+      "finalDifferences": 1
+    },
+    "transform": {
+      "finding": "transformation mismatch observed",
+      "sourceDifferences": 0,
+      "transformDifferences": 110,
+      "finalDifferences": 110
+    },
+    "both": {
+      "finding": "both boundaries differ",
+      "sourceDifferences": 1,
+      "transformDifferences": 110,
+      "finalDifferences": 110
+    },
+    "compensating": {
+      "finding": "both boundaries differ",
+      "sourceDifferences": 1,
+      "transformDifferences": 1,
+      "finalDifferences": 0
+    }
+  }
+}

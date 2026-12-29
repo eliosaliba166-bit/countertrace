@@ -1,0 +1,32 @@
+{
+  "scope": "Local headless Chromium interaction checks. No public deployment tested.",
+  "browser": "Edg/159.0.4402.78",
+  "checks": [
+    {
+      "width": 1440,
+      "dimensions": {
+        "viewport": 1440,
+        "document": 1425
+      },
+      "scenarios": 4,
+      "evidenceTable": true,
+      "economics": true,
+      "packet": true,
+      "contributions": true,
+      "stripe": true
+    },
+    {
+      "width": 390,
+      "dimensions": {
+        "viewport": 390,
+        "document": 375
+      },
+      "scenarios": 4,
+      "evidenceTable": true,
+      "economics": true,
+      "packet": true,
+      "contributions": true,
+      "stripe": true
+    }
+  ]
+}

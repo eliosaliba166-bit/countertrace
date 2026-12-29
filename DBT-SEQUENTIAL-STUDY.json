@@ -1,0 +1,111 @@
+{
+  "scope": "Synthetic four-root graphs with shared pre-sampled test outcomes and up to two additional tests per policy. Accuracy and log loss use the known generating likelihood, not the product rank. Guarded policy may use fewer calls. No real incidents or causal utility measured.",
+  "seed": 182761,
+  "groups": [
+    {
+      "name": "low noise",
+      "scenario": {
+        "propagation": 0.9,
+        "noise": 0.05
+      },
+      "cases": 150,
+      "meanPerCase": {
+        "learned": {
+          "calls": 2,
+          "correct": 0.9733333333333334,
+          "logLoss": 0.09636355362109693,
+          "withheld": 0
+        },
+        "heuristic": {
+          "calls": 2,
+          "correct": 0.9533333333333334,
+          "logLoss": 0.14973016709820597,
+          "withheld": 0
+        },
+        "guarded": {
+          "calls": 2,
+          "correct": 0.9733333333333334,
+          "logLoss": 0.09636355362109693,
+          "withheld": 0
+        }
+      },
+      "learnedLogLossGain": {
+        "mean": 0.053366613477109116,
+        "approx95Interval": [
+          0.0023872076619624663,
+          0.10434601929225576
+        ]
+      }
+    },
+    {
+      "name": "moderate noise",
+      "scenario": {
+        "propagation": 0.45,
+        "noise": 0.2
+      },
+      "cases": 150,
+      "meanPerCase": {
+        "learned": {
+          "calls": 2,
+          "correct": 0.7533333333333333,
+          "logLoss": 0.5997382524963122,
+          "withheld": 0
+        },
+        "heuristic": {
+          "calls": 2,
+          "correct": 0.76,
+          "logLoss": 0.6070353346953045,
+          "withheld": 0
+        },
+        "guarded": {
+          "calls": 2,
+          "correct": 0.7533333333333333,
+          "logLoss": 0.5997382524963122,
+          "withheld": 0
+        }
+      },
+      "learnedLogLossGain": {
+        "mean": 0.007297082198992018,
+        "approx95Interval": [
+          -0.06547035105980092,
+          0.08006451545778495
+        ]
+      }
+    },
+    {
+      "name": "high noise",
+      "scenario": {
+        "propagation": 0.3,
+        "noise": 0.35
+      },
+      "cases": 150,
+      "meanPerCase": {
+        "learned": {
+          "calls": 2,
+          "correct": 0.5133333333333333,
+          "logLoss": 1.1661184979321313,
+          "withheld": 0
+        },
+        "heuristic": {
+          "calls": 2,
+          "correct": 0.4666666666666667,
+          "logLoss": 1.1584101886768878,
+          "withheld": 0
+        },
+        "guarded": {
+          "calls": 1.9866666666666666,
+          "correct": 0.5066666666666667,
+          "logLoss": 1.1654897600689895,
+          "withheld": 0.013333333333333334
+        }
+      },
+      "learnedLogLossGain": {
+        "mean": -0.007708309255243808,
+        "approx95Interval": [
+          -0.06234070556410982,
+          0.0469240870536222
+        ]
+      }
+    }
+  ]
+}

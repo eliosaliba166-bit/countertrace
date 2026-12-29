@@ -1,0 +1,27 @@
+{
+  "study": "Countertrace external project audit",
+  "frozen_at": "2026-12-27",
+  "status": "FROZEN_BEFORE_EXECUTION",
+  "selection_rule": "Review git log -p from the locally available dbt-utils history; include isolated expression or macro logic changes expressible by the bounded SQL workflow, including relational and NULL behavior. Jaffle-shop has only one imported snapshot commit and contributes zero historical fixes.",
+  "requested_sample_size": 10,
+  "repositories": [
+    {"name": "dbt-utils", "path": "external-sources/dbt-utils", "history_commits_available": 400, "selected": 10},
+    {"name": "jaffle-shop", "path": "external-sources/jaffle-shop", "history_commits_available": 1, "selected": 0, "reason": "Only the imported Countertrace snapshot commit is present; no upstream fix history."}
+  ],
+  "records": [
+    {"id":"dbt-utils-1065","commit":"e2add690b7042630b8891e171451d7c8a078622f","area":"recency NULL behavior","contract":"A NULL recency value must be included by the ordinary check; the --empty compile mode intentionally omits that predicate.","supported_form":"WHERE with three-valued NULL logic"},
+    {"id":"dbt-utils-1151","commit":"d1b7e87bd491ac79bd2482a47f00ad7ad1dc9a71","area":"equal_rowcount NULL group keys","contract":"Rows with NULL group keys belong to the same group when comparing counts.","supported_form":"FULL JOIN with NULL-safe equality and grouped COUNT"},
+    {"id":"dbt-utils-1152","commit":"2ecd179a7ad42a17e7c49e047a01d061932e6598","area":"fewer_rows_than NULL group keys","contract":"Rows with NULL group keys are compared as one group.","supported_form":"FULL JOIN with NULL-safe equality and grouped COUNT"},
+    {"id":"dbt-utils-1146","commit":"d3c1e3c4efa16e8f2563d4cdba93f3dda6c43bd6","area":"unmatched group counts","contract":"An absent side of a full-join group comparison is displayed as count zero.","supported_form":"FULL JOIN and COALESCE"},
+    {"id":"dbt-utils-1144","commit":"432d3ec8ba8a893b0d910ed36c54e35fb3aa95de","area":"empty aggregate fallback","contract":"When both inputs are empty, the aggregate failure calculation returns one so the check fails.","supported_form":"SUM and COALESCE over empty input"},
+    {"id":"dbt-utils-1090","commit":"15ad99dbf6def441c8e82a2d8a36f6d1a9f5b7a1","area":"NULL-safe row-count difference","contract":"A missing group count is treated as zero before subtraction and absolute difference.","supported_form":"FULL JOIN, COALESCE, ABS"},
+    {"id":"dbt-utils-974","commit":"a0a10fd3903262fc50c132547776f07cc7176c1b","area":"empty equal_rowcount aggregate","contract":"Two empty models produce zero difference, not NULL.","supported_form":"SUM and COALESCE over empty input"},
+    {"id":"dbt-utils-987","commit":"a1081ea3920265216cceb3e0c9856a77d14f9f6b","area":"different tables row count","contract":"Unmatched keys on either side are compared without losing rows; NULL values compare as zero for differences.","supported_form":"FULL JOIN and NULL-safe arithmetic"},
+    {"id":"dbt-utils-697","commit":"f368cecca34a6488e14029d60d5116d7cc5fca51","area":"safe division","contract":"A zero denominator yields NULL instead of a division exception.","supported_form":"NULLIF and division"},
+    {"id":"dbt-utils-safe-subtract","commit":"ba99ffbed8ae751cccbab0a22596ca15dadd6ac5","area":"safe subtraction NULL behavior","contract":"NULL operands are treated as zero before subtraction.","supported_form":"COALESCE and arithmetic"}
+  ],
+  "eligible_count": 10,
+  "rejected_count": 0,
+  "rejected_reason": "No other candidates were counted; the sample was frozen from the locally available 400-commit dbt-utils history.",
+  "hash": "sha256:a5554eb8f55e109c01ffcef0e11c6df32a1111a1f5ce693b3ac2eb672520d56f"
+}

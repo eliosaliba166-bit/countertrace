@@ -1,0 +1,65 @@
+{
+  "scope": "Synthetic workflow challenge with fresh seed, including rounding, quadratic and cubic faults. Clean cases have no model label by design. Confidence is uncalibrated. Proposal counts describe review suggestions, not applied changes. Narrow-range tests separately measure nonlinear vetoes and potential affine false vetoes.",
+  "seed": 72631,
+  "counts": {
+    "offset": {
+      "cases": 200,
+      "modelCorrect": 200,
+      "modelWrong": 0,
+      "modelAbstained": 0,
+      "symbolicProposals": 200,
+      "agentProposals": 200,
+      "modelVetoes": 0
+    },
+    "scale": {
+      "cases": 200,
+      "modelCorrect": 200,
+      "modelWrong": 0,
+      "modelAbstained": 0,
+      "symbolicProposals": 200,
+      "agentProposals": 200,
+      "modelVetoes": 0
+    },
+    "affine": {
+      "cases": 200,
+      "modelCorrect": 194,
+      "modelWrong": 1,
+      "modelAbstained": 5,
+      "symbolicProposals": 200,
+      "agentProposals": 200,
+      "modelVetoes": 0
+    },
+    "nonlinear": {
+      "cases": 200,
+      "modelCorrect": 125,
+      "modelWrong": 21,
+      "modelAbstained": 54,
+      "symbolicProposals": 1,
+      "agentProposals": 0,
+      "modelVetoes": 0
+    },
+    "clean": {
+      "cases": 200,
+      "modelCorrect": 0,
+      "modelWrong": 0,
+      "modelAbstained": 200,
+      "symbolicProposals": 0,
+      "agentProposals": 0,
+      "modelVetoes": 0
+    }
+  },
+  "narrow": {
+    "rounded": {
+      "cases": 500,
+      "symbolicProposals": 500,
+      "agentProposals": 0,
+      "modelVetoes": 211
+    },
+    "affine": {
+      "cases": 500,
+      "symbolicProposals": 500,
+      "agentProposals": 500,
+      "modelVetoes": 0
+    }
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "scope": "Headless Chromium renders of locally generated workspace HTML. HTTP behavior is checked separately. Fixed SQLite simulations only.",
+  "sourceHashes": {
+    "investigation-workspace.mjs": "3bd1e47db323202471091d18bba9991cebbe7979c0c02dd38d571c0e6ade9718",
+    "incremental-review.mjs": "34c60ec673281d0d2e1a5fcf0a80a77a487a9474c8492c66831e24f6413ff181",
+    "incremental-study.mjs": "80b6708546fcf9edef0845b0610b15d572f13b44922e0cb883605b2339992734",
+    "example-incremental-issue.json": "f5ca2d46fe5dab4ea62ee93147ee8a2f007afb30166c3c91ecf4f63e58c87eb6",
+    "showcase-server.mjs": "14680ddd040cc9950cc289fca300796acb3d4d40608c0ad5b78f920773e5f999"
+  },
+  "checks": [
+    {
+      "width": 1425,
+      "label": "initial",
+      "title": "Countertrace · Investigation workspace",
+      "viewport": 1440,
+      "heading": "Investigate a null-key duplicate",
+      "links": 3,
+      "followup": false
+    },
+    {
+      "width": 1425,
+      "label": "followup",
+      "title": "Countertrace · Investigation workspace",
+      "viewport": 1440,
+      "heading": "Investigate a null-key duplicate",
+      "links": 3,
+      "followup": true
+    },
+    {
+      "width": 375,
+      "label": "initial",
+      "title": "Countertrace · Investigation workspace",
+      "viewport": 390,
+      "heading": "Investigate a null-key duplicate",
+      "links": 3,
+      "followup": false
+    },
+    {
+      "width": 375,
+      "label": "followup",
+      "title": "Countertrace · Investigation workspace",
+      "viewport": 390,
+      "heading": "Investigate a null-key duplicate",
+      "links": 3,
+      "followup": true
+    }
+  ],
+  "images": [
+    {
+      "name": "investigate-initial-1440.png",
+      "sha256": "849078bd8477d4be036c9fdbecfae1aceb2482bd9d0f43da1ccaa11468bf0333",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "name": "investigate-followup-1440.png",
+      "sha256": "5aa417a8e7396a736d83329f56feda5b426d47b80ed12edbde9f21989cb0f575",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "name": "investigate-initial-390.png",
+      "sha256": "49310ed87afed0e8867874fa2133adc75495303cc9ec9b555f4d5062f05d182b",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "name": "investigate-followup-390.png",
+      "sha256": "79bd2403302288d2b686d1784ba55c19fac9e28288f8c5617e09a438350c5279",
+      "width": 390,
+      "height": 844
+    }
+  ]
+}

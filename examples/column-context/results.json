@@ -1,0 +1,19 @@
+{
+  "metadata": {
+    "invocation_id": "24d4ccb0-1b86-47eb-842e-bd86ce2e5561"
+  },
+  "results": [
+    {
+      "unique_id": "test.shop.orders_match_raw",
+      "status": "fail"
+    },
+    {
+      "unique_id": "test.shop.raw_valid",
+      "status": "pass"
+    },
+    {
+      "unique_id": "test.shop.staging_matches_raw",
+      "status": "fail"
+    }
+  ]
+}

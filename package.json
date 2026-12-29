@@ -1,0 +1,45 @@
+{
+  "name": "countertrace",
+  "version": "1.0.0",
+  "type": "module",
+  "bin": {
+    "countertrace": "./countertrace-cli.mjs"
+  },
+  "files": [
+    "countertrace-cli.mjs",
+    "countertrace-api.mjs",
+    "interoperability.mjs",
+    "approval.mjs",
+    "wave5.mjs",
+    "wave7.mjs",
+    "*.mjs",
+    "probe-proposer.mjs",
+    "core.mjs",
+    "probe-planner.mjs",
+    "browser/*.mjs",
+    "browser/vendor/sqljs/*",
+    "browser/vendor/pglite/*",
+    "policy.example.json",
+    "REAL-BUG-CORPUS/RESULTS.json",
+    "mcp-server.mjs",
+    "README.md",
+    "LICENSE",
+    "schemas"
+  ],
+  "scripts": {
+    "test": "node test-suite.mjs",
+    "bench:scale": "node benchmark-scale.mjs",
+    "bench": "node evaluate-real-bugs.mjs --verify && node evaluate-probe-stress.mjs",
+    "demo": "node tools/demo.mjs",
+    "cli": "node countertrace-cli.mjs",
+    "scan": "node countertrace-cli.mjs scan",
+    "mcp": "node mcp-server.mjs",
+    "demo:all": "node demo-all.mjs",
+    "build:site": "node build-browser-site.mjs web-deploy/site",
+    "audit:site": "node audit-site.mjs",
+    "audit:wave21-claims": "node wave21-claims-audit.mjs",
+    "orchestrate": "node orchestrator.mjs",
+    "bench:parallel": "node benchmark-parallel.mjs"
+  },
+  "private": false
+}

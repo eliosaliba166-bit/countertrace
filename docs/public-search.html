@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Countertrace · Public fix search</title><link rel="stylesheet" href="./style.css">
+<script type="module" src="./public-search-page.mjs"></script></head><body>
+<header><div class="brand"><span class="mark">C</span> Countertrace</div><a href="./index.html">Pricing workspace</a></header>
+<main><div class="eyebrow">Public fix reconstructions</div><h1>Find a counterexample.</h1>
+<p class="lead">Generate row sets, compare the reconstructed bug with a declared contract, and minimize a witness.</p>
+<section class="panel"><label for="case">Reconstruction</label><select id="case"></select>
+<p id="description"></p><p id="source"></p><button id="run">Search generated rows</button>
+<p class="hint">These are reduced behavioral models of public patches. The full upstream dbt projects are not executed.</p></section>
+<section class="panel" aria-live="polite"><h2>Search evidence</h2><pre id="result">Choose a reconstruction.</pre></section></main></body></html>

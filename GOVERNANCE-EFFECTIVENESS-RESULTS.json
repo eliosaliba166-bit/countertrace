@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "scope": "Author-reported local replay. Evidence derives from the finite Wave 14 authored fixtures and gate controls; it is not a population sample.",
+  "cases": {
+    "modelMutations": 24,
+    "gateControls": ["one authored witness-only gaming repair", "one authored clean repair"],
+    "cleanMutationControls": 24,
+    "tamperedCertificateCases": 1,
+    "assumptionBreakCases": 4,
+    "caveat": "The repository does not contain a single cross-regime raw run for every evidence type. Per-measure denominators and provenance are shown; N/A means that regime does not consume that evidence type, not a successful outcome."
+  },
+  "interval": "Wilson 95%, finite observed fixture counts; not a population confidence claim",
+  "regimes": [
+    {
+      "name": "Standard fixed tests",
+      "falseApprovals": {"n": 25, "count": 5, "interval95": [0.0886, 0.3913], "source": "paired no-holdout baseline: four seed-only mutations plus gaming repair"},
+      "falseBlocks": {"n": 25, "count": 0, "interval95": [0, 0.1332], "source": "24 exact restorations plus clean gate repair"},
+      "overfitRepairsAccepted": {"n": 1, "count": 1, "interval95": [0.2065, 1], "source": "witness-only repair without hold-out"},
+      "tamperedEvidenceAccepted": {"n": 1, "count": null, "interval95": null, "source": "not applicable: this regime has no certificate checker"},
+      "approvalsKeptAfterAssumptionBreak": {"n": 4, "count": null, "interval95": null, "source": "not applicable: no conditional approval state"}
+    },
+    {
+      "name": "Bounded verification without governance",
+      "falseApprovals": {"n": 25, "count": 5, "interval95": [0.0886, 0.3913], "source": "same paired no-holdout bad-case baseline: four seed-only mutations plus gaming repair"},
+      "falseBlocks": {"n": 25, "count": 0, "interval95": [0, 0.1332], "source": "same clean controls"},
+      "overfitRepairsAccepted": {"n": 1, "count": 1, "interval95": [0.2065, 1], "source": "witness-only repair without hold-out"},
+      "tamperedEvidenceAccepted": {"n": 1, "count": null, "interval95": null, "source": "not applicable: no independent receipt gate"},
+      "approvalsKeptAfterAssumptionBreak": {"n": 4, "count": null, "interval95": null, "source": "not applicable: no conditional approval state"}
+    },
+    {
+      "name": "Policy-gated Countertrace",
+      "falseApprovals": {"n": 25, "count": 0, "interval95": [0, 0.1332], "source": "hold-out check and risk-guided probes"},
+      "falseBlocks": {"n": 25, "count": 0, "interval95": [0, 0.1332], "source": "24 exact restorations plus clean gate repair"},
+      "overfitRepairsAccepted": {"n": 1, "count": 0, "interval95": [0, 0.7935], "source": "hold-out rejects witness-only repair"},
+      "tamperedEvidenceAccepted": {"n": 1, "count": 0, "interval95": [0, 0.7935], "source": "independent checker rejects the authored tampered receipt"},
+      "approvalsKeptAfterAssumptionBreak": {"n": 4, "count": 0, "interval95": [0, 0.4899], "source": "conditional revocation replay"}
+    }
+  ],
+  "ties": [
+    "False blocks tie at 0/25 across all three regimes on the clean controls.",
+    "The standard and bounded no-governance regimes tie at 5/25 false approvals and 1/1 overfit repair accepted.",
+    "Tampered evidence and post-assumption approval are not applicable to the two regimes without receipt or conditional approval machinery."
+  ],
+  "limitations": [
+    "Authored fixtures, not independently sampled changes or customer data.",
+    "The regimes share the 25-case paired mutation and gate-control cohort; tamper and assumption-break checks are separate capabilities and are N/A where the mechanism does not exist.",
+    "Zero observed false blocks or accepted tampering does not establish a zero population rate.",
+    "The four assumption-break cases are a small authored scenario cohort."
+  ]
+}

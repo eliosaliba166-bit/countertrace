@@ -1,0 +1,633 @@
+{
+  "scope": "Actual local dbt Core 1.10.0 with dbt-sqlite 1.10.0. Synthetic project and faults. Artifact hashes refer to the original generated files in scratch. Invocation IDs and hashes vary on rerun.",
+  "sourceHashes": {
+    "run-dbt-lab.mjs": "371e097537c15206742be8be6de327b34082f9d9f9a643681b51c4452d44e151",
+    "dbt-real-agent.mjs": "81c77f09714bb1c32b12fdf7dfa461dbcb572e1b21f00bd2e9a20af13b8c5200",
+    "evaluate-real-dbt.mjs": "cdb430968d9bca14bb121a72000026bb6228dcabfb4e921c2cdf44bb52df3a1c",
+    "dbt-sqlite-agent.mjs": "b2f253f130a5c5c4a43f3dd3de636098c06757bb2f88ef614e6ce1e064e8d33a",
+    "dbt-lab/dbt_project.yml": "9eb716abbad3bc86d3ed94d5f0861aa178caf57e582085ce1344d09e9e7f3ae8",
+    "dbt-lab/profiles.yml": "4bf5057744d25f03ad45c72872553c65d06109078a156be34e807da648803727",
+    "dbt-lab/seeds/raw_payments.csv": "7918ac36e1f74bf952d2fb67650a4d2fde4e2b99691ad50be618cfd3e86e0de6",
+    "dbt-lab/models/stg_payments.sql": "7f91ff4e93fb233a9922c047ac72e4acbdde4175743bd9400f57065b813d5331",
+    "dbt-lab/models/orders.sql": "8376841cf8a6cd767a6c48aaccbe98c877578dd2045cf5f8eb155d4319e95cb8",
+    "dbt-lab/macros/multiset_diff.sql": "96838972021bc03aedae5e9a59cd24d823b2d4b9ce7f0c6c1bf6b81a9ef09aea",
+    "dbt-lab/tests/orders_match_raw.sql": "78c65dafba6dd064ac98206e28e3cecca456e8642d2d96ef1a8760b08f4fab86",
+    "dbt-lab/tests/staging_matches_raw.sql": "2e92be195d32db66b224f0bd41a3041af2ea1250b8b592b09c679cfaf50d90d5",
+    "dbt-lab/tests/orders_match_stage.sql": "36b7f3b63a2b3bbd0a63a4ac325486e3b8aacc6c179b69de2da566466c01216d",
+    "dbt-lab/tests/raw_valid.sql": "454ac87d76cdc42138b4e70c50f5d18f4fcbdf0eaaa1d5dbe1f3264a098eec1b"
+  },
+  "results": [
+    {
+      "scenario": "clean",
+      "upstreamCheck": false,
+      "initialExitCode": 0,
+      "runs": [
+        {
+          "invocationId": "d2eb499a-35f2-4f1d-b9c6-64b594369a46",
+          "manifestSha256": "d79f185d9b1e2cb479500e9e3e8d430e15a15d27875530fed3e6fa1857d8ddf0",
+          "runResultsSha256": "35911dbb72a6a1ead92d0c0a635b4359432700b7e7e70de44d5e7c40f830cf08",
+          "dbtVersion": "1.10.0",
+          "adapter": "sqlite",
+          "results": [
+            {
+              "id": "test.shop.orders_match_raw",
+              "status": "pass",
+              "failures": 0,
+              "compiledSqlSha256": "f1b7d3e0ae02f8110c1799b84643d91b7c723d5de0ec43310453b6ed8f623b50"
+            },
+            {
+              "id": "test.shop.raw_valid",
+              "status": "pass",
+              "failures": 0,
+              "compiledSqlSha256": "4f2a8e2e399b92358e316e192ae04e73a847d2f920994b3ba5cadfd826592a24"
+            }
+          ]
+        }
+      ],
+      "outcome": {
+        "state": "abstain",
+        "reason": "No relevant discrepancy observed in supplied checks",
+        "discrepancies": [],
+        "observations": [],
+        "trace": [
+          {
+            "stage": "plan",
+            "test": null,
+            "guard": "abstain",
+            "policy": null
+          }
+        ]
+      },
+      "scope": "Actual dbt Core and community SQLite adapter on bundled synthetic models. Each follow-up is a separate dbt test invocation. No production data or warehouse was used."
+    },
+    {
+      "scenario": "staging-scale",
+      "upstreamCheck": false,
+      "initialExitCode": 1,
+      "runs": [
+        {
+          "invocationId": "9f8ee34e-9b2e-4cd0-a35a-875a0ba8e6b5",
+          "manifestSha256": "eb57ca4265a53220bf968c678b7748c2e24ae5118c22379e3c0f422e94fa20b9",
+          "runResultsSha256": "61d26e28b0713ffaf40cdfb0ac7c8e2f8f6b66080442c900990b5f287da696e9",
+          "dbtVersion": "1.10.0",
+          "adapter": "sqlite",
+          "results": [
+            {
+              "id": "test.shop.orders_match_raw",
+              "status": "fail",
+              "failures": 16,
+              "compiledSqlSha256": "f1b7d3e0ae02f8110c1799b84643d91b7c723d5de0ec43310453b6ed8f623b50"
+            },
+            {
+              "id": "test.shop.raw_valid",
+              "status": "pass",
+              "failures": 0,
+              "compiledSqlSha256": "4f2a8e2e399b92358e316e192ae04e73a847d2f920994b3ba5cadfd826592a24"
+            }
+          ]
+        },
+        {
+          "invocationId": "0c1babda-09ce-4b1d-ad3a-db32dc9d2817",
+          "manifestSha256": "5aff9b3f62037308ec24973eb1b21f397f9618d9533c4783985fd5fcf3bdf9de",
+          "runResultsSha256": "76c084625847f407f2f937e7184f727b1998879e2fa04c278de98a6e6a03c440",
+          "dbtVersion": "1.10.0",
+          "adapter": "sqlite",
+          "results": [
+            {
+              "id": "test.shop.staging_matches_raw",
+              "status": "fail",
+              "failures": 16,
+              "compiledSqlSha256": "235714dd3cb9ae219d5e3238b9964d6b02ec73acd3a34c704008a36fadd16c63"
+            }
+          ]
+        },
+        {
+          "invocationId": "17cb81c3-8c94-43e8-9dde-e6caccaa6eb2",
+          "manifestSha256": "896fcfade54ee78e9a1bc6d78a904f8e2fa9e79e9e87bd5fc840b68a4703516e",
+          "runResultsSha256": "0522b144940694fe06c5f35d3ba8985826c49898e68313c5e3601a9c2d7b16d0",
+          "dbtVersion": "1.10.0",
+          "adapter": "sqlite",
+          "results": [
+            {
+              "id": "test.shop.orders_match_stage",
+              "status": "pass",
+              "failures": 0,
+              "compiledSqlSha256": "6904b2f95acec1e6c8697517db1f9f0e4f432e9e5a094eed56871578450fa2b0"
+            }
+          ]
+        }
+      ],
+      "outcome": {
+        "state": "review",
+        "reason": "Observed boundary discrepancies require review",
+        "discrepancies": [
+          "test.shop.staging_matches_raw"
+        ],
+        "observations": [
+          {
+            "test": "test.shop.staging_matches_raw",
+            "status": "fail",
+            "runId": "0c1babda-09ce-4b1d-ad3a-db32dc9d2817"
+          },
+          {
+            "test": "test.shop.orders_match_stage",
+            "status": "pass",
+            "runId": "17cb81c3-8c94-43e8-9dde-e6caccaa6eb2"
+          }
+        ],
+        "trace": [
+          {
+            "stage": "plan",
+            "test": "test.shop.staging_matches_raw",
+            "guard": "review",
+            "policy": "learned"
+          },
+          {
+            "stage": "observation",
+            "test": "test.shop.staging_matches_raw",
+            "status": "fail",
+            "violations": 16
+          },
+          {
+            "stage": "plan",
+            "test": "test.shop.orders_match_stage",
+            "guard": "review",
+            "policy": "boundary fallback"
+          },
+          {
+            "stage": "observation",
+            "test": "test.shop.orders_match_stage",
+            "status": "pass",
+            "violations": 0
+          },
+          {
+            "stage": "plan",
+            "test": null,
+            "guard": "review",
+            "policy": null
+          }
+        ]
+      },
+      "scope": "Actual dbt Core and community SQLite adapter on bundled synthetic models. Each follow-up is a separate dbt test invocation. No production data or warehouse was used."
+    },
+    {
+      "scenario": "orders-scale",
+      "upstreamCheck": false,
+      "initialExitCode": 1,
+      "runs": [
+        {
+          "invocationId": "b32653a3-d4e9-4382-be6f-1082084ed5a8",
+          "manifestSha256": "8e75dfdd12add0f1852907bc029d469eb23099a6381ddcc2983b5bbec571736c",
+          "runResultsSha256": "b63d5398e535610adc36d24d256c1456386849486d7f0897359b84b1a05236dd",
+          "dbtVersion": "1.10.0",
+          "adapter": "sqlite",
+          "results": [
+            {
+              "id": "test.shop.orders_match_raw",
+              "status": "fail",
+              "failures": 16,
+              "compiledSqlSha256": "f1b7d3e0ae02f8110c1799b84643d91b7c723d5de0ec43310453b6ed8f623b50"
+            },
+            {
+              "id": "test.shop.raw_valid",
+              "status": "pass",
+              "failures": 0,
+              "compiledSqlSha256": "4f2a8e2e399b92358e316e192ae04e73a847d2f920994b3ba5cadfd826592a24"
+            }
+          ]
+        },
+        {
+          "invocationId": "6472996e-6936-4fdc-a003-7af157ee9534",
+          "manifestSha256": "95fb3d2a612d523a96281e6cf17d70a5af02ee33ce3a2a0d63f928236c595394",
+          "runResultsSha256": "a5618e0700802548a695a5506e079f78b96d765213763bef836fb880dbb5fe91",
+          "dbtVersion": "1.10.0",
+          "adapter": "sqlite",
+          "results": [
+            {
+              "id": "test.shop.staging_matches_raw",
+              "status": "pass",
+              "failures": 0,
+              "compiledSqlSha256": "235714dd3cb9ae219d5e3238b9964d6b02ec73acd3a34c704008a36fadd16c63"
+            }
+          ]
+        },
+        {
+          "invocationId": "de69bcfb-709f-4795-b366-b973d130d286",
+          "manifestSha256": "07af9ee2e1f35aa65834408360e8937a1db74473de0b84e879ee511e81a70a63",
+          "runResultsSha256": "ed2d81c73c0176c0ea853b586a6da9b6259bc0976284dcbb02ac6b9417a6bb91",
+          "dbtVersion": "1.10.0",
+          "adapter": "sqlite",
+          "results": [
+            {
+              "id": "test.shop.orders_match_stage",
+              "status": "fail",
+              "failures": 16,
+              "compiledSqlSha256": "6904b2f95acec1e6c8697517db1f9f0e4f432e9e5a094eed56871578450fa2b0"
+            }
+          ]
+        }
+      ],
+      "outcome": {
+        "state": "review",
+        "reason": "Observed boundary discrepancies require review",
+        "discrepancies": [
+          "test.shop.orders_match_stage"
+        ],
+        "observations": [
+          {
+            "test": "test.shop.staging_matches_raw",
+            "status": "pass",
+            "runId": "6472996e-6936-4fdc-a003-7af157ee9534"
+          },
+          {
+            "test": "test.shop.orders_match_stage",
+            "status": "fail",
+            "runId": "de69bcfb-709f-4795-b366-b973d130d286"
+          }
+        ],
+        "trace": [
+          {
+            "stage": "plan",
+            "test": "test.shop.staging_matches_raw",
+            "guard": "review",
+            "policy": "learned"
+          },
+          {
+            "stage": "observation",
+            "test": "test.shop.staging_matches_raw",
+            "status": "pass",
+            "violations": 0
+          },
+          {
+            "stage": "plan",
+            "test": "test.shop.orders_match_stage",
+            "guard": "review",
+            "policy": "boundary fallback"
+          },
+          {
+            "stage": "observation",
+            "test": "test.shop.orders_match_stage",
+            "status": "fail",
+            "violations": 16
+          },
+          {
+            "stage": "plan",
+            "test": null,
+            "guard": "review",
+            "policy": null
+          }
+        ]
+      },
+      "scope": "Actual dbt Core and community SQLite adapter on bundled synthetic models. Each follow-up is a separate dbt test invocation. No production data or warehouse was used."
+    },
+    {
+      "scenario": "duplicate-orders",
+      "upstreamCheck": false,
+      "initialExitCode": 1,
+      "runs": [
+        {
+          "invocationId": "385b00e3-464c-454b-8b4e-cd9b881e5ce3",
+          "manifestSha256": "3d71f035e281b2615ee6386dcbc5acc5e584b1dca46634885901ffaf89997ce4",
+          "runResultsSha256": "1387725067db14b205f86a5cb5f048a5693d77dbcfb2e0f7ead48621d0fa0b1e",
+          "dbtVersion": "1.10.0",
+          "adapter": "sqlite",
+          "results": [
+            {
+              "id": "test.shop.orders_match_raw",
+              "status": "fail",
+              "failures": 4,
+              "compiledSqlSha256": "f1b7d3e0ae02f8110c1799b84643d91b7c723d5de0ec43310453b6ed8f623b50"
+            },
+            {
+              "id": "test.shop.raw_valid",
+              "status": "pass",
+              "failures": 0,
+              "compiledSqlSha256": "4f2a8e2e399b92358e316e192ae04e73a847d2f920994b3ba5cadfd826592a24"
+            }
+          ]
+        },
+        {
+          "invocationId": "de774bf2-f5bc-46c8-beba-821b74467c2a",
+          "manifestSha256": "8cdf06aa2598732da9113522bf772891c2ed616b7b99acfb838ea762d8648cf1",
+          "runResultsSha256": "7776c4b96c91a03eca1dbced2ba0db259d15aa066b49838cbe2953998ab708ba",
+          "dbtVersion": "1.10.0",
+          "adapter": "sqlite",
+          "results": [
+            {
+              "id": "test.shop.staging_matches_raw",
+              "status": "pass",
+              "failures": 0,
+              "compiledSqlSha256": "235714dd3cb9ae219d5e3238b9964d6b02ec73acd3a34c704008a36fadd16c63"
+            }
+          ]
+        },
+        {
+          "invocationId": "946147ab-e2e0-4a65-ac92-aaead072aadd",
+          "manifestSha256": "9f5b159daeba4f812f54f4708f07dbdbb808d342e2c049ca7e4350aa8243c5e3",
+          "runResultsSha256": "8e8f24fbae9a3324a53adfeedbf4ce462982f1e8222b5d383e48bd70a3602b21",
+          "dbtVersion": "1.10.0",
+          "adapter": "sqlite",
+          "results": [
+            {
+              "id": "test.shop.orders_match_stage",
+              "status": "fail",
+              "failures": 4,
+              "compiledSqlSha256": "6904b2f95acec1e6c8697517db1f9f0e4f432e9e5a094eed56871578450fa2b0"
+            }
+          ]
+        }
+      ],
+      "outcome": {
+        "state": "review",
+        "reason": "Observed boundary discrepancies require review",
+        "discrepancies": [
+          "test.shop.orders_match_stage"
+        ],
+        "observations": [
+          {
+            "test": "test.shop.staging_matches_raw",
+            "status": "pass",
+            "runId": "de774bf2-f5bc-46c8-beba-821b74467c2a"
+          },
+          {
+            "test": "test.shop.orders_match_stage",
+            "status": "fail",
+            "runId": "946147ab-e2e0-4a65-ac92-aaead072aadd"
+          }
+        ],
+        "trace": [
+          {
+            "stage": "plan",
+            "test": "test.shop.staging_matches_raw",
+            "guard": "review",
+            "policy": "learned"
+          },
+          {
+            "stage": "observation",
+            "test": "test.shop.staging_matches_raw",
+            "status": "pass",
+            "violations": 0
+          },
+          {
+            "stage": "plan",
+            "test": "test.shop.orders_match_stage",
+            "guard": "review",
+            "policy": "boundary fallback"
+          },
+          {
+            "stage": "observation",
+            "test": "test.shop.orders_match_stage",
+            "status": "fail",
+            "violations": 4
+          },
+          {
+            "stage": "plan",
+            "test": null,
+            "guard": "review",
+            "policy": null
+          }
+        ]
+      },
+      "scope": "Actual dbt Core and community SQLite adapter on bundled synthetic models. Each follow-up is a separate dbt test invocation. No production data or warehouse was used."
+    },
+    {
+      "scenario": "dual-scale",
+      "upstreamCheck": false,
+      "initialExitCode": 1,
+      "runs": [
+        {
+          "invocationId": "d30744fa-8aae-48ef-8bbb-894ab56efc75",
+          "manifestSha256": "ca1cbe38969de983e7b0307b768d0f4c839f7350582c0d46dd41274d36d68749",
+          "runResultsSha256": "34c06dbab40e7636ec711f2941528139f2a0ff58c6e0a82d632ee22c548cb16e",
+          "dbtVersion": "1.10.0",
+          "adapter": "sqlite",
+          "results": [
+            {
+              "id": "test.shop.orders_match_raw",
+              "status": "fail",
+              "failures": 16,
+              "compiledSqlSha256": "f1b7d3e0ae02f8110c1799b84643d91b7c723d5de0ec43310453b6ed8f623b50"
+            },
+            {
+              "id": "test.shop.raw_valid",
+              "status": "pass",
+              "failures": 0,
+              "compiledSqlSha256": "4f2a8e2e399b92358e316e192ae04e73a847d2f920994b3ba5cadfd826592a24"
+            }
+          ]
+        },
+        {
+          "invocationId": "719096c8-268d-4ced-887d-8e83b56d10c2",
+          "manifestSha256": "2e18d3ab3f1fed0524254f0e91b3a7e3029489af7f5b620fcece0e874ba02806",
+          "runResultsSha256": "94f8f9eec4d570019480b22bc17c0a0eb8d19725e06d4cda6adebe6db2350c16",
+          "dbtVersion": "1.10.0",
+          "adapter": "sqlite",
+          "results": [
+            {
+              "id": "test.shop.staging_matches_raw",
+              "status": "fail",
+              "failures": 16,
+              "compiledSqlSha256": "235714dd3cb9ae219d5e3238b9964d6b02ec73acd3a34c704008a36fadd16c63"
+            }
+          ]
+        },
+        {
+          "invocationId": "4491b670-9b7f-4b66-a064-f3671f83a3cf",
+          "manifestSha256": "8b84e884441199a73fc4838e2e2539c0b01582841d803db358b842d188571f25",
+          "runResultsSha256": "edfa2f1f8ebb7b41468a6bf0b1b6515aa0f03a5827e12898bee9d248a3ad22cd",
+          "dbtVersion": "1.10.0",
+          "adapter": "sqlite",
+          "results": [
+            {
+              "id": "test.shop.orders_match_stage",
+              "status": "fail",
+              "failures": 16,
+              "compiledSqlSha256": "6904b2f95acec1e6c8697517db1f9f0e4f432e9e5a094eed56871578450fa2b0"
+            }
+          ]
+        }
+      ],
+      "outcome": {
+        "state": "review",
+        "reason": "Observed boundary discrepancies require review",
+        "discrepancies": [
+          "test.shop.staging_matches_raw",
+          "test.shop.orders_match_stage"
+        ],
+        "observations": [
+          {
+            "test": "test.shop.staging_matches_raw",
+            "status": "fail",
+            "runId": "719096c8-268d-4ced-887d-8e83b56d10c2"
+          },
+          {
+            "test": "test.shop.orders_match_stage",
+            "status": "fail",
+            "runId": "4491b670-9b7f-4b66-a064-f3671f83a3cf"
+          }
+        ],
+        "trace": [
+          {
+            "stage": "plan",
+            "test": "test.shop.staging_matches_raw",
+            "guard": "review",
+            "policy": "learned"
+          },
+          {
+            "stage": "observation",
+            "test": "test.shop.staging_matches_raw",
+            "status": "fail",
+            "violations": 16
+          },
+          {
+            "stage": "plan",
+            "test": "test.shop.orders_match_stage",
+            "guard": "review",
+            "policy": "boundary fallback"
+          },
+          {
+            "stage": "observation",
+            "test": "test.shop.orders_match_stage",
+            "status": "fail",
+            "violations": 16
+          },
+          {
+            "stage": "plan",
+            "test": null,
+            "guard": "review",
+            "policy": null
+          }
+        ]
+      },
+      "scope": "Actual dbt Core and community SQLite adapter on bundled synthetic models. Each follow-up is a separate dbt test invocation. No production data or warehouse was used."
+    },
+    {
+      "scenario": "compensating",
+      "upstreamCheck": false,
+      "initialExitCode": 0,
+      "runs": [
+        {
+          "invocationId": "5df8c8fc-dbaf-4606-be47-285c3712b52a",
+          "manifestSha256": "50319c150c6289b7c8372063d101727892ff6a6ae8a57a05c14a2a2cf0ca01c4",
+          "runResultsSha256": "74a6134a1cef94b5408dafec1a56f9a5a76d3da02432aea93fec640fa5bc4d91",
+          "dbtVersion": "1.10.0",
+          "adapter": "sqlite",
+          "results": [
+            {
+              "id": "test.shop.orders_match_raw",
+              "status": "pass",
+              "failures": 0,
+              "compiledSqlSha256": "f1b7d3e0ae02f8110c1799b84643d91b7c723d5de0ec43310453b6ed8f623b50"
+            },
+            {
+              "id": "test.shop.raw_valid",
+              "status": "pass",
+              "failures": 0,
+              "compiledSqlSha256": "4f2a8e2e399b92358e316e192ae04e73a847d2f920994b3ba5cadfd826592a24"
+            }
+          ]
+        }
+      ],
+      "outcome": {
+        "state": "abstain",
+        "reason": "No relevant discrepancy observed in supplied checks",
+        "discrepancies": [],
+        "observations": [],
+        "trace": [
+          {
+            "stage": "plan",
+            "test": null,
+            "guard": "abstain",
+            "policy": null
+          }
+        ]
+      },
+      "scope": "Actual dbt Core and community SQLite adapter on bundled synthetic models. Each follow-up is a separate dbt test invocation. No production data or warehouse was used."
+    },
+    {
+      "scenario": "compensating",
+      "upstreamCheck": true,
+      "initialExitCode": 1,
+      "runs": [
+        {
+          "invocationId": "05d3c380-a548-4b15-9e38-c155749631c6",
+          "manifestSha256": "741463a9520c5ea1b6941872f007f16d2277e1b4bf55b0ca874c8c75a4006f7c",
+          "runResultsSha256": "a54b4470a8d15a3d164b294cd01e23f24978dccbd53a4759565f8bfe92777e69",
+          "dbtVersion": "1.10.0",
+          "adapter": "sqlite",
+          "results": [
+            {
+              "id": "test.shop.orders_match_raw",
+              "status": "pass",
+              "failures": 0,
+              "compiledSqlSha256": "f1b7d3e0ae02f8110c1799b84643d91b7c723d5de0ec43310453b6ed8f623b50"
+            },
+            {
+              "id": "test.shop.raw_valid",
+              "status": "pass",
+              "failures": 0,
+              "compiledSqlSha256": "4f2a8e2e399b92358e316e192ae04e73a847d2f920994b3ba5cadfd826592a24"
+            },
+            {
+              "id": "test.shop.staging_matches_raw",
+              "status": "fail",
+              "failures": 16,
+              "compiledSqlSha256": "235714dd3cb9ae219d5e3238b9964d6b02ec73acd3a34c704008a36fadd16c63"
+            }
+          ]
+        },
+        {
+          "invocationId": "06aed34c-fba9-4752-8ae2-4966926a6ca4",
+          "manifestSha256": "6a40d44b509a7f84f238c29e3c450cbb254543135bbe699db801d6a83236a1b3",
+          "runResultsSha256": "d2bf4cc5b45a6c07dfc388b0bfd4191eb9071b38b3a7f62f48a8f481632875bd",
+          "dbtVersion": "1.10.0",
+          "adapter": "sqlite",
+          "results": [
+            {
+              "id": "test.shop.orders_match_stage",
+              "status": "fail",
+              "failures": 16,
+              "compiledSqlSha256": "6904b2f95acec1e6c8697517db1f9f0e4f432e9e5a094eed56871578450fa2b0"
+            }
+          ]
+        }
+      ],
+      "outcome": {
+        "state": "review",
+        "reason": "Observed boundary discrepancies require review",
+        "discrepancies": [
+          "test.shop.staging_matches_raw",
+          "test.shop.orders_match_stage"
+        ],
+        "observations": [
+          {
+            "test": "test.shop.orders_match_stage",
+            "status": "fail",
+            "runId": "06aed34c-fba9-4752-8ae2-4966926a6ca4"
+          }
+        ],
+        "trace": [
+          {
+            "stage": "plan",
+            "test": "test.shop.orders_match_stage",
+            "guard": "abstain",
+            "policy": "boundary fallback"
+          },
+          {
+            "stage": "observation",
+            "test": "test.shop.orders_match_stage",
+            "status": "fail",
+            "violations": 16
+          },
+          {
+            "stage": "plan",
+            "test": null,
+            "guard": "review",
+            "policy": null
+          }
+        ]
+      },
+      "scope": "Actual dbt Core and community SQLite adapter on bundled synthetic models. Each follow-up is a separate dbt test invocation. No production data or warehouse was used."
+    }
+  ]
+}

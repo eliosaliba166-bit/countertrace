@@ -1,0 +1,426 @@
+{
+  "scope": "Finite catalog and five declared behaviors. SQLite independently realizes the same semantics. No dbt or production execution.",
+  "catalogSize": 49,
+  "sqlChecks": 245,
+  "sqlMismatches": 0,
+  "subsets": 31,
+  "paths": 80,
+  "wrongLeaves": 0,
+  "unknownRejected": 75,
+  "baselinePaths": [
+    {
+      "truth": "append",
+      "calls": 1,
+      "remaining": [
+        "append"
+      ]
+    },
+    {
+      "truth": "sql-equals-replace",
+      "calls": 2,
+      "remaining": [
+        "sql-equals-replace"
+      ]
+    },
+    {
+      "truth": "null-safe-replace",
+      "calls": 2,
+      "remaining": [
+        "null-safe-replace"
+      ]
+    },
+    {
+      "truth": "sql-equals-add",
+      "calls": 2,
+      "remaining": [
+        "sql-equals-add"
+      ]
+    },
+    {
+      "truth": "null-safe-add",
+      "calls": 2,
+      "remaining": [
+        "null-safe-add"
+      ]
+    }
+  ],
+  "hiddenAccepted": 5,
+  "hiddenRejectedAfterValidation": 5,
+  "fullPlan": {
+    "depth": 2,
+    "totalCalls": 8,
+    "size": 2,
+    "probe": {
+      "initial": [
+        {
+          "kind": null,
+          "name": "apple",
+          "count": 1
+        }
+      ],
+      "incoming": [
+        {
+          "kind": null,
+          "name": "apple",
+          "count": 1
+        }
+      ]
+    },
+    "branches": [
+      {
+        "observed": "[\"[null,\\\"apple\\\",1]\",\"[null,\\\"apple\\\",1]\"]",
+        "models": [
+          "append",
+          "sql-equals-replace",
+          "sql-equals-add"
+        ],
+        "next": {
+          "depth": 1,
+          "totalCalls": 3,
+          "size": 2,
+          "probe": {
+            "initial": [
+              {
+                "kind": "fruit",
+                "name": "apple",
+                "count": 1
+              }
+            ],
+            "incoming": [
+              {
+                "kind": "fruit",
+                "name": "apple",
+                "count": 1
+              }
+            ]
+          },
+          "branches": [
+            {
+              "observed": "[\"[\\\"fruit\\\",\\\"apple\\\",1]\",\"[\\\"fruit\\\",\\\"apple\\\",1]\"]",
+              "models": [
+                "append"
+              ],
+              "next": {
+                "depth": 0,
+                "totalCalls": 0,
+                "model": "append"
+              }
+            },
+            {
+              "observed": "[\"[\\\"fruit\\\",\\\"apple\\\",1]\"]",
+              "models": [
+                "sql-equals-replace"
+              ],
+              "next": {
+                "depth": 0,
+                "totalCalls": 0,
+                "model": "sql-equals-replace"
+              }
+            },
+            {
+              "observed": "[\"[\\\"fruit\\\",\\\"apple\\\",2]\"]",
+              "models": [
+                "sql-equals-add"
+              ],
+              "next": {
+                "depth": 0,
+                "totalCalls": 0,
+                "model": "sql-equals-add"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "observed": "[\"[null,\\\"apple\\\",1]\"]",
+        "models": [
+          "null-safe-replace"
+        ],
+        "next": {
+          "depth": 0,
+          "totalCalls": 0,
+          "model": "null-safe-replace"
+        }
+      },
+      {
+        "observed": "[\"[null,\\\"apple\\\",2]\"]",
+        "models": [
+          "null-safe-add"
+        ],
+        "next": {
+          "depth": 0,
+          "totalCalls": 0,
+          "model": "null-safe-add"
+        }
+      }
+    ]
+  },
+  "subsetResults": [
+    {
+      "models": [
+        "append"
+      ],
+      "depth": 0,
+      "totalCalls": 0
+    },
+    {
+      "models": [
+        "sql-equals-replace"
+      ],
+      "depth": 0,
+      "totalCalls": 0
+    },
+    {
+      "models": [
+        "append",
+        "sql-equals-replace"
+      ],
+      "depth": 1,
+      "totalCalls": 2
+    },
+    {
+      "models": [
+        "null-safe-replace"
+      ],
+      "depth": 0,
+      "totalCalls": 0
+    },
+    {
+      "models": [
+        "append",
+        "null-safe-replace"
+      ],
+      "depth": 1,
+      "totalCalls": 2
+    },
+    {
+      "models": [
+        "sql-equals-replace",
+        "null-safe-replace"
+      ],
+      "depth": 1,
+      "totalCalls": 2
+    },
+    {
+      "models": [
+        "append",
+        "sql-equals-replace",
+        "null-safe-replace"
+      ],
+      "depth": 2,
+      "totalCalls": 5
+    },
+    {
+      "models": [
+        "sql-equals-add"
+      ],
+      "depth": 0,
+      "totalCalls": 0
+    },
+    {
+      "models": [
+        "append",
+        "sql-equals-add"
+      ],
+      "depth": 1,
+      "totalCalls": 2
+    },
+    {
+      "models": [
+        "sql-equals-replace",
+        "sql-equals-add"
+      ],
+      "depth": 1,
+      "totalCalls": 2
+    },
+    {
+      "models": [
+        "append",
+        "sql-equals-replace",
+        "sql-equals-add"
+      ],
+      "depth": 1,
+      "totalCalls": 3
+    },
+    {
+      "models": [
+        "null-safe-replace",
+        "sql-equals-add"
+      ],
+      "depth": 1,
+      "totalCalls": 2
+    },
+    {
+      "models": [
+        "append",
+        "null-safe-replace",
+        "sql-equals-add"
+      ],
+      "depth": 1,
+      "totalCalls": 3
+    },
+    {
+      "models": [
+        "sql-equals-replace",
+        "null-safe-replace",
+        "sql-equals-add"
+      ],
+      "depth": 2,
+      "totalCalls": 5
+    },
+    {
+      "models": [
+        "append",
+        "sql-equals-replace",
+        "null-safe-replace",
+        "sql-equals-add"
+      ],
+      "depth": 2,
+      "totalCalls": 6
+    },
+    {
+      "models": [
+        "null-safe-add"
+      ],
+      "depth": 0,
+      "totalCalls": 0
+    },
+    {
+      "models": [
+        "append",
+        "null-safe-add"
+      ],
+      "depth": 1,
+      "totalCalls": 2
+    },
+    {
+      "models": [
+        "sql-equals-replace",
+        "null-safe-add"
+      ],
+      "depth": 1,
+      "totalCalls": 2
+    },
+    {
+      "models": [
+        "append",
+        "sql-equals-replace",
+        "null-safe-add"
+      ],
+      "depth": 1,
+      "totalCalls": 3
+    },
+    {
+      "models": [
+        "null-safe-replace",
+        "null-safe-add"
+      ],
+      "depth": 1,
+      "totalCalls": 2
+    },
+    {
+      "models": [
+        "append",
+        "null-safe-replace",
+        "null-safe-add"
+      ],
+      "depth": 1,
+      "totalCalls": 3
+    },
+    {
+      "models": [
+        "sql-equals-replace",
+        "null-safe-replace",
+        "null-safe-add"
+      ],
+      "depth": 1,
+      "totalCalls": 3
+    },
+    {
+      "models": [
+        "append",
+        "sql-equals-replace",
+        "null-safe-replace",
+        "null-safe-add"
+      ],
+      "depth": 2,
+      "totalCalls": 6
+    },
+    {
+      "models": [
+        "sql-equals-add",
+        "null-safe-add"
+      ],
+      "depth": 1,
+      "totalCalls": 2
+    },
+    {
+      "models": [
+        "append",
+        "sql-equals-add",
+        "null-safe-add"
+      ],
+      "depth": 2,
+      "totalCalls": 5
+    },
+    {
+      "models": [
+        "sql-equals-replace",
+        "sql-equals-add",
+        "null-safe-add"
+      ],
+      "depth": 2,
+      "totalCalls": 5
+    },
+    {
+      "models": [
+        "append",
+        "sql-equals-replace",
+        "sql-equals-add",
+        "null-safe-add"
+      ],
+      "depth": 2,
+      "totalCalls": 6
+    },
+    {
+      "models": [
+        "null-safe-replace",
+        "sql-equals-add",
+        "null-safe-add"
+      ],
+      "depth": 1,
+      "totalCalls": 3
+    },
+    {
+      "models": [
+        "append",
+        "null-safe-replace",
+        "sql-equals-add",
+        "null-safe-add"
+      ],
+      "depth": 2,
+      "totalCalls": 6
+    },
+    {
+      "models": [
+        "sql-equals-replace",
+        "null-safe-replace",
+        "sql-equals-add",
+        "null-safe-add"
+      ],
+      "depth": 2,
+      "totalCalls": 6
+    },
+    {
+      "models": [
+        "append",
+        "sql-equals-replace",
+        "null-safe-replace",
+        "sql-equals-add",
+        "null-safe-add"
+      ],
+      "depth": 2,
+      "totalCalls": 8
+    }
+  ]
+}

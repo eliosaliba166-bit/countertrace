@@ -1,0 +1,88 @@
+{
+  "scope": "Held-out synthetic DAGs, including a shifted graph and noise regime. Paired comparison against the existing pass-contrast heuristic on identical candidates. Root availability limits both methods. No real incident labels or production utility measured.",
+  "trainingSeed": 672801,
+  "evaluationSeeds": [
+    1741001,
+    1741194,
+    1741387,
+    1741580
+  ],
+  "groups": [
+    {
+      "regime": "dense",
+      "cases": 500,
+      "rootAvailable": 496,
+      "abstentions": 1,
+      "heuristicTop1": 288,
+      "learnedTop1": 317,
+      "heuristicTop3": 414,
+      "learnedTop3": 436,
+      "learnedOnlyTop1": 54,
+      "heuristicOnlyTop1": 25,
+      "pairedTop1Difference": {
+        "estimate": 0.058,
+        "approx95Interval": [
+          0.023496662831669415,
+          0.09250333716833059
+        ]
+      }
+    },
+    {
+      "regime": "sparse",
+      "cases": 500,
+      "rootAvailable": 448,
+      "abstentions": 15,
+      "heuristicTop1": 151,
+      "learnedTop1": 146,
+      "heuristicTop3": 283,
+      "learnedTop3": 289,
+      "learnedOnlyTop1": 35,
+      "heuristicOnlyTop1": 40,
+      "pairedTop1Difference": {
+        "estimate": -0.01,
+        "approx95Interval": [
+          -0.043970865744618254,
+          0.02397086574461825
+        ]
+      }
+    },
+    {
+      "regime": "shifted",
+      "cases": 500,
+      "rootAvailable": 470,
+      "abstentions": 0,
+      "heuristicTop1": 123,
+      "learnedTop1": 167,
+      "heuristicTop3": 285,
+      "learnedTop3": 308,
+      "learnedOnlyTop1": 67,
+      "heuristicOnlyTop1": 23,
+      "pairedTop1Difference": {
+        "estimate": 0.088,
+        "approx95Interval": [
+          0.051583938182216446,
+          0.12441606181778354
+        ]
+      }
+    },
+    {
+      "regime": "noisy shifted",
+      "cases": 500,
+      "rootAvailable": 440,
+      "abstentions": 0,
+      "heuristicTop1": 52,
+      "learnedTop1": 75,
+      "heuristicTop3": 158,
+      "learnedTop3": 156,
+      "learnedOnlyTop1": 30,
+      "heuristicOnlyTop1": 7,
+      "pairedTop1Difference": {
+        "estimate": 0.046,
+        "approx95Interval": [
+          0.02247541794799655,
+          0.06952458205200344
+        ]
+      }
+    }
+  ]
+}

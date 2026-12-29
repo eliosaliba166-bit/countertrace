@@ -1,0 +1,92 @@
+{
+  "browserVersion": "159.0.8154.110",
+  "scope": "Headless Chromium layout and interaction checks at two viewport sizes. Does not establish full accessibility or visual quality.",
+  "results": [
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "layout": {
+        "viewport": 1440,
+        "document": 1440,
+        "body": 1440,
+        "heading": {
+          "x": 124,
+          "y": -14857.5,
+          "width": 667,
+          "height": 57.1875,
+          "top": -14857.5,
+          "right": 791,
+          "bottom": -14800.3125,
+          "left": 124
+        }
+      },
+      "errors": [],
+      "keyboardTab": true,
+      "flows": [
+        "guided live review",
+        "SQL candidate replay and rollback",
+        "causal trace",
+        "diagnosis",
+        "incident recurrence",
+        "pipeline",
+        "finite-grid verification",
+        "recorded lineage",
+        "local CSV file import",
+        "many-to-one SQL audit",
+        "recorded batch",
+        "reduced witness",
+        "group audit",
+        "exact tick audit",
+        "exact group totals",
+        "recorded NumPy evidence",
+        "worker timeout and recovery",
+        "isolated SQL"
+      ]
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "layout": {
+        "viewport": 390,
+        "document": 390,
+        "body": 390,
+        "heading": {
+          "x": 24,
+          "y": -19881.5,
+          "width": 342,
+          "height": 33,
+          "top": -19881.5,
+          "right": 366,
+          "bottom": -19848.5,
+          "left": 24
+        }
+      },
+      "errors": [],
+      "keyboardTab": true,
+      "flows": [
+        "guided live review",
+        "SQL candidate replay and rollback",
+        "causal trace",
+        "diagnosis",
+        "incident recurrence",
+        "pipeline",
+        "finite-grid verification",
+        "recorded lineage",
+        "local CSV file import",
+        "many-to-one SQL audit",
+        "recorded batch",
+        "reduced witness",
+        "group audit",
+        "exact tick audit",
+        "exact group totals",
+        "recorded NumPy evidence",
+        "worker timeout and recovery",
+        "isolated SQL"
+      ]
+    }
+  ]
+}

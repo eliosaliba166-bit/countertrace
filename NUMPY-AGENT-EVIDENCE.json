@@ -1,0 +1,331 @@
+{
+  "numpy": "2.3.5",
+  "source": "https://github.com/numpy/numpy/issues/32522",
+  "scope": "Local NumPy timedelta64[us] tools, positive divisors. No tool is modified. A review is conditional on sampled inputs, not a proof of general correctness.",
+  "results": {
+    "2": {
+      "state": "review",
+      "calls": 5,
+      "maxCalls": 12,
+      "events": [
+        {
+          "state": "plan",
+          "detail": "Probe signed boundaries, then check unseen inputs",
+          "calls": 0
+        },
+        {
+          "state": "diagnose",
+          "detail": "Compare observed ticks with integer floor semantics",
+          "calls": 2
+        },
+        {
+          "state": "verify",
+          "detail": "Check the local integer-tick guard on unseen inputs",
+          "calls": 3
+        },
+        {
+          "state": "review",
+          "detail": "Guard passed held-out inputs; approval required",
+          "calls": 5
+        }
+      ],
+      "reason": "Guard passed held-out inputs; approval required",
+      "violations": [
+        {
+          "input": -3,
+          "observed": -1,
+          "expected": -2
+        },
+        {
+          "input": -1,
+          "observed": 0,
+          "expected": -1
+        },
+        {
+          "input": -7,
+          "observed": -3,
+          "expected": -4
+        },
+        {
+          "input": -5,
+          "observed": -2,
+          "expected": -3
+        }
+      ],
+      "correctedHoldouts": 4,
+      "requiresHumanApproval": true
+    },
+    "3": {
+      "state": "review",
+      "calls": 5,
+      "maxCalls": 12,
+      "events": [
+        {
+          "state": "plan",
+          "detail": "Probe signed boundaries, then check unseen inputs",
+          "calls": 0
+        },
+        {
+          "state": "diagnose",
+          "detail": "Compare observed ticks with integer floor semantics",
+          "calls": 2
+        },
+        {
+          "state": "verify",
+          "detail": "Check the local integer-tick guard on unseen inputs",
+          "calls": 3
+        },
+        {
+          "state": "review",
+          "detail": "Guard passed held-out inputs; approval required",
+          "calls": 5
+        }
+      ],
+      "reason": "Guard passed held-out inputs; approval required",
+      "violations": [
+        {
+          "input": -4,
+          "observed": -1,
+          "expected": -2
+        },
+        {
+          "input": -1,
+          "observed": 0,
+          "expected": -1
+        },
+        {
+          "input": -10,
+          "observed": -3,
+          "expected": -4
+        },
+        {
+          "input": -8,
+          "observed": -2,
+          "expected": -3
+        }
+      ],
+      "correctedHoldouts": 4,
+      "requiresHumanApproval": true
+    },
+    "7": {
+      "state": "review",
+      "calls": 5,
+      "maxCalls": 12,
+      "events": [
+        {
+          "state": "plan",
+          "detail": "Probe signed boundaries, then check unseen inputs",
+          "calls": 0
+        },
+        {
+          "state": "diagnose",
+          "detail": "Compare observed ticks with integer floor semantics",
+          "calls": 2
+        },
+        {
+          "state": "verify",
+          "detail": "Check the local integer-tick guard on unseen inputs",
+          "calls": 3
+        },
+        {
+          "state": "review",
+          "detail": "Guard passed held-out inputs; approval required",
+          "calls": 5
+        }
+      ],
+      "reason": "Guard passed held-out inputs; approval required",
+      "violations": [
+        {
+          "input": -8,
+          "observed": -1,
+          "expected": -2
+        },
+        {
+          "input": -1,
+          "observed": 0,
+          "expected": -1
+        },
+        {
+          "input": -22,
+          "observed": -3,
+          "expected": -4
+        },
+        {
+          "input": -20,
+          "observed": -2,
+          "expected": -3
+        }
+      ],
+      "correctedHoldouts": 4,
+      "requiresHumanApproval": true
+    },
+    "19": {
+      "state": "review",
+      "calls": 5,
+      "maxCalls": 12,
+      "events": [
+        {
+          "state": "plan",
+          "detail": "Probe signed boundaries, then check unseen inputs",
+          "calls": 0
+        },
+        {
+          "state": "diagnose",
+          "detail": "Compare observed ticks with integer floor semantics",
+          "calls": 2
+        },
+        {
+          "state": "verify",
+          "detail": "Check the local integer-tick guard on unseen inputs",
+          "calls": 3
+        },
+        {
+          "state": "review",
+          "detail": "Guard passed held-out inputs; approval required",
+          "calls": 5
+        }
+      ],
+      "reason": "Guard passed held-out inputs; approval required",
+      "violations": [
+        {
+          "input": -20,
+          "observed": -1,
+          "expected": -2
+        },
+        {
+          "input": -1,
+          "observed": 0,
+          "expected": -1
+        },
+        {
+          "input": -58,
+          "observed": -3,
+          "expected": -4
+        },
+        {
+          "input": -56,
+          "observed": -2,
+          "expected": -3
+        }
+      ],
+      "correctedHoldouts": 4,
+      "requiresHumanApproval": true
+    }
+  },
+  "controlChecks": {
+    "healthy": {
+      "state": "complete",
+      "calls": 3,
+      "maxCalls": 12,
+      "events": [
+        {
+          "state": "plan",
+          "detail": "Probe signed boundaries, then check unseen inputs",
+          "calls": 0
+        },
+        {
+          "state": "diagnose",
+          "detail": "Compare observed ticks with integer floor semantics",
+          "calls": 2
+        },
+        {
+          "state": "complete",
+          "detail": "Sampled outputs match floor division",
+          "calls": 3
+        }
+      ],
+      "reason": "Sampled outputs match floor division"
+    },
+    "unstable": {
+      "state": "abstain",
+      "calls": 2,
+      "maxCalls": 12,
+      "events": [
+        {
+          "state": "plan",
+          "detail": "Probe signed boundaries, then check unseen inputs",
+          "calls": 0
+        },
+        {
+          "state": "abstain",
+          "detail": "Repeated tool output changed",
+          "calls": 2
+        }
+      ],
+      "reason": "Repeated tool output changed"
+    },
+    "badCorrection": {
+      "state": "abstain",
+      "calls": 4,
+      "maxCalls": 12,
+      "events": [
+        {
+          "state": "plan",
+          "detail": "Probe signed boundaries, then check unseen inputs",
+          "calls": 0
+        },
+        {
+          "state": "diagnose",
+          "detail": "Compare observed ticks with integer floor semantics",
+          "calls": 2
+        },
+        {
+          "state": "verify",
+          "detail": "Check the local integer-tick guard on unseen inputs",
+          "calls": 3
+        },
+        {
+          "state": "abstain",
+          "detail": "Correction failed boundary checks",
+          "calls": 4
+        }
+      ],
+      "reason": "Correction failed boundary checks",
+      "violations": [
+        {
+          "input": -3,
+          "observed": -1,
+          "expected": -2
+        },
+        {
+          "input": -1,
+          "observed": 0,
+          "expected": -1
+        },
+        {
+          "input": -7,
+          "observed": -3,
+          "expected": -4
+        },
+        {
+          "input": -5,
+          "observed": -2,
+          "expected": -3
+        }
+      ]
+    },
+    "budget": {
+      "state": "abstain",
+      "calls": 2,
+      "maxCalls": 2,
+      "events": [
+        {
+          "state": "plan",
+          "detail": "Probe signed boundaries, then check unseen inputs",
+          "calls": 0
+        },
+        {
+          "state": "diagnose",
+          "detail": "Compare observed ticks with integer floor semantics",
+          "calls": 2
+        },
+        {
+          "state": "abstain",
+          "detail": "Tool budget exhausted",
+          "calls": 2
+        }
+      ],
+      "reason": "Tool budget exhausted"
+    }
+  }
+}

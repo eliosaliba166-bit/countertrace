@@ -1,0 +1,751 @@
+{
+  "schemaVersion": 1,
+  "scope": "Local SQLite execution of five public jaffle_shop SQL models over bundled seeds; dbt and warehouse not run.",
+  "rubric": "docs/SUGGESTION-RUBRIC.md",
+  "models": [
+    {
+      "model": "stg_customers",
+      "rowCount": 100,
+      "columns": [
+        "customer_id",
+        "first_name",
+        "last_name"
+      ],
+      "suggestionCount": 4,
+      "refuted": 0,
+      "sensible": [
+        {
+          "kind": "uniqueness",
+          "column": "customer_id",
+          "status": "holds-within-bounds"
+        }
+      ],
+      "candidateKinds": [
+        "uniqueness",
+        "non-negative",
+        "bounded-range",
+        "no-fan-out"
+      ],
+      "candidates": [
+        {
+          "kind": "uniqueness",
+          "column": "customer_id",
+          "label": "suggested, review",
+          "status": "holds-within-bounds",
+          "counterexample": null
+        },
+        {
+          "kind": "non-negative",
+          "column": "customer_id",
+          "label": "suggested, review",
+          "status": "holds-within-bounds",
+          "counterexample": null
+        },
+        {
+          "kind": "bounded-range",
+          "column": "customer_id",
+          "min": 1,
+          "max": 100,
+          "label": "suggested, review",
+          "status": "holds-within-bounds",
+          "counterexample": null
+        },
+        {
+          "kind": "no-fan-out",
+          "key": "customer_id",
+          "label": "suggested, review",
+          "status": "holds-within-bounds",
+          "counterexample": null
+        }
+      ]
+    },
+    {
+      "model": "stg_orders",
+      "rowCount": 99,
+      "columns": [
+        "order_id",
+        "customer_id",
+        "order_date",
+        "status"
+      ],
+      "suggestionCount": 9,
+      "refuted": 3,
+      "sensible": [
+        {
+          "kind": "uniqueness",
+          "column": "order_id",
+          "status": "holds-within-bounds"
+        }
+      ],
+      "candidateKinds": [
+        "uniqueness",
+        "non-negative",
+        "bounded-range",
+        "no-fan-out"
+      ],
+      "candidates": [
+        {
+          "kind": "uniqueness",
+          "column": "order_id",
+          "label": "suggested, review",
+          "status": "holds-within-bounds",
+          "counterexample": null
+        },
+        {
+          "kind": "non-negative",
+          "column": "order_id",
+          "label": "suggested, review",
+          "status": "holds-within-bounds",
+          "counterexample": null
+        },
+        {
+          "kind": "bounded-range",
+          "column": "order_id",
+          "min": 1,
+          "max": 99,
+          "label": "suggested, review",
+          "status": "holds-within-bounds",
+          "counterexample": null
+        },
+        {
+          "kind": "uniqueness",
+          "column": "customer_id",
+          "label": "suggested, review",
+          "status": "refuted",
+          "counterexample": {
+            "order_id": 18,
+            "customer_id": 64,
+            "order_date": "2018-01-20",
+            "status": "returned"
+          }
+        },
+        {
+          "kind": "non-negative",
+          "column": "customer_id",
+          "label": "suggested, review",
+          "status": "holds-within-bounds",
+          "counterexample": null
+        },
+        {
+          "kind": "bounded-range",
+          "column": "customer_id",
+          "min": 1,
+          "max": 99,
+          "label": "suggested, review",
+          "status": "holds-within-bounds",
+          "counterexample": null
+        },
+        {
+          "kind": "no-fan-out",
+          "key": "order_id",
+          "label": "suggested, review",
+          "status": "holds-within-bounds",
+          "counterexample": null
+        },
+        {
+          "kind": "no-fan-out",
+          "key": "customer_id",
+          "label": "suggested, review",
+          "status": "refuted",
+          "counterexample": {
+            "order_id": 1,
+            "customer_id": 1,
+            "order_date": "2018-01-01",
+            "status": "returned"
+          }
+        },
+        {
+          "kind": "no-fan-out",
+          "key": "order_date",
+          "label": "suggested, review",
+          "status": "refuted",
+          "counterexample": {
+            "order_id": 4,
+            "customer_id": 50,
+            "order_date": "2018-01-05",
+            "status": "completed"
+          }
+        }
+      ]
+    },
+    {
+      "model": "stg_payments",
+      "rowCount": 113,
+      "columns": [
+        "payment_id",
+        "order_id",
+        "payment_method",
+        "amount"
+      ],
+      "suggestionCount": 10,
+      "refuted": 3,
+      "sensible": [
+        {
+          "kind": "uniqueness",
+          "column": "payment_id",
+          "status": "holds-within-bounds"
+        },
+        {
+          "kind": "non-negative",
+          "column": "amount",
+          "status": "holds-within-bounds"
+        }
+      ],
+      "candidateKinds": [
+        "uniqueness",
+        "non-negative",
+        "bounded-range",
+        "no-fan-out"
+      ],
+      "candidates": [
+        {
+          "kind": "uniqueness",
+          "column": "payment_id",
+          "label": "suggested, review",
+          "status": "holds-within-bounds",
+          "counterexample": null
+        },
+        {
+          "kind": "non-negative",
+          "column": "payment_id",
+          "label": "suggested, review",
+          "status": "holds-within-bounds",
+          "counterexample": null
+        },
+        {
+          "kind": "bounded-range",
+          "column": "payment_id",
+          "min": 1,
+          "max": 113,
+          "label": "suggested, review",
+          "status": "holds-within-bounds",
+          "counterexample": null
+        },
+        {
+          "kind": "uniqueness",
+          "column": "order_id",
+          "label": "suggested, review",
+          "status": "refuted",
+          "counterexample": {
+            "payment_id": 10,
+            "order_id": 9,
+            "payment_method": "bank_transfer",
+            "amount": 0
+          }
+        },
+        {
+          "kind": "non-negative",
+          "column": "order_id",
+          "label": "suggested, review",
+          "status": "holds-within-bounds",
+          "counterexample": null
+        },
+        {
+          "kind": "bounded-range",
+          "column": "order_id",
+          "min": 1,
+          "max": 99,
+          "label": "suggested, review",
+          "status": "holds-within-bounds",
+          "counterexample": null
+        },
+        {
+          "kind": "uniqueness",
+          "column": "amount",
+          "label": "suggested, review",
+          "status": "refuted",
+          "counterexample": {
+            "payment_id": 9,
+            "order_id": 9,
+            "payment_method": "gift_card",
+            "amount": 23
+          }
+        },
+        {
+          "kind": "non-negative",
+          "column": "amount",
+          "label": "suggested, review",
+          "status": "holds-within-bounds",
+          "counterexample": null
+        },
+        {
+          "kind": "bounded-range",
+          "column": "amount",
+          "min": 0,
+          "max": 30,
+          "label": "suggested, review",
+          "status": "holds-within-bounds",
+          "counterexample": null
+        },
+        {
+          "kind": "no-fan-out",
+          "key": "order_id",
+          "label": "suggested, review",
+          "status": "refuted",
+          "counterexample": {
+            "payment_id": 9,
+            "order_id": 9,
+            "payment_method": "gift_card",
+            "amount": 23
+          }
+        }
+      ]
+    },
+    {
+      "model": "orders",
+      "rowCount": 99,
+      "columns": [
+        "order_id",
+        "customer_id",
+        "order_date",
+        "status",
+        "credit_card_amount",
+        "coupon_amount",
+        "bank_transfer_amount",
+        "gift_card_amount",
+        "amount"
+      ],
+      "suggestionCount": 24,
+      "refuted": 8,
+      "sensible": [
+        {
+          "kind": "uniqueness",
+          "column": "order_id",
+          "status": "holds-within-bounds"
+        },
+        {
+          "kind": "non-negative",
+          "column": "credit_card_amount",
+          "status": "holds-within-bounds"
+        },
+        {
+          "kind": "non-negative",
+          "column": "coupon_amount",
+          "status": "holds-within-bounds"
+        },
+        {
+          "kind": "non-negative",
+          "column": "bank_transfer_amount",
+          "status": "holds-within-bounds"
+        },
+        {
+          "kind": "non-negative",
+          "column": "gift_card_amount",
+          "status": "holds-within-bounds"
+        },
+        {
+          "kind": "non-negative",
+          "column": "amount",
+          "status": "holds-within-bounds"
+        }
+      ],
+      "candidateKinds": [
+        "uniqueness",
+        "non-negative",
+        "bounded-range",
+        "no-fan-out"
+      ],
+      "candidates": [
+        {
+          "kind": "uniqueness",
+          "column": "order_id",
+          "label": "suggested, review",
+          "status": "holds-within-bounds",
+          "counterexample": null
+        },
+        {
+          "kind": "non-negative",
+          "column": "order_id",
+          "label": "suggested, review",
+          "status": "holds-within-bounds",
+          "counterexample": null
+        },
+        {
+          "kind": "bounded-range",
+          "column": "order_id",
+          "min": 1,
+          "max": 99,
+          "label": "suggested, review",
+          "status": "holds-within-bounds",
+          "counterexample": null
+        },
+        {
+          "kind": "uniqueness",
+          "column": "customer_id",
+          "label": "suggested, review",
+          "status": "refuted",
+          "counterexample": {
+            "order_id": 18,
+            "customer_id": 64,
+            "order_date": "2018-01-20",
+            "status": "returned",
+            "credit_card_amount": 13,
+            "coupon_amount": 0,
+            "bank_transfer_amount": 0,
+            "gift_card_amount": 0,
+            "amount": 13
+          }
+        },
+        {
+          "kind": "non-negative",
+          "column": "customer_id",
+          "label": "suggested, review",
+          "status": "holds-within-bounds",
+          "counterexample": null
+        },
+        {
+          "kind": "bounded-range",
+          "column": "customer_id",
+          "min": 1,
+          "max": 99,
+          "label": "suggested, review",
+          "status": "holds-within-bounds",
+          "counterexample": null
+        },
+        {
+          "kind": "uniqueness",
+          "column": "credit_card_amount",
+          "label": "suggested, review",
+          "status": "refuted",
+          "counterexample": {
+            "order_id": 4,
+            "customer_id": 50,
+            "order_date": "2018-01-05",
+            "status": "completed",
+            "credit_card_amount": 0,
+            "coupon_amount": 25,
+            "bank_transfer_amount": 0,
+            "gift_card_amount": 0,
+            "amount": 25
+          }
+        },
+        {
+          "kind": "non-negative",
+          "column": "credit_card_amount",
+          "label": "suggested, review",
+          "status": "holds-within-bounds",
+          "counterexample": null
+        },
+        {
+          "kind": "bounded-range",
+          "column": "credit_card_amount",
+          "min": 0,
+          "max": 30,
+          "label": "suggested, review",
+          "status": "holds-within-bounds",
+          "counterexample": null
+        },
+        {
+          "kind": "uniqueness",
+          "column": "coupon_amount",
+          "label": "suggested, review",
+          "status": "refuted",
+          "counterexample": {
+            "order_id": 2,
+            "customer_id": 3,
+            "order_date": "2018-01-02",
+            "status": "completed",
+            "credit_card_amount": 20,
+            "coupon_amount": 0,
+            "bank_transfer_amount": 0,
+            "gift_card_amount": 0,
+            "amount": 20
+          }
+        },
+        {
+          "kind": "non-negative",
+          "column": "coupon_amount",
+          "label": "suggested, review",
+          "status": "holds-within-bounds",
+          "counterexample": null
+        },
+        {
+          "kind": "bounded-range",
+          "column": "coupon_amount",
+          "min": 0,
+          "max": 26,
+          "label": "suggested, review",
+          "status": "holds-within-bounds",
+          "counterexample": null
+        },
+        {
+          "kind": "uniqueness",
+          "column": "bank_transfer_amount",
+          "label": "suggested, review",
+          "status": "refuted",
+          "counterexample": {
+            "order_id": 2,
+            "customer_id": 3,
+            "order_date": "2018-01-02",
+            "status": "completed",
+            "credit_card_amount": 20,
+            "coupon_amount": 0,
+            "bank_transfer_amount": 0,
+            "gift_card_amount": 0,
+            "amount": 20
+          }
+        },
+        {
+          "kind": "non-negative",
+          "column": "bank_transfer_amount",
+          "label": "suggested, review",
+          "status": "holds-within-bounds",
+          "counterexample": null
+        },
+        {
+          "kind": "bounded-range",
+          "column": "bank_transfer_amount",
+          "min": 0,
+          "max": 26,
+          "label": "suggested, review",
+          "status": "holds-within-bounds",
+          "counterexample": null
+        },
+        {
+          "kind": "uniqueness",
+          "column": "gift_card_amount",
+          "label": "suggested, review",
+          "status": "refuted",
+          "counterexample": {
+            "order_id": 2,
+            "customer_id": 3,
+            "order_date": "2018-01-02",
+            "status": "completed",
+            "credit_card_amount": 20,
+            "coupon_amount": 0,
+            "bank_transfer_amount": 0,
+            "gift_card_amount": 0,
+            "amount": 20
+          }
+        },
+        {
+          "kind": "non-negative",
+          "column": "gift_card_amount",
+          "label": "suggested, review",
+          "status": "holds-within-bounds",
+          "counterexample": null
+        },
+        {
+          "kind": "bounded-range",
+          "column": "gift_card_amount",
+          "min": 0,
+          "max": 30,
+          "label": "suggested, review",
+          "status": "holds-within-bounds",
+          "counterexample": null
+        },
+        {
+          "kind": "uniqueness",
+          "column": "amount",
+          "label": "suggested, review",
+          "status": "refuted",
+          "counterexample": {
+            "order_id": 9,
+            "customer_id": 53,
+            "order_date": "2018-01-12",
+            "status": "completed",
+            "credit_card_amount": 0,
+            "coupon_amount": 0,
+            "bank_transfer_amount": 0,
+            "gift_card_amount": 23,
+            "amount": 23
+          }
+        },
+        {
+          "kind": "non-negative",
+          "column": "amount",
+          "label": "suggested, review",
+          "status": "holds-within-bounds",
+          "counterexample": null
+        },
+        {
+          "kind": "bounded-range",
+          "column": "amount",
+          "min": 0,
+          "max": 58,
+          "label": "suggested, review",
+          "status": "holds-within-bounds",
+          "counterexample": null
+        },
+        {
+          "kind": "no-fan-out",
+          "key": "order_id",
+          "label": "suggested, review",
+          "status": "holds-within-bounds",
+          "counterexample": null
+        },
+        {
+          "kind": "no-fan-out",
+          "key": "customer_id",
+          "label": "suggested, review",
+          "status": "refuted",
+          "counterexample": {
+            "order_id": 1,
+            "customer_id": 1,
+            "order_date": "2018-01-01",
+            "status": "returned",
+            "credit_card_amount": 10,
+            "coupon_amount": 0,
+            "bank_transfer_amount": 0,
+            "gift_card_amount": 0,
+            "amount": 10
+          }
+        },
+        {
+          "kind": "no-fan-out",
+          "key": "order_date",
+          "label": "suggested, review",
+          "status": "refuted",
+          "counterexample": {
+            "order_id": 4,
+            "customer_id": 50,
+            "order_date": "2018-01-05",
+            "status": "completed",
+            "credit_card_amount": 0,
+            "coupon_amount": 25,
+            "bank_transfer_amount": 0,
+            "gift_card_amount": 0,
+            "amount": 25
+          }
+        }
+      ]
+    },
+    {
+      "model": "customers",
+      "rowCount": 100,
+      "columns": [
+        "customer_id",
+        "first_name",
+        "last_name",
+        "first_order",
+        "most_recent_order",
+        "number_of_orders",
+        "customer_lifetime_value"
+      ],
+      "suggestionCount": 8,
+      "refuted": 4,
+      "sensible": [
+        {
+          "kind": "uniqueness",
+          "column": "customer_id",
+          "status": "holds-within-bounds"
+        }
+      ],
+      "candidateKinds": [
+        "uniqueness",
+        "non-negative",
+        "bounded-range",
+        "no-fan-out"
+      ],
+      "candidates": [
+        {
+          "kind": "uniqueness",
+          "column": "customer_id",
+          "label": "suggested, review",
+          "status": "holds-within-bounds",
+          "counterexample": null
+        },
+        {
+          "kind": "non-negative",
+          "column": "customer_id",
+          "label": "suggested, review",
+          "status": "holds-within-bounds",
+          "counterexample": null
+        },
+        {
+          "kind": "bounded-range",
+          "column": "customer_id",
+          "min": 1,
+          "max": 100,
+          "label": "suggested, review",
+          "status": "holds-within-bounds",
+          "counterexample": null
+        },
+        {
+          "kind": "no-fan-out",
+          "key": "customer_id",
+          "label": "suggested, review",
+          "status": "holds-within-bounds",
+          "counterexample": null
+        },
+        {
+          "kind": "no-fan-out",
+          "key": "first_order",
+          "label": "suggested, review",
+          "status": "refuted",
+          "counterexample": {
+            "customer_id": 4,
+            "first_name": "Jimmy",
+            "last_name": "C.",
+            "first_order": null,
+            "most_recent_order": null,
+            "number_of_orders": null,
+            "customer_lifetime_value": null
+          }
+        },
+        {
+          "kind": "no-fan-out",
+          "key": "most_recent_order",
+          "label": "suggested, review",
+          "status": "refuted",
+          "counterexample": {
+            "customer_id": 3,
+            "first_name": "Kathleen",
+            "last_name": "P.",
+            "first_order": "2018-01-02",
+            "most_recent_order": "2018-03-11",
+            "number_of_orders": 3,
+            "customer_lifetime_value": 65
+          }
+        },
+        {
+          "kind": "no-fan-out",
+          "key": "number_of_orders",
+          "label": "suggested, review",
+          "status": "refuted",
+          "counterexample": {
+            "customer_id": 1,
+            "first_name": "Michael",
+            "last_name": "P.",
+            "first_order": "2018-01-01",
+            "most_recent_order": "2018-02-10",
+            "number_of_orders": 2,
+            "customer_lifetime_value": 33
+          }
+        },
+        {
+          "kind": "no-fan-out",
+          "key": "customer_lifetime_value",
+          "label": "suggested, review",
+          "status": "refuted",
+          "counterexample": {
+            "customer_id": 1,
+            "first_name": "Michael",
+            "last_name": "P.",
+            "first_order": "2018-01-01",
+            "most_recent_order": "2018-02-10",
+            "number_of_orders": 2,
+            "customer_lifetime_value": 33
+          }
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "modelsRun": 5,
+    "suggestionsMade": 55,
+    "refuted": 18,
+    "judgedSensible": 11,
+    "expectedContractCategories": 5,
+    "matchedCategories": [
+      "no_join_duplication"
+    ],
+    "misses": [
+      "payments_decimal",
+      "order_payment_sum",
+      "customer_lifetime_value",
+      "distinct_order_count"
+    ]
+  },
+  "freezeSha256": "45231f1c608f0d8f95e08fdfd897b6920c980de078a9485940f3027263e26336"
+}

@@ -1,0 +1,180 @@
+{
+  "generatedUtc": "2026-12-27T14:56:07.538Z",
+  "freezeSha256": "e091c8be11a357af301e968366d813bb075ebad00e9d8b86e9a55c52dbf31603",
+  "reviewed": 20,
+  "runnable": 7,
+  "excluded": 5,
+  "notRunnable": 8,
+  "policies": [
+    "Countertrace deterministic path",
+    "Random probing (100 seeds)",
+    "Boundary-value probing",
+    "Constant-seeding",
+    "NoREC/TLP-style oracle"
+  ],
+  "budgets": [
+    2,
+    4,
+    8
+  ],
+  "randomSeedsPerCase": 100,
+  "rows": [
+    {
+      "budget": 2,
+      "policy": "Countertrace deterministic path",
+      "detected": 7,
+      "total": 7,
+      "wilson95": [
+        0.6457,
+        1
+      ]
+    },
+    {
+      "budget": 2,
+      "policy": "Random probing (100 seeds)",
+      "detected": 7,
+      "total": 7,
+      "wilson95": [
+        0.6457,
+        1
+      ],
+      "successfulSeedRuns": 536,
+      "seedRuns": 700
+    },
+    {
+      "budget": 2,
+      "policy": "Boundary-value probing",
+      "detected": 7,
+      "total": 7,
+      "wilson95": [
+        0.6457,
+        1
+      ]
+    },
+    {
+      "budget": 2,
+      "policy": "Constant-seeding",
+      "detected": 7,
+      "total": 7,
+      "wilson95": [
+        0.6457,
+        1
+      ]
+    },
+    {
+      "budget": 2,
+      "policy": "NoREC/TLP-style oracle",
+      "detected": 4,
+      "total": 7,
+      "wilson95": [
+        0.2505,
+        0.8418
+      ]
+    },
+    {
+      "budget": 4,
+      "policy": "Countertrace deterministic path",
+      "detected": 7,
+      "total": 7,
+      "wilson95": [
+        0.6457,
+        1
+      ]
+    },
+    {
+      "budget": 4,
+      "policy": "Random probing (100 seeds)",
+      "detected": 7,
+      "total": 7,
+      "wilson95": [
+        0.6457,
+        1
+      ],
+      "successfulSeedRuns": 680,
+      "seedRuns": 700
+    },
+    {
+      "budget": 4,
+      "policy": "Boundary-value probing",
+      "detected": 7,
+      "total": 7,
+      "wilson95": [
+        0.6457,
+        1
+      ]
+    },
+    {
+      "budget": 4,
+      "policy": "Constant-seeding",
+      "detected": 7,
+      "total": 7,
+      "wilson95": [
+        0.6457,
+        1
+      ]
+    },
+    {
+      "budget": 4,
+      "policy": "NoREC/TLP-style oracle",
+      "detected": 5,
+      "total": 7,
+      "wilson95": [
+        0.3589,
+        0.9178
+      ]
+    },
+    {
+      "budget": 8,
+      "policy": "Countertrace deterministic path",
+      "detected": 7,
+      "total": 7,
+      "wilson95": [
+        0.6457,
+        1
+      ]
+    },
+    {
+      "budget": 8,
+      "policy": "Random probing (100 seeds)",
+      "detected": 7,
+      "total": 7,
+      "wilson95": [
+        0.6457,
+        1
+      ],
+      "successfulSeedRuns": 700,
+      "seedRuns": 700
+    },
+    {
+      "budget": 8,
+      "policy": "Boundary-value probing",
+      "detected": 7,
+      "total": 7,
+      "wilson95": [
+        0.6457,
+        1
+      ]
+    },
+    {
+      "budget": 8,
+      "policy": "Constant-seeding",
+      "detected": 7,
+      "total": 7,
+      "wilson95": [
+        0.6457,
+        1
+      ]
+    },
+    {
+      "budget": 8,
+      "policy": "NoREC/TLP-style oracle",
+      "detected": 5,
+      "total": 7,
+      "wilson95": [
+        0.3589,
+        0.9178
+      ]
+    }
+  ],
+  "methodNote": "Each probe is one synthetic row set. The random baseline uses a seeded LCG but the bounded candidate pool is intentionally fixed. Countertrace here is represented by a deterministic candidate ordering over the same SQLite wrapper, not by the browser expression planner. The NoREC/TLP-style baseline probes the stored query pair against a SQLite wrapper and checks output divergence; it is not SQLancer."
+}

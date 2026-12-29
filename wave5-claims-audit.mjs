@@ -1,0 +1,13 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+const r=JSON.parse(fs.readFileSync('WAVE5-RESULTS.json','utf8'));
+assert.equal(r.features['F5-detection-power'].killed,2);
+assert.equal(r.features['F5-detection-power'].mutants,3);
+assert.equal(r.features['F6-pitfall-gallery'].examples,10);
+assert.equal(r.features['F6-pitfall-gallery'].publicBugAttributions,0);
+assert.equal(r.verification.repositoryTestFiles,125);
+assert.equal(r.verification.repositoryFailures,0);
+assert.ok(r.features['F4-certificate'].independentChecker.includes('node:sqlite'));
+const benchmark=fs.readFileSync('docs/BENCHMARK.md','utf8');
+assert.ok(benchmark.includes(r.features['F5-detection-power'].mutantListSha256));
+console.log('Wave 5 claims audit passed; counts match WAVE5-RESULTS.json.');

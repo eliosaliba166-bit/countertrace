@@ -1,0 +1,41 @@
+{
+  "formatVersion": 1,
+  "scope": "Read-only relational CSV audit. IDs are preserved as text. Empty customer_id means null.",
+  "evidence": {
+    "algorithm": "sha256",
+    "contract": "order-reference-join-v1",
+    "inputSha256": {
+      "orders": "47861720c0fb8d2838df594c61362428ded89da65d6047e463b10002f9c6530c",
+      "customers": "de462eda4680355b19647dea44aa935b4e8bc04e1e4d9e66ff2ee425818610b8",
+      "joined": "39d9202a4fc20b6be43513f1560cf73e051fef62508196d362749f43f3cd4c40"
+    },
+    "reportSha256": "162346bebfb28ac816e053b97c90dad683eb68d1644576f4eadfa29f5988d96e"
+  },
+  "report": {
+    "state": "review",
+    "suggestedLead": "duplicate business key",
+    "firstStage": "source",
+    "ambiguous": false,
+    "findings": [
+      {
+        "kind": "duplicate business key",
+        "count": 1,
+        "witnesses": [
+          "r002"
+        ],
+        "details": [
+          {
+            "orderId": "0002",
+            "recordCount": 2,
+            "recordIds": [
+              "r002",
+              "r003"
+            ],
+            "truncated": false
+          }
+        ]
+      }
+    ],
+    "scope": "Declared order-key uniqueness and required customer references, with one output per valid source row. Findings describe observed violations, not proven root causes."
+  }
+}
